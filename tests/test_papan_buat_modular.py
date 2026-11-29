@@ -76,3 +76,27 @@ def test_pembuat_html_menjalankan_gerbang_sebelum_delegasi(monkeypatch):
 
     assert papan_buat.buat_html({"genre": "kisah_islami"}) == "HTML"
     assert urutan == ["jaga", "html"]
+
+def test_cli_menjaga_urutan_gerbang_dan_seluruh_opsi_lama():
+    sumber = (MESIN_VIDEO / "papan_buat.py").read_text(encoding="utf-8")
+    utama = sumber[sumber.index("def main():"):]
+    assert 'ap.add_argument("--html")' in utama
+    assert 'ap.add_argument("--pratinjau"' in utama
+    assert 'ap.add_argument("-d"' in utama
+    assert 'ap.add_argument("--tanpa-suara"' in utama
+
+    posisi = [
+        utama.index("pasang_waktu(spec, dasar)"),
+        utama.index("efek_kartu_dalil(spec)"),
+        utama.index("jaga_spek(spec)"),
+        utama.index("sematkan_gambar(spec, dasar)"),
+        utama.index("_buat_html_sudah_dijaga(spec, dasar)"),
+    ]
+    assert posisi == sorted(posisi)
+
+
+def test_pemilik_audio_menerapkan_efek_rekaman_setelah_mix_final():
+    sumber = (MESIN_VIDEO / "papan" / "audio.py").read_text(encoding="utf-8")
+    fungsi = sumber[sumber.index("def render_audio_final("):]
+    assert 'if spec.get("rekaman") and not tanpa_suara:' in fungsi
+    assert 'campur_rekaman(keluaran, spec["rekaman"], dur, dasar' in fungsi
