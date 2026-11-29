@@ -11,7 +11,7 @@ AKAR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(AKAR / "mesin-video" / "papan"))
 
 from newmotion.application.katalog_renderer import katalog
-from karakter.gerak import GERAK_BERULANG, GERAK_STATIS
+from karakter.gerak import GERAK_BERULANG, GERAK_STATIS  # noqa: E402
 DIREKTORI = AKAR / "tests" / "data" / "frame_acuan"
 MANIFEST = json.loads((DIREKTORI / "manifest.json").read_text(encoding="utf-8"))
 KASUS = json.loads((DIREKTORI / "kasus.json").read_text(encoding="utf-8"))["kasus"]
@@ -130,7 +130,7 @@ def test_kasus_mencakup_semua_kemampuan_terdaftar():
         for waktu in ("siang", "sore", "malam")
     }
     assert per_kategori["pose"] == set(MANIFEST["kategori"]["pose"])
-    assert per_kategori["gerak"] == set(MANIFEST["kategori"]["gerak"]["semua"])
+    assert per_kategori["gerak"] == set(MANIFEST["kategori"]["gerak"]["semua"])\n    assert per_kategori["gerak_transisi"] == {"jadwal_transisi_semua_aksi"}
     assert per_kategori["teks"] == {item["id"] for item in MANIFEST["kategori"]["teks"]}
     assert per_kategori["efek"] == set(MANIFEST["kategori"]["efek"])
     assert per_kategori["transisi"] == set(MANIFEST["kategori"]["transisi"])
@@ -148,6 +148,14 @@ def test_kasus_mencakup_semua_kemampuan_terdaftar():
     for item in MANIFEST["kasus"]:
         if item["kategori"] == "gerak":
             assert len(item["waktu_detik"]) >= 3
+        if item["kategori"] == "benda":
+            benda = next(x for x in MANIFEST["kategori"]["benda"] if x["nama"] == item["kemampuan"])
+            assert item["parameter_diuji"] == benda["parameter"]
+            assert item["parameter_animasi"] == benda["parameter_animasi"]
+        if item["kategori"] == "gerak_transisi":
+            assert item["jadwal_gerak"] == MANIFEST["kategori"]["gerak"]["jadwal_transisi"]
+            assert set(x[1] for x in item["jadwal_gerak"]) == set(MANIFEST["kategori"]["gerak"]["semua"])
+            assert len(item["waktu_detik"]) >= 3 * (len(item["jadwal_gerak"]) - 1)
 
 
 def test_manifest_menandai_kandidat_dan_tidak_mengklaim_baseline_disetujui():
