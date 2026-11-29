@@ -36,7 +36,11 @@ def test_efek_latar_yang_sudah_dimodulkan_tidak_diduplikasi():
 
 
 def test_renderer_efek_dimuat_dan_disiapkan_sebelum_renderer_benda():
-    assert PEMBENTUK.index('cerita_teks.js') < PEMBENTUK.index('cerita_efek.js') < PEMBENTUK.index('cerita.js')
+    assert (
+        PEMBENTUK.index("cerita_teks.js")
+        < PEMBENTUK.index("cerita_efek.js")
+        < PEMBENTUK.index("cerita.js")
+    )
     assert SUMBER.index("const rendererEfek = window.buatRendererEfek") < SUMBER.index(
         "const benda = window.buatRendererBenda"
     )
