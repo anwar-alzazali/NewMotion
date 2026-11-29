@@ -120,7 +120,7 @@ def test_setiap_kasus_memiliki_sumber_waktu_resolusi_kategori_dan_identitas():
         assert data["manifest"] == "tests/data/frame_acuan/manifest.json"
         assert data["resolusi"] == [1080, 1920]
         assert data["waktu_detik"] == kasus["waktu_detik"]
-        assert kasus["sumber_spek"] == "tests/data/frame_acuan/kasus.json"
+        assert kasus["sumber_spek"] == "tests/test_frame_acuan.py"
         assert kasus["resolusi"] == [1080, 1920]
         assert kasus["waktu_detik"] and all(t >= 0 for t in kasus["waktu_detik"])
 
