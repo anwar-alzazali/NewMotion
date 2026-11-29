@@ -7,11 +7,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from newmotion.application.katalog_renderer import katalog_subjek
-
-AKAR = Path(__file__).resolve().parents[2]
-BERKAS = AKAR / "newmotion" / "application" / "data" / "kebutuhan_renderer.json"
-STATUS = ("menunggu", "draf", "dibuat")
+from newmotion.domain.katalog_renderer import katalog_subjek
 
 
 from newmotion.domain.kebutuhan_renderer import (
@@ -20,6 +16,10 @@ from newmotion.domain.kebutuhan_renderer import (
     normalisasi,
     validasi_kebutuhan,
 )
+
+AKAR = Path(__file__).resolve().parents[2]
+BERKAS = AKAR / "newmotion" / "application" / "data" / "kebutuhan_renderer.json"
+STATUS = ("menunggu", "draf", "dibuat")
 
 
 def _baca(jalur: Path) -> dict:
