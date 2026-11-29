@@ -450,6 +450,30 @@ def test_render_kandidat_glitch_global_untuk_bukti_ci():
     assert tujuan.is_file()
 
 
+def test_render_kandidat_aksi_dorong_mobil_untuk_bukti_ci():
+    kasus = next(x for x in MANIFEST["kasus"] if x["id"] == "gerak:dorong_mobil")
+    spek = {
+        "latar": "gelap", "musik": False, "stempel": False, "dekor": False,
+        "durasi": 2.0,
+        "cerita": {"shot": [{
+            "at": 0, "palet": "pagi", "tanah": "garis",
+            "kamera": {"z": 1, "x": 540, "y": 960},
+            "benda": [{"jenis": "mobil_luar", "id": "mobil", "x": 720, "y": 1650, "s": 0.85}],
+            "boneka": [{
+                "x": 540, "y": 1500, "s": 1, "hidup": True,
+                "pose": [[0, "dorong_mobil"]], "kait": "mobil",
+            }],
+        }]},
+    }
+    tujuan = _render_lembar_kandidat(
+        spek, kasus["waktu_detik"], kasus["waktu_detik"],
+        "frame-acuan-gerak-dorong-mobil",
+        potong={"x": 300, "y": 800, "width": 480, "height": 900},
+        ukuran=(160, 300),
+    )
+    assert tujuan.is_file()
+
+
 def test_render_kandidat_jadwal_transisi_seluruh_gerak_untuk_bukti_ci():
     jadwal = MANIFEST["kategori"]["gerak"]["jadwal_transisi"]
     kasus = next(x for x in MANIFEST["kasus"] if x["kategori"] == "gerak_transisi")
