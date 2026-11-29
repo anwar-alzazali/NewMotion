@@ -1,7 +1,8 @@
 """Validasi spek, resolusi waktu, efek kartu, dan gerbang adab/dalil."""
+# Lambda merupakan bentuk warisan yang dipindahkan tanpa mengubah perilaku.
+# ruff: noqa: E731
 import json
 import os
-import re
 import sys
 
 from papan.jalur import cari
