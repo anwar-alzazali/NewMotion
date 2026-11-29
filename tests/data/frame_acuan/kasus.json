@@ -13337,7 +13337,7 @@
       "kategori": "transisi",
       "kemampuan": "tokoh_masuk.kiri",
       "waktu_detik": [
-        0.35
+        0.15
       ],
       "resolusi": [
         1080,
@@ -13351,7 +13351,7 @@
       "kategori": "transisi",
       "kemampuan": "tokoh_masuk.kanan",
       "waktu_detik": [
-        0.35
+        0.15
       ],
       "resolusi": [
         1080,
@@ -13365,7 +13365,7 @@
       "kategori": "transisi",
       "kemampuan": "tokoh_masuk.pop",
       "waktu_detik": [
-        0.35
+        0.15
       ],
       "resolusi": [
         1080,
@@ -13379,7 +13379,7 @@
       "kategori": "transisi",
       "kemampuan": "tokoh_masuk.bawah",
       "waktu_detik": [
-        0.35
+        0.15
       ],
       "resolusi": [
         1080,
