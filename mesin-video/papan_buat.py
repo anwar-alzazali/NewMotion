@@ -13,14 +13,14 @@ if HERE not in sys.path:
 
 # Re-ekspor nama lama sebagai lapisan kompatibilitas. Implementasi berada pada
 # modul pemilik masing-masing di paket papan.
-from papan.berkas import cari
-from papan.waktu import frasa, pasang_waktu
-from papan.lipsink import data_tokoh, data_tokoh_tempel
-from papan.audio import campur_rekaman, durasi_audio
-from papan.render import render_cepat
-from papan.validasi import SpekDitolak, jaga_spek
+from papan.berkas import cari  # noqa: E402
+from papan.waktu import frasa, pasang_waktu  # noqa: E402
+from papan.lipsink import data_tokoh, data_tokoh_tempel  # noqa: E402
+from papan.audio import campur_rekaman, durasi_audio  # noqa: E402
+from papan.render import render_cepat  # noqa: E402
+from papan.validasi import SpekDitolak, jaga_spek  # noqa: E402
 
-from papan.html import (
+from papan.html import (  # noqa: E402
     _buat_html_sudah_dijaga,
     efek_kartu_dalil,
     sematkan_gambar,
@@ -33,7 +33,6 @@ __all__ = [
     "jaga_spek", "_buat_html_sudah_dijaga", "buat_html",
     "efek_kartu_dalil", "sematkan_gambar",
 ]
-
 
 
 def buat_html(spec, dasar="."):
