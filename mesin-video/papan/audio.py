@@ -1,6 +1,7 @@
 """Pengukuran durasi audio dan pencampuran rekaman efek ke video."""
+# Fungsi dipindahkan utuh; gaya pernyataan majemuk tetap untuk menjaga perubahan tetap mekanis.
+# ruff: noqa: E702, F541
 import os
-import subprocess
 
 from papan.jalur import cari
 
