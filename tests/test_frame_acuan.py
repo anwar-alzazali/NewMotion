@@ -362,9 +362,9 @@ def test_render_kandidat_teks_efek_dan_transisi_untuk_bukti_ci():
         elif nama == "kerumunan":
             data = {"kerumunan": {"n": 80, "w": 900, "y0": 4, "y1": 480, "besar": 0.35, "seed": 17, "rim": 0.7}}
         elif nama == "kamera.hentak":
-            data = {"kamera": {"z": 1, "x": 540, "y": 960, "hentak": [[0.5, 0.1]]}}
+            data = {"kamera": {"z": 1, "x": 540, "y": 960, "hentak": [[0.5, 0.1]]}, "benda": [{"jenis": "buku", "x": 540, "y": 1400, "s": 1}]}
         else:
-            data = {"kamera": {"z": 1, "x": 540, "y": 960, "guncang": [[0.5, 18]]}}
+            data = {"kamera": {"z": 1, "x": 540, "y": 960, "guncang": [[0.5, 18]]}, "benda": [{"jenis": "buku", "x": 540, "y": 1400, "s": 1}]}
         offset = 0.52 if nama in {"kamera.hentak", "kamera.guncang"} else 0.7 if nama in {"debu", "panas"} else 1.5
         tambah("efek:" + nama, data, offset=offset)
 
