@@ -55,7 +55,7 @@ def test_renderer_disiapkan_di_panggung_dalam_urutan_ketergantungan():
     )
     posisi = [PANGGUNG.index(simbol) for simbol in urutan]
     assert posisi == sorted(posisi)
-    assert PANGGUNG.index("const rendererWajah =") < PANGGUNG.index("const rendererPose =")
+    assert PANGGUNG.index("const rendererWajah =") < PANGGUNG.index("rendererPose = window.buatRendererPose")
 
 
 def test_html_memuat_panggung_setelah_semua_pemilik_dan_sebelum_bootstrap():
