@@ -11,7 +11,7 @@ MESIN_VIDEO = AKAR / "mesin-video"
 sys.path.insert(0, str(MESIN_VIDEO))
 
 import papan_buat  # noqa: E402
-from papan import audio, html, jalur, lip_sync, render, subtitle, validasi  # noqa: E402
+from papan import audio, pembentuk_html, jalur, lip_sync, render, subtitle, validasi  # noqa: E402
 
 
 def test_papan_buat_hanya_mengatur_alur_dan_mengekspor_api_kompatibilitas():
@@ -39,7 +39,7 @@ def test_fungsi_lama_dimiliki_modul_tanggung_jawabnya():
     assert papan_buat.durasi_audio is audio.durasi_audio
     assert papan_buat.campur_rekaman is audio.campur_rekaman
     assert papan_buat.render_cepat is render.render_cepat
-    assert papan_buat.sematkan_gambar is html.sematkan_gambar
+    assert papan_buat.sematkan_gambar is pembentuk_html.sematkan_gambar
 
 
 def test_cli_lama_tetap_menyediakan_semua_opsi():
