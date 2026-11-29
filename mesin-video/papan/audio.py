@@ -1,4 +1,4 @@
-"""Pengukuran durasi audio dan pencampuran rekaman efek ke video."""
+"""Pemilik pemrosesan audio, efek kartu, dan pencampuran trek akhir."""
 # Fungsi dipindahkan utuh; gaya pernyataan majemuk tetap untuk menjaga perubahan tetap mekanis.
 # ruff: noqa: E702, F541
 import os
