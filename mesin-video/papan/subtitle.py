@@ -1,4 +1,8 @@
 """Pengolahan alignment waktu dan pembentukan subtitle dari kata berwaktu."""
+
+import json
+
+from papan.jalur import cari
 # Lambda merupakan bentuk warisan yang dipindahkan tanpa mengubah perilaku.
 # ruff: noqa: E731
 def frasa(kata, maks=4):
