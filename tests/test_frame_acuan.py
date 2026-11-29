@@ -33,7 +33,7 @@ SUMBER_EFEK = (AKAR / "mesin-video" / "papan" / "cerita_efek.js").read_text(
 def _blok(mulai: str, akhir: str) -> str:
     a = SUMBER_PANGGUNG.index(mulai)
     b = SUMBER_PANGGUNG.index(akhir, a + len(mulai))
-    return SUMBER[a:b]
+    return SUMBER_PANGGUNG[a:b]
 
 
 def _kunci_objek(teks: str) -> set[str]:
@@ -58,6 +58,7 @@ def test_inventaris_benda_mencakup_semua_jenis_dan_parameter_renderer():
     assert aktual == KATALOG_BENDA_SEBELUM
     assert "function benda(o, t, d)" in SUMBER_BENDA
     assert "function benda(o, t, d)" not in SUMBER
+    assert "function benda(o, t, d)" not in SUMBER_PANGGUNG
     tercatat = {item["nama"]: item for item in MANIFEST["kategori"]["benda"]}
 
     assert set(tercatat) == set(aktual)
