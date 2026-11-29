@@ -14293,7 +14293,7 @@
       "kemampuan": "tokoh_masuk.kiri",
       "sumber_spek": "tests/test_frame_acuan.py",
       "waktu_detik": [
-        0.35
+        0.15
       ],
       "resolusi": [
         1080,
@@ -14306,7 +14306,7 @@
       "kemampuan": "tokoh_masuk.kanan",
       "sumber_spek": "tests/test_frame_acuan.py",
       "waktu_detik": [
-        0.35
+        0.15
       ],
       "resolusi": [
         1080,
@@ -14319,7 +14319,7 @@
       "kemampuan": "tokoh_masuk.pop",
       "sumber_spek": "tests/test_frame_acuan.py",
       "waktu_detik": [
-        0.35
+        0.15
       ],
       "resolusi": [
         1080,
@@ -14332,7 +14332,7 @@
       "kemampuan": "tokoh_masuk.bawah",
       "sumber_spek": "tests/test_frame_acuan.py",
       "waktu_detik": [
-        0.35
+        0.15
       ],
       "resolusi": [
         1080,
