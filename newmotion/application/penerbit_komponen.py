@@ -43,7 +43,7 @@ def terbitkan(data: dict, *, akar: Path = AKAR) -> str:
         raise RuntimeError("working tree harus bersih")
     cabang = "komponen-draf-" + nama
     jalankan(["git", "switch", "-c", cabang], cwd=akar)
-    cerita = akar / "mesin-video" / "papan" / "cerita_benda.js"
+    cerita = akar / CERITA_BENDA_JS.relative_to(AKAR)
     sumber = cerita.read_text(encoding="utf-8")
     cerita.write_text(sisipkan_cabang(sumber, data["kode"], nama), encoding="utf-8")
     folder = akar / "hasil" / "komponen-draf"
