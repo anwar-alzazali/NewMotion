@@ -26,13 +26,13 @@ def sisipkan_cabang(sumber: str, codigo: str, nome: str) -> str:
     fim = sumber.find("// ---- TITIK KAIT", inicio)
     if inicio < 0 or fim < 0:
         raise ValueError("fungsi benda() atau batas TITIK KAIT tidak ditemukan")
-    hasil = list(re.finditer(r"(?m)^([ \\t]*)return ", sumber[inicio:fim]))
+    hasil = list(re.finditer(r"(?m)^( *)return ", sumber[inicio:fim]))
     if not hasil:
         raise ValueError("return akhir fungsi benda() tidak ditemukan")
     baris = inicio + hasil[-1].start()
-    if baris < 1 or sumber[baris - 1] != "\\n":
+    if baris < 1 or sumber[baris - 1] != "\n":
         raise ValueError("format return akhir fungsi benda() berubah")
-    cabang = " " + codigo.strip() + "\\n"
+    cabang = " " + codigo.strip() + "\n"
     return sumber[:baris - 1] + cabang + sumber[baris:]
 
 
