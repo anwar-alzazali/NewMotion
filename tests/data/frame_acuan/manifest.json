@@ -10264,7 +10264,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "hewan",
       "parameter": "rim",
-      "nilai_uji": 1,
+      "nilai_uji": "#ffcf7a",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -11481,7 +11481,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "lapak",
       "parameter": "isi",
-      "nilai_uji": 1,
+      "nilai_uji": "buah",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -11496,7 +11496,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "lapak",
       "parameter": "terpal",
-      "nilai_uji": 1,
+      "nilai_uji": "#2f8ab0",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -11545,7 +11545,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "laut_terbelah",
       "parameter": "buih",
-      "nilai_uji": 1,
+      "nilai_uji": "#ffe9b8",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -12418,7 +12418,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "ombak",
       "parameter": "buih",
-      "nilai_uji": 1,
+      "nilai_uji": "#ffe9b8",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -13699,7 +13699,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "sofa",
       "parameter": "bantal",
-      "nilai_uji": 1,
+      "nilai_uji": "#f2c14e",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -14111,7 +14111,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "warung",
       "parameter": "kanopi",
-      "nilai_uji": 1,
+      "nilai_uji": "#d9534f",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
