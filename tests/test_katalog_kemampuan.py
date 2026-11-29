@@ -7,7 +7,11 @@ from pathlib import Path
 AKAR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(AKAR / "mesin-video" / "papan"))
 
-from karakter.katalog import katalog_kemampuan  # noqa: E402
+from karakter.katalog import (  # noqa: E402
+    CERITA_JS,
+    CERITA_PANGGUNG_JS,
+    katalog_kemampuan,
+)
 from newmotion.application.kemampuan_tokoh import kemampuan  # noqa: E402
 
 
@@ -68,3 +72,7 @@ def test_html_memuat_modul_kait_sebelum_pengatur_cerita():
     ]
     posisi = [pembentuk.index(teks) for teks in urutan]
     assert posisi == sorted(posisi)
+
+
+def test_katalog_kemampuan_identik_dengan_jalur_bootstrap_dan_panggung():
+    assert katalog_kemampuan(CERITA_JS) == katalog_kemampuan(CERITA_PANGGUNG_JS)
