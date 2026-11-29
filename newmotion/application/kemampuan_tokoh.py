@@ -12,5 +12,5 @@ from newmotion.domain.kemampuan_tokoh import (
 
 __all__ = [
     "AKAR", "HADAP", "PAKET_RENDERER", "SUKU",
-    "gerak_sah", "kemampuan", "teks_kemampuan_tokoh",
+    "gerak_sah", "kemampuan", "teks_kemampuan_tokoh", "_baca",
 ]
