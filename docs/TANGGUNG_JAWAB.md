@@ -25,8 +25,12 @@ Arah dependensi kode yang berlaku setelah Tugas 15:
 - `newmotion/paket_genre/` memiliki kebijakan dan strategi genre. Paket boleh memakai kontrak serta algoritme generik dari `newmotion/domain/`, tetapi **tidak boleh mengimpor modul application**, bahkan melalui impor lokal di dalam fungsi.
 - `newmotion/domain/` memuat kontrak dan algoritme lintas genre yang tidak mengorkestrasi use case. Domain tidak mengimpor application atau implementasi paket genre. Registri `domain.genre` menjadi satu-satunya batas pemuatan plugin melalui kontrak `PaketGenre`.
 - Bila strategi genre membutuhkan layanan yang dimiliki application (misalnya pengarah inti, pembuatan lembar frame, atau pencatatan antrean), application menyuntikkan fungsi tersebut sebagai callback. Paket genre tidak mencari atau mengimpor implementasi application sendiri.
-- Katalog kemampuan renderer, katalog suara, kemampuan tokoh, tata letak generik, serta validasi/transformasi data kebutuhan renderer berada pada domain. Modul lama di application hanya menjadi shim kompatibilitas; implementasi kanonis tidak boleh diduplikasi.
+- Katalog kemampuan renderer (`domain/katalog_renderer.py`), katalog suara (`domain/katalog_suara.py`), kemampuan tokoh (`domain/kemampuan_tokoh.py`), tata letak generik (`domain/tata_letak.py`), data ukuran benda (`domain/data/ukuran_benda.json`), serta validasi/transformasi kebutuhan renderer (`domain/kebutuhan_renderer.py`) berada pada domain. `application/kebutuhan_renderer.py` tetap memiliki pencatatan antrean; modul katalog/tata letak lama di application hanya menjadi shim kompatibilitas. Implementasi kanonis tidak boleh diduplikasi.
 - Tes `tests/test_batas_impor_genre.py` mengunci larangan impor application dari paket genre dan independensi modul domain.
+
+## Status pelaksanaan arah dependensi
+
+Tugas 15 dilaksanakan pada PR #103 (`tugas-15-arah-impor`) dan tiga workflow pada commit kode `d119bded8092a67b6f4102b20bceefba43da4ac7` lulus: runtime NewMotion, adab penggambaran tokoh, dan bot Telegram. Tes batas impor mengunci larangan impor `application` dari `paket_genre` serta larangan impor `application`/`paket_genre` dari `domain`. Shim application tetap dipertahankan untuk kompatibilitas. Pembandingan visual menyeluruh tetap mengikuti Tugas 10 karena baseline acuan tersebut belum selesai.
 
 ## Batas lintas proses
 
