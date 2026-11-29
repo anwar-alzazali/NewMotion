@@ -10761,7 +10761,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kartu_dalil",
       "parameter": "masuk",
-      "nilai_uji": 1,
+      "nilai_uji": "jatuh",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
