@@ -40,7 +40,7 @@ jobs:
           from newmotion.application.katalog_renderer import katalog
 
           hasil = Path("hasil")
-          ukuran_path = Path("newmotion/application/data/ukuran_benda.json")
+          ukuran_path = Path("newmotion/domain/data/ukuran_benda.json")
           ukuran = json.loads(ukuran_path.read_text(encoding="utf-8")) if ukuran_path.is_file() else {}
           nama_benda = set(katalog())
           tanpa_ukuran = sorted(nama_benda - set(ukuran))

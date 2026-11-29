@@ -1,7 +1,7 @@
 """Sutradara LLM Kisah Islami: naskah -> rencana sutradara (LLM) -> papan JSON (mesin).
 
-    python -m newmotion.paket_genre.kisah_islami.sutradara_llm naskah.json -o hasil/x
-    python -m newmotion.paket_genre.kisah_islami.sutradara_llm naskah.json -o hasil/x --rencana r.json
+    python -m newmotion.application.jalankan_sutradara_llm naskah.json -o hasil/x
+    python -m newmotion.application.jalankan_sutradara_llm naskah.json -o hasil/x --rencana r.json
 
 Model diambil dari tahap "sutradara" di config/model.toml (timpa: NEWMOTION_MODEL_SUTRADARA).
 Rencana yang ditolak validator (katalog, bukti teks, format) atau penjaga adab membuat
@@ -16,9 +16,9 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from newmotion.application.katalog_renderer import teks_katalog
-from newmotion.application.katalog_suara import teks_katalog_suara
-from newmotion.application.kemampuan_tokoh import teks_kemampuan_tokoh
+from newmotion.domain.katalog_renderer import teks_katalog
+from newmotion.domain.katalog_suara import teks_katalog_suara
+from newmotion.domain.kemampuan_tokoh import teks_kemampuan_tokoh
 
 from .rencana_sutradara import terapkan_rencana, validasi_rencana
 
@@ -72,7 +72,7 @@ def pesan_sutradara(naskah: Mapping) -> str:
     return "\n".join(baris)
 
 
-def validasi_lengkap(rencana: Any, naskah: Mapping) -> list[str]:
+def validasi_lengkap(rencana: Any, naskah: Mapping, *, arahkan_naskah_fn=None) -> list[str]:
     """Perbaikan pasti (perbaikan_rencana) lalu validator format + adab pada papan hasil terjemahan rencana.
     Rencana diperbaiki DI TEMPAT, jadi yang diterima llm.panggil adalah versi yang sudah dirapikan."""
     from .perbaikan_rencana import buang_serah_terima, perbaiki_rencana
@@ -94,28 +94,39 @@ def validasi_lengkap(rencana: Any, naskah: Mapping) -> list[str]:
     salah = [n for n in kartu if n not in dalil]
     if salah:
         return [f"beat {salah}: kartu_dalil hanya untuk beat yang bertanda [dalil: ...]"]
-    from newmotion.application.pengarah_inti import arahkan_naskah
+    if arahkan_naskah_fn is None:
+        from .pengarah_naskah import arahkan as arahkan_paket
+
+        def arahkan_naskah_fn(data):
+            spek = arahkan_paket(data)
+            return spek, "kisah_islami", len(spek["cerita"]["shot"])
 
     from .penjaga_tokoh import periksa_adab_tokoh
 
     try:
-        spek, _, _ = arahkan_naskah(terapkan_rencana(dict(naskah), rencana))
+        spek, _, _ = arahkan_naskah_fn(terapkan_rencana(dict(naskah), rencana))
     except Exception as e:  # noqa: BLE001 - galat terjemahan dilaporkan ke model berikutnya
         return [f"rencana tidak bisa diterjemahkan: {str(e)[:160]}"]
     return [f"adab: {t}" for t in periksa_adab_tokoh(spek)]
 
 
-def buat_rencana(naskah: Mapping, *, http=None):
+def buat_rencana(naskah: Mapping, *, arahkan_naskah_fn=None, http=None):
     from newmotion.infrastructure import llm
 
     opsi = {"http": http} if http else {}
     return llm.panggil("sutradara", skill_sutradara(), pesan_sutradara(naskah), json=True, maks_token=12000,
-                       validasi=lambda r: validasi_lengkap(r, naskah), **opsi)
+                       validasi=lambda r: validasi_lengkap(r, naskah, arahkan_naskah_fn=arahkan_naskah_fn), **opsi)
 
 
-def main(argv=None) -> int:
-    from newmotion.application import ukur_kedalaman as U
-    from newmotion.application.pengarah_inti import arahkan_naskah
+def main(
+    argv=None,
+    *,
+    arahkan_naskah_fn,
+    ukur_kedalaman_mod,
+    catat_kebutuhan_fn,
+    buat_lembar_fn,
+) -> int:
+    from newmotion.domain.kebutuhan_renderer import dari_rencana
 
     ap = argparse.ArgumentParser(description="Naskah -> rencana sutradara LLM -> papan JSON")
     ap.add_argument("naskah")
@@ -130,24 +141,22 @@ def main(argv=None) -> int:
     info: dict[str, Any] = {"naskah": args.naskah}
     if args.rencana:
         rencana = json.loads(Path(args.rencana).read_text(encoding="utf-8"))
-        galat = validasi_lengkap(rencana, naskah)
+        galat = validasi_lengkap(rencana, naskah, arahkan_naskah_fn=arahkan_naskah_fn)
         if galat:
             raise SystemExit("rencana ditolak:\n- " + "\n- ".join(galat))
         info["model"] = "berkas"
     else:
-        j = buat_rencana(naskah)
+        j = buat_rencana(naskah, arahkan_naskah_fn=arahkan_naskah_fn)
         rencana = j.data
         info.update(model=j.model, penyedia=j.penyedia, token_masuk=j.token_masuk,
                     token_keluar=j.token_keluar, biaya_usd=j.biaya_usd, percobaan=j.percobaan)
-    from newmotion.application.kebutuhan_renderer import catat, dari_rencana
-
-    catat(dari_rencana(rencana), sumber="sutradara", kisah=naskah.get("judul", args.naskah))
+    catat_kebutuhan_fn(dari_rencana(rencana), sumber="sutradara", kisah=naskah.get("judul", args.naskah))
     if args.periksa > 0:
         import shutil
 
         from .periksa_visual import berputar
 
-        rencana, _, log = berputar(naskah, rencana, out / "periksa", putaran=args.periksa)
+        rencana, _, log = berputar(naskah, rencana, out / "periksa", putaran=args.periksa, arahkan_naskah_fn=arahkan_naskah_fn, buat_lembar_fn=buat_lembar_fn)
         info["periksa"] = [{k: v for k, v in e.items() if k not in ("temuan", "lembar")}
                            | {"lulus": (e.get("temuan") or {}).get("lulus"),
                               "jumlah_temuan": len((e.get("temuan") or {}).get("temuan", []))} for e in log]
@@ -156,15 +165,11 @@ def main(argv=None) -> int:
         (out / "periksa.json").write_text(json.dumps(log, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         for i, p in enumerate((log[-1].get("lembar") or []) if log else [], 1):
             shutil.copy(p, out / f"lembar_{i}.jpg")
-    spek, _, n = arahkan_naskah(terapkan_rencana(naskah, rencana))
-    ukur = U.laporan(spek)
+    spek, _, n = arahkan_naskah_fn(terapkan_rencana(naskah, rencana))
+    ukur = ukur_kedalaman_mod.laporan(spek)
     info.update(shot=n, skor_gabungan=ukur["skor_gabungan"], skor_aspek=ukur["skor_aspek"])
     (out / "rencana.json").write_text(json.dumps(rencana, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (out / "papan.json").write_text(json.dumps(spek, ensure_ascii=False) + "\n", encoding="utf-8")
     (out / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(info, ensure_ascii=False))
     return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())

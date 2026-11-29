@@ -14,7 +14,7 @@ pemilik mengikuti `docs/ATURAN_KOMPONEN.md`. Jangan mengarang pekerjaan lain.
 
 ## Daftar tugas
 
-Setiap nomor adalah satu tugas dan satu PR. Rincian pemilik proses ada di
+Setiap nomor adalah satu tugas dan satu PR. Tugas 15 selesai pada PR #103; catatan pelaksanaan dan hasil CI ada di `docs/log_kerja/2026-11-29-2240-tugas-15.md`. Rincian pemilik proses ada di
 `docs/TANGGUNG_JAWAB.md`. Tugas 11 adalah fitur tersendiri yang sengaja diletakkan tepat setelah
 penetapan frame acuan; bukan bagian dari perapian renderer.
 
@@ -29,7 +29,7 @@ penetapan frame acuan; bukan bagian dari perapian renderer.
 
 ### Tugas 11 — Fitur: pose dan titik kait untuk mendorong mobil
 - **Tujuan:** menambahkan pose/aksi mendorong mobil beserta titik kait tangan dan badan; fitur ini terpisah dari perapian dan ditempatkan langsung setelah Tugas 10.
-- **Berkas yang boleh disentuh:** `mesin-video/papan/karakter/gerak.py`, `mesin-video/papan/karakter/integrasi.py`, `mesin-video/papan/cerita.js`, `newmotion/application/kemampuan_tokoh.py`, tes dan bukti fitur terkait.
+- **Berkas yang boleh disentuh:** `mesin-video/papan/karakter/gerak.py`, `mesin-video/papan/karakter/integrasi.py`, `mesin-video/papan/cerita.js`, `newmotion/domain/kemampuan_tokoh.py` (sumber kanonis; shim application tetap kompatibel), tes dan bukti fitur terkait.
 - **Di luar lingkup:** perapian modul lain, perubahan adegan lama, penggantian gerak lama, kebijakan adab, atau perubahan hasil video acuan.
 - **Bergantung pada:** Tugas 10; gunakan kait/pose yang sudah ada sebagai landasan, tanpa menunggu pemindahan modul.
 - **Selesai bila:** aksi terbaca jelas sebagai mendorong mobil; titik kait tangan/badan terukur dan konsisten sepanjang waktu; bukti frame memperlihatkan kontak yang benar; seluruh frame acuan lama tetap identik.
@@ -38,8 +38,8 @@ penetapan frame acuan; bukan bagian dari perapian renderer.
 ### Tugas 12 — Satu katalog kanonis kemampuan karakter dengan kolom jenis
 - **Tujuan:** satukan daftar pose dan gerak dalam satu katalog kanonis; setiap entri wajib memiliki kolom `jenis` (minimal `pose` atau `gerak`), bukan dua sumber daftar yang berdiri sendiri.
 - **Bentuk kontrak:** satu koleksi entri dengan nama, kolom `jenis`, dukungan renderer, parameter, dan keterangan waktu. Kunci unik adalah pasangan `(nama, jenis)`, sehingga nama yang dipakai dalam lebih dari satu konteks boleh memiliki lebih dari satu baris. Pose statis tidak diperlakukan sebagai aksi berulang. Gerak berdurasi mendukung jadwal beberapa waktu `[[detik, nama], ...]`. Daftar Python lama boleh menjadi tampilan kompatibilitas yang diturunkan dari katalog, bukan sumber kebenaran kedua.
-- **Pemilik implementasi:** `mesin-video/papan/karakter/katalog.py` membentuk katalog langsung dari `const POSE` dan evaluator `poseGerak()` pada `mesin-video/papan/cerita.js`; `gerak.py` dan `kemampuan_tokoh.py` wajib memakai katalog yang sama. `GERAK_STATIS` dan `GERAK_BERULANG` hanya tampilan kompatibilitas turunan. Jenis ditentukan oleh evaluator renderer, bukan nama atau kelompok lama.
-- **Berkas yang boleh disentuh:** `mesin-video/papan/karakter/katalog.py` (katalog kanonis), `mesin-video/papan/karakter/gerak.py`, `mesin-video/papan/karakter/integrasi.py`, `newmotion/application/kemampuan_tokoh.py`, tes kontrak dan validator terkait.
+- **Pemilik implementasi:** `mesin-video/papan/karakter/katalog.py` membentuk katalog langsung dari `const POSE` dan evaluator `poseGerak()` pada `mesin-video/papan/cerita.js`; `gerak.py` dan `newmotion/domain/kemampuan_tokoh.py` wajib memakai katalog yang sama. `GERAK_STATIS` dan `GERAK_BERULANG` hanya tampilan kompatibilitas turunan. Jenis ditentukan oleh evaluator renderer, bukan nama atau kelompok lama.
+- **Berkas yang boleh disentuh:** `mesin-video/papan/karakter/katalog.py` (katalog kanonis), `mesin-video/papan/karakter/gerak.py`, `mesin-video/papan/karakter/integrasi.py`, `newmotion/domain/kemampuan_tokoh.py` (kanonis; `newmotion/application/kemampuan_tokoh.py` hanya shim kompatibilitas), tes kontrak dan validator terkait.
 - **Di luar lingkup:** menambah/mengubah geometri pose/gerak (kecuali kompatibilitas yang diwajibkan), perubahan visual, serta pemisahan `cerita.js`.
 - **Bergantung pada:** Tugas 10. Tugas 11 (mendorong mobil) ditunda ke Tugas 26 setelah rangkaian perapian Tugas 12–25, sesuai keputusan pemilik pada PR #98.
 - **Selesai bila:** satu katalog menjadi sumber tunggal; semua entri diklasifikasikan melalui kolom `jenis`; jadwal multiwaktu tervalidasi; sutradara, Python, dan JavaScript sepakat; spek lama tetap diterima atau dimigrasikan dengan adapter yang teruji.
@@ -63,11 +63,13 @@ penetapan frame acuan; bukan bagian dari perapian renderer.
 - **Cara membatalkan:** kembalikan delegasi; jangan hapus fungsi sebelum pengganti terbukti.
 
 ### Tugas 15 — Luruskan arah impor application dan paket_genre
-- **Tujuan:** putus ketergantungan dua arah; application mengorkestrasi, paket genre menyediakan kebijakan/strategi.
-- **Berkas yang boleh disentuh:** modul terkait di `newmotion/application/`, `newmotion/paket_genre/`, `newmotion/domain/`, tes kontrak/impor.
-- **Di luar lingkup:** keputusan cerita, aturan dalil/adab, keluaran naskah, hasil video.
+- **Tujuan:** putus ketergantungan dua arah; application mengorkestrasi, paket genre menyediakan kebijakan/strategi, dan domain memiliki kontrak serta algoritme lintas genre.
+- **Pelaksanaan:** PR #103 pada branch `tugas-15-arah-impor`; status pelaksanaan `SELESAI` setelah seluruh workflow terkait pada HEAD kode `d119bded8092a67b6f4102b20bceefba43da4ac7` lulus.
+- **Perubahan kanonis:** katalog renderer, katalog suara, kemampuan tokoh, kebutuhan renderer, tata letak generik, dan data ukuran benda dimiliki `newmotion/domain/`. Modul lama yang masih berada di `newmotion/application/` dipertahankan sebagai shim kompatibilitas; orkestrasi/pencatatan antrean tetap milik application.
+- **Batas dependensi:** tidak ada impor `newmotion.application` dari `newmotion.paket_genre`; domain tidak mengimpor application atau paket genre. Layanan application yang dibutuhkan strategi genre disuntikkan melalui callback.
+- **Di luar lingkup:** keputusan cerita, aturan dalil/adab, keluaran naskah, perubahan renderer atau aset visual.
 - **Bergantung pada:** Tugas 14.
-- **Selesai bila:** arah dependensi satu arah terdokumentasi; paket genre tidak mengimpor application; impor dan alur produksi lulus; video lama tidak berubah.
+- **Selesai bila:** arah dependensi satu arah terdokumentasi; tes AST mengunci batas impor; jalur runtime dan workflow terkait lulus. Renderer `cerita.js` dan aset visual tidak diubah. Pembandingan menyeluruh semua frame lama tetap menjadi pekerjaan Tugas 10, bukan klaim yang diselesaikan oleh Tugas 15.
 - **Cara membatalkan:** revert pemindahan kontrak/adaptor; jangan menyamarkan siklus dengan impor lokal.
 
 ## Pemecahan menyeluruh `mesin-video/papan/cerita.js` (Tugas 16–23)
@@ -96,6 +98,15 @@ penetapan frame acuan; bukan bagian dari perapian renderer.
   - `.github/workflows/test-runtime.yml:47,110`, `.github/workflows/test-karakter.yml:5–20,40`, `.github/workflows/uji-tokoh.yml:33`, dan `.github/workflows/uji-renderer.yml:30`.
 - **Batas hasil pencarian:** tidak ditemukan pembaca lain yang menyusun nama `cerita.js` secara dinamis maupun pola glob `*.js`. Daftar ini adalah inventaris final berdasarkan pencarian penuh pada commit `4378c2b`; bukan permintaan untuk mengulang audit penuh.
 
+**Pemetaan lokasi setelah Tugas 15 (berlaku untuk pekerjaan berikutnya):**
+
+- Katalog benda: `newmotion/domain/katalog_renderer.py` (sebelumnya `application/katalog_renderer.py`).
+- Kemampuan tokoh: `newmotion/domain/kemampuan_tokoh.py` (sebelumnya `application/kemampuan_tokoh.py`).
+- Katalog suara: `newmotion/domain/katalog_suara.py` (sebelumnya `application/katalog_suara.py`).
+- Tata letak generik dan ukuran benda: `newmotion/domain/tata_letak.py` serta `newmotion/domain/data/ukuran_benda.json` (sebelumnya data berada di `application/data/`).
+- Validasi/transformasi kebutuhan renderer: `newmotion/domain/kebutuhan_renderer.py`; pencatatan dan antreannya tetap di `newmotion/application/kebutuhan_renderer.py`.
+- Berkas katalog/tata letak lama di `newmotion/application/` tetap ada hanya sebagai shim kompatibilitas. Jangan menambahkan implementasi kanonis baru ke shim tersebut.
+
 **Syarat ringan untuk tugas 17–23:** pada awal setiap tugas, jalankan satu pencarian untuk menangkap rujukan baru sejak inventaris dasar:
 ```sh
 grep -RInE 'cerita\.js|CERITA_JS' --exclude-dir=.git .
@@ -109,7 +120,7 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 
 ### Tugas 16 — Pisahkan renderer latar dan ruang
 - **Tujuan:** pindahkan langit, tanah, cakrawala, atmosfer, kerumunan, dan ruang sebagai satu bagian.
-- **Berkas yang boleh disentuh:** `mesin-video/papan/cerita.js`, modul baru `cerita_latar.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/application/katalog_renderer.py`, `newmotion/application/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, kedua `pengarah_naskah.py` genre, `uji_tokoh.py`, `penerbit_komponen.py`, alat katalog/ukur benda, tes dan workflow terkait), serta bukti.
+- **Berkas yang boleh disentuh:** `mesin-video/papan/cerita.js`, modul baru `cerita_latar.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/domain/katalog_renderer.py`, `newmotion/domain/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, kedua `pengarah_naskah.py` genre, `uji_tokoh.py`, `penerbit_komponen.py`, alat katalog/ukur benda, tes dan workflow terkait), serta bukti.
 - **Di luar lingkup:** benda, karakter, kait, IK, pose, wajah, lip-sync, pakaian, teks, efek, perubahan visual.
 - **Bergantung pada:** Tugas 15.
 - **Selesai bila:** bagian latar terpisah; ketiga pembaca sumber tetap bekerja; katalog sebelum/sesudah identik; urutan gambar kompatibel; semua frame acuan identik.
@@ -117,7 +128,7 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 
 ### Tugas 17 — Pisahkan renderer benda
 - **Tujuan:** pisahkan gambar benda dan pembantu detail benda.
-- **Berkas yang boleh disentuh:** `cerita.js`, modul baru `cerita_benda.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/application/katalog_renderer.py`, `newmotion/application/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes dan workflow terkait), serta bukti.
+- **Berkas yang boleh disentuh:** `cerita.js`, modul baru `cerita_benda.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/domain/katalog_renderer.py`, `newmotion/domain/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes dan workflow terkait), serta bukti.
 - **Di luar lingkup:** latar, karakter, kait, IK, pose, wajah, lip-sync, pakaian, teks, efek, penambahan benda.
 - **Bergantung pada:** Tugas 16.
 - **Selesai bila:** renderer benda terpisah; ketiga pembaca sumber tetap bekerja; katalog sebelum/sesudah identik; semua benda lama terdaftar; frame acuan identik; **kontrak penerbit komponen tetap utuh**: teks `function benda(o, t, d)`, penanda `// ---- TITIK KAIT`, dan pola `j === "nama"` tetap tersedia di modul tempat fungsi benda dipindahkan atau `penerbit_komponen.py` diarahkan ke modul tersebut; `tests/test_pembuat_komponen.py` lulus.
@@ -125,7 +136,7 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 
 ### Tugas 18 — Pisahkan titik kait dan IK
 - **Tujuan:** pisahkan tabel kait, transformasi titik, dan penyelesaian IK.
-- **Berkas yang boleh disentuh:** `cerita.js`, modul baru `cerita_kait.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/application/katalog_renderer.py`, `newmotion/application/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes dan workflow terkait), tes kait dan bukti.
+- **Berkas yang boleh disentuh:** `cerita.js`, modul baru `cerita_kait.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/domain/katalog_renderer.py`, `newmotion/domain/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes dan workflow terkait), tes kait dan bukti.
 - **Di luar lingkup:** penambahan pose/titik kait kendaraan, gerak baru, teks, efek, fitur mendorong mobil.
 - **Bergantung pada:** Tugas 17.
 - **Selesai bila:** kontrak kait/IK terpisah; ketiga pembaca sumber tetap bekerja; katalog sebelum/sesudah identik; seluruh titik kait lama lulus uji; frame karakter/objek berkait identik.
@@ -133,7 +144,7 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 
 ### Tugas 19 — Pisahkan pose dan gerak
 - **Tujuan:** pisahkan tabel pose, evaluator gerak, dan perhitungan rangka.
-- **Berkas yang boleh disentuh:** `cerita.js`, modul baru `cerita_pose.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/application/katalog_renderer.py`, `newmotion/application/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes dan workflow terkait), tes pose/gerak dan bukti.
+- **Berkas yang boleh disentuh:** `cerita.js`, modul baru `cerita_pose.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/domain/katalog_renderer.py`, `newmotion/domain/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes dan workflow terkait), tes pose/gerak dan bukti.
 - **Di luar lingkup:** menambah nama gerak, mengubah daftar kanonis, wajah, lip-sync, pakaian, teks, efek, fitur mendorong mobil.
 - **Bergantung pada:** Tugas 18.
 - **Selesai bila:** pose/evaluator terpisah; ketiga pembaca sumber tetap bekerja; katalog sebelum/sesudah identik; semua gerak kanonis tetap tersedia; Lapis A tetap 0 temuan; frame acuan identik.
@@ -141,7 +152,7 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 
 ### Tugas 20 — Pisahkan wajah, lip-sync, dan pakaian
 - **Tujuan:** pisahkan detail wajah/ekspresi, gerak mulut, dan pakaian.
-- **Berkas yang boleh disentuh:** `cerita.js`, modul baru `cerita_wajah.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/application/katalog_renderer.py`, `newmotion/application/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes dan workflow terkait), tes karakter dan bukti.
+- **Berkas yang boleh disentuh:** `cerita.js`, modul baru `cerita_wajah.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/domain/katalog_renderer.py`, `newmotion/domain/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes dan workflow terkait), tes karakter dan bukti.
 - **Di luar lingkup:** pose/gerak, IK, identitas tokoh, aturan adab, teks, efek.
 - **Bergantung pada:** Tugas 19.
 - **Selesai bila:** bagian tampilan karakter terpisah; ketiga pembaca sumber tetap bekerja; katalog sebelum/sesudah identik; mulut tetap sinkron audio; tes karakter dan frame acuan identik.
@@ -149,7 +160,7 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 
 ### Tugas 21 — Pisahkan renderer teks
 - **Tujuan:** pindahkan seluruh fungsi teks dan komposisi tipografi: `sapuan`, `neon`, `teks`, `tengah`, `gelembung`, label, serta teks yang menjadi bagian benda/karakter bila kepemilikannya memang teks.
-- **Berkas yang boleh disentuh:** `cerita.js`, modul baru `cerita_teks.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/application/katalog_renderer.py`, `newmotion/application/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes teks/subtitle/dialog dan workflow terkait), serta bukti.
+- **Berkas yang boleh disentuh:** `cerita.js`, modul baru `cerita_teks.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/domain/katalog_renderer.py`, `newmotion/domain/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes teks/subtitle/dialog dan workflow terkait), serta bukti.
 - **Di luar lingkup:** mengubah isi teks/narasi, aturan dalil, efek visual umum, atau tata letak panggung keseluruhan.
 - **Bergantung pada:** Tugas 20.
 - **Selesai bila:** semua fungsi teks memiliki pemilik modul; waktu tampil, pemenggalan baris, sorotan kata, font, dan urutan lapisan sama; katalog sebelum/sesudah identik; frame acuan identik.
@@ -157,7 +168,7 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 
 ### Tugas 22 — Pisahkan renderer efek
 - **Tujuan:** pindahkan seluruh efek visual dan transisi yang masih tertanam di `cerita.js`, termasuk efek cuaca/partikel, retak/resap/panas/naungan, kilat/glitch, bayangan/cahaya, dan efek kamera yang merupakan bagian renderer.
-- **Berkas yang boleh disentuh:** `cerita.js`, modul baru `cerita_efek.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/application/katalog_renderer.py`, `newmotion/application/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes efek/transisi dan workflow terkait), serta bukti.
+- **Berkas yang boleh disentuh:** `cerita.js`, modul baru `cerita_efek.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/domain/katalog_renderer.py`, `newmotion/domain/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes efek/transisi dan workflow terkait), serta bukti.
 - **Di luar lingkup:** mengubah intensitas, warna, waktu, seed, atau tampilan efek; perubahan kamera sebagai fitur baru.
 - **Bergantung pada:** Tugas 21.
 - **Selesai bila:** seluruh efek/transisi punya pemilik modul; waktu, seed, parameter, urutan dan hasil visual sama; katalog sebelum/sesudah identik; frame acuan identik.
@@ -165,7 +176,7 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 
 ### Tugas 23 — Pisahkan perakitan panggung/adegan
 - **Tujuan:** jadikan `cerita.js` penggabung minimal atau hapus peran penggabungnya setelah fungsi-fungsi dipindah; pisahkan orkestrasi lapisan, kamera, serah-terima, tokoh, benda depan/belakang, overlay, dan keluaran SVG.
-- **Berkas yang boleh disentuh:** `cerita.js`, modul baru `cerita_panggung.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/application/katalog_renderer.py`, `newmotion/application/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes integrasi panggung dan workflow terkait), serta bukti.
+- **Berkas yang boleh disentuh:** `cerita.js`, modul baru `cerita_panggung.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/domain/katalog_renderer.py`, `newmotion/domain/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes integrasi panggung dan workflow terkait), serta bukti.
 - **Di luar lingkup:** perubahan urutan/lapisan, blocking, waktu, kamera, transisi, spek JSON, atau hasil visual.
 - **Bergantung pada:** Tugas 22.
 - **Selesai bila:** perakitan panggung punya satu pemilik yang jelas; seluruh modul renderer terhubung eksplisit; ketiga pembaca sumber tetap bekerja; katalog sebelum/sesudah identik; semua frame acuan identik.

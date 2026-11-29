@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 AKAR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(AKAR / "mesin-video"))
 sys.path.insert(0, str(AKAR))
-UKURAN = AKAR / "newmotion" / "application" / "data" / "ukuran_benda.json"
+UKURAN = AKAR / "newmotion" / "domain" / "data" / "ukuran_benda.json"
 DURASI = 3.0
 LEBAR, TINGGI = 1080, 1920
 POTONG = (140, 900, 940, 1700)
