@@ -56,6 +56,7 @@ def _buat_html_sudah_dijaga(spec, dasar="."):
         from papan.karakter.integrasi import integrasikan_spec
         integrasikan_spec(spec)
         js += "\n" + open(os.path.join(HERE, "papan", "cerita_latar.js"), encoding="utf-8").read()
+        js += "\n" + open(os.path.join(HERE, "papan", "cerita_benda.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(HERE, "papan", "cerita.js"), encoding="utf-8").read()
         fnt = os.path.join(HERE, "papan", "font", "caveat-700.woff2")  # tulisan tangan (OFL) untuk kitab
         if os.path.exists(fnt):
