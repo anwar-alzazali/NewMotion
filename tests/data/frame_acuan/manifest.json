@@ -12777,7 +12777,11 @@
       "kategori": "parameter_benda",
       "kemampuan": "petir",
       "parameter": "saat",
-      "nilai_uji": 1,
+      "nilai_uji": [
+        0.4,
+        1.2,
+        2.1
+      ],
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
