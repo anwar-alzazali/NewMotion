@@ -127,7 +127,12 @@ def test_setiap_kasus_memiliki_sumber_waktu_resolusi_kategori_dan_identitas():
 def test_kasus_mencakup_semua_kemampuan_terdaftar():
     per_kategori = {}
     for item in KASUS:
-        per_kategori.setdefault(item["kategori"], set()).add(item["kemampuan"])
+        identitas = (
+            f"{item['kemampuan']}:{item['parameter']}"
+            if item["kategori"] == "parameter_benda"
+            else item["kemampuan"]
+        )
+        per_kategori.setdefault(item["kategori"], set()).add(identitas)
 
     assert per_kategori["benda"] == {item["nama"] for item in MANIFEST["kategori"]["benda"]}
     assert per_kategori["parameter_benda"] == {f"{item['nama']}:{p}" for item in MANIFEST["kategori"]["benda"] for p in item["parameter"]}
