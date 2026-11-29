@@ -1480,6 +1480,9 @@
   // ditempelkan: pinggul ke dudukan, kaki ke pijakan, tangan ke pegangan (IK dua tulang), sudut tokoh mengikuti benda.
   const KAIT = {
     motor: { sudut: "samping", duduk: [-36, -250], pegang: [[118, -334], [110, -330]], pijak: [[44, -108], [56, -108]], skala: 0.85 },
+    // Titik dorong mobil luar: pinggul di belakang bumper, telapak di tanah,
+    // kedua tangan menekan bidang belakang bodi (koordinat lokal mobil menghadap kanan).
+    mobil_luar: { sudut: "samping", duduk: [-500, -130], pegang: [[-420, -250], [-420, -210]], pijak: [[-500, 0], [-450, 0]], skala: 1, tujuan: "dorong" },
     perahu_kecil: { sudut: "samping", duduk: [0, -120], pijak: [[-60, -90], [60, -90]], skala: 0.82 }, // penumpang duduk; tidak ada pegangan tetap
     kursi: { sudut: "depan", duduk: [0, -125], skala: 1 },
     sofa: { sudut: "depan", duduk: [0, -125], skala: 1 },
@@ -1671,6 +1674,12 @@
     }
     if (nama === "menenangkan") {
       return { badan: -4, kepala: 5, ra: [74, 94], la: [18, 22], depan: 1 };
+    }
+    if (nama === "dorong_mobil") {
+      // Kaki tetap menapak pada dua titik kait; tekanan berulang berasal dari pinggul
+      // dan condong badan. IK menjaga kedua telapak tangan tetap pada bodi.
+      const tekan = (1 - Math.cos(2 * Math.PI * 0.7 * t)) / 2;
+      return { turun: 18 + 12 * tekan, badan: 10 + 7 * tekan, kepala: 2 + 1.5 * Math.sin(2 * Math.PI * 0.7 * t) };
     }
     if (nama === "jalan") { const ka = Math.max(0, s), ki = Math.max(0, -s);
       return { turun: -4 * Math.abs(c), badan: 1.5 * s, kepala: -1.5 * s,
