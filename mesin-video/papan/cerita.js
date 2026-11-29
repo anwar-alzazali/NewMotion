@@ -35,7 +35,7 @@
   let RIM = "#ffb347", PANAS = 0;
 
   let MALAM = 0, PAL = null;
-  const campur = (a, b, p) => { const A = a.match(/\\d+/g).map(Number), B = hex(b); return `rgb(${A.map((x, i) => Math.round(mix(x, B[i], p))).join(",")})`; };
+  const campur = (a, b, p) => { const A = a.match(/\d+/g).map(Number), B = hex(b); return `rgb(${A.map((x, i) => Math.round(mix(x, B[i], p))).join(",")})`; };
   // palet tempat (selain Padang Mahsyar): langit [atas, bawah], tanah [atas, bawah]
   const LATAR = window.buatRendererLatar({
     C,
