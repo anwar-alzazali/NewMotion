@@ -19,6 +19,7 @@ DIREKTORI = AKAR / "tests" / "data" / "frame_acuan"
 MANIFEST = json.loads((DIREKTORI / "manifest.json").read_text(encoding="utf-8"))
 KASUS = json.loads((DIREKTORI / "kasus.json").read_text(encoding="utf-8"))["kasus"]
 SUMBER = (AKAR / "mesin-video" / "papan" / "cerita.js").read_text(encoding="utf-8")
+SUMBER_POSE = (AKAR / "mesin-video" / "papan" / "cerita_pose.js").read_text(encoding="utf-8")
 SUMBER_BENDA = (AKAR / "mesin-video" / "papan" / "cerita_benda.js").read_text(encoding="utf-8")
 KATALOG_BENDA_SEBELUM = json.loads((AKAR / "tests" / "data" / "katalog_benda_sebelum_tugas_17.json").read_text(encoding="utf-8"))
 SUMBER_LATAR = (AKAR / "mesin-video" / "papan" / "cerita_latar.js").read_text(encoding="utf-8")
@@ -76,7 +77,8 @@ def test_inventaris_latar_tanah_dan_ruang_lengkap():
 
 
 def test_inventaris_pose_dan_gerak_lengkap():
-    pose = _blok("const POSE = {", "// ---- TOKOH HIDUP")
+    a = SUMBER_POSE.index("const POSE = {")
+    pose = SUMBER_POSE[a:SUMBER_POSE.index("function poseGerak(", a)]
     pose_renderer = _kunci_objek(pose)
     pose_tercatat = set(MANIFEST["kategori"]["pose"])
     sudut = set(MANIFEST["kategori"]["pose_sudut"])
