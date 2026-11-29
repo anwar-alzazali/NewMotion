@@ -23,6 +23,7 @@ SUMBER_POSE = (AKAR / "mesin-video" / "papan" / "cerita_pose.js").read_text(enco
 SUMBER_BENDA = (AKAR / "mesin-video" / "papan" / "cerita_benda.js").read_text(encoding="utf-8")
 KATALOG_BENDA_SEBELUM = json.loads((AKAR / "tests" / "data" / "katalog_benda_sebelum_tugas_17.json").read_text(encoding="utf-8"))
 SUMBER_LATAR = (AKAR / "mesin-video" / "papan" / "cerita_latar.js").read_text(encoding="utf-8")
+SUMBER_TEKS = (AKAR / "mesin-video" / "papan" / "cerita_teks.js").read_text(encoding="utf-8")
 
 
 def _blok(mulai: str, akhir: str) -> str:
@@ -101,11 +102,12 @@ def test_inventaris_teks_efek_dan_transisi_menunjuk_ke_implementasi():
         "dialog_gelembung": "function gelembung(D, t)",
         "urutan_kata": "function urutan(U, t)",
         "meteran_label": "function meteran(M, t)",
-        "label": "C.label",
+        "label": "function labelAdegan(label)",
     }
     assert {item["id"] for item in teks} == set(fungsi_teks)
     for item in teks:
-        assert fungsi_teks[item["id"]] in SUMBER
+        sumber = SUMBER if item["id"] == "label" else SUMBER_TEKS
+        assert fungsi_teks[item["id"]] in sumber
 
     for nama in MANIFEST["kategori"]["efek"]:
         if nama == "hujan":
