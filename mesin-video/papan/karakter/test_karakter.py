@@ -1,7 +1,7 @@
 """Uji kontrak semantik karakter Python -> renderer JavaScript."""
 import pytest
 
-from karakter.gerak import GERAK_BERULANG, SEMUA, jadwal_gerak
+from karakter.gerak import GERAK_BERULANG, GERAK_STATIS, SEMUA, jadwal_gerak
 from karakter.integrasi import integrasikan_spec, integrasikan_tokoh
 
 
