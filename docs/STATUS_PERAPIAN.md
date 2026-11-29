@@ -17,7 +17,7 @@ PR #96 hanya menambahkan dokumen perencanaan; PR tersebut bukan pelaksanaan Tuga
 | 18 | Pisahkan titik kait dan IK dari `cerita.js` | SELESAI | #107 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-tugas-18-penutupan.md` |
 | 19 | Pisahkan pose dan gerak dari `cerita.js` | MACET | #110 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-0505-tugas-19.md` |
 | 20 | Pisahkan wajah, lip-sync, dan pakaian dari `cerita.js` | DIKERJAKAN | #111 | 30 Nov 2026 | — |
-| 21 | Pisahkan renderer teks dari `cerita.js` | BELUM | — | — | — |
+| 21 | Pisahkan renderer teks dari `cerita.js` | DIKERJAKAN | — | 30 Nov 2026 | — |
 | 22 | Pisahkan renderer efek dari `cerita.js` | BELUM | — | — | — |
 | 23 | Pisahkan perakitan panggung/adegan dari `cerita.js` | BELUM | — | — | — |
 | 24 | Pisahkan tanggung jawab `antrean_naskah.py` | BELUM | — | — | — |
