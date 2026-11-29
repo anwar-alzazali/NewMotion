@@ -4,13 +4,14 @@ from __future__ import annotations
 
 import json
 import re
+import sys
 from pathlib import Path
+
+AKAR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(AKAR / "mesin-video" / "papan"))
 
 from newmotion.application.katalog_renderer import katalog
 from karakter.gerak import GERAK_BERULANG, GERAK_STATIS
-
-
-AKAR = Path(__file__).resolve().parents[1]
 DIREKTORI = AKAR / "tests" / "data" / "frame_acuan"
 MANIFEST = json.loads((DIREKTORI / "manifest.json").read_text(encoding="utf-8"))
 KASUS = json.loads((DIREKTORI / "kasus.json").read_text(encoding="utf-8"))["kasus"]
