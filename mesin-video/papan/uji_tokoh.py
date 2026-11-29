@@ -154,7 +154,7 @@ ADEGAN_KAIT = [
                                    "benda": [{"jenis": "setir", "x": 900, "y": 1200, "s": 1}],
                                    "boneka": [{**TOKOH_KAIT, "kait": "jok_depan"}, {**TOKOH_KAIT, "kait": "jok_belakang"}]}, "samping"),
     ("mobil luar", {"horizon": 1300, "palet": "siang",
-                    "benda": [{"jenis": "mobil_luar", "id": "mobil", "x": 540, "y": 1650, "s": 1.4}],
+                    "benda": [{"jenis": "mobil_luar", "id": "mobil", "x": 720, "y": 1650, "s": 0.85}],
                     "boneka": [{**TOKOH_KAIT, "kait": "mobil", "pose": "dorong_mobil"}]}, "samping"),
     ("kursi", {"ruang": {"jenis": "tamu"}, "benda": [{"jenis": "kursi", "id": "k", "x": 540, "y": 1700, "s": 1.2}],
                "boneka": [{**TOKOH_KAIT, "kait": "k"}]}, "depan"),
