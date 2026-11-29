@@ -19,6 +19,7 @@ DIREKTORI = AKAR / "tests" / "data" / "frame_acuan"
 MANIFEST = json.loads((DIREKTORI / "manifest.json").read_text(encoding="utf-8"))
 KASUS = json.loads((DIREKTORI / "kasus.json").read_text(encoding="utf-8"))["kasus"]
 SUMBER = (AKAR / "mesin-video" / "papan" / "cerita.js").read_text(encoding="utf-8")
+SUMBER_LATAR = (AKAR / "mesin-video" / "papan" / "cerita_latar.js").read_text(encoding="utf-8")
 
 
 def _blok(mulai: str, akhir: str) -> str:
@@ -28,7 +29,11 @@ def _blok(mulai: str, akhir: str) -> str:
 
 
 def _kunci_objek(teks: str) -> set[str]:
-    return set(re.findall(r"^\s{4}([a-zA-Z_][\w]*)\s*:", teks, re.MULTILINE))
+    cocok = re.findall(r"^(\s+)([a-zA-Z_][\w]*)\s*:", teks, re.MULTILINE)
+    if not cocok:
+        return set()
+    indent = min(len(spasi) for spasi, _ in cocok)
+    return {nama for spasi, nama in cocok if len(spasi) == indent}
 
 
 def _cabang(teks: str) -> set[str]:
@@ -53,9 +58,10 @@ def test_inventaris_benda_mencakup_semua_jenis_dan_parameter_renderer():
 
 
 def test_inventaris_latar_tanah_dan_ruang_lengkap():
-    palet = _blok("const PALET = {", "};")
-    ruang = _blok("function ruang(R, t)", "function kerumunan")
-    tanah = _blok("function tanah(h, p, jenis)", "function ruang")
+    sumber_latar = SUMBER_LATAR
+    palet = sumber_latar[sumber_latar.index("const PALET = {"):sumber_latar.index("};", sumber_latar.index("const PALET = {")) + 2]
+    ruang = sumber_latar[sumber_latar.index("function ruang(R, t)"):sumber_latar.index("function kerumunan(")]
+    tanah = sumber_latar[sumber_latar.index("function tanah(h, p, jenis)"):sumber_latar.index("function ruang(R, t)")]
 
     assert set(MANIFEST["kategori"]["latar"]) == _kunci_objek(palet)
     assert set(MANIFEST["kategori"]["ruang"]) == _cabang(ruang)
@@ -99,6 +105,8 @@ def test_inventaris_teks_efek_dan_transisi_menunjuk_ke_implementasi():
             assert "S.hujan" in SUMBER
         elif nama.startswith("kamera."):
             assert nama.split(".", 1)[1] in SUMBER
+        elif nama in {"debu", "panas", "kerumunan"}:
+            assert f"function {nama}(" in SUMBER_LATAR
         else:
             assert f"function {nama}(" in SUMBER
     assert set(MANIFEST["kategori"]["transisi"]) == {"kartu_dalil.jatuh", "kartu_dalil.geser", "kartu_dalil.geserkanan", "kartu_dalil.zoom", "tokoh_masuk.kiri", "tokoh_masuk.kanan", "tokoh_masuk.pop", "tokoh_masuk.bawah", "adegan_glitch.shot", "adegan_glitch.global", "adegan_glitch.timestamp", "potong.kilat", "serah_terima"}
