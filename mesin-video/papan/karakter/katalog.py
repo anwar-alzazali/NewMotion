@@ -33,7 +33,7 @@ def _daftar_renderer(teks: str, teks_pose: str | None = None) -> tuple[set[str],
     """Ambil daftar pose dan gerak, baik dari renderer lama maupun modul terpisah."""
     sumber_pose = teks if teks_pose is None else teks_pose
     awal_pose = sumber_pose.index("const POSE = {")
-    akhir_pose = sumber_pose.index("// ---- TOKOH HIDUP", awal_pose)
+    akhir_pose = sumber_pose.index("function poseGerak(", awal_pose)
     blok_pose = sumber_pose[awal_pose:akhir_pose]
     pose = set(re.findall(r"(?<![\w$])([A-Za-z_]\w*)\s*:\s*\{", blok_pose))
 
