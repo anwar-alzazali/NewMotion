@@ -20,7 +20,7 @@ spesifikasi cerita maupun hasil video lama.
 | Jadwal transisi gerak | 1 jadwal berisi 34 aksi, sampel sebelum/peralihan/setelah tiap transisi | 1 |
 | Teks | 9 bentuk: teks, subtitle, sapuan, neon, kata-per-kata, dialog/gelembung, urutan, meteran, label panggung | 9 |
 | Efek | 8: debu, panas, retak, resap, naungan, kerumunan, hentak kamera, guncang kamera | 8 |
-| Transisi benda | 12 jenis: 4 masuk kartu, 4 masuk tokoh, 3 glitch adegan, 1 kilat potong | 12 |
+| Transisi renderer | 12 jenis: 4 masuk kartu, 4 masuk tokoh, 3 glitch adegan, 1 kilat potong | 12 |
 | **Total** |  | **764 kasus** |
 
 Daftar parameter setiap benda dan penanda parameter animasinya disimpan di
