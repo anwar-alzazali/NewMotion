@@ -1,4 +1,4 @@
-"""Katalog benda renderer, dibaca langsung dari mesin-video/papan/cerita.js.
+"""Katalog benda renderer, dibaca langsung dari mesin-video/papan/cerita_benda.js.
 
 Setiap cabang `j === "nama"` di fungsi benda() menjadi satu entri: nama jenis, komentar
 penjelasnya (bila ada), dan parameter `o.<kunci>` yang dibaca cabang itu. Katalog ini
@@ -13,6 +13,7 @@ from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[2]
 CERITA_JS = AKAR / "mesin-video" / "papan" / "cerita.js"
+CERITA_BENDA_JS = AKAR / "mesin-video" / "papan" / "cerita_benda.js"
 
 # Parameter umum yang dipakai renderer untuk semua jenis (posisi/tampilan), bukan keadaan cerita.
 UMUM = frozenset({"x", "y", "s", "op", "at", "jenis", "kabur", "depan", "belakang", "hias", "seed", "warna"})
@@ -48,17 +49,17 @@ def _baca(jalur: str) -> dict[str, dict]:
     return katalog
 
 
-def katalog(jalur: Path = CERITA_JS) -> dict[str, dict]:
+def katalog(jalur: Path = CERITA_BENDA_JS) -> dict[str, dict]:
     """Semua jenis benda yang dikenali renderer."""
     return _baca(str(jalur))
 
 
-def katalog_subjek(jalur: Path = CERITA_JS) -> dict[str, dict]:
+def katalog_subjek(jalur: Path = CERITA_BENDA_JS) -> dict[str, dict]:
     """Jenis yang boleh dipilih sutradara sebagai subjek/latar cerita."""
     return {k: v for k, v in katalog(jalur).items() if k not in BUKAN_SUBJEK}
 
 
-def teks_katalog(jalur: Path = CERITA_JS) -> str:
+def teks_katalog(jalur: Path = CERITA_BENDA_JS) -> str:
     """Katalog ringkas untuk dimasukkan ke skill (satu baris per jenis). Tanda * = bisa [awal, akhir]."""
     baris = []
     for nama, d in sorted(katalog_subjek(jalur).items()):
