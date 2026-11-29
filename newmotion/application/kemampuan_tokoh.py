@@ -43,13 +43,14 @@ def gerak_sah(jalur: Path = CERITA_JS) -> set[str]:
 
 def teks_kemampuan_tokoh(jalur: Path = CERITA_JS) -> str:
     k = kemampuan(jalur)
-    kait = ", ".join(f"{j} ({s})" for j, s in k["kait"].items())
+    kait = ", ".join(f"{j} ({s})" for j, s in k["kait"].items() if j != "mobil_dorong")
     return "\n".join([
         f"- pose diam: {', '.join(k['pose'])}",
         f"- aksi berulang: {', '.join(k['aksi'])}",
         f"- hadap: {', '.join(HADAP)} (kanan/kiri = tampak samping utuh, badan dan kaki ikut menyamping)",
         f"- benda yang dapat dipegang: {', '.join(k['pegang'])}",
         f"- bisa dinaiki/diduduki (kait): {kait}. Tokoh menempel otomatis: duduk di jok, tangan di setang, kaki di pijakan",
+        "- aksi dorong mobil: dorong; gunakan kait mobil_dorong pada benda mobil_luar. Titik badan, kedua tangan, dan kedua kaki mengikuti geometri mobil",
         (f"- penutup_kepala tokoh: {', '.join(k['penutup_kepala'])} (warna_penutup opsional). "
          "nemes = kain kepala bergaris raja Mesir kuno (+ kobra kecil di dahi; ureus: false untuk membuang); mahkota = mahkota emas raja. "
          'Raja Mesir kuno/Firaun: penutup_kepala "nemes" + janggut true + janggut_model "firaun" + pakaian {"jenis": "jubah", "bisht": true, "kalung": "usekh"}. Jasad/tak bernyawa: pose rebahan + mata "tutup", tanpa luka'),
