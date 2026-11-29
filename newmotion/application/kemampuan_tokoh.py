@@ -2,11 +2,18 @@
 from __future__ import annotations
 
 import re
+import sys
 from functools import lru_cache
 from pathlib import Path
 
 from newmotion.application.katalog_renderer import CERITA_JS
-from newmotion.domain.katalog_kemampuan import katalog_kemampuan
+
+AKAR = Path(__file__).resolve().parents[2]
+PAKET_RENDERER = AKAR / "mesin-video" / "papan"
+if str(PAKET_RENDERER) not in sys.path:
+    sys.path.insert(0, str(PAKET_RENDERER))
+
+from karakter.katalog import katalog_kemampuan
 
 HADAP = ("depan", "kanan", "kiri")
 SUKU = ("umum", "arab")
