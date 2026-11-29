@@ -60,6 +60,8 @@ def test_inventaris_latar_tanah_dan_ruang_lengkap():
     assert set(MANIFEST["kategori"]["latar"]) == _kunci_objek(palet)
     assert set(MANIFEST["kategori"]["ruang"]) == _cabang(ruang)
     assert set(MANIFEST["kategori"]["tanah"]) == {"garis"} | _cabang(tanah)
+    assert set(MANIFEST["kategori"]["variasi_latar"]) == {"langit.terang", "langit.gelap", "malam.siang", "malam.gelap", "matahari", "latar_gambar", "latar_gambar.redup", "gaya.cerah"}
+    assert all(k in SUMBER for k in ("S.langit", "S.malam", "S.matahari", "S.latar_gambar", "S.redup", "C.cerah"))
 
 
 def test_inventaris_pose_dan_gerak_lengkap():
@@ -93,13 +95,16 @@ def test_inventaris_teks_efek_dan_transisi_menunjuk_ke_implementasi():
         assert fungsi_teks[item["id"]] in SUMBER
 
     for nama in MANIFEST["kategori"]["efek"]:
-        if nama.startswith("kamera."):
+        if nama == "hujan":
+            assert "S.hujan" in SUMBER
+        elif nama.startswith("kamera."):
             assert nama.split(".", 1)[1] in SUMBER
         else:
             assert f"function {nama}(" in SUMBER
-    assert set(MANIFEST["kategori"]["transisi"]) == {"kartu_dalil.jatuh", "kartu_dalil.geser", "kartu_dalil.geserkanan", "kartu_dalil.zoom", "tokoh_masuk.kiri", "tokoh_masuk.kanan", "tokoh_masuk.pop", "tokoh_masuk.bawah", "adegan_glitch.shot", "adegan_glitch.global", "adegan_glitch.timestamp", "potong.kilat"}
+    assert set(MANIFEST["kategori"]["transisi"]) == {"kartu_dalil.jatuh", "kartu_dalil.geser", "kartu_dalil.geserkanan", "kartu_dalil.zoom", "tokoh_masuk.kiri", "tokoh_masuk.kanan", "tokoh_masuk.pop", "tokoh_masuk.bawah", "adegan_glitch.shot", "adegan_glitch.global", "adegan_glitch.timestamp", "potong.kilat", "serah_terima"}
     assert all(f'"{gaya}"' in SUMBER for gaya in ("jatuh", "geser", "geserkanan", "zoom"))
     assert "b.masuk" in SUMBER and "S.glitch" in SUMBER and "C.glitch_t" in SUMBER
+    assert "serah_terima" in SUMBER
 
 
 def test_setiap_kasus_memiliki_sumber_waktu_resolusi_kategori_dan_identitas():
@@ -139,6 +144,7 @@ def test_kasus_mencakup_semua_kemampuan_terdaftar():
     assert per_kategori["parameter_benda"] == {f"{item['nama']}:{p}" for item in MANIFEST["kategori"]["benda"] for p in item["parameter"]}
     assert per_kategori["gerak_transisi"] == {"jadwal_transisi_semua_aksi"}
     assert per_kategori["latar"] == set(MANIFEST["kategori"]["latar"])
+    assert per_kategori["variasi_latar"] == set(MANIFEST["kategori"]["variasi_latar"])
     assert per_kategori["tanah"] == set(MANIFEST["kategori"]["tanah"])
     assert per_kategori["ruang"] == {
         f"{nama}:{waktu}"
@@ -267,6 +273,23 @@ def test_render_kandidat_semua_latar_tanah_dan_ruang_untuk_bukti_ci():
                 "ruang": {"jenis": nama, "waktu": waktu_ruang}
             })
 
+    import base64
+    svg_latar = '<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920"><defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#183a62"/><stop offset="1" stop-color="#e8b76a"/></linearGradient></defs><rect width="1080" height="1920" fill="url(#g)"/><circle cx="780" cy="420" r="140" fill="#fff0bd"/></svg>'
+    gambar_uji = "data:image/svg+xml;base64," + base64.b64encode(svg_latar.encode("utf-8")).decode("ascii")
+    for nama in MANIFEST["kategori"]["variasi_latar"]:
+        if nama == "gaya.cerah":
+            continue
+        data = {
+            "langit.terang": {"langit": 1},
+            "langit.gelap": {"langit": 0},
+            "malam.siang": {"malam": 0},
+            "malam.gelap": {"malam": 1},
+            "matahari": {"matahari": {"r": 110, "x": 540, "y": 600}},
+            "latar_gambar": {"latar_gambar": gambar_uji},
+            "latar_gambar.redup": {"latar_gambar": gambar_uji, "redup": 0.65},
+        }[nama]
+        tambah("variasi_latar:" + nama, data)
+
     spek = {
         "latar": "gelap", "musik": False, "stempel": False, "dekor": False,
         "durasi": len(shot) * 3.0, "cerita": {"shot": shot},
@@ -326,6 +349,8 @@ def test_render_kandidat_teks_efek_dan_transisi_untuk_bukti_ci():
     for nama in efek:
         if nama == "debu":
             data = {"debu": 180}
+        elif nama == "hujan":
+            data = {"hujan": 1}
         elif nama == "panas":
             data = {"panas": 1}
         elif nama == "retak":
@@ -367,6 +392,14 @@ def test_render_kandidat_teks_efek_dan_transisi_untuk_bukti_ci():
             glitch_waktu.append(at + 0.1)
         elif nama == "potong.kilat":
             tambah("transisi:" + nama, {"kilat": True}, offset=0.05)
+        elif nama == "serah_terima":
+            tambah("transisi:" + nama, {
+                "boneka": [
+                    {"x": 360, "y": 1500, "s": 1, "hidup": True, "pose": "berdiri"},
+                    {"x": 720, "y": 1500, "s": 1, "hidup": True, "pose": "berdiri"},
+                ],
+                "serah_terima": {"dari": 0, "ke": 1, "benda": "surat", "at": 0.3, "durasi": 1.2},
+            }, offset=0.9)
 
     cerita = {
         "shot": shot, "tengah": tengah, "dialog": dialog, "urutan": urutan,
@@ -379,6 +412,20 @@ def test_render_kandidat_teks_efek_dan_transisi_untuk_bukti_ci():
         "durasi": len(shot) * 3.0, "cerita": cerita,
     }
     tujuan = _render_lembar_kandidat(spek, waktu, label, "frame-acuan-teks-efek")
+    assert tujuan.is_file()
+
+
+def test_render_kandidat_gaya_cerah_global_untuk_bukti_ci():
+    """Mode cerah adalah variasi global, sehingga dirender dalam spek terpisah."""
+    spek = {
+        "latar": "gelap", "musik": False, "stempel": False, "dekor": False,
+        "durasi": 2.0,
+        "cerita": {
+            "cerah": True,
+            "shot": [{"at": 0, "horizon": 1180, "tanah": "pasir", "kamera": {"z": 1, "x": 540, "y": 960}}],
+        },
+    }
+    tujuan = _render_lembar_kandidat(spek, [1.0], ["gaya.cerah"], "frame-acuan-gaya-cerah")
     assert tujuan.is_file()
 
 
