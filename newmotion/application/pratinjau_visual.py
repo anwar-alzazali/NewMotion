@@ -10,11 +10,11 @@ import hashlib
 import json
 import os
 import re
-import subprocess
-import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
+
+from newmotion.application.gerbang_render import render_papan
 
 AKAR = Path(__file__).resolve().parents[2]
 ANTREAN = AKAR / "antrean"
@@ -238,15 +238,7 @@ def buat_pratinjau(id_: str, *, folder: Path = ANTREAN, keluaran: Path | None = 
     papan.write_text(json.dumps(spek, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
     video = keluaran or (Path(os.environ.get("RUNNER_TEMP", "/tmp")) / f"newmotion-{id_}-pratinjau.mp4")
-    env = os.environ.copy()
-    env["PYTHONPATH"] = os.pathsep.join(
-        [str(AKAR), str(AKAR / "mesin-video"), env.get("PYTHONPATH", "")]
-    ).rstrip(os.pathsep)
-    subprocess.run(
-        [sys.executable, str(AKAR / "mesin-video" / "papan_buat.py"),
-         str(papan), "--tanpa-suara", "-o", str(video)],
-        cwd=AKAR, env=env, check=True,
-    )
+    render_papan(papan, video, tanpa_suara=True, check=True)
     if not video.is_file() or video.stat().st_size < 10_000:
         raise RuntimeError("Renderer tidak menghasilkan video pratinjau yang valid.")
     status.setdefault("tahap", {})["sutradara"] = "selesai"

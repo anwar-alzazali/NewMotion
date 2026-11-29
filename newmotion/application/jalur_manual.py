@@ -22,6 +22,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from newmotion.application.gerbang_render import render_papan
+
 AKAR = Path(__file__).resolve().parents[2]
 MV = AKAR / "mesin-video"
 DASAR_KISAH = MV / "papan" / "kisah"
@@ -186,8 +188,7 @@ def jalankan(p: Path, video: Path, *, tts_fn=None) -> dict:
     kerja.mkdir(parents=True, exist_ok=True)
     papan, ada_narasi = siapkan(p, tts_fn=tts_fn)
     html = video.with_suffix(".html")
-    r = subprocess.run([sys.executable, str(MV / "papan_buat.py"), str(papan), "--html", str(html), "-o", str(video)],
-                       cwd=AKAR, env=_env(), capture_output=True, text=True, check=False)
+    r = render_papan(papan, video, html=html, capture_output=True, check=False)
     if r.returncode != 0 or not video.is_file():
         return {"lulus": False, "tahap": "render", "laporan": (r.stderr or r.stdout)[-1500:], "periksa": str(kerja)}
     perintah = [sys.executable, str(MV / "periksa.py"), str(video), "--html", str(html), "--spek", str(papan), "-o", str(kerja)]

@@ -365,9 +365,8 @@ def jaga_spek(spec):
     return dalil
 
 
-def buat_html(spec, dasar=".", sudah_dijaga=False):
-    if not sudah_dijaga:  # pemanggil dari modul lain tetap lewat gerbang
-        jaga_spek(spec)
+def _buat_html_sudah_dijaga(spec, dasar="."):
+    """Bangun HTML setelah pemanggil memastikan gerbang wajib sudah lulus."""
     css = open(os.path.join(HERE, "papan", "papan.css"), encoding="utf-8").read()
     js = open(os.path.join(HERE, "papan", "papan.js"), encoding="utf-8").read()
     if spec.get("cerita"):
@@ -396,6 +395,12 @@ def buat_html(spec, dasar=".", sudah_dijaga=False):
             f'<body><script>window.SPEC={data};{tambahan}</script><script>{js}</script></body></html>')
 
 
+def buat_html(spec, dasar="."):
+    """API publik pembuat HTML: tidak menyediakan sakelar untuk melewati gerbang."""
+    jaga_spek(spec)
+    return _buat_html_sudah_dijaga(spec, dasar)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("spec"); ap.add_argument("-o"); ap.add_argument("--html")
@@ -413,7 +418,7 @@ def main():
     if suara and not spec.get("durasi"):
         spec["durasi"] = round(durasi_audio(suara) + spec.get("ekor_suara", 1.2), 2)
     html = a.html or (os.path.splitext(a.o or a.spec)[0] + "_papan.html")
-    open(html, "w", encoding="utf-8").write(buat_html(spec, dasar, sudah_dijaga=True))
+    open(html, "w", encoding="utf-8").write(_buat_html_sudah_dijaga(spec, dasar))
     from playwright.sync_api import sync_playwright
     with sync_playwright() as p:
         b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1080, "height": 1920})

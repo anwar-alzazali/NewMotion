@@ -40,7 +40,7 @@ def main() -> int:
     spek = {"latar": "gelap", "musik": False, "stempel": False, "dekor": False,
             "durasi": len(shot) * 3.0, "cerita": {"shot": shot}}
     html = AKAR / "hasil_lembar_konsep_abstrak.html"
-    html.write_text(buat_html(spek, str(AKAR / "mesin-video" / "papan"), sudah_dijaga=True), encoding="utf-8")
+    html.write_text(buat_html(spek, str(AKAR / "mesin-video" / "papan")), encoding="utf-8")
     panel = []
     with sync_playwright() as p:
         br = p.chromium.launch()

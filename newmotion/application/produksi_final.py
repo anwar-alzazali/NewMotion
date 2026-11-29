@@ -11,11 +11,10 @@ from __future__ import annotations
 
 import json
 import os
-import subprocess
-import sys
 from datetime import UTC, datetime
 from pathlib import Path
 
+from newmotion.application.gerbang_render import render_papan
 from newmotion.application.pratinjau_visual import (
     AKAR,
     ANTREAN,
@@ -67,10 +66,7 @@ def papan_final(id_: str, *, folder: Path = ANTREAN, tts_fn=None) -> Path:
 
 
 def render(papan: Path, video: Path) -> None:
-    env = os.environ.copy()
-    env["PYTHONPATH"] = os.pathsep.join([str(AKAR), str(AKAR / "mesin-video"), env.get("PYTHONPATH", "")]).rstrip(os.pathsep)
-    subprocess.run([sys.executable, str(AKAR / "mesin-video" / "papan_buat.py"), str(papan), "-o", str(video)],
-                   cwd=AKAR, env=env, check=True)
+    render_papan(papan, video, check=True)
     if not video.is_file() or video.stat().st_size < 10_000:
         raise RuntimeError("Renderer tidak menghasilkan video final yang valid.")
 

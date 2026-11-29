@@ -135,7 +135,7 @@ def main() -> int:
         "durasi": DURASI * len(shot), "cerita": {"shot": shot},
     }
     html = AKAR / "hasil_lembar_semua_benda.html"
-    html.write_text(buat_html(spek, str(AKAR / "mesin-video" / "papan"), sudah_dijaga=True), encoding="utf-8")
+    html.write_text(buat_html(spek, str(AKAR / "mesin-video" / "papan")), encoding="utf-8")
     ubin = []
     galat_js: list[str] = []
     with sync_playwright() as p:

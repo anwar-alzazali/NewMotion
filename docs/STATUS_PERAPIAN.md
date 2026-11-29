@@ -9,7 +9,7 @@ PR #96 hanya menambahkan dokumen perencanaan; PR tersebut bukan pelaksanaan Tuga
 | 10 | Frame acuan menyeluruh semua kategori renderer | DIKERJAKAN | #97 | 29 Nov 2026 | `docs/log_kerja/2026-11-29-tugas-10-frame-acuan.md` |
 | 11 | Fitur: pose dan titik kait untuk mendorong mobil | BELUM | — | — | — |
 | 12 | Satu katalog kanonis kemampuan karakter dengan kolom jenis | SELESAI | #99 | 29 Nov 2026 | `docs/log_kerja/2026-11-29-1340-tugas-12-katalog-kemampuan.md` |
-| 13 | Satu pintu render dengan gerbang adab dan dalil | BELUM | — | — | — |
+| 13 | Satu pintu render dengan gerbang adab dan dalil | DIKERJAKAN | #100 | 29 Nov 2026 | — |
 | 14 | Pisahkan tanggung jawab `papan_buat.py` | BELUM | — | — | — |
 | 15 | Luruskan arah impor application dan paket_genre | BELUM | — | — | — |
 | 16 | Pisahkan renderer latar dan ruang dari `cerita.js` | BELUM | — | — | — |
