@@ -4,6 +4,7 @@
 import os
 
 from papan.jalur import cari
+from papan.render import render_cepat
 
 def durasi_audio(f):
     import subprocess
