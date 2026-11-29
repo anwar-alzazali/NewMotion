@@ -14,10 +14,10 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from newmotion.application.gerbang_render import render_papan
+
 AKAR = Path(__file__).resolve().parents[2]
 ANTREAN = AKAR / "antrean"
-
-from newmotion.application.gerbang_render import render_papan
 
 
 def naskah_untuk_pengarah(
