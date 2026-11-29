@@ -40,7 +40,9 @@ def _baca(jalur: str) -> dict:
         m.group(1): m.group(2)
         for m in re.finditer(r'^\s{4}(\w+): \{ sudut: "(\w+)"', blok, re.MULTILINE)
     }
-    penutup = sorted(set(re.findall(r'b\.penutup_kepala === "([a-z_]+)"', s)))
+    sumber_wajah = sumber.with_name("cerita_wajah.js")
+    teks_wajah = sumber_wajah.read_text(encoding="utf-8") if sumber_wajah.is_file() else s
+    penutup = sorted(set(re.findall(r'b\.penutup_kepala === "([a-z_]+)"', teks_wajah)))
     return {
         "pose": pose,
         "aksi": aksi,

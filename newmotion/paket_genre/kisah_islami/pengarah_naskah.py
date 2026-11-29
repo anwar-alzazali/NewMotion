@@ -60,8 +60,8 @@ PENANDA_WUJUD_TAK_DIJELASKAN = re.compile(
 )
 
 # ---------------------------------------------------------------------------
-# Leksikon emosi Bahasa Indonesia -> enum `wajah` cerita.js (17 nilai nyata di kode,
-# lihat papan/cerita.js sekitar baris 1269 -- JANGAN menambah nilai yang tidak ada di sana).
+# Leksikon emosi Bahasa Indonesia -> enum `wajah` cerita_wajah.js (17 nilai nyata di kode;
+# JANGAN menambah nilai yang tidak ada di modul renderer wajah).
 # ---------------------------------------------------------------------------
 LEKSIKON_EMOSI: list[tuple[str, tuple[str, ...]]] = [
     ("takut", ("takut", "ngeri", "mengerikan", "gentar", "cemas", "mengancam", "mencekam", "horor", "seram", "panik")),

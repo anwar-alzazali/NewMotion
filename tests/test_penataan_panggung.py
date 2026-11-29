@@ -172,6 +172,7 @@ def test_pengendara_menghadap_samping_dan_memegang_setang():
     cerita = __import__("json").loads((akar / "tests/data/adegan_uji_visual.json").read_text())["cerita"]
     sumber = (akar / "mesin-video/papan/cerita.js").read_text()
     pose = (akar / "mesin-video/papan/cerita_pose.js").read_text()
+    wajah = (akar / "mesin-video/papan/cerita_wajah.js").read_text()
     for indeks in (0, 1, 2):
         pengendara = next(b for b in cerita["shot"][indeks]["boneka"] if b["id"] == 1)
         assert pengendara["profil"] == "kanan"
@@ -185,7 +186,7 @@ def test_pengendara_menghadap_samping_dan_memegang_setang():
     assert "ik2(H, F0, 104, 100, true)" in pose
     assert 'M -30 ${-396 + nafas} Q 22 ${-420 + nafas}' in pose
     assert "Kaki tampak samping umum" in pose  # 27 Nov: kaki samping dipetakan dari pose, bukan titik tetap
-    assert 'M -4 ${-414 + nafas} L 34 ${-414 + nafas}' in sumber
+    assert 'M -4 ${-414 + nafas} L 34 ${-414 + nafas}' in wajah
     assert 'S = o.profilMotor ? [34 + (sg < 0 ? -8 : 8)' in pose
 
 
