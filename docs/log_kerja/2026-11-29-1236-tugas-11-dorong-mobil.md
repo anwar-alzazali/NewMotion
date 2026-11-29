@@ -16,10 +16,11 @@ Menambahkan aksi karakter yang secara visual mendorong mobil dari belakang. Kedu
 - Integrasi tingkat shot memastikan ID tersebut benar-benar menunjuk benda `mobil_luar` pada shot yang sama.
 - Katalog kemampuan membedakan kait dorong dari kait duduk/naik agar sutradara tidak salah mengartikan kemampuan objek.
 - Menambahkan tes kontrak Python dan memperluas alat uji tokoh dengan pengukuran kontak pada lima waktu: 0,2; 0,6; 1,0; 1,4; dan 1,8 detik. Bukti visual disimpan sebagai `lembar_dorong_mobil.png`.
+- Memperluas inventaris frame acuan dengan satu kasus kandidat `gerak:dorong_mobil`, tanpa mengubah kasus lama atau jadwal transisi lama.
 
 ## Batas perubahan
 
-Tidak mengubah gerak lama, adegan lama, kebijakan adab, atau frame acuan Tugas 10. Perilaku baru hanya aktif ketika aksi `dorong_mobil` digunakan dengan ID benda mobil yang valid.
+Tidak mengubah gerak lama, adegan lama, kebijakan adab, atau keluaran kasus frame acuan yang sudah ada. Menambahkan satu kasus kandidat terpisah untuk `dorong_mobil`; jadwal transisi lama tetap identik. Perilaku baru hanya aktif ketika aksi `dorong_mobil` digunakan dengan ID benda mobil yang valid.
 
 ## Verifikasi
 
