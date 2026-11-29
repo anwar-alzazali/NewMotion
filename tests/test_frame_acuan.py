@@ -287,10 +287,10 @@ def test_render_kandidat_teks_efek_dan_transisi_untuk_bukti_ci():
     meteran = []
     label_panggung = "LABEL ACUAN"
 
-    def tambah(nama, data):
+    def tambah(nama, data, offset=1.5):
         at = len(shot) * 3.0
         shot.append({"at": at, "horizon": 1180, "palet": "pagi", "kamera": {"z": 1, "x": 540, "y": 960}, **data})
-        waktu.append(at + 1.5)
+        waktu.append(at + offset)
         label.append(nama)
         return at
 
@@ -324,7 +324,7 @@ def test_render_kandidat_teks_efek_dan_transisi_untuk_bukti_ci():
 
     for nama in efek:
         if nama == "debu":
-            data = {"debu": 50}
+            data = {"debu": 180}
         elif nama == "panas":
             data = {"panas": 1}
         elif nama == "retak":
@@ -334,17 +334,18 @@ def test_render_kandidat_teks_efek_dan_transisi_untuk_bukti_ci():
         elif nama == "naungan":
             data = {"naungan": {"luas": [0.2, 1], "kuat": [0.2, 1]}}
         elif nama == "kerumunan":
-            data = {"kerumunan": {"n": 40, "seed": 17, "rim": 0.5}}
+            data = {"kerumunan": {"n": 80, "w": 900, "y0": 4, "y1": 480, "besar": 0.35, "seed": 17, "rim": 0.7}}
         elif nama == "kamera.hentak":
             data = {"kamera": {"z": 1, "x": 540, "y": 960, "hentak": [[0.5, 0.1]]}}
         else:
             data = {"kamera": {"z": 1, "x": 540, "y": 960, "guncang": [[0.5, 18]]}}
-        tambah("efek:" + nama, data)
+        offset = 0.7 if nama in {"debu", "panas", "kamera.hentak", "kamera.guncang"} else 1.5
+        tambah("efek:" + nama, data, offset=offset)
 
     for nama in transisi:
         tambah("transisi:" + nama, {
             "benda": [{"jenis": "kartu_dalil", "x": 540, "y": 1450, "s": 0.8, "kitab": "UJI", "no": "01", "teks": "Transisi masuk", "masuk": nama}]
-        })
+        }, offset=0.3)
 
     cerita = {
         "shot": shot, "tengah": tengah, "dialog": dialog, "urutan": urutan,
