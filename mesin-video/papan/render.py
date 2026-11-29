@@ -1,6 +1,7 @@
 """Eksekusi render HTML papan menjadi video."""
+# Fungsi dipindahkan utuh; gaya pernyataan majemuk dipertahankan agar render tidak berubah.
+# ruff: noqa: E702
 import os
-import subprocess
 
 def render_cepat(html, durasi, out, fps=30):
     """Lebih cepat dari kartu.render: tangkapan JPEG langsung dialirkan ke ffmpeg (tanpa PNG ke disk)."""
