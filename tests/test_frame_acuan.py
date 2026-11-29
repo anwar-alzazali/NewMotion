@@ -4,14 +4,15 @@ from __future__ import annotations
 
 import json
 import re
+import shutil
 import sys
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(AKAR / "mesin-video" / "papan"))
 
-from newmotion.application.katalog_renderer import katalog
-from karakter.gerak import GERAK_BERULANG, GERAK_STATIS  # noqa: E402
+from newmotion.application.katalog_renderer import katalog  # noqa: E402
+from karakter.gerak import GERAK_BERULANG, GERAK_STATIS  # noqa: E402\nfrom lembar_semua_benda import main as buat_lembar_benda  # noqa: E402
 DIREKTORI = AKAR / "tests" / "data" / "frame_acuan"
 MANIFEST = json.loads((DIREKTORI / "manifest.json").read_text(encoding="utf-8"))
 KASUS = json.loads((DIREKTORI / "kasus.json").read_text(encoding="utf-8"))["kasus"]
@@ -161,3 +162,13 @@ def test_kasus_mencakup_semua_kemampuan_terdaftar():
 def test_manifest_menandai_kandidat_dan_tidak_mengklaim_baseline_disetujui():
     assert MANIFEST["status_baseline"] == "kandidat_belum_disetujui_pemilik"
     assert MANIFEST["resolusi_baku"] == [1080, 1920]
+
+
+def test_render_kandidat_semua_benda_untuk_bukti_ci():
+    assert buat_lembar_benda() == 0
+    sumber = AKAR / "hasil" / "lembar-semua-benda.png"
+    tujuan = AKAR / "hasil" / "uji_tokoh" / "frame-acuan-semua-benda.png"
+    assert sumber.is_file()
+    tujuan.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(sumber, tujuan)
+    assert tujuan.is_file()
