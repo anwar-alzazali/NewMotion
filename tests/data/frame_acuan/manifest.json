@@ -1676,7 +1676,8 @@
       "naungan",
       "kerumunan",
       "kamera.hentak",
-      "kamera.guncang"
+      "kamera.guncang",
+      "hujan"
     ],
     "transisi": [
       "kartu_dalil.jatuh",
@@ -1690,7 +1691,8 @@
       "adegan_glitch.shot",
       "adegan_glitch.global",
       "adegan_glitch.timestamp",
-      "potong.kilat"
+      "potong.kilat",
+      "serah_terima"
     ],
     "pose_sudut": [
       "depan",
@@ -1698,6 +1700,16 @@
       "samping",
       "samping_kiri",
       "belakang"
+    ],
+    "variasi_latar": [
+      "langit.terang",
+      "langit.gelap",
+      "malam.siang",
+      "malam.gelap",
+      "matahari",
+      "latar_gambar",
+      "latar_gambar.redup",
+      "gaya.cerah"
     ]
   },
   "kasus": [
@@ -14373,6 +14385,136 @@
       "sumber_spek": "tests/test_frame_acuan.py",
       "waktu_detik": [
         3.05
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "variasi_latar:langit.terang",
+      "kategori": "variasi_latar",
+      "kemampuan": "langit.terang",
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "waktu_detik": [
+        1.5
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "variasi_latar:langit.gelap",
+      "kategori": "variasi_latar",
+      "kemampuan": "langit.gelap",
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "waktu_detik": [
+        1.5
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "variasi_latar:malam.siang",
+      "kategori": "variasi_latar",
+      "kemampuan": "malam.siang",
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "waktu_detik": [
+        1.5
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "variasi_latar:malam.gelap",
+      "kategori": "variasi_latar",
+      "kemampuan": "malam.gelap",
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "waktu_detik": [
+        1.5
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "variasi_latar:matahari",
+      "kategori": "variasi_latar",
+      "kemampuan": "matahari",
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "waktu_detik": [
+        1.5
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "variasi_latar:latar_gambar",
+      "kategori": "variasi_latar",
+      "kemampuan": "latar_gambar",
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "waktu_detik": [
+        1.5
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "variasi_latar:latar_gambar.redup",
+      "kategori": "variasi_latar",
+      "kemampuan": "latar_gambar.redup",
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "waktu_detik": [
+        1.5
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "variasi_latar:gaya.cerah",
+      "kategori": "variasi_latar",
+      "kemampuan": "gaya.cerah",
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "waktu_detik": [
+        1.5
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "efek:hujan",
+      "kategori": "efek",
+      "kemampuan": "hujan",
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "waktu_detik": [
+        0.7
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "transisi:serah_terima",
+      "kategori": "transisi",
+      "kemampuan": "serah_terima",
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "waktu_detik": [
+        0.9
       ],
       "resolusi": [
         1080,
