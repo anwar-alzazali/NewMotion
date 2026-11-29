@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 from pathlib import Path
 
@@ -25,14 +26,14 @@ def sisipkan_cabang(sumber: str, codigo: str, nome: str) -> str:
     fim = sumber.find("// ---- TITIK KAIT", inicio)
     if inicio < 0 or fim < 0:
         raise ValueError("fungsi benda() atau batas TITIK KAIT tidak ditemukan")
-    pos = sumber[inicio:fim].rfind("    return ")
-    if pos < 1:
+    hasil = list(re.finditer(r"(?m)^([ \\t]*)return ", sumber[inicio:fim]))
+    if not hasil:
         raise ValueError("return akhir fungsi benda() tidak ditemukan")
-    absolute = inicio + pos
-    if sumber[absolute - 1] != "\n":
+    baris = inicio + hasil[-1].start()
+    if baris < 1 or sumber[baris - 1] != "\\n":
         raise ValueError("format return akhir fungsi benda() berubah")
-    cabang = " " + codigo.strip() + "\n"
-    return sumber[:absolute - 1] + cabang + sumber[absolute:]
+    cabang = " " + codigo.strip() + "\\n"
+    return sumber[:baris - 1] + cabang + sumber[baris:]
 
 
 def terbitkan(data: dict, *, akar: Path = AKAR) -> str:
