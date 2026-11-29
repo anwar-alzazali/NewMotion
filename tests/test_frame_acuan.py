@@ -328,18 +328,18 @@ def test_render_kandidat_teks_efek_dan_transisi_untuk_bukti_ci():
         elif nama == "panas":
             data = {"panas": 1}
         elif nama == "retak":
-            data = {"retak": {"buka": [0, 1], "cahaya": 1, "goyang": 1}}
+            data = {"retak": {"p": 1, "x": 540, "y": 1500}}
         elif nama == "resap":
-            data = {"resap": {"kedalaman": [0.2, 1], "alir": [0, 1]}}
+            data = {"resap": {"p": 1, "dalam": 700}}
         elif nama == "naungan":
-            data = {"naungan": {"luas": [0.2, 1], "kuat": [0.2, 1]}}
+            data = {"naungan": {"x": 540, "y": 1100, "r": 320, "kuat": 1}}
         elif nama == "kerumunan":
             data = {"kerumunan": {"n": 80, "w": 900, "y0": 4, "y1": 480, "besar": 0.35, "seed": 17, "rim": 0.7}}
         elif nama == "kamera.hentak":
             data = {"kamera": {"z": 1, "x": 540, "y": 960, "hentak": [[0.5, 0.1]]}}
         else:
             data = {"kamera": {"z": 1, "x": 540, "y": 960, "guncang": [[0.5, 18]]}}
-        offset = 0.7 if nama in {"debu", "panas", "kamera.hentak", "kamera.guncang"} else 1.5
+        offset = 0.52 if nama in {"kamera.hentak", "kamera.guncang"} else 0.7 if nama in {"debu", "panas"} else 1.5
         tambah("efek:" + nama, data, offset=offset)
 
     for nama in transisi:
