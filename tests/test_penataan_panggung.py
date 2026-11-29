@@ -227,7 +227,7 @@ def test_periksa_penataan_panggung_mendeteksi_perubahan_arah_tanpa_putar_balik()
 
 
 def test_papan_buat_mengintegrasikan_penataan_panggung_otomatis():
-    sumber = (Path(__file__).parents[1] / "mesin-video" / "papan_buat.py").read_text(encoding="utf-8")
+    sumber = (Path(__file__).parents[1] / "mesin-video" / "papan" / "validasi.py").read_text(encoding="utf-8")
     assert "rencanakan_penataan_panggung(cerita)" in sumber
     assert 'if cerita.get("penataan_panggung_otomatis")' in sumber
 
