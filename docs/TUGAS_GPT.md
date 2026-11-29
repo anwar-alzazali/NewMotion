@@ -111,7 +111,7 @@ penetapan frame acuan; bukan bagian dari perapian renderer.
 
 ### Tugas 16 — Pisahkan renderer latar dan ruang
 - **Tujuan:** pindahkan langit, tanah, cakrawala, atmosfer, kerumunan, dan ruang sebagai satu bagian.
-- **Berkas yang boleh disentuh:** `mesin-video/papan/cerita.js`, modul baru `cerita_latar.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/application/katalog_renderer.py`, `newmotion/application/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes dan workflow terkait), serta bukti.
+- **Berkas yang boleh disentuh:** `mesin-video/papan/cerita.js`, modul baru `cerita_latar.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/application/katalog_renderer.py`, `newmotion/application/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, kedua `pengarah_naskah.py` genre, `uji_tokoh.py`, `penerbit_komponen.py`, alat katalog/ukur benda, tes dan workflow terkait), serta bukti.
 - **Di luar lingkup:** benda, karakter, kait, IK, pose, wajah, lip-sync, pakaian, teks, efek, perubahan visual.
 - **Bergantung pada:** Tugas 15.
 - **Selesai bila:** bagian latar terpisah; ketiga pembaca sumber tetap bekerja; katalog sebelum/sesudah identik; urutan gambar kompatibel; semua frame acuan identik.
