@@ -22,6 +22,7 @@ PR #96 hanya menambahkan dokumen perencanaan; PR tersebut bukan pelaksanaan Tuga
 | 23 | Pisahkan perakitan panggung/adegan dari `cerita.js` | BELUM | — | — | — |
 | 24 | Pisahkan tanggung jawab `antrean_naskah.py` | BELUM | — | — | — |
 | 25 | Hapus shim dan legacy penjaga setelah migrasi, uji, dan persetujuan pemilik | BELUM | — | — | — |
+| 26 | Adopsi kemampuan Video2d: IK, anchor universal, rig, pose; penyelesai duduk umum | BELUM | — | — | — |
 
 ## Aturan pembaruan
 
