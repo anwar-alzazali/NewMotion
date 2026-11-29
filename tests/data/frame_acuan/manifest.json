@@ -1679,7 +1679,10 @@
       "kamera.guncang"
     ],
     "transisi": [
-      "jatuh"
+      "jatuh",
+      "geser",
+      "geserkanan",
+      "zoom"
     ],
     "pose_sudut": [
       "depan",
@@ -5939,21 +5942,6 @@
       "id": "efek:kamera.guncang",
       "kategori": "efek",
       "kemampuan": "kamera.guncang",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.3,
-        1.2,
-        2.4
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "transisi:jatuh",
-      "kategori": "transisi",
-      "kemampuan": "jatuh",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.3,
@@ -14201,6 +14189,66 @@
       "waktu_detik": [
         0.6,
         2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "transisi:jatuh",
+      "kategori": "transisi",
+      "kemampuan": "jatuh",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "transisi:geser",
+      "kategori": "transisi",
+      "kemampuan": "geser",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "transisi:geserkanan",
+      "kategori": "transisi",
+      "kemampuan": "geserkanan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "transisi:zoom",
+      "kategori": "transisi",
+      "kemampuan": "zoom",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
       ],
       "resolusi": [
         1080,
