@@ -229,7 +229,7 @@
   let rendererPose;
   const poseKini = (...args) => rendererPose.poseKini(...args);
   const { KAIT, kaitDunia, ik2, keT, putarTitik, tanganDunia, targetTanganLokal, posisiTanganBawaan } = window.buatRendererKait({ v, clamp, poseKini });
-  rendererPose = window.buatRendererPose({ clamp, mix, halus, sentak, BADAN, warna, ik2, keT, rng, INK, bajuDetail });
+  rendererPose = window.buatRendererPose({ clamp, mix, halus, sentak: (...args) => sentak(...args), BADAN, warna, ik2, keT, rng, INK, bajuDetail });
   const { POSE, poseGerak, isiPose, paduPose, rangka } = rendererPose;
 
 
