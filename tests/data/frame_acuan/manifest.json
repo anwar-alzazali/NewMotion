@@ -1481,6 +1481,144 @@
         "tutup_telinga",
         "tutup_wajah",
         "ulurkan"
+      ],
+      "jadwal_transisi": [
+        [
+          0,
+          "berdiri"
+        ],
+        [
+          2,
+          "jalan"
+        ],
+        [
+          4,
+          "lari"
+        ],
+        [
+          6,
+          "lompat"
+        ],
+        [
+          8,
+          "tergelincir"
+        ],
+        [
+          10,
+          "bangkit"
+        ],
+        [
+          12,
+          "duduk"
+        ],
+        [
+          14,
+          "menolong"
+        ],
+        [
+          16,
+          "tunjuk"
+        ],
+        [
+          18,
+          "ulurkan"
+        ],
+        [
+          20,
+          "angkat"
+        ],
+        [
+          22,
+          "silang"
+        ],
+        [
+          24,
+          "kaget"
+        ],
+        [
+          26,
+          "mundur"
+        ],
+        [
+          28,
+          "tutup"
+        ],
+        [
+          30,
+          "tutup_telinga"
+        ],
+        [
+          32,
+          "tutup_wajah"
+        ],
+        [
+          34,
+          "berdoa"
+        ],
+        [
+          36,
+          "menengadah"
+        ],
+        [
+          38,
+          "lemas"
+        ],
+        [
+          40,
+          "pinggang"
+        ],
+        [
+          42,
+          "dagu"
+        ],
+        [
+          44,
+          "kepala"
+        ],
+        [
+          46,
+          "mengendarai_motor"
+        ],
+        [
+          48,
+          "rebahan"
+        ],
+        [
+          50,
+          "lambai"
+        ],
+        [
+          52,
+          "menenangkan"
+        ],
+        [
+          54,
+          "joget"
+        ],
+        [
+          56,
+          "melambai"
+        ],
+        [
+          58,
+          "palu"
+        ],
+        [
+          60,
+          "gali"
+        ],
+        [
+          62,
+          "menggeleng"
+        ],
+        [
+          64,
+          "mengangguk"
+        ],
+        [
+          66,
+          "tertawa"
+        ]
       ]
     },
     "teks": [
@@ -1564,6 +1702,18 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "gaya",
+        "jebol",
+        "kilap",
+        "lubang",
+        "lx",
+        "ly"
+      ],
+      "parameter_animasi": [
+        "jebol",
+        "lubang"
       ]
     },
     {
@@ -1578,6 +1728,17 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "aktif",
+        "n",
+        "pulang",
+        "rim"
+      ],
+      "parameter_animasi": [
+        "aktif",
+        "pulang",
+        "rim"
       ]
     },
     {
@@ -1592,6 +1753,14 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "angkat",
+        "rim"
+      ],
+      "parameter_animasi": [
+        "angkat",
+        "rim"
       ]
     },
     {
@@ -1606,6 +1775,20 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "jauh",
+        "maju",
+        "mode",
+        "n",
+        "rebah",
+        "rim",
+        "rimwarna",
+        "tombak"
+      ],
+      "parameter_animasi": [
+        "maju",
+        "rebah"
       ]
     },
     {
@@ -1620,6 +1803,19 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "buih",
+        "cepat",
+        "jarak",
+        "kilap",
+        "lapis",
+        "panjang",
+        "tinggi"
+      ],
+      "parameter_animasi": [
+        "kilap",
+        "tinggi"
       ]
     },
     {
@@ -1634,6 +1830,17 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "belah",
+        "buih",
+        "jauh",
+        "lapis",
+        "lebar",
+        "tinggi"
+      ],
+      "parameter_animasi": [
+        "belah"
       ]
     },
     {
@@ -1648,6 +1855,20 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "cahaya",
+        "darat",
+        "goyang",
+        "jadi",
+        "orang",
+        "pintu"
+      ],
+      "parameter_animasi": [
+        "cahaya",
+        "goyang",
+        "jadi",
+        "pintu"
       ]
     },
     {
@@ -1662,6 +1883,15 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "jalan",
+        "macam",
+        "pasang",
+        "rim"
+      ],
+      "parameter_animasi": [
+        "jalan"
       ]
     },
     {
@@ -1676,7 +1906,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "saat"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:pancar",
@@ -1690,6 +1924,13 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "kuat",
+        "tinggi"
+      ],
+      "parameter_animasi": [
+        "kuat"
       ]
     },
     {
@@ -1704,7 +1945,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:danau",
@@ -1718,6 +1961,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "isi"
+      ],
+      "parameter_animasi": [
+        "isi"
       ]
     },
     {
@@ -1732,7 +1981,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:masjid",
@@ -1746,7 +1997,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:timbangan",
@@ -1760,6 +2013,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "miring"
+      ],
+      "parameter_animasi": [
+        "miring"
       ]
     },
     {
@@ -1774,6 +2033,14 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "riak",
+        "tinggi"
+      ],
+      "parameter_animasi": [
+        "riak",
+        "tinggi"
       ]
     },
     {
@@ -1788,6 +2055,14 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "alir",
+        "kedalaman"
+      ],
+      "parameter_animasi": [
+        "alir",
+        "kedalaman"
       ]
     },
     {
@@ -1802,6 +2077,14 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "kuat",
+        "luas"
+      ],
+      "parameter_animasi": [
+        "kuat",
+        "luas"
       ]
     },
     {
@@ -1816,7 +2099,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:bintang",
@@ -1830,7 +2115,12 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "n",
+        "tinggi"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:kantong",
@@ -1844,7 +2134,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:hati",
@@ -1858,7 +2150,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:sajadah",
@@ -1872,7 +2166,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:telaga",
@@ -1886,7 +2182,13 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "h",
+        "kilau",
+        "w"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:api",
@@ -1900,7 +2202,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:pohon",
@@ -1914,7 +2218,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:menara",
@@ -1928,6 +2234,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "cahaya"
+      ],
+      "parameter_animasi": [
+        "cahaya"
       ]
     },
     {
@@ -1942,7 +2254,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "w"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:gapura",
@@ -1956,6 +2272,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "cahaya"
+      ],
+      "parameter_animasi": [
+        "cahaya"
       ]
     },
     {
@@ -1970,7 +2292,13 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "baris",
+        "jarak",
+        "n"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:surya",
@@ -1984,6 +2312,14 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "r",
+        "terang"
+      ],
+      "parameter_animasi": [
+        "r",
+        "terang"
       ]
     },
     {
@@ -1998,7 +2334,12 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "bentuk",
+        "kilau"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:rumah",
@@ -2012,7 +2353,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:awan",
@@ -2026,7 +2369,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:gua",
@@ -2040,7 +2385,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:unta",
@@ -2054,7 +2401,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:gedung",
@@ -2068,6 +2417,17 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "derek",
+        "lebar",
+        "malam",
+        "n",
+        "tinggi",
+        "tumbuh"
+      ],
+      "parameter_animasi": [
+        "tumbuh"
       ]
     },
     {
@@ -2082,7 +2442,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:gerbang",
@@ -2096,6 +2458,13 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "buka",
+        "nama"
+      ],
+      "parameter_animasi": [
+        "buka"
       ]
     },
     {
@@ -2110,7 +2479,13 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "air",
+        "lebar",
+        "warna_pagar"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:jembatan",
@@ -2124,7 +2499,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:laut",
@@ -2138,7 +2515,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "pantul"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:bawah_laut",
@@ -2152,6 +2533,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "terang"
+      ],
+      "parameter_animasi": [
+        "terang"
       ]
     },
     {
@@ -2166,7 +2553,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "arah"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:gelap",
@@ -2180,6 +2571,13 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "pekat",
+        "r"
+      ],
+      "parameter_animasi": [
+        "r"
       ]
     },
     {
@@ -2194,7 +2592,13 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "baru",
+        "jarak",
+        "n"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:jendela",
@@ -2208,6 +2612,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "terang"
+      ],
+      "parameter_animasi": [
+        "terang"
       ]
     },
     {
@@ -2222,6 +2632,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "rot"
+      ],
+      "parameter_animasi": [
+        "rot"
       ]
     },
     {
@@ -2236,7 +2652,13 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "nama",
+        "nama_letak",
+        "nama_s"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:jenazah",
@@ -2250,7 +2672,12 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "dipikul",
+        "kain"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:buku",
@@ -2264,6 +2691,15 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "buka",
+        "sub",
+        "teks",
+        "ukuran"
+      ],
+      "parameter_animasi": [
+        "buka"
       ]
     },
     {
@@ -2278,7 +2714,26 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "arab",
+        "arab_at",
+        "arab_baris",
+        "arab_ukuran",
+        "kitab",
+        "label",
+        "latar",
+        "masuk",
+        "no",
+        "rot",
+        "sorot",
+        "sorot_at",
+        "teks",
+        "tulis",
+        "tulis_at",
+        "ukuran"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:ponsel",
@@ -2292,6 +2747,20 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "aplikasi",
+        "getar",
+        "jam",
+        "judul",
+        "merah",
+        "notif",
+        "notif_at",
+        "tanggal",
+        "teks"
+      ],
+      "parameter_animasi": [
+        "getar"
       ]
     },
     {
@@ -2306,7 +2775,14 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "bisu",
+        "ketik",
+        "nama",
+        "pesan"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:kue",
@@ -2320,6 +2796,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "nyala"
+      ],
+      "parameter_animasi": [
+        "nyala"
       ]
     },
     {
@@ -2334,6 +2816,17 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "bulan",
+        "hari",
+        "lingkar",
+        "mulai",
+        "teks",
+        "tgl"
+      ],
+      "parameter_animasi": [
+        "lingkar"
       ]
     },
     {
@@ -2348,6 +2841,13 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "jatuh",
+        "n"
+      ],
+      "parameter_animasi": [
+        "jatuh"
       ]
     },
     {
@@ -2362,6 +2862,14 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "kipas",
+        "n",
+        "nilai"
+      ],
+      "parameter_animasi": [
+        "kipas"
       ]
     },
     {
@@ -2376,7 +2884,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "uang"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:dompet",
@@ -2390,6 +2902,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "isi"
+      ],
+      "parameter_animasi": [
+        "isi"
       ]
     },
     {
@@ -2404,7 +2922,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:kasur",
@@ -2418,7 +2938,14 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "kayu",
+        "selimut",
+        "seprai",
+        "w"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:kursi",
@@ -2432,7 +2959,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "sandaran"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:sofa",
@@ -2446,7 +2977,12 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "bantal",
+        "w"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:lemari",
@@ -2460,6 +2996,13 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "buka",
+        "w"
+      ],
+      "parameter_animasi": [
+        "buka"
       ]
     },
     {
@@ -2474,7 +3017,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "w"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:tv",
@@ -2488,6 +3035,13 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "nyala",
+        "warna_layar"
+      ],
+      "parameter_animasi": [
+        "nyala"
       ]
     },
     {
@@ -2502,6 +3056,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "putar"
+      ],
+      "parameter_animasi": [
+        "putar"
       ]
     },
     {
@@ -2516,7 +3076,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:kompor",
@@ -2530,6 +3092,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "nyala"
+      ],
+      "parameter_animasi": [
+        "nyala"
       ]
     },
     {
@@ -2544,7 +3112,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "arah"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:pot",
@@ -2558,7 +3130,12 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "tanaman",
+        "warna_pot"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:meja_belajar",
@@ -2572,6 +3149,13 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "lampu",
+        "laptop"
+      ],
+      "parameter_animasi": [
+        "lampu"
       ]
     },
     {
@@ -2586,6 +3170,18 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "atap",
+        "buka",
+        "dinding",
+        "lampu",
+        "pintu",
+        "w"
+      ],
+      "parameter_animasi": [
+        "buka",
+        "lampu"
       ]
     },
     {
@@ -2600,7 +3196,13 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "kanopi",
+        "nama",
+        "w"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:masjid_kampung",
@@ -2614,7 +3216,12 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "dinding",
+        "kubah"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:sekolah",
@@ -2628,7 +3235,13 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "atap",
+        "dinding",
+        "nama"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:toko",
@@ -2642,7 +3255,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "nama"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:pagar",
@@ -2656,7 +3273,12 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "model",
+        "w"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:tiang_listrik",
@@ -2670,7 +3292,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "kabel"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:jalan",
@@ -2684,7 +3310,12 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "lebar",
+        "w"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:pisang",
@@ -2698,7 +3329,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "buah"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:kelapa",
@@ -2712,7 +3347,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "lengkung"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:mangga",
@@ -2726,7 +3365,12 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "buah",
+        "lebar"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:bambu",
@@ -2740,7 +3384,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:semak",
@@ -2754,7 +3400,12 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "bunga",
+        "w"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:rumput",
@@ -2768,7 +3419,12 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "n",
+        "w"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:sawah",
@@ -2782,6 +3438,14 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "gubuk",
+        "hijau",
+        "w"
+      ],
+      "parameter_animasi": [
+        "hijau"
       ]
     },
     {
@@ -2796,7 +3460,12 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "isi",
+        "terpal"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:rumah_sakit_gedung",
@@ -2810,7 +3479,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "nama"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:ranjang_rs",
@@ -2824,7 +3497,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "pagar"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:infus",
@@ -2838,7 +3515,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:meja_kantor",
@@ -2852,7 +3531,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "layar"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:pantai",
@@ -2866,7 +3549,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "tinggi"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:kamboja",
@@ -2880,7 +3567,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "benda:kantor_gedung",
@@ -2894,7 +3583,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "nama"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:monitor",
@@ -2908,7 +3601,18 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "h",
+        "judul",
+        "komentar",
+        "nama",
+        "suka",
+        "teks",
+        "ukuran",
+        "w"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:mobil_luar",
@@ -2922,6 +3626,17 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "aksen",
+        "aksen2",
+        "arah",
+        "jalan",
+        "stiker",
+        "sub"
+      ],
+      "parameter_animasi": [
+        "jalan"
       ]
     },
     {
@@ -2936,7 +3651,14 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "aksen",
+        "sub",
+        "teks",
+        "ukuran"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:setir",
@@ -2950,6 +3672,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "putar"
+      ],
+      "parameter_animasi": [
+        "putar"
       ]
     },
     {
@@ -2964,7 +3692,12 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "arah",
+        "tinggi"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:meja",
@@ -2978,7 +3711,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "w"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:rincian",
@@ -2992,7 +3729,15 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "akhir",
+        "akhir_at",
+        "baris",
+        "gaji",
+        "judul"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:rantai",
@@ -3006,7 +3751,12 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "jeda",
+        "node"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:stempel",
@@ -3020,7 +3770,13 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "rot",
+        "teks",
+        "ukuran"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:tanda",
@@ -3034,7 +3790,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "ok"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:retakan",
@@ -3048,6 +3808,14 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "buka",
+        "cahaya",
+        "goyang"
+      ],
+      "parameter_animasi": [
+        "buka"
       ]
     },
     {
@@ -3062,6 +3830,14 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "besar",
+        "cahaya",
+        "nafas"
+      ],
+      "parameter_animasi": [
+        "besar"
       ]
     },
     {
@@ -3076,6 +3852,26 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "api",
+        "bara",
+        "baris",
+        "hangus",
+        "k",
+        "n",
+        "pose",
+        "rim",
+        "rimwarna",
+        "sisi",
+        "tombak",
+        "w"
+      ],
+      "parameter_animasi": [
+        "api",
+        "bara",
+        "hangus",
+        "rim"
       ]
     },
     {
@@ -3090,6 +3886,18 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "buka",
+        "cahaya",
+        "debu",
+        "goyang",
+        "lebar",
+        "tanah",
+        "tanah_atas"
+      ],
+      "parameter_animasi": [
+        "buka"
       ]
     },
     {
@@ -3104,6 +3912,15 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "cahaya",
+        "dasar",
+        "jatuh"
+      ],
+      "parameter_animasi": [
+        "dasar",
+        "jatuh"
       ]
     },
     {
@@ -3118,6 +3935,14 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "nyala",
+        "tumbuh"
+      ],
+      "parameter_animasi": [
+        "nyala",
+        "tumbuh"
       ]
     },
     {
@@ -3132,6 +3957,14 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "didih",
+        "uap"
+      ],
+      "parameter_animasi": [
+        "didih",
+        "uap"
       ]
     },
     {
@@ -3146,6 +3979,15 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "n",
+        "putar",
+        "r0",
+        "tarik"
+      ],
+      "parameter_animasi": [
+        "tarik"
       ]
     },
     {
@@ -3160,6 +4002,14 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "kuat",
+        "r"
+      ],
+      "parameter_animasi": [
+        "kuat",
+        "r"
       ]
     },
     {
@@ -3174,6 +4024,13 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "cahaya",
+        "kuat"
+      ],
+      "parameter_animasi": [
+        "kuat"
       ]
     },
     {
@@ -3188,7 +4045,11 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [
+        "rot"
+      ],
+      "parameter_animasi": []
     },
     {
       "id": "benda:tenda_badui",
@@ -3202,6 +4063,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "buka"
+      ],
+      "parameter_animasi": [
+        "buka"
       ]
     },
     {
@@ -3216,6 +4083,14 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "air",
+        "timba"
+      ],
+      "parameter_animasi": [
+        "air",
+        "timba"
       ]
     },
     {
@@ -3230,6 +4105,13 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "buah",
+        "n"
+      ],
+      "parameter_animasi": [
+        "buah"
       ]
     },
     {
@@ -3244,6 +4126,15 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "angin",
+        "matang",
+        "n"
+      ],
+      "parameter_animasi": [
+        "angin",
+        "matang"
       ]
     },
     {
@@ -3258,6 +4149,13 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "arus",
+        "lebar"
+      ],
+      "parameter_animasi": [
+        "arus"
       ]
     },
     {
@@ -3272,6 +4170,14 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "goyang",
+        "muatan"
+      ],
+      "parameter_animasi": [
+        "goyang",
+        "muatan"
       ]
     },
     {
@@ -3286,6 +4192,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "nyala"
+      ],
+      "parameter_animasi": [
+        "nyala"
       ]
     },
     {
@@ -3300,6 +4212,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "nyala"
+      ],
+      "parameter_animasi": [
+        "nyala"
       ]
     },
     {
@@ -3314,6 +4232,13 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "buka",
+        "tinggi"
+      ],
+      "parameter_animasi": [
+        "buka"
       ]
     },
     {
@@ -3328,6 +4253,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "penuh"
+      ],
+      "parameter_animasi": [
+        "penuh"
       ]
     },
     {
@@ -3342,6 +4273,13 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "isi",
+        "penuh"
+      ],
+      "parameter_animasi": [
+        "penuh"
       ]
     },
     {
@@ -3356,6 +4294,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "jalan"
+      ],
+      "parameter_animasi": [
+        "jalan"
       ]
     },
     {
@@ -3370,6 +4314,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "jalan"
+      ],
+      "parameter_animasi": [
+        "jalan"
       ]
     },
     {
@@ -3384,6 +4334,13 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "n",
+        "terbang"
+      ],
+      "parameter_animasi": [
+        "terbang"
       ]
     },
     {
@@ -3398,6 +4355,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "gerak"
+      ],
+      "parameter_animasi": [
+        "gerak"
       ]
     },
     {
@@ -3412,6 +4375,14 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "layar",
+        "muatan"
+      ],
+      "parameter_animasi": [
+        "layar",
+        "muatan"
       ]
     },
     {
@@ -3426,6 +4397,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "penjaga"
+      ],
+      "parameter_animasi": [
+        "penjaga"
       ]
     },
     {
@@ -3440,6 +4417,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "isi"
+      ],
+      "parameter_animasi": [
+        "isi"
       ]
     },
     {
@@ -3454,6 +4437,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "sisa"
+      ],
+      "parameter_animasi": [
+        "sisa"
       ]
     },
     {
@@ -3468,6 +4457,13 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "n",
+        "tegang"
+      ],
+      "parameter_animasi": [
+        "tegang"
       ]
     },
     {
@@ -3482,6 +4478,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "ornamen"
+      ],
+      "parameter_animasi": [
+        "ornamen"
       ]
     },
     {
@@ -3496,6 +4498,14 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "gelap",
+        "hujan"
+      ],
+      "parameter_animasi": [
+        "gelap",
+        "hujan"
       ]
     },
     {
@@ -3510,6 +4520,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "dagangan"
+      ],
+      "parameter_animasi": [
+        "dagangan"
       ]
     },
     {
@@ -3524,6 +4540,12 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "kilat"
+      ],
+      "parameter_animasi": [
+        "kilat"
       ]
     },
     {
@@ -3538,7 +4560,9 @@
       "resolusi": [
         1080,
         1920
-      ]
+      ],
+      "parameter_diuji": [],
+      "parameter_animasi": []
     },
     {
       "id": "latar:siang",
@@ -7684,6 +8708,16 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
       ]
     },
     {
@@ -7699,6 +8733,16 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
       ]
     },
     {
@@ -7714,6 +8758,16 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
       ]
     },
     {
@@ -7729,6 +8783,16 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
       ]
     },
     {
@@ -7744,6 +8808,16 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
       ]
     },
     {
@@ -7759,6 +8833,16 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
       ]
     },
     {
@@ -7774,6 +8858,16 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
       ]
     },
     {
@@ -7789,6 +8883,16 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
       ]
     },
     {
@@ -7804,7 +8908,266 @@
       "resolusi": [
         1080,
         1920
+      ],
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
       ]
+    },
+    {
+      "id": "gerak:jadwal_transisi_semua_aksi",
+      "kategori": "gerak_transisi",
+      "kemampuan": "jadwal_transisi_semua_aksi",
+      "jadwal_gerak": [
+        [
+          0,
+          "berdiri"
+        ],
+        [
+          2,
+          "jalan"
+        ],
+        [
+          4,
+          "lari"
+        ],
+        [
+          6,
+          "lompat"
+        ],
+        [
+          8,
+          "tergelincir"
+        ],
+        [
+          10,
+          "bangkit"
+        ],
+        [
+          12,
+          "duduk"
+        ],
+        [
+          14,
+          "menolong"
+        ],
+        [
+          16,
+          "tunjuk"
+        ],
+        [
+          18,
+          "ulurkan"
+        ],
+        [
+          20,
+          "angkat"
+        ],
+        [
+          22,
+          "silang"
+        ],
+        [
+          24,
+          "kaget"
+        ],
+        [
+          26,
+          "mundur"
+        ],
+        [
+          28,
+          "tutup"
+        ],
+        [
+          30,
+          "tutup_telinga"
+        ],
+        [
+          32,
+          "tutup_wajah"
+        ],
+        [
+          34,
+          "berdoa"
+        ],
+        [
+          36,
+          "menengadah"
+        ],
+        [
+          38,
+          "lemas"
+        ],
+        [
+          40,
+          "pinggang"
+        ],
+        [
+          42,
+          "dagu"
+        ],
+        [
+          44,
+          "kepala"
+        ],
+        [
+          46,
+          "mengendarai_motor"
+        ],
+        [
+          48,
+          "rebahan"
+        ],
+        [
+          50,
+          "lambai"
+        ],
+        [
+          52,
+          "menenangkan"
+        ],
+        [
+          54,
+          "joget"
+        ],
+        [
+          56,
+          "melambai"
+        ],
+        [
+          58,
+          "palu"
+        ],
+        [
+          60,
+          "gali"
+        ],
+        [
+          62,
+          "menggeleng"
+        ],
+        [
+          64,
+          "mengangguk"
+        ],
+        [
+          66,
+          "tertawa"
+        ]
+      ],
+      "waktu_detik": [
+        1.95,
+        2.2,
+        2.8,
+        3.95,
+        4.2,
+        4.8,
+        5.95,
+        6.2,
+        6.8,
+        7.95,
+        8.2,
+        8.8,
+        9.95,
+        10.2,
+        10.8,
+        11.95,
+        12.2,
+        12.8,
+        13.95,
+        14.2,
+        14.8,
+        15.95,
+        16.2,
+        16.8,
+        17.95,
+        18.2,
+        18.8,
+        19.95,
+        20.2,
+        20.8,
+        21.95,
+        22.2,
+        22.8,
+        23.95,
+        24.2,
+        24.8,
+        25.95,
+        26.2,
+        26.8,
+        27.95,
+        28.2,
+        28.8,
+        29.95,
+        30.2,
+        30.8,
+        31.95,
+        32.2,
+        32.8,
+        33.95,
+        34.2,
+        34.8,
+        35.95,
+        36.2,
+        36.8,
+        37.95,
+        38.2,
+        38.8,
+        39.95,
+        40.2,
+        40.8,
+        41.95,
+        42.2,
+        42.8,
+        43.95,
+        44.2,
+        44.8,
+        45.95,
+        46.2,
+        46.8,
+        47.95,
+        48.2,
+        48.8,
+        49.95,
+        50.2,
+        50.8,
+        51.95,
+        52.2,
+        52.8,
+        53.95,
+        54.2,
+        54.8,
+        55.95,
+        56.2,
+        56.8,
+        57.95,
+        58.2,
+        58.8,
+        59.95,
+        60.2,
+        60.8,
+        61.95,
+        62.2,
+        62.8,
+        63.95,
+        64.2,
+        64.8,
+        65.95,
+        66.2,
+        66.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "sumber_spek": "tests/data/frame_acuan/kasus.json"
     }
   ]
 }
