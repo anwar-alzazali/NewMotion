@@ -1,4 +1,6 @@
 """Pengolahan alignment waktu dan pembentukan subtitle dari kata berwaktu."""
+# Lambda merupakan bentuk warisan yang dipindahkan tanpa mengubah perilaku.
+# ruff: noqa: E731
 def frasa(kata, maks=4):
     """Kata berwaktu -> frasa subtitle: potong di tanda baca / jeda >0,35 dtk / `maks` kata; ekor satu kata digabung."""
     import re
