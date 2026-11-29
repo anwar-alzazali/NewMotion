@@ -72,7 +72,7 @@ def pesan_sutradara(naskah: Mapping) -> str:
     return "\n".join(baris)
 
 
-def validasi_lengkap(rencana: Any, naskah: Mapping) -> list[str]:
+def validasi_lengkap(rencana: Any, naskah: Mapping, *, arahkan_naskah_fn=None) -> list[str]:
     """Perbaikan pasti (perbaikan_rencana) lalu validator format + adab pada papan hasil terjemahan rencana.
     Rencana diperbaiki DI TEMPAT, jadi yang diterima llm.panggil adalah versi yang sudah dirapikan."""
     from .perbaikan_rencana import buang_serah_terima, perbaiki_rencana
@@ -94,23 +94,24 @@ def validasi_lengkap(rencana: Any, naskah: Mapping) -> list[str]:
     salah = [n for n in kartu if n not in dalil]
     if salah:
         return [f"beat {salah}: kartu_dalil hanya untuk beat yang bertanda [dalil: ...]"]
-    from newmotion.application.pengarah_inti import arahkan_naskah
+    if arahkan_naskah_fn is None:
+        from .pengarah_naskah import arahkan as arahkan_naskah_fn
 
     from .penjaga_tokoh import periksa_adab_tokoh
 
     try:
-        spek, _, _ = arahkan_naskah(terapkan_rencana(dict(naskah), rencana))
+        spek, _, _ = arahkan_naskah_fn(terapkan_rencana(dict(naskah), rencana))
     except Exception as e:  # noqa: BLE001 - galat terjemahan dilaporkan ke model berikutnya
         return [f"rencana tidak bisa diterjemahkan: {str(e)[:160]}"]
     return [f"adab: {t}" for t in periksa_adab_tokoh(spek)]
 
 
-def buat_rencana(naskah: Mapping, *, http=None):
+def buat_rencana(naskah: Mapping, *, arahkan_naskah_fn=None, http=None):
     from newmotion.infrastructure import llm
 
     opsi = {"http": http} if http else {}
     return llm.panggil("sutradara", skill_sutradara(), pesan_sutradara(naskah), json=True, maks_token=12000,
-                       validasi=lambda r: validasi_lengkap(r, naskah), **opsi)
+                       validasi=lambda r: validasi_lengkap(r, naskah, arahkan_naskah_fn=arahkan_naskah_fn), **opsi)
 
 
 def main(argv=None) -> int:
