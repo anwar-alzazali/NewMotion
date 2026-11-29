@@ -214,11 +214,12 @@ Lembar kontak + video + hasil `periksa.py`. GAGAL = kerusakan teknis atau batas 
 - zaqqum: (16 Nov) pohon zaqqum: batang hitam berpilin, dahan berduri, buah bara menyala (QS 44:43-46). tumbuh 0-1, nyala 0-1 [keadaan: nyala*, tumbuh*]
 
 ## Kemampuan tokoh (shot.boneka[])
-- pose diam: berdiri, duduk, mengendarai_motor, duduk_samping, pegang_tongkat, pegang_kendi, pegang_lentera, pegang_keranjang, pegang_tasbih, pegang_surat, pegang_gulungan, pegang_karung_kecil, pegang_roti, pegang_koin, menolong, peluk_lutut, tutup_wajah, duduk_tutup_wajah, pegang_hp, duduk_hp, telepon, lambai, tangan_dada, doa, tunjuk, berkacak, tepuk, kaget, rebahan, rebahan_hp, jelaskan, angkat_bahu, tunjuk_atas, stop, dua_naik, silang, tepuk_dahi, condong, lemas
-- aksi berulang: angkat, bangkit, berdoa, dagu, gali, jalan, joget, kepala, lari, lompat, melambai, menenangkan, menengadah, mengangguk, menggeleng, palu, pinggang, tergelincir, tertawa, tutup, tutup_telinga, ulurkan
+- pose diam: berdiri, duduk, dorong, mengendarai_motor, duduk_samping, pegang_tongkat, pegang_kendi, pegang_lentera, pegang_keranjang, pegang_tasbih, pegang_surat, pegang_gulungan, pegang_karung_kecil, pegang_roti, pegang_koin, menolong, peluk_lutut, tutup_wajah, duduk_tutup_wajah, pegang_hp, duduk_hp, telepon, lambai, tangan_dada, doa, tunjuk, berkacak, tepuk, kaget, rebahan, rebahan_hp, jelaskan, angkat_bahu, tunjuk_atas, stop, dua_naik, silang, tepuk_dahi, condong, lemas
+- aksi berulang: angkat, bangkit, berdoa, dagu, dorong, gali, jalan, joget, kepala, lari, lompat, melambai, menenangkan, menengadah, mengangguk, menggeleng, palu, pinggang, tergelincir, tertawa, tutup, tutup_telinga, ulurkan
 - hadap: depan, kanan, kiri (kanan/kiri = tampak samping utuh, badan dan kaki ikut menyamping)
 - benda yang dapat dipegang: gulungan, hp, karung_kecil, kendi, keranjang, koin, lentera, roti, surat, tasbih, tongkat
 - bisa dinaiki/diduduki (kait): motor (samping), perahu_kecil (samping), kursi (depan), sofa (depan), kasur (depan). Tokoh menempel otomatis: duduk di jok, tangan di setang, kaki di pijakan
+- aksi dorong mobil: dorong; gunakan kait mobil_dorong pada benda mobil_luar. Titik badan, kedua tangan, dan kedua kaki mengikuti geometri mobil
 - penutup_kepala tokoh: imamah, kain, kopiah, mahkota, nemes (warna_penutup opsional). nemes = kain kepala bergaris raja Mesir kuno (+ kobra kecil di dahi; ureus: false untuk membuang); mahkota = mahkota emas raja. Raja Mesir kuno/Firaun: penutup_kepala "nemes" + janggut true + janggut_model "firaun" + pakaian {"jenis": "jubah", "bisht": true, "kalung": "usekh"}. Jasad/tak bernyawa: pose rebahan + mata "tutup", tanpa luka
 - suku figuran: umum, arab. arab = laki-laki berjubah dengan imamah/ghutrah/peci (sebagian berbisht), perempuan berkerudung dan abaya gelap
 
