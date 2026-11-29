@@ -50,7 +50,7 @@ BADAN_HARUS = {"depan": "depan", "tiga_perempat": "depan", "samping": "samping",
 # Pose yang memang tidak berdiri di tanah dengan dua kaki (A2 tidak berlaku).
 TIDAK_MENAPAK = {"duduk", "duduk_samping", "duduk_tutup_wajah", "duduk_hp", "rebahan", "rebahan_hp", "peluk_lutut",
                  "mengendarai_motor", "lompat", "tergelincir", "bangkit", "lari"}  # lari & lompat: fase melayang wajar
-AKSI_UJI = ["jalan", "lari", "gali", "palu", "joget", "lompat", "melambai", "menggeleng", "mengangguk", "tertawa"]
+AKSI_UJI = ["jalan", "lari", "gali", "palu", "joget", "lompat", "melambai", "menggeleng", "mengangguk", "tertawa", "dorong_mobil"]
 
 TOKOH = {"gaya": "umum", "kulit": "#d9b48c", "rambut": "pendek", "warna_rambut": "#2a1c18",
          "pakaian": {"jenis": "kaus", "warna": "#3f7890", "bawah": "celana", "bawah_warna": "#34445a"},
@@ -153,6 +153,9 @@ ADEGAN_KAIT = [
     ("mobil", {"ruang": {"jenis": "mobil", "waktu": "sore"},
                                    "benda": [{"jenis": "setir", "x": 900, "y": 1200, "s": 1}],
                                    "boneka": [{**TOKOH_KAIT, "kait": "jok_depan"}, {**TOKOH_KAIT, "kait": "jok_belakang"}]}, "samping"),
+    ("mobil luar", {"horizon": 1300, "palet": "siang",
+                    "benda": [{"jenis": "mobil_luar", "id": "mobil", "x": 540, "y": 1650, "s": 1.4}],
+                    "boneka": [{**TOKOH_KAIT, "kait": "mobil", "pose": "dorong_mobil"}]}, "samping"),
     ("kursi", {"ruang": {"jenis": "tamu"}, "benda": [{"jenis": "kursi", "id": "k", "x": 540, "y": 1700, "s": 1.2}],
                "boneka": [{**TOKOH_KAIT, "kait": "k"}]}, "depan"),
     ("sofa", {"ruang": {"jenis": "tamu"}, "benda": [{"jenis": "sofa", "id": "f", "x": 540, "y": 1700, "s": 1.1}],
@@ -174,6 +177,11 @@ def periksa_kait(catatan: list[dict], nama: str, sudut: str) -> list[dict]:
             for bagian in ("pegang", "pijak"):
                 if g.get(bagian) is not None and g[bagian] > BATAS_KAIT:
                     tambah("A6_TIDAK_MENEMPEL", f"{bagian} meleset {g[bagian]:.0f}px dari titik kait")
+            if nama == "mobil luar":
+                if c.get("aksi") != "dorong_mobil":
+                    tambah("A6_AKSI_TIDAK_SESUAI", "tokoh berkait mobil tidak memakai aksi dorong_mobil")
+                if not g or g.get("pegang") is None or g.get("pijak") is None:
+                    tambah("A6_TIDAK_MENEMPEL", "aksi dorong_mobil harus memiliki titik kait kedua tangan dan kedua kaki")
             if not c.get("badan_samping"):
                 tambah("A6_SUDUT_BEDA", "benda tampak samping tetapi badan tokoh tampak depan")
     return temuan
