@@ -97,8 +97,9 @@ def test_inventaris_teks_efek_dan_transisi_menunjuk_ke_implementasi():
             assert nama.split(".", 1)[1] in SUMBER
         else:
             assert f"function {nama}(" in SUMBER
-    assert set(MANIFEST["kategori"]["transisi"]) == {"jatuh", "geser", "geserkanan", "zoom"}
-    assert all(f'"{nama}"' in SUMBER for nama in MANIFEST["kategori"]["transisi"])
+    assert set(MANIFEST["kategori"]["transisi"]) == {"kartu_dalil.jatuh", "kartu_dalil.geser", "kartu_dalil.geserkanan", "kartu_dalil.zoom", "tokoh_masuk.kiri", "tokoh_masuk.kanan", "tokoh_masuk.pop", "tokoh_masuk.bawah", "adegan_glitch.shot", "adegan_glitch.global", "adegan_glitch.timestamp", "potong.kilat"}
+    assert all(f'"{gaya}"' in SUMBER for gaya in ("jatuh", "geser", "geserkanan", "zoom"))
+    assert "b.masuk" in SUMBER and "S.glitch" in SUMBER and "C.glitch_t" in SUMBER
 
 
 def test_setiap_kasus_memiliki_sumber_waktu_resolusi_kategori_dan_identitas():
