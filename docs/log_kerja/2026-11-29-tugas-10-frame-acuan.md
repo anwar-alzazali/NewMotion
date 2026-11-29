@@ -1,0 +1,25 @@
+# Log kerja — Tugas 10: matriks dan frame acuan menyeluruh
+
+Tanggal: 29 November 2026  
+Cabang: `tugas-10-frame-acuan`  
+Basis: `gpt/integrasi`
+
+## Pekerjaan
+
+- Menyusun manifest kemampuan renderer dan indeks kasus terpisah.
+- Menginventarisasi 142 jenis benda dan 309 parameter benda.
+- Memetakan 16 palet, 5 jenis tanah, 11 jenis ruang dalam tiga waktu, 39 pose dalam lima sudut, 34 gerak, satu jadwal transisi multiwaktu, sembilan jenis teks, delapan efek, dan satu transisi masuk.
+- Menambahkan pemeriksaan bahwa inventaris dan indeks kasus konsisten dengan sumber renderer dan kamus gerak.
+- Menambahkan pembangkitan lembar visual kandidat untuk benda, parameter, latar/ruang, pose, gerak, teks, efek, dan transisi.
+- Menambahkan matriks cakupan dan aturan gerbang persetujuan pemilik.
+
+## Batasan dan status
+
+- Tidak mengubah renderer, spek cerita, aset produksi, audio, atau video lama.
+- Tidak menimpa baseline visual lama.
+- Manifest dan lembar yang dihasilkan masih berstatus kandidat.
+- Tugas belum boleh ditandai selesai sebelum CI lulus dan pemilik menyetujui seluruh artefak visual.
+
+## Verifikasi
+
+Verifikasi otomatis dan render menyeluruh dijalankan melalui GitHub Actions pada PR. Hasil, temuan, dan artefak akan dicatat setelah run tersedia. Pada saat log ini dibuat, hasil CI belum diklaim lulus.
