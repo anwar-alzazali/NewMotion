@@ -41,6 +41,7 @@ def test_renderer_efek_dimuat_dan_disiapkan_sebelum_renderer_benda():
     assert (
         PEMBENTUK.index("cerita_teks.js")
         < PEMBENTUK.index("cerita_efek.js")
+        < PEMBENTUK.index("cerita_panggung.js")
         < PEMBENTUK.index("cerita.js")
     )
     assert PANGGUNG.index("const rendererEfek = window.buatRendererEfek") < PANGGUNG.index(
