@@ -7480,6 +7480,5044 @@
         1920
       ],
       "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:amplop:uang",
+      "kategori": "parameter_benda",
+      "kemampuan": "amplop",
+      "parameter": "uang",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:api_unggun:nyala",
+      "kategori": "parameter_benda",
+      "kemampuan": "api_unggun",
+      "parameter": "nyala",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:arus:jauh",
+      "kategori": "parameter_benda",
+      "kemampuan": "arus",
+      "parameter": "jauh",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:arus:maju",
+      "kategori": "parameter_benda",
+      "kemampuan": "arus",
+      "parameter": "maju",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:arus:mode",
+      "kategori": "parameter_benda",
+      "kemampuan": "arus",
+      "parameter": "mode",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:arus:n",
+      "kategori": "parameter_benda",
+      "kemampuan": "arus",
+      "parameter": "n",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:arus:rebah",
+      "kategori": "parameter_benda",
+      "kemampuan": "arus",
+      "parameter": "rebah",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:arus:rim",
+      "kategori": "parameter_benda",
+      "kemampuan": "arus",
+      "parameter": "rim",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:arus:rimwarna",
+      "kategori": "parameter_benda",
+      "kemampuan": "arus",
+      "parameter": "rimwarna",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:arus:tombak",
+      "kategori": "parameter_benda",
+      "kemampuan": "arus",
+      "parameter": "tombak",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:awan_badai:gelap",
+      "kategori": "parameter_benda",
+      "kemampuan": "awan_badai",
+      "parameter": "gelap",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:awan_badai:hujan",
+      "kategori": "parameter_benda",
+      "kemampuan": "awan_badai",
+      "parameter": "hujan",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:awan_gelap:kilat",
+      "kategori": "parameter_benda",
+      "kemampuan": "awan_gelap",
+      "parameter": "kilat",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:bahtera:cahaya",
+      "kategori": "parameter_benda",
+      "kemampuan": "bahtera",
+      "parameter": "cahaya",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:bahtera:darat",
+      "kategori": "parameter_benda",
+      "kemampuan": "bahtera",
+      "parameter": "darat",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:bahtera:goyang",
+      "kategori": "parameter_benda",
+      "kemampuan": "bahtera",
+      "parameter": "goyang",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:bahtera:jadi",
+      "kategori": "parameter_benda",
+      "kemampuan": "bahtera",
+      "parameter": "jadi",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:bahtera:orang",
+      "kategori": "parameter_benda",
+      "kemampuan": "bahtera",
+      "parameter": "orang",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:bahtera:pintu",
+      "kategori": "parameter_benda",
+      "kemampuan": "bahtera",
+      "parameter": "pintu",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:bawah_laut:terang",
+      "kategori": "parameter_benda",
+      "kemampuan": "bawah_laut",
+      "parameter": "terang",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:bayang_misteri:besar",
+      "kategori": "parameter_benda",
+      "kemampuan": "bayang_misteri",
+      "parameter": "besar",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:bayang_misteri:cahaya",
+      "kategori": "parameter_benda",
+      "kemampuan": "bayang_misteri",
+      "parameter": "cahaya",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:bayang_misteri:nafas",
+      "kategori": "parameter_benda",
+      "kemampuan": "bayang_misteri",
+      "parameter": "nafas",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:belah:buka",
+      "kategori": "parameter_benda",
+      "kemampuan": "belah",
+      "parameter": "buka",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:belah:cahaya",
+      "kategori": "parameter_benda",
+      "kemampuan": "belah",
+      "parameter": "cahaya",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:belah:debu",
+      "kategori": "parameter_benda",
+      "kemampuan": "belah",
+      "parameter": "debu",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:belah:goyang",
+      "kategori": "parameter_benda",
+      "kemampuan": "belah",
+      "parameter": "goyang",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:belah:lebar",
+      "kategori": "parameter_benda",
+      "kemampuan": "belah",
+      "parameter": "lebar",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:belah:tanah",
+      "kategori": "parameter_benda",
+      "kemampuan": "belah",
+      "parameter": "tanah",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:belah:tanah_atas",
+      "kategori": "parameter_benda",
+      "kemampuan": "belah",
+      "parameter": "tanah_atas",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:bingkai:rot",
+      "kategori": "parameter_benda",
+      "kemampuan": "bingkai",
+      "parameter": "rot",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:bintang:n",
+      "kategori": "parameter_benda",
+      "kemampuan": "bintang",
+      "parameter": "n",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:bintang:tinggi",
+      "kategori": "parameter_benda",
+      "kemampuan": "bintang",
+      "parameter": "tinggi",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:buku:buka",
+      "kategori": "parameter_benda",
+      "kemampuan": "buku",
+      "parameter": "buka",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:buku:sub",
+      "kategori": "parameter_benda",
+      "kemampuan": "buku",
+      "parameter": "sub",
+      "nilai_uji": "Uji sub",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:buku:teks",
+      "kategori": "parameter_benda",
+      "kemampuan": "buku",
+      "parameter": "teks",
+      "nilai_uji": "Uji teks",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:buku:ukuran",
+      "kategori": "parameter_benda",
+      "kemampuan": "buku",
+      "parameter": "ukuran",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:burung_kawanan:n",
+      "kategori": "parameter_benda",
+      "kemampuan": "burung_kawanan",
+      "parameter": "n",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:burung_kawanan:terbang",
+      "kategori": "parameter_benda",
+      "kemampuan": "burung_kawanan",
+      "parameter": "terbang",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:cawan:didih",
+      "kategori": "parameter_benda",
+      "kemampuan": "cawan",
+      "parameter": "didih",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:cawan:uap",
+      "kategori": "parameter_benda",
+      "kemampuan": "cawan",
+      "parameter": "uap",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:chat:bisu",
+      "kategori": "parameter_benda",
+      "kemampuan": "chat",
+      "parameter": "bisu",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:chat:ketik",
+      "kategori": "parameter_benda",
+      "kemampuan": "chat",
+      "parameter": "ketik",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:chat:nama",
+      "kategori": "parameter_benda",
+      "kemampuan": "chat",
+      "parameter": "nama",
+      "nilai_uji": "Uji nama",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:chat:pesan",
+      "kategori": "parameter_benda",
+      "kemampuan": "chat",
+      "parameter": "pesan",
+      "nilai_uji": [
+        [
+          0,
+          "Uji renderer",
+          "12:00",
+          true
+        ]
+      ],
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:danau:isi",
+      "kategori": "parameter_benda",
+      "kemampuan": "danau",
+      "parameter": "isi",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:domba:jalan",
+      "kategori": "parameter_benda",
+      "kemampuan": "domba",
+      "parameter": "jalan",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:dompet:isi",
+      "kategori": "parameter_benda",
+      "kemampuan": "dompet",
+      "parameter": "isi",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:gapura:cahaya",
+      "kategori": "parameter_benda",
+      "kemampuan": "gapura",
+      "parameter": "cahaya",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:gedung:derek",
+      "kategori": "parameter_benda",
+      "kemampuan": "gedung",
+      "parameter": "derek",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:gedung:lebar",
+      "kategori": "parameter_benda",
+      "kemampuan": "gedung",
+      "parameter": "lebar",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:gedung:malam",
+      "kategori": "parameter_benda",
+      "kemampuan": "gedung",
+      "parameter": "malam",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:gedung:n",
+      "kategori": "parameter_benda",
+      "kemampuan": "gedung",
+      "parameter": "n",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:gedung:tinggi",
+      "kategori": "parameter_benda",
+      "kemampuan": "gedung",
+      "parameter": "tinggi",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:gedung:tumbuh",
+      "kategori": "parameter_benda",
+      "kemampuan": "gedung",
+      "parameter": "tumbuh",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:gelap:pekat",
+      "kategori": "parameter_benda",
+      "kemampuan": "gelap",
+      "parameter": "pekat",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:gelap:r",
+      "kategori": "parameter_benda",
+      "kemampuan": "gelap",
+      "parameter": "r",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:genangan_tubuh:riak",
+      "kategori": "parameter_benda",
+      "kemampuan": "genangan_tubuh",
+      "parameter": "riak",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:genangan_tubuh:tinggi",
+      "kategori": "parameter_benda",
+      "kemampuan": "genangan_tubuh",
+      "parameter": "tinggi",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:gerbang:buka",
+      "kategori": "parameter_benda",
+      "kemampuan": "gerbang",
+      "parameter": "buka",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:gerbang:nama",
+      "kategori": "parameter_benda",
+      "kemampuan": "gerbang",
+      "parameter": "nama",
+      "nilai_uji": "Uji nama",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:gunung:bentuk",
+      "kategori": "parameter_benda",
+      "kemampuan": "gunung",
+      "parameter": "bentuk",
+      "nilai_uji": "Uji bentuk",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:gunung:kilau",
+      "kategori": "parameter_benda",
+      "kemampuan": "gunung",
+      "parameter": "kilau",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:hewan:jalan",
+      "kategori": "parameter_benda",
+      "kemampuan": "hewan",
+      "parameter": "jalan",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:hewan:macam",
+      "kategori": "parameter_benda",
+      "kemampuan": "hewan",
+      "parameter": "macam",
+      "nilai_uji": "Uji macam",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:hewan:pasang",
+      "kategori": "parameter_benda",
+      "kemampuan": "hewan",
+      "parameter": "pasang",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:hewan:rim",
+      "kategori": "parameter_benda",
+      "kemampuan": "hewan",
+      "parameter": "rim",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ikan:arah",
+      "kategori": "parameter_benda",
+      "kemampuan": "ikan",
+      "parameter": "arah",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:jalan:lebar",
+      "kategori": "parameter_benda",
+      "kemampuan": "jalan",
+      "parameter": "lebar",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:jalan:w",
+      "kategori": "parameter_benda",
+      "kemampuan": "jalan",
+      "parameter": "w",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:jam_pasir:sisa",
+      "kategori": "parameter_benda",
+      "kemampuan": "jam_pasir",
+      "parameter": "sisa",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:jembatan_desa:air",
+      "kategori": "parameter_benda",
+      "kemampuan": "jembatan_desa",
+      "parameter": "air",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:jembatan_desa:lebar",
+      "kategori": "parameter_benda",
+      "kemampuan": "jembatan_desa",
+      "parameter": "lebar",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:jembatan_desa:warna_pagar",
+      "kategori": "parameter_benda",
+      "kemampuan": "jembatan_desa",
+      "parameter": "warna_pagar",
+      "nilai_uji": "#d9a86a",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:jenazah:dipikul",
+      "kategori": "parameter_benda",
+      "kemampuan": "jenazah",
+      "parameter": "dipikul",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:jenazah:kain",
+      "kategori": "parameter_benda",
+      "kemampuan": "jenazah",
+      "parameter": "kain",
+      "nilai_uji": "Uji kain",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:jendela:terang",
+      "kategori": "parameter_benda",
+      "kemampuan": "jendela",
+      "parameter": "terang",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:jurang:cahaya",
+      "kategori": "parameter_benda",
+      "kemampuan": "jurang",
+      "parameter": "cahaya",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:jurang:dasar",
+      "kategori": "parameter_benda",
+      "kemampuan": "jurang",
+      "parameter": "dasar",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:jurang:jatuh",
+      "kategori": "parameter_benda",
+      "kemampuan": "jurang",
+      "parameter": "jatuh",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kalender:bulan",
+      "kategori": "parameter_benda",
+      "kemampuan": "kalender",
+      "parameter": "bulan",
+      "nilai_uji": "Uji bulan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kalender:hari",
+      "kategori": "parameter_benda",
+      "kemampuan": "kalender",
+      "parameter": "hari",
+      "nilai_uji": "Uji hari",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kalender:lingkar",
+      "kategori": "parameter_benda",
+      "kemampuan": "kalender",
+      "parameter": "lingkar",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kalender:mulai",
+      "kategori": "parameter_benda",
+      "kemampuan": "kalender",
+      "parameter": "mulai",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kalender:teks",
+      "kategori": "parameter_benda",
+      "kemampuan": "kalender",
+      "parameter": "teks",
+      "nilai_uji": "Uji teks",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kalender:tgl",
+      "kategori": "parameter_benda",
+      "kemampuan": "kalender",
+      "parameter": "tgl",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kambing:jalan",
+      "kategori": "parameter_benda",
+      "kemampuan": "kambing",
+      "parameter": "jalan",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kantor_gedung:nama",
+      "kategori": "parameter_benda",
+      "kemampuan": "kantor_gedung",
+      "parameter": "nama",
+      "nilai_uji": "Uji nama",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kapal_dagang:layar",
+      "kategori": "parameter_benda",
+      "kemampuan": "kapal_dagang",
+      "parameter": "layar",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kapal_dagang:muatan",
+      "kategori": "parameter_benda",
+      "kemampuan": "kapal_dagang",
+      "parameter": "muatan",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kartu_dalil:arab",
+      "kategori": "parameter_benda",
+      "kemampuan": "kartu_dalil",
+      "parameter": "arab",
+      "nilai_uji": "Uji arab",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kartu_dalil:arab_at",
+      "kategori": "parameter_benda",
+      "kemampuan": "kartu_dalil",
+      "parameter": "arab_at",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kartu_dalil:arab_baris",
+      "kategori": "parameter_benda",
+      "kemampuan": "kartu_dalil",
+      "parameter": "arab_baris",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kartu_dalil:arab_ukuran",
+      "kategori": "parameter_benda",
+      "kemampuan": "kartu_dalil",
+      "parameter": "arab_ukuran",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kartu_dalil:kitab",
+      "kategori": "parameter_benda",
+      "kemampuan": "kartu_dalil",
+      "parameter": "kitab",
+      "nilai_uji": "Uji kitab",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kartu_dalil:label",
+      "kategori": "parameter_benda",
+      "kemampuan": "kartu_dalil",
+      "parameter": "label",
+      "nilai_uji": "Uji label",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kartu_dalil:latar",
+      "kategori": "parameter_benda",
+      "kemampuan": "kartu_dalil",
+      "parameter": "latar",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kartu_dalil:masuk",
+      "kategori": "parameter_benda",
+      "kemampuan": "kartu_dalil",
+      "parameter": "masuk",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kartu_dalil:no",
+      "kategori": "parameter_benda",
+      "kemampuan": "kartu_dalil",
+      "parameter": "no",
+      "nilai_uji": "Uji no",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kartu_dalil:rot",
+      "kategori": "parameter_benda",
+      "kemampuan": "kartu_dalil",
+      "parameter": "rot",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kartu_dalil:sorot",
+      "kategori": "parameter_benda",
+      "kemampuan": "kartu_dalil",
+      "parameter": "sorot",
+      "nilai_uji": "Uji sorot",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kartu_dalil:sorot_at",
+      "kategori": "parameter_benda",
+      "kemampuan": "kartu_dalil",
+      "parameter": "sorot_at",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kartu_dalil:teks",
+      "kategori": "parameter_benda",
+      "kemampuan": "kartu_dalil",
+      "parameter": "teks",
+      "nilai_uji": "Uji teks",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kartu_dalil:tulis",
+      "kategori": "parameter_benda",
+      "kemampuan": "kartu_dalil",
+      "parameter": "tulis",
+      "nilai_uji": "Uji tulis",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kartu_dalil:tulis_at",
+      "kategori": "parameter_benda",
+      "kemampuan": "kartu_dalil",
+      "parameter": "tulis_at",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kartu_dalil:ukuran",
+      "kategori": "parameter_benda",
+      "kemampuan": "kartu_dalil",
+      "parameter": "ukuran",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:karung:penuh",
+      "kategori": "parameter_benda",
+      "kemampuan": "karung",
+      "parameter": "penuh",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kasur:kayu",
+      "kategori": "parameter_benda",
+      "kemampuan": "kasur",
+      "parameter": "kayu",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kasur:selimut",
+      "kategori": "parameter_benda",
+      "kemampuan": "kasur",
+      "parameter": "selimut",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kasur:seprai",
+      "kategori": "parameter_benda",
+      "kemampuan": "kasur",
+      "parameter": "seprai",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kasur:w",
+      "kategori": "parameter_benda",
+      "kemampuan": "kasur",
+      "parameter": "w",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kebun_kurma:buah",
+      "kategori": "parameter_benda",
+      "kemampuan": "kebun_kurma",
+      "parameter": "buah",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kebun_kurma:n",
+      "kategori": "parameter_benda",
+      "kemampuan": "kebun_kurma",
+      "parameter": "n",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kelapa:lengkung",
+      "kategori": "parameter_benda",
+      "kemampuan": "kelapa",
+      "parameter": "lengkung",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:keranjang:isi",
+      "kategori": "parameter_benda",
+      "kemampuan": "keranjang",
+      "parameter": "isi",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:keranjang:penuh",
+      "kategori": "parameter_benda",
+      "kemampuan": "keranjang",
+      "parameter": "penuh",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kerumunan:api",
+      "kategori": "parameter_benda",
+      "kemampuan": "kerumunan",
+      "parameter": "api",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kerumunan:bara",
+      "kategori": "parameter_benda",
+      "kemampuan": "kerumunan",
+      "parameter": "bara",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kerumunan:baris",
+      "kategori": "parameter_benda",
+      "kemampuan": "kerumunan",
+      "parameter": "baris",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kerumunan:hangus",
+      "kategori": "parameter_benda",
+      "kemampuan": "kerumunan",
+      "parameter": "hangus",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kerumunan:k",
+      "kategori": "parameter_benda",
+      "kemampuan": "kerumunan",
+      "parameter": "k",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kerumunan:n",
+      "kategori": "parameter_benda",
+      "kemampuan": "kerumunan",
+      "parameter": "n",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kerumunan:pose",
+      "kategori": "parameter_benda",
+      "kemampuan": "kerumunan",
+      "parameter": "pose",
+      "nilai_uji": "berdiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kerumunan:rim",
+      "kategori": "parameter_benda",
+      "kemampuan": "kerumunan",
+      "parameter": "rim",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kerumunan:rimwarna",
+      "kategori": "parameter_benda",
+      "kemampuan": "kerumunan",
+      "parameter": "rimwarna",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kerumunan:sisi",
+      "kategori": "parameter_benda",
+      "kemampuan": "kerumunan",
+      "parameter": "sisi",
+      "nilai_uji": "Uji sisi",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kerumunan:tombak",
+      "kategori": "parameter_benda",
+      "kemampuan": "kerumunan",
+      "parameter": "tombak",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kerumunan:w",
+      "kategori": "parameter_benda",
+      "kemampuan": "kerumunan",
+      "parameter": "w",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kios_pasar:dagangan",
+      "kategori": "parameter_benda",
+      "kemampuan": "kios_pasar",
+      "parameter": "dagangan",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kipas:putar",
+      "kategori": "parameter_benda",
+      "kemampuan": "kipas",
+      "parameter": "putar",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:koin:jatuh",
+      "kategori": "parameter_benda",
+      "kemampuan": "koin",
+      "parameter": "jatuh",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:koin:n",
+      "kategori": "parameter_benda",
+      "kemampuan": "koin",
+      "parameter": "n",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kompor:nyala",
+      "kategori": "parameter_benda",
+      "kemampuan": "kompor",
+      "parameter": "nyala",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kota:w",
+      "kategori": "parameter_benda",
+      "kemampuan": "kota",
+      "parameter": "w",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kue:nyala",
+      "kategori": "parameter_benda",
+      "kemampuan": "kue",
+      "parameter": "nyala",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:kursi:sandaran",
+      "kategori": "parameter_benda",
+      "kemampuan": "kursi",
+      "parameter": "sandaran",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ladang_gandum:angin",
+      "kategori": "parameter_benda",
+      "kemampuan": "ladang_gandum",
+      "parameter": "angin",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ladang_gandum:matang",
+      "kategori": "parameter_benda",
+      "kemampuan": "ladang_gandum",
+      "parameter": "matang",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ladang_gandum:n",
+      "kategori": "parameter_benda",
+      "kemampuan": "ladang_gandum",
+      "parameter": "n",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:lahar:cahaya",
+      "kategori": "parameter_benda",
+      "kemampuan": "lahar",
+      "parameter": "cahaya",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:lahar:kuat",
+      "kategori": "parameter_benda",
+      "kemampuan": "lahar",
+      "parameter": "kuat",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:lapak:isi",
+      "kategori": "parameter_benda",
+      "kemampuan": "lapak",
+      "parameter": "isi",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:lapak:terpal",
+      "kategori": "parameter_benda",
+      "kemampuan": "lapak",
+      "parameter": "terpal",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:laut:pantul",
+      "kategori": "parameter_benda",
+      "kemampuan": "laut",
+      "parameter": "pantul",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:laut_terbelah:belah",
+      "kategori": "parameter_benda",
+      "kemampuan": "laut_terbelah",
+      "parameter": "belah",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:laut_terbelah:buih",
+      "kategori": "parameter_benda",
+      "kemampuan": "laut_terbelah",
+      "parameter": "buih",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:laut_terbelah:jauh",
+      "kategori": "parameter_benda",
+      "kemampuan": "laut_terbelah",
+      "parameter": "jauh",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:laut_terbelah:lapis",
+      "kategori": "parameter_benda",
+      "kemampuan": "laut_terbelah",
+      "parameter": "lapis",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:laut_terbelah:lebar",
+      "kategori": "parameter_benda",
+      "kemampuan": "laut_terbelah",
+      "parameter": "lebar",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:laut_terbelah:tinggi",
+      "kategori": "parameter_benda",
+      "kemampuan": "laut_terbelah",
+      "parameter": "tinggi",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:lemari:buka",
+      "kategori": "parameter_benda",
+      "kemampuan": "lemari",
+      "parameter": "buka",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:lemari:w",
+      "kategori": "parameter_benda",
+      "kemampuan": "lemari",
+      "parameter": "w",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:lentera:nyala",
+      "kategori": "parameter_benda",
+      "kemampuan": "lentera",
+      "parameter": "nyala",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:logo_app:aksen",
+      "kategori": "parameter_benda",
+      "kemampuan": "logo_app",
+      "parameter": "aksen",
+      "nilai_uji": "#d9a86a",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:logo_app:sub",
+      "kategori": "parameter_benda",
+      "kemampuan": "logo_app",
+      "parameter": "sub",
+      "nilai_uji": "Uji sub",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:logo_app:teks",
+      "kategori": "parameter_benda",
+      "kemampuan": "logo_app",
+      "parameter": "teks",
+      "nilai_uji": "Uji teks",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:logo_app:ukuran",
+      "kategori": "parameter_benda",
+      "kemampuan": "logo_app",
+      "parameter": "ukuran",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:makam:baru",
+      "kategori": "parameter_benda",
+      "kemampuan": "makam",
+      "parameter": "baru",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:makam:jarak",
+      "kategori": "parameter_benda",
+      "kemampuan": "makam",
+      "parameter": "jarak",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:makam:n",
+      "kategori": "parameter_benda",
+      "kemampuan": "makam",
+      "parameter": "n",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:mangga:buah",
+      "kategori": "parameter_benda",
+      "kemampuan": "mangga",
+      "parameter": "buah",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:mangga:lebar",
+      "kategori": "parameter_benda",
+      "kemampuan": "mangga",
+      "parameter": "lebar",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:masjid_kampung:dinding",
+      "kategori": "parameter_benda",
+      "kemampuan": "masjid_kampung",
+      "parameter": "dinding",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:masjid_kampung:kubah",
+      "kategori": "parameter_benda",
+      "kemampuan": "masjid_kampung",
+      "parameter": "kubah",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:massa_api:kuat",
+      "kategori": "parameter_benda",
+      "kemampuan": "massa_api",
+      "parameter": "kuat",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:massa_api:r",
+      "kategori": "parameter_benda",
+      "kemampuan": "massa_api",
+      "parameter": "r",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:meja:w",
+      "kategori": "parameter_benda",
+      "kemampuan": "meja",
+      "parameter": "w",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:meja_belajar:lampu",
+      "kategori": "parameter_benda",
+      "kemampuan": "meja_belajar",
+      "parameter": "lampu",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:meja_belajar:laptop",
+      "kategori": "parameter_benda",
+      "kemampuan": "meja_belajar",
+      "parameter": "laptop",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:meja_kantor:layar",
+      "kategori": "parameter_benda",
+      "kemampuan": "meja_kantor",
+      "parameter": "layar",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:menara:cahaya",
+      "kategori": "parameter_benda",
+      "kemampuan": "menara",
+      "parameter": "cahaya",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:menara_pengawas:penjaga",
+      "kategori": "parameter_benda",
+      "kemampuan": "menara_pengawas",
+      "parameter": "penjaga",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:mik:arah",
+      "kategori": "parameter_benda",
+      "kemampuan": "mik",
+      "parameter": "arah",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:mik:tinggi",
+      "kategori": "parameter_benda",
+      "kemampuan": "mik",
+      "parameter": "tinggi",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:mobil_luar:aksen",
+      "kategori": "parameter_benda",
+      "kemampuan": "mobil_luar",
+      "parameter": "aksen",
+      "nilai_uji": "#d9a86a",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:mobil_luar:aksen2",
+      "kategori": "parameter_benda",
+      "kemampuan": "mobil_luar",
+      "parameter": "aksen2",
+      "nilai_uji": "#d9a86a",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:mobil_luar:arah",
+      "kategori": "parameter_benda",
+      "kemampuan": "mobil_luar",
+      "parameter": "arah",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:mobil_luar:jalan",
+      "kategori": "parameter_benda",
+      "kemampuan": "mobil_luar",
+      "parameter": "jalan",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:mobil_luar:stiker",
+      "kategori": "parameter_benda",
+      "kemampuan": "mobil_luar",
+      "parameter": "stiker",
+      "nilai_uji": "Uji stiker",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:mobil_luar:sub",
+      "kategori": "parameter_benda",
+      "kemampuan": "mobil_luar",
+      "parameter": "sub",
+      "nilai_uji": "Uji sub",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:monitor:h",
+      "kategori": "parameter_benda",
+      "kemampuan": "monitor",
+      "parameter": "h",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:monitor:judul",
+      "kategori": "parameter_benda",
+      "kemampuan": "monitor",
+      "parameter": "judul",
+      "nilai_uji": "Uji judul",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:monitor:komentar",
+      "kategori": "parameter_benda",
+      "kemampuan": "monitor",
+      "parameter": "komentar",
+      "nilai_uji": "Uji komentar",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:monitor:nama",
+      "kategori": "parameter_benda",
+      "kemampuan": "monitor",
+      "parameter": "nama",
+      "nilai_uji": "Uji nama",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:monitor:suka",
+      "kategori": "parameter_benda",
+      "kemampuan": "monitor",
+      "parameter": "suka",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:monitor:teks",
+      "kategori": "parameter_benda",
+      "kemampuan": "monitor",
+      "parameter": "teks",
+      "nilai_uji": "Uji teks",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:monitor:ukuran",
+      "kategori": "parameter_benda",
+      "kemampuan": "monitor",
+      "parameter": "ukuran",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:monitor:w",
+      "kategori": "parameter_benda",
+      "kemampuan": "monitor",
+      "parameter": "w",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:motor:arah",
+      "kategori": "parameter_benda",
+      "kemampuan": "motor",
+      "parameter": "arah",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:naungan_kelompok:kuat",
+      "kategori": "parameter_benda",
+      "kemampuan": "naungan_kelompok",
+      "parameter": "kuat",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:naungan_kelompok:luas",
+      "kategori": "parameter_benda",
+      "kemampuan": "naungan_kelompok",
+      "parameter": "luas",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ngarai:gaya",
+      "kategori": "parameter_benda",
+      "kemampuan": "ngarai",
+      "parameter": "gaya",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ngarai:jebol",
+      "kategori": "parameter_benda",
+      "kemampuan": "ngarai",
+      "parameter": "jebol",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ngarai:kilap",
+      "kategori": "parameter_benda",
+      "kemampuan": "ngarai",
+      "parameter": "kilap",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ngarai:lubang",
+      "kategori": "parameter_benda",
+      "kemampuan": "ngarai",
+      "parameter": "lubang",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ngarai:lx",
+      "kategori": "parameter_benda",
+      "kemampuan": "ngarai",
+      "parameter": "lx",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ngarai:ly",
+      "kategori": "parameter_benda",
+      "kemampuan": "ngarai",
+      "parameter": "ly",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:nur:nama",
+      "kategori": "parameter_benda",
+      "kemampuan": "nur",
+      "parameter": "nama",
+      "nilai_uji": "Uji nama",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:nur:nama_letak",
+      "kategori": "parameter_benda",
+      "kemampuan": "nur",
+      "parameter": "nama_letak",
+      "nilai_uji": "Uji nama_letak",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:nur:nama_s",
+      "kategori": "parameter_benda",
+      "kemampuan": "nur",
+      "parameter": "nama_s",
+      "nilai_uji": "Uji nama_s",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ombak:buih",
+      "kategori": "parameter_benda",
+      "kemampuan": "ombak",
+      "parameter": "buih",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ombak:cepat",
+      "kategori": "parameter_benda",
+      "kemampuan": "ombak",
+      "parameter": "cepat",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ombak:jarak",
+      "kategori": "parameter_benda",
+      "kemampuan": "ombak",
+      "parameter": "jarak",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ombak:kilap",
+      "kategori": "parameter_benda",
+      "kemampuan": "ombak",
+      "parameter": "kilap",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ombak:lapis",
+      "kategori": "parameter_benda",
+      "kemampuan": "ombak",
+      "parameter": "lapis",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ombak:panjang",
+      "kategori": "parameter_benda",
+      "kemampuan": "ombak",
+      "parameter": "panjang",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ombak:tinggi",
+      "kategori": "parameter_benda",
+      "kemampuan": "ombak",
+      "parameter": "tinggi",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:pagar:model",
+      "kategori": "parameter_benda",
+      "kemampuan": "pagar",
+      "parameter": "model",
+      "nilai_uji": "Uji model",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:pagar:w",
+      "kategori": "parameter_benda",
+      "kemampuan": "pagar",
+      "parameter": "w",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:pancar:kuat",
+      "kategori": "parameter_benda",
+      "kemampuan": "pancar",
+      "parameter": "kuat",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:pancar:tinggi",
+      "kategori": "parameter_benda",
+      "kemampuan": "pancar",
+      "parameter": "tinggi",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:pantai:tinggi",
+      "kategori": "parameter_benda",
+      "kemampuan": "pantai",
+      "parameter": "tinggi",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:pedang_tersarung:ornamen",
+      "kategori": "parameter_benda",
+      "kemampuan": "pedang_tersarung",
+      "parameter": "ornamen",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:pemimpin:angkat",
+      "kategori": "parameter_benda",
+      "kemampuan": "pemimpin",
+      "parameter": "angkat",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:pemimpin:rim",
+      "kategori": "parameter_benda",
+      "kemampuan": "pemimpin",
+      "parameter": "rim",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:penggali:aktif",
+      "kategori": "parameter_benda",
+      "kemampuan": "penggali",
+      "parameter": "aktif",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:penggali:n",
+      "kategori": "parameter_benda",
+      "kemampuan": "penggali",
+      "parameter": "n",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:penggali:pulang",
+      "kategori": "parameter_benda",
+      "kemampuan": "penggali",
+      "parameter": "pulang",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:penggali:rim",
+      "kategori": "parameter_benda",
+      "kemampuan": "penggali",
+      "parameter": "rim",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:perahu_kecil:goyang",
+      "kategori": "parameter_benda",
+      "kemampuan": "perahu_kecil",
+      "parameter": "goyang",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:perahu_kecil:muatan",
+      "kategori": "parameter_benda",
+      "kemampuan": "perahu_kecil",
+      "parameter": "muatan",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:petir:saat",
+      "kategori": "parameter_benda",
+      "kemampuan": "petir",
+      "parameter": "saat",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:pintu_kota_kuno:buka",
+      "kategori": "parameter_benda",
+      "kemampuan": "pintu_kota_kuno",
+      "parameter": "buka",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:pintu_kota_kuno:tinggi",
+      "kategori": "parameter_benda",
+      "kemampuan": "pintu_kota_kuno",
+      "parameter": "tinggi",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:pisang:buah",
+      "kategori": "parameter_benda",
+      "kemampuan": "pisang",
+      "parameter": "buah",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ponsel:aplikasi",
+      "kategori": "parameter_benda",
+      "kemampuan": "ponsel",
+      "parameter": "aplikasi",
+      "nilai_uji": "Uji aplikasi",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ponsel:getar",
+      "kategori": "parameter_benda",
+      "kemampuan": "ponsel",
+      "parameter": "getar",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ponsel:jam",
+      "kategori": "parameter_benda",
+      "kemampuan": "ponsel",
+      "parameter": "jam",
+      "nilai_uji": "Uji jam",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ponsel:judul",
+      "kategori": "parameter_benda",
+      "kemampuan": "ponsel",
+      "parameter": "judul",
+      "nilai_uji": "Uji judul",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ponsel:merah",
+      "kategori": "parameter_benda",
+      "kemampuan": "ponsel",
+      "parameter": "merah",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ponsel:notif",
+      "kategori": "parameter_benda",
+      "kemampuan": "ponsel",
+      "parameter": "notif",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ponsel:notif_at",
+      "kategori": "parameter_benda",
+      "kemampuan": "ponsel",
+      "parameter": "notif_at",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ponsel:tanggal",
+      "kategori": "parameter_benda",
+      "kemampuan": "ponsel",
+      "parameter": "tanggal",
+      "nilai_uji": "Uji tanggal",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ponsel:teks",
+      "kategori": "parameter_benda",
+      "kemampuan": "ponsel",
+      "parameter": "teks",
+      "nilai_uji": "Uji teks",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:pot:tanaman",
+      "kategori": "parameter_benda",
+      "kemampuan": "pot",
+      "parameter": "tanaman",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:pot:warna_pot",
+      "kategori": "parameter_benda",
+      "kemampuan": "pot",
+      "parameter": "warna_pot",
+      "nilai_uji": "#d9a86a",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rak_buku:w",
+      "kategori": "parameter_benda",
+      "kemampuan": "rak_buku",
+      "parameter": "w",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rak_kitab:isi",
+      "kategori": "parameter_benda",
+      "kemampuan": "rak_kitab",
+      "parameter": "isi",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ranjang_rs:pagar",
+      "kategori": "parameter_benda",
+      "kemampuan": "ranjang_rs",
+      "parameter": "pagar",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rantai:jeda",
+      "kategori": "parameter_benda",
+      "kemampuan": "rantai",
+      "parameter": "jeda",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rantai:node",
+      "kategori": "parameter_benda",
+      "kemampuan": "rantai",
+      "parameter": "node",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rantai_belenggu:n",
+      "kategori": "parameter_benda",
+      "kemampuan": "rantai_belenggu",
+      "parameter": "n",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rantai_belenggu:tegang",
+      "kategori": "parameter_benda",
+      "kemampuan": "rantai_belenggu",
+      "parameter": "tegang",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rantai_tarik:n",
+      "kategori": "parameter_benda",
+      "kemampuan": "rantai_tarik",
+      "parameter": "n",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rantai_tarik:putar",
+      "kategori": "parameter_benda",
+      "kemampuan": "rantai_tarik",
+      "parameter": "putar",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rantai_tarik:r0",
+      "kategori": "parameter_benda",
+      "kemampuan": "rantai_tarik",
+      "parameter": "r0",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rantai_tarik:tarik",
+      "kategori": "parameter_benda",
+      "kemampuan": "rantai_tarik",
+      "parameter": "tarik",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:resapan_tanah:alir",
+      "kategori": "parameter_benda",
+      "kemampuan": "resapan_tanah",
+      "parameter": "alir",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:resapan_tanah:kedalaman",
+      "kategori": "parameter_benda",
+      "kemampuan": "resapan_tanah",
+      "parameter": "kedalaman",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:retakan:buka",
+      "kategori": "parameter_benda",
+      "kemampuan": "retakan",
+      "parameter": "buka",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:retakan:cahaya",
+      "kategori": "parameter_benda",
+      "kemampuan": "retakan",
+      "parameter": "cahaya",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:retakan:goyang",
+      "kategori": "parameter_benda",
+      "kemampuan": "retakan",
+      "parameter": "goyang",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rincian:akhir",
+      "kategori": "parameter_benda",
+      "kemampuan": "rincian",
+      "parameter": "akhir",
+      "nilai_uji": "Uji akhir",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rincian:akhir_at",
+      "kategori": "parameter_benda",
+      "kemampuan": "rincian",
+      "parameter": "akhir_at",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rincian:baris",
+      "kategori": "parameter_benda",
+      "kemampuan": "rincian",
+      "parameter": "baris",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rincian:gaji",
+      "kategori": "parameter_benda",
+      "kemampuan": "rincian",
+      "parameter": "gaji",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rincian:judul",
+      "kategori": "parameter_benda",
+      "kemampuan": "rincian",
+      "parameter": "judul",
+      "nilai_uji": "Uji judul",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rumah_kampung:atap",
+      "kategori": "parameter_benda",
+      "kemampuan": "rumah_kampung",
+      "parameter": "atap",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rumah_kampung:buka",
+      "kategori": "parameter_benda",
+      "kemampuan": "rumah_kampung",
+      "parameter": "buka",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rumah_kampung:dinding",
+      "kategori": "parameter_benda",
+      "kemampuan": "rumah_kampung",
+      "parameter": "dinding",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rumah_kampung:lampu",
+      "kategori": "parameter_benda",
+      "kemampuan": "rumah_kampung",
+      "parameter": "lampu",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rumah_kampung:pintu",
+      "kategori": "parameter_benda",
+      "kemampuan": "rumah_kampung",
+      "parameter": "pintu",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rumah_kampung:w",
+      "kategori": "parameter_benda",
+      "kemampuan": "rumah_kampung",
+      "parameter": "w",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rumah_sakit_gedung:nama",
+      "kategori": "parameter_benda",
+      "kemampuan": "rumah_sakit_gedung",
+      "parameter": "nama",
+      "nilai_uji": "Uji nama",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rumput:n",
+      "kategori": "parameter_benda",
+      "kemampuan": "rumput",
+      "parameter": "n",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:rumput:w",
+      "kategori": "parameter_benda",
+      "kemampuan": "rumput",
+      "parameter": "w",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:saf:baris",
+      "kategori": "parameter_benda",
+      "kemampuan": "saf",
+      "parameter": "baris",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:saf:jarak",
+      "kategori": "parameter_benda",
+      "kemampuan": "saf",
+      "parameter": "jarak",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:saf:n",
+      "kategori": "parameter_benda",
+      "kemampuan": "saf",
+      "parameter": "n",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:sapu:rot",
+      "kategori": "parameter_benda",
+      "kemampuan": "sapu",
+      "parameter": "rot",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:sawah:gubuk",
+      "kategori": "parameter_benda",
+      "kemampuan": "sawah",
+      "parameter": "gubuk",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:sawah:hijau",
+      "kategori": "parameter_benda",
+      "kemampuan": "sawah",
+      "parameter": "hijau",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:sawah:w",
+      "kategori": "parameter_benda",
+      "kemampuan": "sawah",
+      "parameter": "w",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:sekolah:atap",
+      "kategori": "parameter_benda",
+      "kemampuan": "sekolah",
+      "parameter": "atap",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:sekolah:dinding",
+      "kategori": "parameter_benda",
+      "kemampuan": "sekolah",
+      "parameter": "dinding",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:sekolah:nama",
+      "kategori": "parameter_benda",
+      "kemampuan": "sekolah",
+      "parameter": "nama",
+      "nilai_uji": "Uji nama",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:semak:bunga",
+      "kategori": "parameter_benda",
+      "kemampuan": "semak",
+      "parameter": "bunga",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:semak:w",
+      "kategori": "parameter_benda",
+      "kemampuan": "semak",
+      "parameter": "w",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:setir:putar",
+      "kategori": "parameter_benda",
+      "kemampuan": "setir",
+      "parameter": "putar",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:sofa:bantal",
+      "kategori": "parameter_benda",
+      "kemampuan": "sofa",
+      "parameter": "bantal",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:sofa:w",
+      "kategori": "parameter_benda",
+      "kemampuan": "sofa",
+      "parameter": "w",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:stempel:rot",
+      "kategori": "parameter_benda",
+      "kemampuan": "stempel",
+      "parameter": "rot",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:stempel:teks",
+      "kategori": "parameter_benda",
+      "kemampuan": "stempel",
+      "parameter": "teks",
+      "nilai_uji": "Uji teks",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:stempel:ukuran",
+      "kategori": "parameter_benda",
+      "kemampuan": "stempel",
+      "parameter": "ukuran",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:sumur:air",
+      "kategori": "parameter_benda",
+      "kemampuan": "sumur",
+      "parameter": "air",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:sumur:timba",
+      "kategori": "parameter_benda",
+      "kemampuan": "sumur",
+      "parameter": "timba",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:sungai:arus",
+      "kategori": "parameter_benda",
+      "kemampuan": "sungai",
+      "parameter": "arus",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:sungai:lebar",
+      "kategori": "parameter_benda",
+      "kemampuan": "sungai",
+      "parameter": "lebar",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:surya:r",
+      "kategori": "parameter_benda",
+      "kemampuan": "surya",
+      "parameter": "r",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:surya:terang",
+      "kategori": "parameter_benda",
+      "kemampuan": "surya",
+      "parameter": "terang",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:tanda:ok",
+      "kategori": "parameter_benda",
+      "kemampuan": "tanda",
+      "parameter": "ok",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:telaga:h",
+      "kategori": "parameter_benda",
+      "kemampuan": "telaga",
+      "parameter": "h",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:telaga:kilau",
+      "kategori": "parameter_benda",
+      "kemampuan": "telaga",
+      "parameter": "kilau",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:telaga:w",
+      "kategori": "parameter_benda",
+      "kemampuan": "telaga",
+      "parameter": "w",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:tenda_badui:buka",
+      "kategori": "parameter_benda",
+      "kemampuan": "tenda_badui",
+      "parameter": "buka",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:tiang_listrik:kabel",
+      "kategori": "parameter_benda",
+      "kemampuan": "tiang_listrik",
+      "parameter": "kabel",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:timbangan:miring",
+      "kategori": "parameter_benda",
+      "kemampuan": "timbangan",
+      "parameter": "miring",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:toko:nama",
+      "kategori": "parameter_benda",
+      "kemampuan": "toko",
+      "parameter": "nama",
+      "nilai_uji": "Uji nama",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:tv:nyala",
+      "kategori": "parameter_benda",
+      "kemampuan": "tv",
+      "parameter": "nyala",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:tv:warna_layar",
+      "kategori": "parameter_benda",
+      "kemampuan": "tv",
+      "parameter": "warna_layar",
+      "nilai_uji": "#d9a86a",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:uang:kipas",
+      "kategori": "parameter_benda",
+      "kemampuan": "uang",
+      "parameter": "kipas",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:uang:n",
+      "kategori": "parameter_benda",
+      "kemampuan": "uang",
+      "parameter": "n",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:uang:nilai",
+      "kategori": "parameter_benda",
+      "kemampuan": "uang",
+      "parameter": "nilai",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:ular_siluet:gerak",
+      "kategori": "parameter_benda",
+      "kemampuan": "ular_siluet",
+      "parameter": "gerak",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:warung:kanopi",
+      "kategori": "parameter_benda",
+      "kemampuan": "warung",
+      "parameter": "kanopi",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:warung:nama",
+      "kategori": "parameter_benda",
+      "kemampuan": "warung",
+      "parameter": "nama",
+      "nilai_uji": "Uji nama",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:warung:w",
+      "kategori": "parameter_benda",
+      "kemampuan": "warung",
+      "parameter": "w",
+      "nilai_uji": 1,
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:zaqqum:nyala",
+      "kategori": "parameter_benda",
+      "kemampuan": "zaqqum",
+      "parameter": "nyala",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:zaqqum:tumbuh",
+      "kategori": "parameter_benda",
+      "kemampuan": "zaqqum",
+      "parameter": "tumbuh",
+      "nilai_uji": [
+        0,
+        1
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
     }
   ]
 }
