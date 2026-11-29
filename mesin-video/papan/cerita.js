@@ -40,6 +40,7 @@
   const LATAR = window.buatRendererLatar({
     C,
     CERAH,
+    esc,
     INK,
     clamp,
     halus,
@@ -54,6 +55,7 @@
     get BAYANG() { return BAYANG; },
   });
   const PALET = LATAR.PALET;
+  const VAR = LATAR.VAR;
 
 
   // tanah retak dari titik {x, y, p:[0..1]}
