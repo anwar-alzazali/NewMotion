@@ -160,18 +160,18 @@ def test_adapter_menolak_kendaraan_yang_bukan_motor_di_shot():
 def test_adapter_renderer_dijalankan_setelah_gerbang_adab():
     from pathlib import Path
 
-    sumber = (
-        Path(__file__).parents[1] / "mesin-video" / "papan_buat.py"
-    ).read_text(encoding="utf-8")
+    akar = Path(__file__).parents[1]
+    sumber = (akar / "mesin-video" / "papan_buat.py").read_text(encoding="utf-8")
     awal_buat_html = sumber.index("def buat_html(")
-    akhir_buat_html = sumber.index("\ndef main(", awal_buat_html)
+    akhir_buat_html = sumber.index("\\ndef main(", awal_buat_html)
     api_publik = sumber[awal_buat_html:akhir_buat_html]
     posisi_gerbang = api_publik.index("jaga_spek(spec)")
     posisi_panggil_internal = api_publik.index("_buat_html_sudah_dijaga(spec, dasar)")
 
-    awal_internal = sumber.index("def _buat_html_sudah_dijaga(")
-    akhir_internal = sumber.index("\ndef buat_html(", awal_internal)
-    implementasi = sumber[awal_internal:akhir_internal]
+    implementasi = (akar / "mesin-video" / "papan" / "html.py").read_text(encoding="utf-8")
+    awal_internal = implementasi.index("def _buat_html_sudah_dijaga(")
+    akhir_internal = implementasi.index("\\ndef buat_html(", awal_internal)
+    implementasi = implementasi[awal_internal:akhir_internal]
     posisi_adapter = implementasi.index("terapkan_rencana_visual_tokoh(spec)")
     posisi_integrasi = implementasi.index("integrasikan_spec(spec)")
 
