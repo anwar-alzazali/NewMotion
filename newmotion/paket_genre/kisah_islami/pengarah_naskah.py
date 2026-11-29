@@ -143,9 +143,7 @@ CERITA_LATAR_JS = ROOT / "mesin-video" / "papan" / "cerita_latar.js"
 
 
 def _jenis_dari_cerita_js() -> dict[str, frozenset]:
-    """Baca kosakata NYATA dari cerita.js (sumber kebenaran): jenis benda (isi fungsi benda()),
-    jenis ruang (fungsi ruang()), nama POSE, nama PALET. Dipakai validator & tes -- bukan daftar
-    tulisan tangan yang bisa basi."""
+    """Baca kosakata NYATA dari renderer: benda/pose dari cerita.js, ruang/palet dari cerita_latar.js."""
     src = CERITA_JS.read_text(encoding="utf-8")
     latar = CERITA_LATAR_JS.read_text(encoding="utf-8")
 
