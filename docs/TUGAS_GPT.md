@@ -80,6 +80,7 @@ penetapan frame acuan; bukan bagian dari perapian renderer.
   - `newmotion/application/kemampuan_tokoh.py:13,21` — membaca sumber untuk mengekstrak pose, aksi, kait, dan kemampuan tokoh.
   - `newmotion/application/validasi_papan_manual.py:21,37` — mengimpor `CERITA_JS` dari katalog renderer lalu membaca sumber untuk membangun daftar kunci shot.
   - `newmotion/paket_genre/kisah_islami/pengarah_naskah.py:141,144–148` — menetapkan jalur `CERITA_JS` dan membaca sumber melalui `_jenis_dari_cerita_js()` untuk benda, ruang, pose, dan palet.
+  - `newmotion/paket_genre/cerita_umum/pengarah_naskah.py:16` — tidak membaca sumber pada snapshot ini, tetapi menyimpan daftar palet/ruang yang secara eksplisit diselaraskan dengan `cerita.js`; perlu diselaraskan saat kontrak latar/ruang dipindahkan.
   - `mesin-video/papan/uji_tokoh.py:64,305` — mengurai daftar pose dari objek `POSE` di sumber.
 - Penulis sumber:
   - `newmotion/application/penerbit_komponen.py:45–47,55` — membaca lalu **menulis ulang** `mesin-video/papan/cerita.js` dengan menyisipkan cabang komponen; perintah Git-nya juga menambahkan berkas tersebut. Ini satu-satunya penulis langsung yang teridentifikasi dalam pemeriksaan terarah ini.
@@ -90,6 +91,8 @@ penetapan frame acuan; bukan bagian dari perapian renderer.
   - `tests/test_pustaka_benda.py:20` — memverifikasi katalog benda yang berasal dari sumber.
   - `tests/test_validasi_papan_manual.py` — menguji validator yang membaca sumber melalui `CERITA_JS`.
   - `tests/test_pembuat_komponen.py:9,85–95` — menguji penyisipan cabang yang digunakan penerbit komponen.
+  - `tests/test_lembar_semua_benda.py:8,20` — menguji data katalog yang dibaca melalui `katalog_renderer`.
+  - `mesin-video/papan/lembar_semua_benda.py:111,114` dan `mesin-video/papan/ukur_benda.py:28,33` — alat ukur/lembar bukti yang memakai katalog hasil ekstraksi sumber.
 - Workflow yang memeriksa sumber atau menjalankan tes/pembaca terkait:
   - `.github/workflows/test-runtime.yml:47,110` — memeriksa sintaks `cerita.js` dan menjalankan `uji_tokoh.py`.
   - `.github/workflows/test-karakter.yml:5–20,40` — menjadikan `cerita.js` dan `uji_tokoh.py` pemicu workflow, lalu memeriksa sintaks renderer.
