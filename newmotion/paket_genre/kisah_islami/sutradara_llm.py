@@ -114,9 +114,15 @@ def buat_rencana(naskah: Mapping, *, arahkan_naskah_fn=None, http=None):
                        validasi=lambda r: validasi_lengkap(r, naskah, arahkan_naskah_fn=arahkan_naskah_fn), **opsi)
 
 
-def main(argv=None) -> int:
-    from newmotion.application import ukur_kedalaman as U
-    from newmotion.application.pengarah_inti import arahkan_naskah
+def main(
+    argv=None,
+    *,
+    arahkan_naskah_fn,
+    ukur_kedalaman_mod,
+    catat_kebutuhan_fn,
+    buat_lembar_fn,
+) -> int:
+    from newmotion.domain.kebutuhan_renderer import dari_rencana
 
     ap = argparse.ArgumentParser(description="Naskah -> rencana sutradara LLM -> papan JSON")
     ap.add_argument("naskah")
@@ -131,24 +137,22 @@ def main(argv=None) -> int:
     info: dict[str, Any] = {"naskah": args.naskah}
     if args.rencana:
         rencana = json.loads(Path(args.rencana).read_text(encoding="utf-8"))
-        galat = validasi_lengkap(rencana, naskah)
+        galat = validasi_lengkap(rencana, naskah, arahkan_naskah_fn=arahkan_naskah_fn)
         if galat:
             raise SystemExit("rencana ditolak:\n- " + "\n- ".join(galat))
         info["model"] = "berkas"
     else:
-        j = buat_rencana(naskah)
+        j = buat_rencana(naskah, arahkan_naskah_fn=arahkan_naskah_fn)
         rencana = j.data
         info.update(model=j.model, penyedia=j.penyedia, token_masuk=j.token_masuk,
                     token_keluar=j.token_keluar, biaya_usd=j.biaya_usd, percobaan=j.percobaan)
-    from newmotion.application.kebutuhan_renderer import catat, dari_rencana
-
-    catat(dari_rencana(rencana), sumber="sutradara", kisah=naskah.get("judul", args.naskah))
+    catat_kebutuhan_fn(dari_rencana(rencana), sumber="sutradara", kisah=naskah.get("judul", args.naskah))
     if args.periksa > 0:
         import shutil
 
         from .periksa_visual import berputar
 
-        rencana, _, log = berputar(naskah, rencana, out / "periksa", putaran=args.periksa)
+        rencana, _, log = berputar(naskah, rencana, out / "periksa", putaran=args.periksa, arahkan_naskah_fn=arahkan_naskah_fn, buat_lembar_fn=buat_lembar_fn)
         info["periksa"] = [{k: v for k, v in e.items() if k not in ("temuan", "lembar")}
                            | {"lulus": (e.get("temuan") or {}).get("lulus"),
                               "jumlah_temuan": len((e.get("temuan") or {}).get("temuan", []))} for e in log]
@@ -157,15 +161,11 @@ def main(argv=None) -> int:
         (out / "periksa.json").write_text(json.dumps(log, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
         for i, p in enumerate((log[-1].get("lembar") or []) if log else [], 1):
             shutil.copy(p, out / f"lembar_{i}.jpg")
-    spek, _, n = arahkan_naskah(terapkan_rencana(naskah, rencana))
-    ukur = U.laporan(spek)
+    spek, _, n = arahkan_naskah_fn(terapkan_rencana(naskah, rencana))
+    ukur = ukur_kedalaman_mod.laporan(spek)
     info.update(shot=n, skor_gabungan=ukur["skor_gabungan"], skor_aspek=ukur["skor_aspek"])
     (out / "rencana.json").write_text(json.dumps(rencana, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     (out / "papan.json").write_text(json.dumps(spek, ensure_ascii=False) + "\n", encoding="utf-8")
     (out / "info.json").write_text(json.dumps(info, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
     print(json.dumps(info, ensure_ascii=False))
     return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
