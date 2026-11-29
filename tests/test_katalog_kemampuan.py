@@ -37,6 +37,7 @@ def test_katalog_kait_dibaca_dari_modul_pemilik():
 def test_renderer_kait_ik_dan_transformasi_dimiliki_modul_terpisah():
     papan = AKAR / "mesin-video" / "papan"
     cerita = (papan / "cerita.js").read_text(encoding="utf-8")
+    panggung = (papan / "cerita_panggung.js").read_text(encoding="utf-8")
     kait = (papan / "cerita_kait.js").read_text(encoding="utf-8")
     for nama in (
         "kaitDunia",
@@ -51,7 +52,7 @@ def test_renderer_kait_ik_dan_transformasi_dimiliki_modul_terpisah():
         assert f"function {nama}(" not in cerita
     assert "const KAIT = {" in kait
     assert "const KAIT = {" not in cerita
-    assert "window.buatRendererKait({ v, clamp, poseKini })" in cerita
+    assert "window.buatRendererKait({ v, clamp, poseKini })" in panggung
 
 
 def test_html_memuat_modul_kait_sebelum_pengatur_cerita():
@@ -60,6 +61,7 @@ def test_html_memuat_modul_kait_sebelum_pengatur_cerita():
         '"papan", "cerita_latar.js"',
         '"papan", "cerita_benda.js"',
         '"papan", "cerita_kait.js"',
+        '"papan", "cerita_panggung.js"',
         '"papan", "cerita.js"',
     ]
     posisi = [pembentuk.index(teks) for teks in urutan]
