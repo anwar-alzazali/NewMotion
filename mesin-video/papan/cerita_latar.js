@@ -1,6 +1,7 @@
 /* Renderer latar dan ruang. Dipanggil oleh cerita.js melalui konteks dinamis. */
 (function (global) {
   global.buatRendererLatar = function (ctx) {
+    const esc = ctx.esc;
       const PALET = {
         siang: { langit: ["#4f9fe0", "#cfe9ff"], tanah: ["#8cbf6a", "#4f7d3a"] },
         gurun: { langit: ["#5fa8e3", "#fde9c8"], tanah: ["#efcd8a", "#c9964f"] },
