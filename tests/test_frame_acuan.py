@@ -429,7 +429,10 @@ def test_membuat_lembar_visual_semua_parameter_benda():
         page.wait_for_timeout(350)
         for nama, sampel in zip(label, waktu_sampel):
             for waktu in sampel:
-                page.evaluate(f"setT({waktu})")
+                try:
+                    page.evaluate(f"setT({waktu})")
+                except Exception as galat_render:
+                    raise AssertionError(f"Parameter {nama} pada {waktu:.1f}s gagal dirender: {galat_render}") from galat_render
                 jenis = nama.split(".", 1)[0]
                 if page.locator(f'g[data-j="{jenis}"]').count() == 0:
                     galat.append(f"{nama}: elemen benda tidak ditemukan")
