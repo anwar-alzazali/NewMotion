@@ -4,6 +4,7 @@ from pathlib import Path
 AKAR = Path(__file__).resolve().parents[1]
 PAPAN = AKAR / "mesin-video" / "papan"
 SUMBER = (PAPAN / "cerita.js").read_text(encoding="utf-8")
+PANGGUNG = (PAPAN / "cerita_panggung.js").read_text(encoding="utf-8")
 EFEK = (PAPAN / "cerita_efek.js").read_text(encoding="utf-8")
 LATAR = (PAPAN / "cerita_latar.js").read_text(encoding="utf-8")
 PEMBENTUK = (PAPAN / "pembentuk_html.py").read_text(encoding="utf-8")
@@ -27,6 +28,7 @@ def test_semua_renderer_efek_umum_dimiliki_modul_efek():
     ):
         assert simbol in EFEK
         assert simbol not in SUMBER
+        assert simbol not in PANGGUNG
 
 
 def test_efek_latar_yang_sudah_dimodulkan_tidak_diduplikasi():
@@ -41,7 +43,7 @@ def test_renderer_efek_dimuat_dan_disiapkan_sebelum_renderer_benda():
         < PEMBENTUK.index("cerita_efek.js")
         < PEMBENTUK.index("cerita.js")
     )
-    assert SUMBER.index("const rendererEfek = window.buatRendererEfek") < SUMBER.index(
+    assert PANGGUNG.index("const rendererEfek = window.buatRendererEfek") < PANGGUNG.index(
         "const benda = window.buatRendererBenda"
     )
 
@@ -65,11 +67,11 @@ def test_transisi_tokoh_kilat_glitch_dan_serah_terima_tetap_terhubung():
     assert "b.masuk" in EFEK
     assert "S.glitch" in EFEK and "C.glitch_t" in EFEK
     assert "S.kilat" in EFEK and "C.kilat" in EFEK
-    assert "rendererEfek.lidah(" in SUMBER
-    assert "lidah: rendererEfek.lidah" in SUMBER
-    assert "rendererEfek.kilat(S, C, tl)" in SUMBER
-    assert "rendererEfek.glitch(adegan, S, C, t, tl)" in SUMBER
-    assert "serah_terima" in SUMBER
+    assert "rendererEfek.lidah(" in PANGGUNG
+    assert "lidah: rendererEfek.lidah" in PANGGUNG
+    assert "rendererEfek.kilat(S, C, tl)" in PANGGUNG
+    assert "rendererEfek.glitch(adegan, S, C, t, tl)" in PANGGUNG
+    assert "serah_terima" in PANGGUNG
 
 
 def test_urutan_lapisan_efek_tidak_berubah():
@@ -80,5 +82,5 @@ def test_urutan_lapisan_efek_tidak_berubah():
         "LATAR.debu(",
         "rendererEfek.hujan(S, t, tl, d)",
     )
-    posisi = [SUMBER.index(nama) for nama in urutan]
+    posisi = [PANGGUNG.index(nama) for nama in urutan]
     assert posisi == sorted(posisi)
