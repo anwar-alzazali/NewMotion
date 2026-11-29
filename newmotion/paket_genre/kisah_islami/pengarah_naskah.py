@@ -139,13 +139,15 @@ SUPPORTED_JENIS = frozenset({
     "uang", "unta", "warung", "zaqqum",
 })
 CERITA_JS = ROOT / "mesin-video" / "papan" / "cerita.js"
+CERITA_POSE_JS = ROOT / "mesin-video" / "papan" / "cerita_pose.js"
 CERITA_BENDA_JS = ROOT / "mesin-video" / "papan" / "cerita_benda.js"
 CERITA_LATAR_JS = ROOT / "mesin-video" / "papan" / "cerita_latar.js"
 
 
 def _jenis_dari_cerita_js() -> dict[str, frozenset]:
-    """Baca kosakata NYATA dari renderer: benda dari cerita_benda.js, pose dari cerita.js, ruang/palet dari cerita_latar.js."""
+    """Baca kosakata NYATA dari renderer: benda dari cerita_benda.js, pose dari cerita_pose.js, ruang/palet dari cerita_latar.js."""
     src = CERITA_JS.read_text(encoding="utf-8")
+    pose_src = CERITA_POSE_JS.read_text(encoding="utf-8")
     benda_src = CERITA_BENDA_JS.read_text(encoding="utf-8")
     latar = CERITA_LATAR_JS.read_text(encoding="utf-8")
 
