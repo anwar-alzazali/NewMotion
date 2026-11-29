@@ -172,3 +172,193 @@ def test_render_kandidat_semua_benda_untuk_bukti_ci():
     tujuan.parent.mkdir(parents=True, exist_ok=True)
     shutil.copy2(sumber, tujuan)
     assert tujuan.is_file()
+
+
+def _render_lembar_kandidat(spek, waktu, label, nama_berkas, potong=None, ukuran=(180, 320)):
+    import io
+    import math
+
+    from PIL import Image, ImageDraw, ImageFont
+    from papan_buat import buat_html
+    from playwright.sync_api import sync_playwright
+
+    hasil = AKAR / "hasil"
+    hasil.mkdir(parents=True, exist_ok=True)
+    html = hasil / f"{nama_berkas}.html"
+    html.write_text(
+        buat_html(spek, str(AKAR / "mesin-video" / "papan"), sudah_dijaga=True),
+        encoding="utf-8",
+    )
+    gambar_kandidat = []
+    galat = []
+    try:
+        with sync_playwright() as p:
+            peramban = p.chromium.launch()
+            halaman = peramban.new_page(
+                viewport={"width": 1080, "height": 1920},
+                device_scale_factor=1,
+            )
+            halaman.on("pageerror", lambda error: galat.append(str(error)))
+            halaman.goto("file://" + str(html.resolve()))
+            halaman.wait_for_timeout(350)
+            for detik in waktu:
+                halaman.evaluate(f"setT({detik})")
+                opsi = {"clip": potong} if potong else {}
+                mentah = halaman.screenshot(**opsi)
+                gambar = Image.open(io.BytesIO(mentah)).convert("RGB")
+                gambar_kandidat.append(gambar.resize(ukuran))
+            peramban.close()
+    finally:
+        html.unlink(missing_ok=True)
+
+    assert not galat, "; ".join(galat[:8])
+    kolom = 6
+    lebar_sel, tinggi_sel = ukuran[0] + 12, ukuran[1] + 34
+    baris = math.ceil(len(gambar_kandidat) / kolom)
+    kanvas = Image.new("RGB", (kolom * lebar_sel, baris * tinggi_sel), "#f3eee5")
+    pena = ImageDraw.Draw(kanvas)
+    font = ImageFont.load_default()
+    for i, gambar in enumerate(gambar_kandidat):
+        x, y = (i % kolom) * lebar_sel, (i // kolom) * tinggi_sel
+        kanvas.paste(gambar, (x + 6, y + 24))
+        pena.text((x + 6, y + 5), str(label[i])[:28], fill="#17130f", font=font)
+    tujuan = AKAR / "hasil" / "uji_tokoh" / f"{nama_berkas}.png"
+    tujuan.parent.mkdir(parents=True, exist_ok=True)
+    kanvas.save(tujuan)
+    return tujuan
+
+
+def test_render_kandidat_semua_latar_tanah_dan_ruang_untuk_bukti_ci():
+    palet = MANIFEST["kategori"]["latar"]
+    tanah = MANIFEST["kategori"]["tanah"]
+    ruang = MANIFEST["kategori"]["ruang"]
+    shot = []
+    waktu = []
+    label = []
+
+    def tambah(nama, data):
+        at = len(shot) * 3.0
+        shot.append({"at": at, "horizon": 1180, "kamera": {"z": 1, "x": 540, "y": 960}, **data})
+        waktu.append(at + 1.5)
+        label.append(nama)
+
+    for nama in palet:
+        tambah("palet:" + nama, {"palet": nama, "tanah": "garis"})
+    for nama in tanah:
+        tambah("tanah:" + nama, {"palet": "pagi", "tanah": nama})
+    for nama in ruang:
+        for waktu_ruang in ("siang", "sore", "malam"):
+            tambah("ruang:" + nama + ":" + waktu_ruang, {
+                "ruang": {"jenis": nama, "waktu": waktu_ruang}
+            })
+
+    spek = {
+        "latar": "gelap", "musik": False, "stempel": False, "dekor": False,
+        "durasi": len(shot) * 3.0, "cerita": {"shot": shot},
+    }
+    tujuan = _render_lembar_kandidat(spek, waktu, label, "frame-acuan-latar-ruang")
+    assert tujuan.is_file()
+
+
+def test_render_kandidat_teks_efek_dan_transisi_untuk_bukti_ci():
+    teks = MANIFEST["kategori"]["teks"]
+    efek = MANIFEST["kategori"]["efek"]
+    transisi = MANIFEST["kategori"]["transisi"]
+    shot = []
+    waktu = []
+    label = []
+    tengah = []
+    dialog = []
+    urutan = None
+    meteran = []
+    label_panggung = "LABEL ACUAN"
+
+    def tambah(nama, data):
+        at = len(shot) * 3.0
+        shot.append({"at": at, "horizon": 1180, "palet": "pagi", "kamera": {"z": 1, "x": 540, "y": 960}, **data})
+        waktu.append(at + 1.5)
+        label.append(nama)
+        return at
+
+    for item in teks:
+        nama = item["id"]
+        if nama in {"teks_biasa", "subtitle"}:
+            tambah("teks:" + nama, {"teks": [{"teks": "Frame acuan", "sub": "Subtitle uji", "at": 0.2}]})
+        elif nama in {"sapuan", "neon"}:
+            tambah("teks:" + nama, {"teks": [{
+                "gaya": nama, "teks": "CONTOH ACUAN", "sub": "Renderer", "at": 0.2,
+                "pita": ["BARIS PITA", "KETERANGAN"], "akun": "@uji",
+            }]})
+        elif nama == "kata_per_kata":
+            at = len(shot) * 3.0
+            tengah.append({"t0": at, "t1": at + 2.5, "kata": [[at + 0.2, "Kata"], [at + 1.0, "demi"], [at + 1.8, "kata"]]})
+            tambah("teks:" + nama, {})
+        elif nama == "dialog_gelembung":
+            at = len(shot) * 3.0
+            dialog.append({"t0": at, "t1": at + 2.5, "kata": [[at + 0.2, "Dialog"], [at + 1.0, "uji"]], "x": 540, "y": 650, "ekor": [540, 1050], "nama": "Tokoh"})
+            tambah("teks:" + nama, {})
+        elif nama == "urutan_kata":
+            at = len(shot) * 3.0
+            urutan = {"at": at, "sampai": at + 2.8, "n": 5, "aktif": [[at, 1], [at + 1.2, 4]], "rahasia": 5}
+            tambah("teks:" + nama, {})
+        elif nama == "meteran_label":
+            at = len(shot) * 3.0
+            meteran.append({"at": at, "sampai": at + 2.8, "nilai": [[at, 0.1], [at + 1.2, 0.85]], "label": "Ketinggian"})
+            tambah("teks:" + nama, {})
+        else:
+            tambah("teks:" + nama, {})
+
+    for nama in efek:
+        if nama == "debu":
+            data = {"debu": 50}
+        elif nama == "panas":
+            data = {"panas": 1}
+        elif nama == "retak":
+            data = {"retak": {"buka": [0, 1], "cahaya": 1, "goyang": 1}}
+        elif nama == "resap":
+            data = {"resap": {"kedalaman": [0.2, 1], "alir": [0, 1]}}
+        elif nama == "naungan":
+            data = {"naungan": {"luas": [0.2, 1], "kuat": [0.2, 1]}}
+        elif nama == "kerumunan":
+            data = {"kerumunan": {"n": 40, "seed": 17, "rim": 0.5}}
+        elif nama == "kamera.hentak":
+            data = {"kamera": {"z": 1, "x": 540, "y": 960, "hentak": [[0.5, 0.1]]}}
+        else:
+            data = {"kamera": {"z": 1, "x": 540, "y": 960, "guncang": [[0.5, 18]]}}
+        tambah("efek:" + nama, data)
+
+    for nama in transisi:
+        tambah("transisi:" + nama, {
+            "benda": [{"jenis": "buku", "x": 540, "y": 1450, "s": 0.8, "masuk": nama}]
+        })
+
+    cerita = {
+        "shot": shot, "tengah": tengah, "dialog": dialog, "urutan": urutan,
+        "meteran": meteran, "label": label_panggung,
+    }
+    spek = {
+        "latar": "gelap", "musik": False, "stempel": False, "dekor": False,
+        "durasi": len(shot) * 3.0, "cerita": cerita,
+    }
+    tujuan = _render_lembar_kandidat(spek, waktu, label, "frame-acuan-teks-efek")
+    assert tujuan.is_file()
+
+
+def test_render_kandidat_jadwal_transisi_seluruh_gerak_untuk_bukti_ci():
+    jadwal = MANIFEST["kategori"]["gerak"]["jadwal_transisi"]
+    kasus = next(x for x in MANIFEST["kasus"] if x["kategori"] == "gerak_transisi")
+    spek = {
+        "latar": "gelap", "musik": False, "stempel": False, "dekor": False,
+        "durasi": jadwal[-1][0] + 2.0,
+        "cerita": {"shot": [{
+            "at": 0, "palet": "pagi", "tanah": "garis",
+            "kamera": {"z": 1, "x": 540, "y": 960},
+            "boneka": [{"x": 540, "y": 1500, "s": 1, "hidup": True, "pose": jadwal}],
+        }]},
+    }
+    tujuan = _render_lembar_kandidat(
+        spek, kasus["waktu_detik"], kasus["waktu_detik"],
+        "frame-acuan-transisi-gerak", potong={"x": 300, "y": 800, "width": 480, "height": 900},
+        ukuran=(160, 300),
+    )
+    assert tujuan.is_file()
