@@ -82,7 +82,11 @@ def berputar(naskah: Mapping, rencana: Mapping, folder: str | Path, *, putaran: 
     from newmotion.infrastructure.llm import GalatLLM
 
     if arahkan_naskah_fn is None:
-        from .pengarah_naskah import arahkan as arahkan_naskah_fn
+        from .pengarah_naskah import arahkan as arahkan_paket
+
+        def arahkan_naskah_fn(data):
+            spek = arahkan_paket(data)
+            return spek, "kisah_islami", len(spek["cerita"]["shot"])
 
     folder = Path(folder)
     log: list[dict[str, Any]] = []
