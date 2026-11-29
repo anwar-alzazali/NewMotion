@@ -50,8 +50,10 @@ def test_renderer_kait_ik_dan_transformasi_dimiliki_modul_terpisah():
     ):
         assert f"function {nama}(" in kait
         assert f"function {nama}(" not in cerita
+        assert f"function {nama}(" not in panggung
     assert "const KAIT = {" in kait
     assert "const KAIT = {" not in cerita
+    assert "const KAIT = {" not in panggung
     assert "window.buatRendererKait({ v, clamp, poseKini })" in panggung
 
 
