@@ -1,0 +1,6260 @@
+{
+  "schema_version": 1,
+  "deskripsi": "Indeks kasus kandidat frame acuan; setiap kasus memiliki waktu, resolusi, kategori, identitas kemampuan, dan rujukan sumber pada manifest.json. Tidak ada gambar yang ditetapkan sebagai baseline sebelum persetujuan pemilik.",
+  "kasus": [
+    {
+      "id": "benda:ngarai",
+      "kategori": "benda",
+      "kemampuan": "ngarai",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:penggali",
+      "kategori": "benda",
+      "kemampuan": "penggali",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:pemimpin",
+      "kategori": "benda",
+      "kemampuan": "pemimpin",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:arus",
+      "kategori": "benda",
+      "kemampuan": "arus",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:ombak",
+      "kategori": "benda",
+      "kemampuan": "ombak",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:laut_terbelah",
+      "kategori": "benda",
+      "kemampuan": "laut_terbelah",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:bahtera",
+      "kategori": "benda",
+      "kemampuan": "bahtera",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:hewan",
+      "kategori": "benda",
+      "kemampuan": "hewan",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:petir",
+      "kategori": "benda",
+      "kemampuan": "petir",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:pancar",
+      "kategori": "benda",
+      "kemampuan": "pancar",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:tebing",
+      "kategori": "benda",
+      "kemampuan": "tebing",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:danau",
+      "kategori": "benda",
+      "kemampuan": "danau",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:batu",
+      "kategori": "benda",
+      "kemampuan": "batu",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:masjid",
+      "kategori": "benda",
+      "kemampuan": "masjid",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:timbangan",
+      "kategori": "benda",
+      "kemampuan": "timbangan",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:genangan_tubuh",
+      "kategori": "benda",
+      "kemampuan": "genangan_tubuh",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:resapan_tanah",
+      "kategori": "benda",
+      "kemampuan": "resapan_tanah",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:naungan_kelompok",
+      "kategori": "benda",
+      "kemampuan": "naungan_kelompok",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:bulan",
+      "kategori": "benda",
+      "kemampuan": "bulan",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:bintang",
+      "kategori": "benda",
+      "kemampuan": "bintang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kantong",
+      "kategori": "benda",
+      "kemampuan": "kantong",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:hati",
+      "kategori": "benda",
+      "kemampuan": "hati",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:sajadah",
+      "kategori": "benda",
+      "kemampuan": "sajadah",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:telaga",
+      "kategori": "benda",
+      "kemampuan": "telaga",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:api",
+      "kategori": "benda",
+      "kemampuan": "api",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:pohon",
+      "kategori": "benda",
+      "kemampuan": "pohon",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:menara",
+      "kategori": "benda",
+      "kemampuan": "menara",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kota",
+      "kategori": "benda",
+      "kemampuan": "kota",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:gapura",
+      "kategori": "benda",
+      "kemampuan": "gapura",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:saf",
+      "kategori": "benda",
+      "kemampuan": "saf",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:surya",
+      "kategori": "benda",
+      "kemampuan": "surya",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:gunung",
+      "kategori": "benda",
+      "kemampuan": "gunung",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:rumah",
+      "kategori": "benda",
+      "kemampuan": "rumah",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:awan",
+      "kategori": "benda",
+      "kemampuan": "awan",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:gua",
+      "kategori": "benda",
+      "kemampuan": "gua",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:unta",
+      "kategori": "benda",
+      "kemampuan": "unta",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:gedung",
+      "kategori": "benda",
+      "kemampuan": "gedung",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:hp",
+      "kategori": "benda",
+      "kemampuan": "hp",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:gerbang",
+      "kategori": "benda",
+      "kemampuan": "gerbang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:jembatan_desa",
+      "kategori": "benda",
+      "kemampuan": "jembatan_desa",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:jembatan",
+      "kategori": "benda",
+      "kemampuan": "jembatan",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:laut",
+      "kategori": "benda",
+      "kemampuan": "laut",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:bawah_laut",
+      "kategori": "benda",
+      "kemampuan": "bawah_laut",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:ikan",
+      "kategori": "benda",
+      "kemampuan": "ikan",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:gelap",
+      "kategori": "benda",
+      "kemampuan": "gelap",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:makam",
+      "kategori": "benda",
+      "kemampuan": "makam",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:jendela",
+      "kategori": "benda",
+      "kemampuan": "jendela",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:sapu",
+      "kategori": "benda",
+      "kemampuan": "sapu",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:nur",
+      "kategori": "benda",
+      "kemampuan": "nur",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:jenazah",
+      "kategori": "benda",
+      "kemampuan": "jenazah",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:buku",
+      "kategori": "benda",
+      "kemampuan": "buku",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kartu_dalil",
+      "kategori": "benda",
+      "kemampuan": "kartu_dalil",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:ponsel",
+      "kategori": "benda",
+      "kemampuan": "ponsel",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:chat",
+      "kategori": "benda",
+      "kemampuan": "chat",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kue",
+      "kategori": "benda",
+      "kemampuan": "kue",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kalender",
+      "kategori": "benda",
+      "kemampuan": "kalender",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:koin",
+      "kategori": "benda",
+      "kemampuan": "koin",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:uang",
+      "kategori": "benda",
+      "kemampuan": "uang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:amplop",
+      "kategori": "benda",
+      "kemampuan": "amplop",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:dompet",
+      "kategori": "benda",
+      "kemampuan": "dompet",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:obat",
+      "kategori": "benda",
+      "kemampuan": "obat",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kasur",
+      "kategori": "benda",
+      "kemampuan": "kasur",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kursi",
+      "kategori": "benda",
+      "kemampuan": "kursi",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:sofa",
+      "kategori": "benda",
+      "kemampuan": "sofa",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:lemari",
+      "kategori": "benda",
+      "kemampuan": "lemari",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:rak_buku",
+      "kategori": "benda",
+      "kemampuan": "rak_buku",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:tv",
+      "kategori": "benda",
+      "kemampuan": "tv",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kipas",
+      "kategori": "benda",
+      "kemampuan": "kipas",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kulkas",
+      "kategori": "benda",
+      "kemampuan": "kulkas",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kompor",
+      "kategori": "benda",
+      "kemampuan": "kompor",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:motor",
+      "kategori": "benda",
+      "kemampuan": "motor",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:pot",
+      "kategori": "benda",
+      "kemampuan": "pot",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:meja_belajar",
+      "kategori": "benda",
+      "kemampuan": "meja_belajar",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:rumah_kampung",
+      "kategori": "benda",
+      "kemampuan": "rumah_kampung",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:warung",
+      "kategori": "benda",
+      "kemampuan": "warung",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:masjid_kampung",
+      "kategori": "benda",
+      "kemampuan": "masjid_kampung",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:sekolah",
+      "kategori": "benda",
+      "kemampuan": "sekolah",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:toko",
+      "kategori": "benda",
+      "kemampuan": "toko",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:pagar",
+      "kategori": "benda",
+      "kemampuan": "pagar",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:tiang_listrik",
+      "kategori": "benda",
+      "kemampuan": "tiang_listrik",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:jalan",
+      "kategori": "benda",
+      "kemampuan": "jalan",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:pisang",
+      "kategori": "benda",
+      "kemampuan": "pisang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kelapa",
+      "kategori": "benda",
+      "kemampuan": "kelapa",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:mangga",
+      "kategori": "benda",
+      "kemampuan": "mangga",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:bambu",
+      "kategori": "benda",
+      "kemampuan": "bambu",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:semak",
+      "kategori": "benda",
+      "kemampuan": "semak",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:rumput",
+      "kategori": "benda",
+      "kemampuan": "rumput",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:sawah",
+      "kategori": "benda",
+      "kemampuan": "sawah",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:lapak",
+      "kategori": "benda",
+      "kemampuan": "lapak",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:rumah_sakit_gedung",
+      "kategori": "benda",
+      "kemampuan": "rumah_sakit_gedung",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:ranjang_rs",
+      "kategori": "benda",
+      "kemampuan": "ranjang_rs",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:infus",
+      "kategori": "benda",
+      "kemampuan": "infus",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:meja_kantor",
+      "kategori": "benda",
+      "kemampuan": "meja_kantor",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:pantai",
+      "kategori": "benda",
+      "kemampuan": "pantai",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kamboja",
+      "kategori": "benda",
+      "kemampuan": "kamboja",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kantor_gedung",
+      "kategori": "benda",
+      "kemampuan": "kantor_gedung",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:monitor",
+      "kategori": "benda",
+      "kemampuan": "monitor",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:mobil_luar",
+      "kategori": "benda",
+      "kemampuan": "mobil_luar",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:logo_app",
+      "kategori": "benda",
+      "kemampuan": "logo_app",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:setir",
+      "kategori": "benda",
+      "kemampuan": "setir",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:mik",
+      "kategori": "benda",
+      "kemampuan": "mik",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:meja",
+      "kategori": "benda",
+      "kemampuan": "meja",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:rincian",
+      "kategori": "benda",
+      "kemampuan": "rincian",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:rantai",
+      "kategori": "benda",
+      "kemampuan": "rantai",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:stempel",
+      "kategori": "benda",
+      "kemampuan": "stempel",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:tanda",
+      "kategori": "benda",
+      "kemampuan": "tanda",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:retakan",
+      "kategori": "benda",
+      "kemampuan": "retakan",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:bayang_misteri",
+      "kategori": "benda",
+      "kemampuan": "bayang_misteri",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kerumunan",
+      "kategori": "benda",
+      "kemampuan": "kerumunan",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:belah",
+      "kategori": "benda",
+      "kemampuan": "belah",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:jurang",
+      "kategori": "benda",
+      "kemampuan": "jurang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:zaqqum",
+      "kategori": "benda",
+      "kemampuan": "zaqqum",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:cawan",
+      "kategori": "benda",
+      "kemampuan": "cawan",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:rantai_tarik",
+      "kategori": "benda",
+      "kemampuan": "rantai_tarik",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:massa_api",
+      "kategori": "benda",
+      "kemampuan": "massa_api",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:lahar",
+      "kategori": "benda",
+      "kemampuan": "lahar",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:bingkai",
+      "kategori": "benda",
+      "kemampuan": "bingkai",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:tenda_badui",
+      "kategori": "benda",
+      "kemampuan": "tenda_badui",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:sumur",
+      "kategori": "benda",
+      "kemampuan": "sumur",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kebun_kurma",
+      "kategori": "benda",
+      "kemampuan": "kebun_kurma",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:ladang_gandum",
+      "kategori": "benda",
+      "kemampuan": "ladang_gandum",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:sungai",
+      "kategori": "benda",
+      "kemampuan": "sungai",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:perahu_kecil",
+      "kategori": "benda",
+      "kemampuan": "perahu_kecil",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:lentera",
+      "kategori": "benda",
+      "kemampuan": "lentera",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:api_unggun",
+      "kategori": "benda",
+      "kemampuan": "api_unggun",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:pintu_kota_kuno",
+      "kategori": "benda",
+      "kemampuan": "pintu_kota_kuno",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:karung",
+      "kategori": "benda",
+      "kemampuan": "karung",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:keranjang",
+      "kategori": "benda",
+      "kemampuan": "keranjang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kambing",
+      "kategori": "benda",
+      "kemampuan": "kambing",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:domba",
+      "kategori": "benda",
+      "kemampuan": "domba",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:burung_kawanan",
+      "kategori": "benda",
+      "kemampuan": "burung_kawanan",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:ular_siluet",
+      "kategori": "benda",
+      "kemampuan": "ular_siluet",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kapal_dagang",
+      "kategori": "benda",
+      "kemampuan": "kapal_dagang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:menara_pengawas",
+      "kategori": "benda",
+      "kemampuan": "menara_pengawas",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:rak_kitab",
+      "kategori": "benda",
+      "kemampuan": "rak_kitab",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:jam_pasir",
+      "kategori": "benda",
+      "kemampuan": "jam_pasir",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:rantai_belenggu",
+      "kategori": "benda",
+      "kemampuan": "rantai_belenggu",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:pedang_tersarung",
+      "kategori": "benda",
+      "kemampuan": "pedang_tersarung",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:awan_badai",
+      "kategori": "benda",
+      "kemampuan": "awan_badai",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:kios_pasar",
+      "kategori": "benda",
+      "kemampuan": "kios_pasar",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:awan_gelap",
+      "kategori": "benda",
+      "kemampuan": "awan_gelap",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "benda:cahaya",
+      "kategori": "benda",
+      "kemampuan": "cahaya",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "latar:siang",
+      "kategori": "latar",
+      "kemampuan": "siang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "latar:gurun",
+      "kategori": "latar",
+      "kemampuan": "gurun",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "latar:kota",
+      "kategori": "latar",
+      "kemampuan": "kota",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "latar:senja",
+      "kategori": "latar",
+      "kemampuan": "senja",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "latar:malam",
+      "kategori": "latar",
+      "kemampuan": "malam",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "latar:gua",
+      "kategori": "latar",
+      "kemampuan": "gua",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "latar:pagi",
+      "kategori": "latar",
+      "kemampuan": "pagi",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "latar:sore",
+      "kategori": "latar",
+      "kemampuan": "sore",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "latar:subuh",
+      "kategori": "latar",
+      "kemampuan": "subuh",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "latar:mendung",
+      "kategori": "latar",
+      "kemampuan": "mendung",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "latar:neraka",
+      "kategori": "latar",
+      "kemampuan": "neraka",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "latar:gelap_malam",
+      "kategori": "latar",
+      "kemampuan": "gelap_malam",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "latar:pantai_pagi",
+      "kategori": "latar",
+      "kemampuan": "pantai_pagi",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "latar:pantai_siang",
+      "kategori": "latar",
+      "kemampuan": "pantai_siang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "latar:pantai_sore",
+      "kategori": "latar",
+      "kemampuan": "pantai_sore",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "latar:pantai_badai",
+      "kategori": "latar",
+      "kemampuan": "pantai_badai",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "tanah:garis",
+      "kategori": "tanah",
+      "kemampuan": "garis",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "tanah:pasir",
+      "kategori": "tanah",
+      "kemampuan": "pasir",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "tanah:rumput",
+      "kategori": "tanah",
+      "kemampuan": "rumput",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "tanah:retak",
+      "kategori": "tanah",
+      "kemampuan": "retak",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "tanah:kerikil",
+      "kategori": "tanah",
+      "kemampuan": "kerikil",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:tamu:siang",
+      "kategori": "ruang",
+      "kemampuan": "tamu:siang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:tamu:sore",
+      "kategori": "ruang",
+      "kemampuan": "tamu:sore",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:tamu:malam",
+      "kategori": "ruang",
+      "kemampuan": "tamu:malam",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:dapur:siang",
+      "kategori": "ruang",
+      "kemampuan": "dapur:siang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:dapur:sore",
+      "kategori": "ruang",
+      "kemampuan": "dapur:sore",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:dapur:malam",
+      "kategori": "ruang",
+      "kemampuan": "dapur:malam",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:kampung:siang",
+      "kategori": "ruang",
+      "kemampuan": "kampung:siang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:kampung:sore",
+      "kategori": "ruang",
+      "kemampuan": "kampung:sore",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:kampung:malam",
+      "kategori": "ruang",
+      "kemampuan": "kampung:malam",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:kamar:siang",
+      "kategori": "ruang",
+      "kemampuan": "kamar:siang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:kamar:sore",
+      "kategori": "ruang",
+      "kemampuan": "kamar:sore",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:kamar:malam",
+      "kategori": "ruang",
+      "kemampuan": "kamar:malam",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:kantor:siang",
+      "kategori": "ruang",
+      "kemampuan": "kantor:siang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:kantor:sore",
+      "kategori": "ruang",
+      "kemampuan": "kantor:sore",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:kantor:malam",
+      "kategori": "ruang",
+      "kemampuan": "kantor:malam",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:rumah_sakit:siang",
+      "kategori": "ruang",
+      "kemampuan": "rumah_sakit:siang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:rumah_sakit:sore",
+      "kategori": "ruang",
+      "kemampuan": "rumah_sakit:sore",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:rumah_sakit:malam",
+      "kategori": "ruang",
+      "kemampuan": "rumah_sakit:malam",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:mobil:siang",
+      "kategori": "ruang",
+      "kemampuan": "mobil:siang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:mobil:sore",
+      "kategori": "ruang",
+      "kemampuan": "mobil:sore",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:mobil:malam",
+      "kategori": "ruang",
+      "kemampuan": "mobil:malam",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:studio:siang",
+      "kategori": "ruang",
+      "kemampuan": "studio:siang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:studio:sore",
+      "kategori": "ruang",
+      "kemampuan": "studio:sore",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:studio:malam",
+      "kategori": "ruang",
+      "kemampuan": "studio:malam",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:penjara:siang",
+      "kategori": "ruang",
+      "kemampuan": "penjara:siang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:penjara:sore",
+      "kategori": "ruang",
+      "kemampuan": "penjara:sore",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:penjara:malam",
+      "kategori": "ruang",
+      "kemampuan": "penjara:malam",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:istana:siang",
+      "kategori": "ruang",
+      "kemampuan": "istana:siang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:istana:sore",
+      "kategori": "ruang",
+      "kemampuan": "istana:sore",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:istana:malam",
+      "kategori": "ruang",
+      "kemampuan": "istana:malam",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:teras:siang",
+      "kategori": "ruang",
+      "kemampuan": "teras:siang",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:teras:sore",
+      "kategori": "ruang",
+      "kemampuan": "teras:sore",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "ruang:teras:malam",
+      "kategori": "ruang",
+      "kemampuan": "teras:malam",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:angkat",
+      "kategori": "gerak",
+      "kemampuan": "angkat",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:bangkit",
+      "kategori": "gerak",
+      "kemampuan": "bangkit",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:berdiri",
+      "kategori": "gerak",
+      "kemampuan": "berdiri",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:berdoa",
+      "kategori": "gerak",
+      "kemampuan": "berdoa",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:dagu",
+      "kategori": "gerak",
+      "kemampuan": "dagu",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:duduk",
+      "kategori": "gerak",
+      "kemampuan": "duduk",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:gali",
+      "kategori": "gerak",
+      "kemampuan": "gali",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:jalan",
+      "kategori": "gerak",
+      "kemampuan": "jalan",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:joget",
+      "kategori": "gerak",
+      "kemampuan": "joget",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:kaget",
+      "kategori": "gerak",
+      "kemampuan": "kaget",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:kepala",
+      "kategori": "gerak",
+      "kemampuan": "kepala",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:lambai",
+      "kategori": "gerak",
+      "kemampuan": "lambai",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:lari",
+      "kategori": "gerak",
+      "kemampuan": "lari",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:lemas",
+      "kategori": "gerak",
+      "kemampuan": "lemas",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:lompat",
+      "kategori": "gerak",
+      "kemampuan": "lompat",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:melambai",
+      "kategori": "gerak",
+      "kemampuan": "melambai",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:menenangkan",
+      "kategori": "gerak",
+      "kemampuan": "menenangkan",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:menengadah",
+      "kategori": "gerak",
+      "kemampuan": "menengadah",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:mengangguk",
+      "kategori": "gerak",
+      "kemampuan": "mengangguk",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:mengendarai_motor",
+      "kategori": "gerak",
+      "kemampuan": "mengendarai_motor",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:menggeleng",
+      "kategori": "gerak",
+      "kemampuan": "menggeleng",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:menolong",
+      "kategori": "gerak",
+      "kemampuan": "menolong",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:mundur",
+      "kategori": "gerak",
+      "kemampuan": "mundur",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:palu",
+      "kategori": "gerak",
+      "kemampuan": "palu",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:pinggang",
+      "kategori": "gerak",
+      "kemampuan": "pinggang",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:rebahan",
+      "kategori": "gerak",
+      "kemampuan": "rebahan",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:silang",
+      "kategori": "gerak",
+      "kemampuan": "silang",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:tergelincir",
+      "kategori": "gerak",
+      "kemampuan": "tergelincir",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:tertawa",
+      "kategori": "gerak",
+      "kemampuan": "tertawa",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:tunjuk",
+      "kategori": "gerak",
+      "kemampuan": "tunjuk",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:tutup",
+      "kategori": "gerak",
+      "kemampuan": "tutup",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:tutup_telinga",
+      "kategori": "gerak",
+      "kemampuan": "tutup_telinga",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:tutup_wajah",
+      "kategori": "gerak",
+      "kemampuan": "tutup_wajah",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:ulurkan",
+      "kategori": "gerak",
+      "kemampuan": "ulurkan",
+      "waktu_detik": [
+        0.6,
+        1.5,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "efek:debu",
+      "kategori": "efek",
+      "kemampuan": "debu",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "efek:panas",
+      "kategori": "efek",
+      "kemampuan": "panas",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "efek:retak",
+      "kategori": "efek",
+      "kemampuan": "retak",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "efek:resap",
+      "kategori": "efek",
+      "kemampuan": "resap",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "efek:naungan",
+      "kategori": "efek",
+      "kemampuan": "naungan",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "efek:kerumunan",
+      "kategori": "efek",
+      "kemampuan": "kerumunan",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "efek:kamera.hentak",
+      "kategori": "efek",
+      "kemampuan": "kamera.hentak",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "efek:kamera.guncang",
+      "kategori": "efek",
+      "kemampuan": "kamera.guncang",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "transisi:jatuh",
+      "kategori": "transisi",
+      "kemampuan": "jatuh",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:angkat_bahu:depan",
+      "kategori": "pose",
+      "kemampuan": "angkat_bahu",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:angkat_bahu:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "angkat_bahu",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:angkat_bahu:samping",
+      "kategori": "pose",
+      "kemampuan": "angkat_bahu",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:angkat_bahu:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "angkat_bahu",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:angkat_bahu:belakang",
+      "kategori": "pose",
+      "kemampuan": "angkat_bahu",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:berdiri:depan",
+      "kategori": "pose",
+      "kemampuan": "berdiri",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:berdiri:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "berdiri",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:berdiri:samping",
+      "kategori": "pose",
+      "kemampuan": "berdiri",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:berdiri:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "berdiri",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:berdiri:belakang",
+      "kategori": "pose",
+      "kemampuan": "berdiri",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:berkacak:depan",
+      "kategori": "pose",
+      "kemampuan": "berkacak",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:berkacak:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "berkacak",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:berkacak:samping",
+      "kategori": "pose",
+      "kemampuan": "berkacak",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:berkacak:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "berkacak",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:berkacak:belakang",
+      "kategori": "pose",
+      "kemampuan": "berkacak",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:condong:depan",
+      "kategori": "pose",
+      "kemampuan": "condong",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:condong:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "condong",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:condong:samping",
+      "kategori": "pose",
+      "kemampuan": "condong",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:condong:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "condong",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:condong:belakang",
+      "kategori": "pose",
+      "kemampuan": "condong",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:doa:depan",
+      "kategori": "pose",
+      "kemampuan": "doa",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:doa:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "doa",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:doa:samping",
+      "kategori": "pose",
+      "kemampuan": "doa",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:doa:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "doa",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:doa:belakang",
+      "kategori": "pose",
+      "kemampuan": "doa",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:dua_naik:depan",
+      "kategori": "pose",
+      "kemampuan": "dua_naik",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:dua_naik:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "dua_naik",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:dua_naik:samping",
+      "kategori": "pose",
+      "kemampuan": "dua_naik",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:dua_naik:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "dua_naik",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:dua_naik:belakang",
+      "kategori": "pose",
+      "kemampuan": "dua_naik",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk:depan",
+      "kategori": "pose",
+      "kemampuan": "duduk",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "duduk",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk:samping",
+      "kategori": "pose",
+      "kemampuan": "duduk",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "duduk",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk:belakang",
+      "kategori": "pose",
+      "kemampuan": "duduk",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk_hp:depan",
+      "kategori": "pose",
+      "kemampuan": "duduk_hp",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk_hp:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "duduk_hp",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk_hp:samping",
+      "kategori": "pose",
+      "kemampuan": "duduk_hp",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk_hp:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "duduk_hp",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk_hp:belakang",
+      "kategori": "pose",
+      "kemampuan": "duduk_hp",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk_samping:depan",
+      "kategori": "pose",
+      "kemampuan": "duduk_samping",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk_samping:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "duduk_samping",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk_samping:samping",
+      "kategori": "pose",
+      "kemampuan": "duduk_samping",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk_samping:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "duduk_samping",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk_samping:belakang",
+      "kategori": "pose",
+      "kemampuan": "duduk_samping",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk_tutup_wajah:depan",
+      "kategori": "pose",
+      "kemampuan": "duduk_tutup_wajah",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk_tutup_wajah:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "duduk_tutup_wajah",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk_tutup_wajah:samping",
+      "kategori": "pose",
+      "kemampuan": "duduk_tutup_wajah",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk_tutup_wajah:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "duduk_tutup_wajah",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:duduk_tutup_wajah:belakang",
+      "kategori": "pose",
+      "kemampuan": "duduk_tutup_wajah",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:jelaskan:depan",
+      "kategori": "pose",
+      "kemampuan": "jelaskan",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:jelaskan:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "jelaskan",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:jelaskan:samping",
+      "kategori": "pose",
+      "kemampuan": "jelaskan",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:jelaskan:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "jelaskan",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:jelaskan:belakang",
+      "kategori": "pose",
+      "kemampuan": "jelaskan",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:kaget:depan",
+      "kategori": "pose",
+      "kemampuan": "kaget",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:kaget:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "kaget",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:kaget:samping",
+      "kategori": "pose",
+      "kemampuan": "kaget",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:kaget:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "kaget",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:kaget:belakang",
+      "kategori": "pose",
+      "kemampuan": "kaget",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:lambai:depan",
+      "kategori": "pose",
+      "kemampuan": "lambai",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:lambai:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "lambai",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:lambai:samping",
+      "kategori": "pose",
+      "kemampuan": "lambai",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:lambai:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "lambai",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:lambai:belakang",
+      "kategori": "pose",
+      "kemampuan": "lambai",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:lemas:depan",
+      "kategori": "pose",
+      "kemampuan": "lemas",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:lemas:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "lemas",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:lemas:samping",
+      "kategori": "pose",
+      "kemampuan": "lemas",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:lemas:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "lemas",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:lemas:belakang",
+      "kategori": "pose",
+      "kemampuan": "lemas",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:mengendarai_motor:depan",
+      "kategori": "pose",
+      "kemampuan": "mengendarai_motor",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:mengendarai_motor:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "mengendarai_motor",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:mengendarai_motor:samping",
+      "kategori": "pose",
+      "kemampuan": "mengendarai_motor",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:mengendarai_motor:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "mengendarai_motor",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:mengendarai_motor:belakang",
+      "kategori": "pose",
+      "kemampuan": "mengendarai_motor",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:menolong:depan",
+      "kategori": "pose",
+      "kemampuan": "menolong",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:menolong:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "menolong",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:menolong:samping",
+      "kategori": "pose",
+      "kemampuan": "menolong",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:menolong:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "menolong",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:menolong:belakang",
+      "kategori": "pose",
+      "kemampuan": "menolong",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_gulungan:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_gulungan",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_gulungan:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_gulungan",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_gulungan:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_gulungan",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_gulungan:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_gulungan",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_gulungan:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_gulungan",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_hp:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_hp",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_hp:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_hp",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_hp:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_hp",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_hp:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_hp",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_hp:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_hp",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_karung_kecil:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_karung_kecil",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_karung_kecil:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_karung_kecil",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_karung_kecil:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_karung_kecil",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_karung_kecil:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_karung_kecil",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_karung_kecil:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_karung_kecil",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_kendi:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_kendi",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_kendi:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_kendi",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_kendi:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_kendi",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_kendi:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_kendi",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_kendi:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_kendi",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_keranjang:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_keranjang",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_keranjang:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_keranjang",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_keranjang:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_keranjang",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_keranjang:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_keranjang",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_keranjang:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_keranjang",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_koin:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_koin",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_koin:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_koin",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_koin:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_koin",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_koin:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_koin",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_koin:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_koin",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_lentera:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_lentera",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_lentera:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_lentera",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_lentera:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_lentera",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_lentera:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_lentera",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_lentera:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_lentera",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_roti:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_roti",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_roti:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_roti",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_roti:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_roti",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_roti:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_roti",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_roti:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_roti",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_surat:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_surat",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_surat:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_surat",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_surat:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_surat",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_surat:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_surat",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_surat:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_surat",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_tasbih:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_tasbih",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_tasbih:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_tasbih",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_tasbih:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_tasbih",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_tasbih:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_tasbih",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_tasbih:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_tasbih",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_tongkat:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_tongkat",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_tongkat:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_tongkat",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_tongkat:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_tongkat",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_tongkat:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_tongkat",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:pegang_tongkat:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_tongkat",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:peluk_lutut:depan",
+      "kategori": "pose",
+      "kemampuan": "peluk_lutut",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:peluk_lutut:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "peluk_lutut",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:peluk_lutut:samping",
+      "kategori": "pose",
+      "kemampuan": "peluk_lutut",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:peluk_lutut:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "peluk_lutut",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:peluk_lutut:belakang",
+      "kategori": "pose",
+      "kemampuan": "peluk_lutut",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:rebahan:depan",
+      "kategori": "pose",
+      "kemampuan": "rebahan",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:rebahan:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "rebahan",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:rebahan:samping",
+      "kategori": "pose",
+      "kemampuan": "rebahan",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:rebahan:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "rebahan",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:rebahan:belakang",
+      "kategori": "pose",
+      "kemampuan": "rebahan",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:rebahan_hp:depan",
+      "kategori": "pose",
+      "kemampuan": "rebahan_hp",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:rebahan_hp:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "rebahan_hp",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:rebahan_hp:samping",
+      "kategori": "pose",
+      "kemampuan": "rebahan_hp",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:rebahan_hp:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "rebahan_hp",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:rebahan_hp:belakang",
+      "kategori": "pose",
+      "kemampuan": "rebahan_hp",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:silang:depan",
+      "kategori": "pose",
+      "kemampuan": "silang",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:silang:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "silang",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:silang:samping",
+      "kategori": "pose",
+      "kemampuan": "silang",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:silang:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "silang",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:silang:belakang",
+      "kategori": "pose",
+      "kemampuan": "silang",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:stop:depan",
+      "kategori": "pose",
+      "kemampuan": "stop",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:stop:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "stop",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:stop:samping",
+      "kategori": "pose",
+      "kemampuan": "stop",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:stop:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "stop",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:stop:belakang",
+      "kategori": "pose",
+      "kemampuan": "stop",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tangan_dada:depan",
+      "kategori": "pose",
+      "kemampuan": "tangan_dada",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tangan_dada:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "tangan_dada",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tangan_dada:samping",
+      "kategori": "pose",
+      "kemampuan": "tangan_dada",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tangan_dada:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "tangan_dada",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tangan_dada:belakang",
+      "kategori": "pose",
+      "kemampuan": "tangan_dada",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:telepon:depan",
+      "kategori": "pose",
+      "kemampuan": "telepon",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:telepon:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "telepon",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:telepon:samping",
+      "kategori": "pose",
+      "kemampuan": "telepon",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:telepon:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "telepon",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:telepon:belakang",
+      "kategori": "pose",
+      "kemampuan": "telepon",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tepuk:depan",
+      "kategori": "pose",
+      "kemampuan": "tepuk",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tepuk:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "tepuk",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tepuk:samping",
+      "kategori": "pose",
+      "kemampuan": "tepuk",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tepuk:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "tepuk",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tepuk:belakang",
+      "kategori": "pose",
+      "kemampuan": "tepuk",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tepuk_dahi:depan",
+      "kategori": "pose",
+      "kemampuan": "tepuk_dahi",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tepuk_dahi:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "tepuk_dahi",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tepuk_dahi:samping",
+      "kategori": "pose",
+      "kemampuan": "tepuk_dahi",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tepuk_dahi:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "tepuk_dahi",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tepuk_dahi:belakang",
+      "kategori": "pose",
+      "kemampuan": "tepuk_dahi",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tunjuk:depan",
+      "kategori": "pose",
+      "kemampuan": "tunjuk",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tunjuk:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "tunjuk",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tunjuk:samping",
+      "kategori": "pose",
+      "kemampuan": "tunjuk",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tunjuk:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "tunjuk",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tunjuk:belakang",
+      "kategori": "pose",
+      "kemampuan": "tunjuk",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tunjuk_atas:depan",
+      "kategori": "pose",
+      "kemampuan": "tunjuk_atas",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tunjuk_atas:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "tunjuk_atas",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tunjuk_atas:samping",
+      "kategori": "pose",
+      "kemampuan": "tunjuk_atas",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tunjuk_atas:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "tunjuk_atas",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tunjuk_atas:belakang",
+      "kategori": "pose",
+      "kemampuan": "tunjuk_atas",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tutup_wajah:depan",
+      "kategori": "pose",
+      "kemampuan": "tutup_wajah",
+      "sudut": "depan",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tutup_wajah:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "tutup_wajah",
+      "sudut": "tiga_perempat",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tutup_wajah:samping",
+      "kategori": "pose",
+      "kemampuan": "tutup_wajah",
+      "sudut": "samping",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tutup_wajah:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "tutup_wajah",
+      "sudut": "samping_kiri",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "pose:tutup_wajah:belakang",
+      "kategori": "pose",
+      "kemampuan": "tutup_wajah",
+      "sudut": "belakang",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "teks:teks_biasa",
+      "kategori": "teks",
+      "kemampuan": "teks_biasa",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "teks:subtitle",
+      "kategori": "teks",
+      "kemampuan": "subtitle",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "teks:sapuan",
+      "kategori": "teks",
+      "kemampuan": "sapuan",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "teks:neon",
+      "kategori": "teks",
+      "kemampuan": "neon",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "teks:kata_per_kata",
+      "kategori": "teks",
+      "kemampuan": "kata_per_kata",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "teks:dialog_gelembung",
+      "kategori": "teks",
+      "kemampuan": "dialog_gelembung",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "teks:urutan_kata",
+      "kategori": "teks",
+      "kemampuan": "urutan_kata",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "teks:meteran_label",
+      "kategori": "teks",
+      "kemampuan": "meteran_label",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "teks:label",
+      "kategori": "teks",
+      "kemampuan": "label",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    }
+  ]
+}
