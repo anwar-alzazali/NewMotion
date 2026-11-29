@@ -38,6 +38,7 @@
   const campur = (a, b, p) => { const A = a.match(/\\d+/g).map(Number), B = hex(b); return `rgb(${A.map((x, i) => Math.round(mix(x, B[i], p))).join(",")})`; };
   // palet tempat (selain Padang Mahsyar): langit [atas, bawah], tanah [atas, bawah]
   const LATAR = window.buatRendererLatar({
+    C,
     CERAH,
     INK,
     clamp,
