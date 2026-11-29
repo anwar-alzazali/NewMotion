@@ -49,6 +49,7 @@ jobs:
           node --check mesin-video/papan/cerita_kait.js
           node --check mesin-video/papan/cerita_pose.js
           node --check mesin-video/papan/cerita_wajah.js
+          node --check mesin-video/papan/cerita_teks.js
           node --check mesin-video/papan/cerita.js
           node --check bot/worker.js
       - name: Ruff pada berkas Python yang berubah (hanya galat baru yang menggagalkan)
