@@ -205,9 +205,11 @@ def _render_lembar_kandidat(spek, waktu, label, nama_berkas, potong=None, ukuran
 
     hasil = AKAR / "hasil"
     hasil.mkdir(parents=True, exist_ok=True)
+    spek.setdefault("genre", "cerita_umum")
+    spek.setdefault("konteks_konten", "umum")
     html = hasil / f"{nama_berkas}.html"
     html.write_text(
-        buat_html(spek, str(AKAR / "mesin-video" / "papan"), sudah_dijaga=True),
+        buat_html(spek, str(AKAR / "mesin-video" / "papan")),
         encoding="utf-8",
     )
     gambar_kandidat = []
@@ -505,11 +507,12 @@ def test_membuat_lembar_visual_semua_parameter_benda():
 
     spek = {
         "latar": "gelap", "musik": False, "stempel": False, "dekor": False,
-        "durasi": 3.0 * len(shot), "cerita": {"shot": shot},
+        "durasi": 3.0 * len(shot), "genre": "cerita_umum", "konteks_konten": "umum",
+        "cerita": {"shot": shot},
     }
     html = AKAR / "hasil" / "frame-acuan-parameter.html"
     html.parent.mkdir(parents=True, exist_ok=True)
-    html.write_text(buat_html(spek, str(AKAR / "mesin-video" / "papan"), sudah_dijaga=True), encoding="utf-8")
+    html.write_text(buat_html(spek, str(AKAR / "mesin-video" / "papan")), encoding="utf-8")
     hasil = []
     galat = []
     with sync_playwright() as p:
