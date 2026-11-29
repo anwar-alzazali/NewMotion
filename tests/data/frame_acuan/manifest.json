@@ -1487,7 +1487,12 @@
       {
         "id": "teks_biasa",
         "source": "cerita.js:function teks",
-        "capability": "S.teks dengan teks/subtitel"
+        "capability": "S.teks teks utama"
+      },
+      {
+        "id": "subtitle",
+        "source": "cerita.js:function teks",
+        "capability": "S.teks.sub"
       },
       {
         "id": "sapuan",
@@ -1518,6 +1523,11 @@
         "id": "meteran_label",
         "source": "cerita.js:function meteran",
         "capability": "C.meteran"
+      },
+      {
+        "id": "label",
+        "source": "cerita.js:C.label",
+        "capability": "C.label"
       }
     ],
     "efek": [
@@ -1532,6 +1542,13 @@
     ],
     "transisi": [
       "jatuh"
+    ],
+    "pose_sudut": [
+      "depan",
+      "tiga_perempat",
+      "samping",
+      "samping_kiri",
+      "belakang"
     ]
   },
   "kasus": [
@@ -4280,552 +4297,6 @@
       ]
     },
     {
-      "id": "pose:berdiri",
-      "kategori": "pose",
-      "kemampuan": "berdiri",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:duduk",
-      "kategori": "pose",
-      "kemampuan": "duduk",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:mengendarai_motor",
-      "kategori": "pose",
-      "kemampuan": "mengendarai_motor",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:duduk_samping",
-      "kategori": "pose",
-      "kemampuan": "duduk_samping",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:pegang_tongkat",
-      "kategori": "pose",
-      "kemampuan": "pegang_tongkat",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:pegang_kendi",
-      "kategori": "pose",
-      "kemampuan": "pegang_kendi",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:pegang_lentera",
-      "kategori": "pose",
-      "kemampuan": "pegang_lentera",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:pegang_keranjang",
-      "kategori": "pose",
-      "kemampuan": "pegang_keranjang",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:pegang_tasbih",
-      "kategori": "pose",
-      "kemampuan": "pegang_tasbih",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:pegang_surat",
-      "kategori": "pose",
-      "kemampuan": "pegang_surat",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:pegang_gulungan",
-      "kategori": "pose",
-      "kemampuan": "pegang_gulungan",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:pegang_karung_kecil",
-      "kategori": "pose",
-      "kemampuan": "pegang_karung_kecil",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:pegang_roti",
-      "kategori": "pose",
-      "kemampuan": "pegang_roti",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:pegang_koin",
-      "kategori": "pose",
-      "kemampuan": "pegang_koin",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:menolong",
-      "kategori": "pose",
-      "kemampuan": "menolong",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:peluk_lutut",
-      "kategori": "pose",
-      "kemampuan": "peluk_lutut",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:tutup_wajah",
-      "kategori": "pose",
-      "kemampuan": "tutup_wajah",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:duduk_tutup_wajah",
-      "kategori": "pose",
-      "kemampuan": "duduk_tutup_wajah",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:pegang_hp",
-      "kategori": "pose",
-      "kemampuan": "pegang_hp",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:duduk_hp",
-      "kategori": "pose",
-      "kemampuan": "duduk_hp",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:telepon",
-      "kategori": "pose",
-      "kemampuan": "telepon",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:lambai",
-      "kategori": "pose",
-      "kemampuan": "lambai",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:tangan_dada",
-      "kategori": "pose",
-      "kemampuan": "tangan_dada",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:doa",
-      "kategori": "pose",
-      "kemampuan": "doa",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:tunjuk",
-      "kategori": "pose",
-      "kemampuan": "tunjuk",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:berkacak",
-      "kategori": "pose",
-      "kemampuan": "berkacak",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:tepuk",
-      "kategori": "pose",
-      "kemampuan": "tepuk",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:kaget",
-      "kategori": "pose",
-      "kemampuan": "kaget",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:rebahan",
-      "kategori": "pose",
-      "kemampuan": "rebahan",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:rebahan_hp",
-      "kategori": "pose",
-      "kemampuan": "rebahan_hp",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:jelaskan",
-      "kategori": "pose",
-      "kemampuan": "jelaskan",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:angkat_bahu",
-      "kategori": "pose",
-      "kemampuan": "angkat_bahu",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:tunjuk_atas",
-      "kategori": "pose",
-      "kemampuan": "tunjuk_atas",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:stop",
-      "kategori": "pose",
-      "kemampuan": "stop",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:dua_naik",
-      "kategori": "pose",
-      "kemampuan": "dua_naik",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:silang",
-      "kategori": "pose",
-      "kemampuan": "silang",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:tepuk_dahi",
-      "kategori": "pose",
-      "kemampuan": "tepuk_dahi",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:condong",
-      "kategori": "pose",
-      "kemampuan": "condong",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "pose:lemas",
-      "kategori": "pose",
-      "kemampuan": "lemas",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.6,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
       "id": "gerak:angkat",
       "kategori": "gerak",
       "kemampuan": "angkat",
@@ -5336,111 +4807,6 @@
       ]
     },
     {
-      "id": "teks:teks_biasa",
-      "kategori": "teks",
-      "kemampuan": "teks_biasa",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.3,
-        1.2,
-        2.4
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "teks:sapuan",
-      "kategori": "teks",
-      "kemampuan": "sapuan",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.3,
-        1.2,
-        2.4
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "teks:neon",
-      "kategori": "teks",
-      "kemampuan": "neon",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.3,
-        1.2,
-        2.4
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "teks:kata_per_kata",
-      "kategori": "teks",
-      "kemampuan": "kata_per_kata",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.3,
-        1.2,
-        2.4
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "teks:dialog_gelembung",
-      "kategori": "teks",
-      "kemampuan": "dialog_gelembung",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.3,
-        1.2,
-        2.4
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "teks:urutan_kata",
-      "kategori": "teks",
-      "kemampuan": "urutan_kata",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.3,
-        1.2,
-        2.4
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
-      "id": "teks:meteran_label",
-      "kategori": "teks",
-      "kemampuan": "meteran_label",
-      "sumber_spek": "tests/data/frame_acuan/kasus.json",
-      "waktu_detik": [
-        0.3,
-        1.2,
-        2.4
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ]
-    },
-    {
       "id": "efek:debu",
       "kategori": "efek",
       "kemampuan": "debu",
@@ -5564,6 +4930,2871 @@
       "id": "transisi:jatuh",
       "kategori": "transisi",
       "kemampuan": "jatuh",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:angkat_bahu:depan",
+      "kategori": "pose",
+      "kemampuan": "angkat_bahu",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:angkat_bahu:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "angkat_bahu",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:angkat_bahu:samping",
+      "kategori": "pose",
+      "kemampuan": "angkat_bahu",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:angkat_bahu:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "angkat_bahu",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:angkat_bahu:belakang",
+      "kategori": "pose",
+      "kemampuan": "angkat_bahu",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:berdiri:depan",
+      "kategori": "pose",
+      "kemampuan": "berdiri",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:berdiri:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "berdiri",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:berdiri:samping",
+      "kategori": "pose",
+      "kemampuan": "berdiri",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:berdiri:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "berdiri",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:berdiri:belakang",
+      "kategori": "pose",
+      "kemampuan": "berdiri",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:berkacak:depan",
+      "kategori": "pose",
+      "kemampuan": "berkacak",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:berkacak:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "berkacak",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:berkacak:samping",
+      "kategori": "pose",
+      "kemampuan": "berkacak",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:berkacak:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "berkacak",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:berkacak:belakang",
+      "kategori": "pose",
+      "kemampuan": "berkacak",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:condong:depan",
+      "kategori": "pose",
+      "kemampuan": "condong",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:condong:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "condong",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:condong:samping",
+      "kategori": "pose",
+      "kemampuan": "condong",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:condong:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "condong",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:condong:belakang",
+      "kategori": "pose",
+      "kemampuan": "condong",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:doa:depan",
+      "kategori": "pose",
+      "kemampuan": "doa",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:doa:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "doa",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:doa:samping",
+      "kategori": "pose",
+      "kemampuan": "doa",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:doa:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "doa",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:doa:belakang",
+      "kategori": "pose",
+      "kemampuan": "doa",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:dua_naik:depan",
+      "kategori": "pose",
+      "kemampuan": "dua_naik",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:dua_naik:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "dua_naik",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:dua_naik:samping",
+      "kategori": "pose",
+      "kemampuan": "dua_naik",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:dua_naik:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "dua_naik",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:dua_naik:belakang",
+      "kategori": "pose",
+      "kemampuan": "dua_naik",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk:depan",
+      "kategori": "pose",
+      "kemampuan": "duduk",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "duduk",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk:samping",
+      "kategori": "pose",
+      "kemampuan": "duduk",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "duduk",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk:belakang",
+      "kategori": "pose",
+      "kemampuan": "duduk",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk_hp:depan",
+      "kategori": "pose",
+      "kemampuan": "duduk_hp",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk_hp:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "duduk_hp",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk_hp:samping",
+      "kategori": "pose",
+      "kemampuan": "duduk_hp",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk_hp:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "duduk_hp",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk_hp:belakang",
+      "kategori": "pose",
+      "kemampuan": "duduk_hp",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk_samping:depan",
+      "kategori": "pose",
+      "kemampuan": "duduk_samping",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk_samping:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "duduk_samping",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk_samping:samping",
+      "kategori": "pose",
+      "kemampuan": "duduk_samping",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk_samping:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "duduk_samping",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk_samping:belakang",
+      "kategori": "pose",
+      "kemampuan": "duduk_samping",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk_tutup_wajah:depan",
+      "kategori": "pose",
+      "kemampuan": "duduk_tutup_wajah",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk_tutup_wajah:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "duduk_tutup_wajah",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk_tutup_wajah:samping",
+      "kategori": "pose",
+      "kemampuan": "duduk_tutup_wajah",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk_tutup_wajah:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "duduk_tutup_wajah",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:duduk_tutup_wajah:belakang",
+      "kategori": "pose",
+      "kemampuan": "duduk_tutup_wajah",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:jelaskan:depan",
+      "kategori": "pose",
+      "kemampuan": "jelaskan",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:jelaskan:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "jelaskan",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:jelaskan:samping",
+      "kategori": "pose",
+      "kemampuan": "jelaskan",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:jelaskan:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "jelaskan",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:jelaskan:belakang",
+      "kategori": "pose",
+      "kemampuan": "jelaskan",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:kaget:depan",
+      "kategori": "pose",
+      "kemampuan": "kaget",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:kaget:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "kaget",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:kaget:samping",
+      "kategori": "pose",
+      "kemampuan": "kaget",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:kaget:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "kaget",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:kaget:belakang",
+      "kategori": "pose",
+      "kemampuan": "kaget",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:lambai:depan",
+      "kategori": "pose",
+      "kemampuan": "lambai",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:lambai:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "lambai",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:lambai:samping",
+      "kategori": "pose",
+      "kemampuan": "lambai",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:lambai:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "lambai",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:lambai:belakang",
+      "kategori": "pose",
+      "kemampuan": "lambai",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:lemas:depan",
+      "kategori": "pose",
+      "kemampuan": "lemas",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:lemas:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "lemas",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:lemas:samping",
+      "kategori": "pose",
+      "kemampuan": "lemas",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:lemas:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "lemas",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:lemas:belakang",
+      "kategori": "pose",
+      "kemampuan": "lemas",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:mengendarai_motor:depan",
+      "kategori": "pose",
+      "kemampuan": "mengendarai_motor",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:mengendarai_motor:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "mengendarai_motor",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:mengendarai_motor:samping",
+      "kategori": "pose",
+      "kemampuan": "mengendarai_motor",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:mengendarai_motor:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "mengendarai_motor",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:mengendarai_motor:belakang",
+      "kategori": "pose",
+      "kemampuan": "mengendarai_motor",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:menolong:depan",
+      "kategori": "pose",
+      "kemampuan": "menolong",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:menolong:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "menolong",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:menolong:samping",
+      "kategori": "pose",
+      "kemampuan": "menolong",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:menolong:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "menolong",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:menolong:belakang",
+      "kategori": "pose",
+      "kemampuan": "menolong",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_gulungan:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_gulungan",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_gulungan:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_gulungan",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_gulungan:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_gulungan",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_gulungan:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_gulungan",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_gulungan:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_gulungan",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_hp:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_hp",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_hp:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_hp",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_hp:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_hp",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_hp:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_hp",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_hp:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_hp",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_karung_kecil:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_karung_kecil",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_karung_kecil:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_karung_kecil",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_karung_kecil:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_karung_kecil",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_karung_kecil:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_karung_kecil",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_karung_kecil:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_karung_kecil",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_kendi:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_kendi",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_kendi:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_kendi",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_kendi:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_kendi",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_kendi:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_kendi",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_kendi:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_kendi",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_keranjang:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_keranjang",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_keranjang:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_keranjang",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_keranjang:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_keranjang",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_keranjang:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_keranjang",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_keranjang:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_keranjang",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_koin:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_koin",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_koin:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_koin",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_koin:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_koin",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_koin:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_koin",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_koin:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_koin",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_lentera:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_lentera",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_lentera:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_lentera",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_lentera:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_lentera",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_lentera:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_lentera",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_lentera:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_lentera",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_roti:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_roti",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_roti:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_roti",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_roti:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_roti",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_roti:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_roti",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_roti:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_roti",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_surat:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_surat",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_surat:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_surat",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_surat:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_surat",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_surat:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_surat",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_surat:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_surat",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_tasbih:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_tasbih",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_tasbih:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_tasbih",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_tasbih:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_tasbih",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_tasbih:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_tasbih",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_tasbih:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_tasbih",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_tongkat:depan",
+      "kategori": "pose",
+      "kemampuan": "pegang_tongkat",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_tongkat:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "pegang_tongkat",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_tongkat:samping",
+      "kategori": "pose",
+      "kemampuan": "pegang_tongkat",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_tongkat:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "pegang_tongkat",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:pegang_tongkat:belakang",
+      "kategori": "pose",
+      "kemampuan": "pegang_tongkat",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:peluk_lutut:depan",
+      "kategori": "pose",
+      "kemampuan": "peluk_lutut",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:peluk_lutut:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "peluk_lutut",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:peluk_lutut:samping",
+      "kategori": "pose",
+      "kemampuan": "peluk_lutut",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:peluk_lutut:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "peluk_lutut",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:peluk_lutut:belakang",
+      "kategori": "pose",
+      "kemampuan": "peluk_lutut",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:rebahan:depan",
+      "kategori": "pose",
+      "kemampuan": "rebahan",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:rebahan:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "rebahan",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:rebahan:samping",
+      "kategori": "pose",
+      "kemampuan": "rebahan",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:rebahan:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "rebahan",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:rebahan:belakang",
+      "kategori": "pose",
+      "kemampuan": "rebahan",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:rebahan_hp:depan",
+      "kategori": "pose",
+      "kemampuan": "rebahan_hp",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:rebahan_hp:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "rebahan_hp",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:rebahan_hp:samping",
+      "kategori": "pose",
+      "kemampuan": "rebahan_hp",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:rebahan_hp:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "rebahan_hp",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:rebahan_hp:belakang",
+      "kategori": "pose",
+      "kemampuan": "rebahan_hp",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:silang:depan",
+      "kategori": "pose",
+      "kemampuan": "silang",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:silang:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "silang",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:silang:samping",
+      "kategori": "pose",
+      "kemampuan": "silang",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:silang:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "silang",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:silang:belakang",
+      "kategori": "pose",
+      "kemampuan": "silang",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:stop:depan",
+      "kategori": "pose",
+      "kemampuan": "stop",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:stop:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "stop",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:stop:samping",
+      "kategori": "pose",
+      "kemampuan": "stop",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:stop:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "stop",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:stop:belakang",
+      "kategori": "pose",
+      "kemampuan": "stop",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tangan_dada:depan",
+      "kategori": "pose",
+      "kemampuan": "tangan_dada",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tangan_dada:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "tangan_dada",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tangan_dada:samping",
+      "kategori": "pose",
+      "kemampuan": "tangan_dada",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tangan_dada:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "tangan_dada",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tangan_dada:belakang",
+      "kategori": "pose",
+      "kemampuan": "tangan_dada",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:telepon:depan",
+      "kategori": "pose",
+      "kemampuan": "telepon",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:telepon:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "telepon",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:telepon:samping",
+      "kategori": "pose",
+      "kemampuan": "telepon",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:telepon:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "telepon",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:telepon:belakang",
+      "kategori": "pose",
+      "kemampuan": "telepon",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tepuk:depan",
+      "kategori": "pose",
+      "kemampuan": "tepuk",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tepuk:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "tepuk",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tepuk:samping",
+      "kategori": "pose",
+      "kemampuan": "tepuk",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tepuk:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "tepuk",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tepuk:belakang",
+      "kategori": "pose",
+      "kemampuan": "tepuk",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tepuk_dahi:depan",
+      "kategori": "pose",
+      "kemampuan": "tepuk_dahi",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tepuk_dahi:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "tepuk_dahi",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tepuk_dahi:samping",
+      "kategori": "pose",
+      "kemampuan": "tepuk_dahi",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tepuk_dahi:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "tepuk_dahi",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tepuk_dahi:belakang",
+      "kategori": "pose",
+      "kemampuan": "tepuk_dahi",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tunjuk:depan",
+      "kategori": "pose",
+      "kemampuan": "tunjuk",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tunjuk:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "tunjuk",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tunjuk:samping",
+      "kategori": "pose",
+      "kemampuan": "tunjuk",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tunjuk:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "tunjuk",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tunjuk:belakang",
+      "kategori": "pose",
+      "kemampuan": "tunjuk",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tunjuk_atas:depan",
+      "kategori": "pose",
+      "kemampuan": "tunjuk_atas",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tunjuk_atas:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "tunjuk_atas",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tunjuk_atas:samping",
+      "kategori": "pose",
+      "kemampuan": "tunjuk_atas",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tunjuk_atas:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "tunjuk_atas",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tunjuk_atas:belakang",
+      "kategori": "pose",
+      "kemampuan": "tunjuk_atas",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tutup_wajah:depan",
+      "kategori": "pose",
+      "kemampuan": "tutup_wajah",
+      "sudut": "depan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tutup_wajah:tiga_perempat",
+      "kategori": "pose",
+      "kemampuan": "tutup_wajah",
+      "sudut": "tiga_perempat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tutup_wajah:samping",
+      "kategori": "pose",
+      "kemampuan": "tutup_wajah",
+      "sudut": "samping",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tutup_wajah:samping_kiri",
+      "kategori": "pose",
+      "kemampuan": "tutup_wajah",
+      "sudut": "samping_kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "pose:tutup_wajah:belakang",
+      "kategori": "pose",
+      "kemampuan": "tutup_wajah",
+      "sudut": "belakang",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.6
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "teks:teks_biasa",
+      "kategori": "teks",
+      "kemampuan": "teks_biasa",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "teks:subtitle",
+      "kategori": "teks",
+      "kemampuan": "subtitle",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "teks:sapuan",
+      "kategori": "teks",
+      "kemampuan": "sapuan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "teks:neon",
+      "kategori": "teks",
+      "kemampuan": "neon",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "teks:kata_per_kata",
+      "kategori": "teks",
+      "kemampuan": "kata_per_kata",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "teks:dialog_gelembung",
+      "kategori": "teks",
+      "kemampuan": "dialog_gelembung",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "teks:urutan_kata",
+      "kategori": "teks",
+      "kemampuan": "urutan_kata",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "teks:meteran_label",
+      "kategori": "teks",
+      "kemampuan": "meteran_label",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "teks:label",
+      "kategori": "teks",
+      "kemampuan": "label",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.3,
