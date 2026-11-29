@@ -47,10 +47,19 @@ konsisten — satu video yang kebetulan berhasil belum cukup. Diperbarui 29 Nov 
 - Workflow yang berjalan otomatis pada setiap push (kuota Actions).
 - Proyek paralel baru sebelum ada bukti video yang konsisten.
 
-
 ## Perapian arsitektur
 
-Batas pemilik proses dan tanggung jawab: [docs/TANGGUNG_JAWAB.md](TANGGUNG_JAWAB.md). Urutan tugas,
+Peta pemilik proses: [docs/TANGGUNG_JAWAB.md](TANGGUNG_JAWAB.md). Urutan tugas, dependensi,
 kriteria selesai, dan aturan pengerjaan: [docs/TUGAS_GPT.md](TUGAS_GPT.md). Satu-satunya papan status:
-[docs/STATUS_PERAPIAN.md](STATUS_PERAPIAN.md). Perapian dilakukan satu tugas per PR dan tidak boleh
-mengubah hasil video lama. Pose/titik kait untuk mendorong mobil dicatat sebagai fitur terpisah.
+[docs/STATUS_PERAPIAN.md](STATUS_PERAPIAN.md).
+
+Urutan saat ini: Tugas 10 frame acuan menyeluruh → Tugas 11 fitur mendorong mobil → Tugas 12 katalog
+karakter tunggal → Tugas 13 gerbang render → Tugas 14–15 pemisahan orkestrasi dan arah impor →
+Tugas 16–23 pemecahan lengkap `cerita.js` (latar, benda, kait/IK, pose/gerak, wajah/lip-sync/pakaian,
+teks, efek, perakitan panggung) → Tugas 24 antrean naskah → Tugas 25 penghapusan shim/legacy setelah
+aturan dipindahkan, diuji, dan disetujui pemilik.
+
+Pemisahan `cerita.js` harus mempertahankan hasil katalog sebelum/sesudah identik. Pembaca sumber yang
+sudah teridentifikasi dan harus tetap kompatibel: `mesin-video/papan_buat.py`,
+`newmotion/application/katalog_renderer.py`, dan `newmotion/application/kemampuan_tokoh.py`.
+Perapian tidak boleh mengubah hasil video lama; setiap perubahan visual menunggu pemeriksaan pemilik.
