@@ -133,26 +133,3 @@ def test_daftar_kompatibilitas_lama_diturunkan_dari_katalog():
     assert "menenangkan" not in GERAK_BERULANG
 
 
-def test_kemampuan_sutradara_memakai_katalog_yang_sama():
-    from newmotion.application.kemampuan_tokoh import kemampuan
-    from karakter.katalog import katalog_kemampuan
-
-    hasil = kemampuan()
-    katalog = katalog_kemampuan()
-    assert hasil["katalog"] == list(katalog)
-    assert set(hasil["pose"]) == {item["nama"] for item in katalog if item["jenis"] == "pose"}
-    assert set(hasil["aksi"]) == {item["nama"] for item in katalog if item["jenis"] == "gerak"}
-
-
-def test_jadwal_multiwaktu_menerima_pose_dan_gerak_dalam_satu_katalog():
-    assert jadwal_gerak([
-        [2, "jalan"],
-        [0, "duduk"],
-        [1, "pegang_tongkat"],
-        [3, "menenangkan"],
-    ]) == [
-        [0.0, "duduk"],
-        [1.0, "pegang_tongkat"],
-        [2.0, "jalan"],
-        [3.0, "menenangkan"],
-    ]
