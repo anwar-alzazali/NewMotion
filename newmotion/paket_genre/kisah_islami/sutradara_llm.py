@@ -1,7 +1,7 @@
 """Sutradara LLM Kisah Islami: naskah -> rencana sutradara (LLM) -> papan JSON (mesin).
 
-    python -m newmotion.paket_genre.kisah_islami.sutradara_llm naskah.json -o hasil/x
-    python -m newmotion.paket_genre.kisah_islami.sutradara_llm naskah.json -o hasil/x --rencana r.json
+    python -m newmotion.application.jalankan_sutradara_llm naskah.json -o hasil/x
+    python -m newmotion.application.jalankan_sutradara_llm naskah.json -o hasil/x --rencana r.json
 
 Model diambil dari tahap "sutradara" di config/model.toml (timpa: NEWMOTION_MODEL_SUTRADARA).
 Rencana yang ditolak validator (katalog, bukti teks, format) atau penjaga adab membuat
