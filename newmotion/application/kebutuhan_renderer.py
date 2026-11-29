@@ -7,7 +7,6 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
 
-from newmotion.domain.katalog_renderer import katalog_subjek
 from newmotion.domain.kebutuhan_renderer import (
     dari_rencana,
     dari_temuan,
@@ -99,34 +98,6 @@ def tandai_draf(data: dict, *, jalur: Path | None = None) -> dict:
     tujuan.parent.mkdir(parents=True, exist_ok=True)
     tujuan.write_text(json.dumps(antrean, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return antrean
-
-
-def dari_rencana(rencana: dict) -> list[dict]:
-    hasil = []
-    for item in rencana.get("belum_ada", []) if isinstance(rencana, dict) else []:
-        if isinstance(item, dict):
-            hasil.append(dict(item))
-    for beat in rencana.get("beat", []) if isinstance(rencana, dict) else []:
-        if not isinstance(beat, dict):
-            continue
-        for item in beat.get("belum_ada", []) if isinstance(beat.get("belum_ada", []), list) else []:
-            if isinstance(item, dict):
-                hasil.append(dict(item) | {"beat": beat.get("beat")})
-    return hasil
-
-
-def dari_temuan(temuan: dict) -> list[dict]:
-    hasil = []
-    for item in temuan.get("temuan", []) if isinstance(temuan, dict) else []:
-        if not isinstance(item, dict):
-            continue
-        kebutuhan = item.get("kebutuhan") or item.get("objek_belum_ada")
-        if isinstance(kebutuhan, str):
-            kebutuhan = {"nama": kebutuhan, "alasan": item.get("masalah", ""),
-                         "bukti": item.get("bukti", ""), "beat": item.get("beat")}
-        if isinstance(kebutuhan, dict):
-            hasil.append(dict(kebutuhan) | {"beat": item.get("beat")})
-    return hasil
 
 
 def main(argv=None) -> int:
