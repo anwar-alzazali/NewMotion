@@ -13,15 +13,16 @@ spesifikasi cerita maupun hasil video lama.
 | Benda renderer | 142 jenis | 142 |
 | Parameter benda | 309 pasangan jenis-parameter; 99 parameter animasi | 309 |
 | Palet latar | 16 | 16 |
+| Variasi latar | 8: intensitas langit, malam, matahari, gambar latar, redup, mode cerah | 8 |
 | Tanah | 5 (garis bawaan + 4 tekstur) | 5 |
 | Ruang | 11 jenis × 3 waktu (siang, sore, malam) | 33 |
 | Pose | 39 pose × 5 sudut | 195 |
 | Gerak | 34 nama pada kontrak Python | 34 |
 | Jadwal transisi gerak | 1 jadwal berisi 34 aksi, sampel sebelum/peralihan/setelah tiap transisi | 1 |
 | Teks | 9 bentuk: teks, subtitle, sapuan, neon, kata-per-kata, dialog/gelembung, urutan, meteran, label panggung | 9 |
-| Efek | 8: debu, panas, retak, resap, naungan, kerumunan, hentak kamera, guncang kamera | 8 |
-| Transisi renderer | 12 jenis: 4 masuk kartu, 4 masuk tokoh, 3 glitch adegan, 1 kilat potong | 12 |
-| **Total** |  | **764 kasus** |
+| Efek | 9: debu, hujan, panas, retak, resap, naungan, kerumunan, hentak kamera, guncang kamera | 9 |
+| Transisi renderer | 13 jenis: 4 masuk kartu, 4 masuk tokoh, 3 glitch adegan, 1 kilat potong, 1 serah terima benda | 13 |
+| **Total** |  | **774 kasus** |
 
 Daftar parameter setiap benda dan penanda parameter animasinya disimpan di
 `tests/data/frame_acuan/manifest.json`. Indeks kasus, waktu sampel, resolusi, identitas kemampuan,
