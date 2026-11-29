@@ -13,7 +13,7 @@ PAKET_RENDERER = AKAR / "mesin-video" / "papan"
 if str(PAKET_RENDERER) not in sys.path:
     sys.path.insert(0, str(PAKET_RENDERER))
 
-from karakter.katalog import katalog_kemampuan
+from karakter.katalog import katalog_kemampuan  # noqa: E402
 
 HADAP = ("depan", "kanan", "kiri")
 SUKU = ("umum", "arab")
