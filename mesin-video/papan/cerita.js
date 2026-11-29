@@ -218,6 +218,10 @@
     if (o.tombak) s += `<line x1="${52 * sd}" y1="-330" x2="${40 * sd}" y2="10" stroke="${c}" stroke-width="9" stroke-linecap="round"/><path d="M ${52 * sd} -330 l ${-12 * sd} -40 l ${22 * sd} 0 Z" fill="${c}"/>`; // (27 Nov) tombak: penanda pasukan
     return s + "</g>";
   }
+  const balik = (u, c = 2.0) => { u = clamp(u); const q = u - 1; return 1 + (c + 1) * q * q * q + c * q * q; }; // kebablasan lalu mengendap
+  const rendererTeks = window.buatRendererTeks({ clamp, halus, rng, esc, INK, balik, v });
+  const { teks, tengah, meteran, urutan, gelembung } = rendererTeks;
+
   const benda = window.buatRendererBenda({
     C, CERAH, clamp, halus, mix, warna, rng, esc, v, INK, campur, VAR,
     retak, garis2, bintik4, lembar, kitab, sosok, lidah, figur,
@@ -237,7 +241,6 @@
   // pegang (hp|buku|gelas di tangan kanan), lambai (0-1). Pose bebas: tulis sendi langsung, atau {dari:"duduk", ra:[..]}.
   // Pose dan evaluator gerak dimiliki modul cerita_pose.js.
   // ---- TOKOH HIDUP (13 Nov 2026): cerita.hidup:true (atau boneka.hidup) -> pose loncat + tahan, wajah berganti, lip-sync vokal, idle, reaksi ----
-  const balik = (u, c = 2.0) => { u = clamp(u); const q = u - 1; return 1 + (c + 1) * q * q * q + c * q * q; }; // kebablasan lalu mengendap
   const sentak = (u) => { u = clamp(u); return u < 0.18 ? -0.1 * Math.sin((Math.PI * u) / 0.18) : balik((u - 0.18) / 0.82, 1.9); }; // ancang-ancang -> loncat -> endap
   function vs(x, t, bawaan, lama = 0.13) { // kunci [[t,angka]]: nilai pindah cepat tepat di waktu kunci lalu DITAHAN (bukan meluncur pelan)
     if (x == null) return bawaan; if (!Array.isArray(x)) return x; if (!Array.isArray(x[0])) return x[0];
@@ -404,9 +407,6 @@
     const cermin = b.cermin || b.profil === "kiri"; // tampak samping menghadap kiri = cermin tampak kanan
     return `<g opacity="${opb}" transform="translate(${x} ${y}) scale(${cermin ? -s : s} ${s})">${byg}<clipPath id="kp${b.id || 0}"><rect x="-400" y="-1400" width="800" height="${1400 - potong}"/></clipPath><g clip-path="url(#kp${b.id || 0})"><g transform="translate(0 ${tubuh})${RG && RG.guling ? ` rotate(${RG.guling} 0 -200)` : ""}">${isi}</g></g>${cermin && label ? `<g transform="scale(-1 1)">${label}</g>` : label}</g>`;
   }
-
-  const rendererTeks = window.buatRendererTeks({ clamp, halus, rng, esc, INK, balik, v });
-  const { teks, tengah, meteran, urutan, gelembung } = rendererTeks;
 
 
 
