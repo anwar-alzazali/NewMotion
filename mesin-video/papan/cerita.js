@@ -223,13 +223,14 @@
     retak, garis2, bintik4, lembar, kitab, sosok, lidah, figur,
     teks, tengah, gelembung, gambar,
   });
+  const rendererWajah = window.buatRendererWajah({ clamp, mix, warna, rng, v, balik, INK, KULIT, esc });
   // ---- TITIK KAIT (27 Nov): benda/ruang menyediakan dudukan, pegangan, pijakan, dan sudut pandang tokoh.
   // Koordinat lokal benda menghadap kanan (sebelum translate/scale benda). Boneka {kait: id benda | "jok_depan" | "jok_belakang"}
   // ditempelkan: pinggul ke dudukan, kaki ke pijakan, tangan ke pegangan (IK dua tulang), sudut tokoh mengikuti benda.
   let rendererPose;
   const poseKini = (...args) => rendererPose.poseKini(...args);
   const { KAIT, kaitDunia, ik2, keT, putarTitik, tanganDunia, targetTanganLokal, posisiTanganBawaan } = window.buatRendererKait({ v, clamp, poseKini });
-  rendererPose = window.buatRendererPose({ clamp, mix, halus, sentak: (...args) => sentak(...args), BADAN, warna, ik2, keT, rng, INK, bajuDetail });
+  rendererPose = window.buatRendererPose({ clamp, mix, halus, sentak: (...args) => sentak(...args), BADAN, warna, ik2, keT, rng, INK, bajuDetail: rendererWajah.bajuDetail });
   const { POSE, poseGerak, isiPose, paduPose, rangka } = rendererPose;
 
 
@@ -247,7 +248,6 @@
     return cur;
   }
   const kunciAkhir = (x, t) => { let r = -9; if (Array.isArray(x) && Array.isArray(x[0])) x.forEach(([k], i) => { if (i > 0 && t >= k) r = k; }); return r; };
-  const rendererWajah = window.buatRendererWajah({ clamp, mix, warna, rng, v, balik, INK, KULIT });
   function gambarBendaSerah(jenis, x, y, sk = 1) {
     let isi = "";
     if (jenis === "surat") isi = `<rect x="-34" y="-42" width="68" height="84" rx="4" fill="#f5e7c4" stroke="#8b6b42" stroke-width="5"/><path d="M -22 -20 L 22 -20 M -22 -4 L 22 -4 M -22 12 L 12 12" stroke="#9c8059" stroke-width="4"/>`;
