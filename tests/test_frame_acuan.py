@@ -19,6 +19,7 @@ DIREKTORI = AKAR / "tests" / "data" / "frame_acuan"
 MANIFEST = json.loads((DIREKTORI / "manifest.json").read_text(encoding="utf-8"))
 KASUS = json.loads((DIREKTORI / "kasus.json").read_text(encoding="utf-8"))["kasus"]
 SUMBER = (AKAR / "mesin-video" / "papan" / "cerita.js").read_text(encoding="utf-8")
+SUMBER_LATAR = (AKAR / "mesin-video" / "papan" / "cerita_latar.js").read_text(encoding="utf-8")
 
 
 def _blok(mulai: str, akhir: str) -> str:
@@ -28,7 +29,7 @@ def _blok(mulai: str, akhir: str) -> str:
 
 
 def _kunci_objek(teks: str) -> set[str]:
-    return set(re.findall(r"^\s{4}([a-zA-Z_][\w]*)\s*:", teks, re.MULTILINE))
+    return set(re.findall(r"^\s+([a-zA-Z_][\w]*)\s*:", teks, re.MULTILINE))
 
 
 def _cabang(teks: str) -> set[str]:
@@ -53,9 +54,10 @@ def test_inventaris_benda_mencakup_semua_jenis_dan_parameter_renderer():
 
 
 def test_inventaris_latar_tanah_dan_ruang_lengkap():
-    palet = _blok("const PALET = {", "};")
-    ruang = _blok("function ruang(R, t)", "function kerumunan")
-    tanah = _blok("function tanah(h, p, jenis)", "function ruang")
+    sumber_latar = SUMBER_LATAR
+    palet = sumber_latar[sumber_latar.index("const PALET = {"):sumber_latar.index("};", sumber_latar.index("const PALET = {")) + 2]
+    ruang = sumber_latar[sumber_latar.index("function ruang(R, t)"):sumber_latar.index("function kerumunan(")]
+    tanah = sumber_latar[sumber_latar.index("function tanah(h, p, jenis)"):sumber_latar.index("function ruang(R, t)")]
 
     assert set(MANIFEST["kategori"]["latar"]) == _kunci_objek(palet)
     assert set(MANIFEST["kategori"]["ruang"]) == _cabang(ruang)
