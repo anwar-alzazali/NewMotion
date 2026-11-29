@@ -1,0 +1,56 @@
+"""Kontrak kepemilikan renderer teks dan urutan komposisi tipografi."""
+from pathlib import Path
+
+AKAR = Path(__file__).resolve().parents[1]
+PAPAN = AKAR / "mesin-video" / "papan"
+SUMBER = (PAPAN / "cerita.js").read_text(encoding="utf-8")
+TEKS = (PAPAN / "cerita_teks.js").read_text(encoding="utf-8")
+PEMBENTUK = (PAPAN / "pembentuk_html.py").read_text(encoding="utf-8")
+
+
+def test_semua_renderer_teks_dimiliki_modul_teks():
+    for simbol in (
+        "function sapuan(o, t)",
+        "function neon(o, t)",
+        "function teks(list, t)",
+        "function tengah(L, t)",
+        "function meteran(M, t)",
+        "function urutan(U, t)",
+        "function gelembung(D, t)",
+        "function labelTokoh(nama)",
+        "function labelAdegan(label)",
+    ):
+        assert simbol in TEKS
+        assert simbol not in SUMBER
+
+
+def test_renderer_teks_dimuat_sebelum_renderer_adegan():
+    urutan = [
+        PEMBENTUK.index('cerita_latar.js'),
+        PEMBENTUK.index('cerita_benda.js'),
+        PEMBENTUK.index('cerita_kait.js'),
+        PEMBENTUK.index('cerita_pose.js'),
+        PEMBENTUK.index('cerita_wajah.js'),
+        PEMBENTUK.index('cerita_teks.js'),
+        PEMBENTUK.index('cerita.js'),
+    ]
+    assert urutan == sorted(urutan)
+
+
+def test_renderer_adegan_memakai_pemilik_label_tokoh_dan_panggung():
+    assert "rendererTeks.labelTokoh(b.nama)" in SUMBER
+    assert "rendererTeks.labelAdegan(C.label)" in SUMBER
+    assert "function labelTokoh(" not in SUMBER
+    assert "function labelAdegan(" not in SUMBER
+
+
+def test_urutan_lapisan_teks_tidak_berubah():
+    pemanggilan = (
+        "urutan(C.urutan, t)",
+        "meteran(M, t)",
+        "teks(S.teks, tl)",
+        "tengah(C.tengah, t)",
+        "gelembung(C.dialog, t)",
+    )
+    posisi = [SUMBER.index(teks) for teks in pemanggilan]
+    assert posisi == sorted(posisi)
