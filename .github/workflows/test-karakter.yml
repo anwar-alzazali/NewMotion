@@ -37,7 +37,9 @@ jobs:
         with:
           node-version: '20'
       - name: Periksa sintaks renderer adegan
-        run: node --check mesin-video/papan/cerita.js
+        run: |
+          node --check mesin-video/papan/cerita_pose.js
+          node --check mesin-video/papan/cerita.js
       - name: Validasi JSON Visual 3
         run: python -m json.tool mesin-video/papan/kisah/yajuj2_visual3.json > /dev/null
       - name: Siapkan Python
