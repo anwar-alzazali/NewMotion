@@ -22,14 +22,14 @@ def _baca(jalur: str) -> dict:
 
     a = s.index("const POSE = {")
     blok_pose = s[a:s.index("// ---- TOKOH HIDUP", a)]
-    pegang = sorted(set(re.findall(r'pegang:\\s*"([a-z_]+)"', blok_pose)))
+    pegang = sorted(set(re.findall(r'pegang:\s*"([a-z_]+)"', blok_pose)))
     a = s.index("const KAIT = {")
-    blok = s[a:s.index("\\n  };", a)]
+    blok = s[a:s.index("\n  };", a)]
     kait = {
         m.group(1): m.group(2)
-        for m in re.finditer(r'^\\s{4}(\\w+): \\{ sudut: "(\\w+)"', blok, re.MULTILINE)
+        for m in re.finditer(r'^\s{4}(\w+): \{ sudut: "(\w+)"', blok, re.MULTILINE)
     }
-    penutup = sorted(set(re.findall(r'b\\.penutup_kepala === "([a-z_]+)"', s)))
+    penutup = sorted(set(re.findall(r'b\.penutup_kepala === "([a-z_]+)"', s)))
     return {
         "pose": pose,
         "aksi": aksi,
@@ -52,7 +52,7 @@ def gerak_sah(jalur: Path = CERITA_JS) -> set[str]:
 def teks_kemampuan_tokoh(jalur: Path = CERITA_JS) -> str:
     k = kemampuan(jalur)
     kait = ", ".join(f"{j} ({s})" for j, s in k["kait"].items())
-    return "\\n".join([
+    return "\n".join([
         f"- pose: {', '.join(k['pose'])}",
         f"- gerak berbasis waktu: {', '.join(k['aksi'])}",
         f"- hadap: {', '.join(HADAP)} (kanan/kiri = tampak samping utuh, badan dan kaki ikut menyamping)",
