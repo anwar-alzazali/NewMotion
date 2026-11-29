@@ -246,7 +246,7 @@
     "animasi": []
   },
   "menara": {
-    "keterangan": "menara putih (pilot tanda kiamat): badan pucat, satu sisi tersinari emas, balkon dua tingkat, kubah kecil; o.cahaya 0-1 = pendar di sekelilingnya",
+    "keterangan": "menara putih (pilot tanda kiamat): badan pucat, satu sisi tersinari emas, balkon dua tingkat, kubah kecil; cahaya 0-1 = pendar di sekelilingnya",
     "parameter": [
       "cahaya"
     ],
@@ -255,14 +255,14 @@
     ]
   },
   "kota": {
-    "keterangan": "siluet kota tua (kubah, menara kecil, rumah bertingkat) dengan beberapa jendela menyala; o.w lebar, o.seed",
+    "keterangan": "siluet kota tua (kubah, menara kecil, rumah bertingkat) dengan beberapa jendela menyala; w lebar, seed",
     "parameter": [
       "w"
     ],
     "animasi": []
   },
   "gapura": {
-    "keterangan": "gerbang batu (gerbang Ludd): dua tiang + lengkung, cahaya emas dari dalam; o.cahaya 0-1",
+    "keterangan": "gerbang batu (gerbang Ludd): dua tiang + lengkung, cahaya emas dari dalam; cahaya 0-1",
     "parameter": [
       "cahaya"
     ],
@@ -271,7 +271,7 @@
     ]
   },
   "saf": {
-    "keterangan": "barisan orang tampak belakang (siluet, cahaya tepi emas dari depan); o.n per baris, o.baris, o.jarak",
+    "keterangan": "barisan orang tampak belakang (siluet, cahaya tepi emas dari depan); n per baris, baris, jarak",
     "parameter": [
       "baris",
       "jarak",
@@ -280,7 +280,7 @@
     "animasi": []
   },
   "surya": {
-    "keterangan": "matahari besar di cakrawala (piringan + pendar emas + sinar tipis); o.r jari-jari, o.terang 0-1",
+    "keterangan": "matahari besar di cakrawala (piringan + pendar emas + sinar tipis); r jari-jari, terang 0-1",
     "parameter": [
       "r",
       "terang"
@@ -319,7 +319,7 @@
     "animasi": []
   },
   "gedung": {
-    "keterangan": "deretan gedung pencakar langit; o.tumbuh 0-1 = gedung naik dari tanah (berlomba meninggikan bangunan)",
+    "keterangan": "deretan gedung pencakar langit; tumbuh 0-1 = gedung naik dari tanah (berlomba meninggikan bangunan)",
     "parameter": [
       "derek",
       "lebar",
@@ -338,7 +338,7 @@
     "animasi": []
   },
   "gerbang": {
-    "keterangan": "gerbang bercahaya (pintu surga): o.buka 0-1 = daun pintu terbuka",
+    "keterangan": "gerbang bercahaya (pintu surga): buka 0-1 = daun pintu terbuka",
     "parameter": [
       "buka",
       "nama"
@@ -362,7 +362,7 @@
     "animasi": []
   },
   "laut": {
-    "keterangan": "permukaan laut malam: o.y = garis permukaan; o.pantul = x pantulan bulan (relatif)",
+    "keterangan": "permukaan laut malam: y = garis permukaan; pantul = x pantulan bulan (relatif)",
     "parameter": [
       "pantul"
     ],
@@ -378,14 +378,14 @@
     ]
   },
   "ikan": {
-    "keterangan": "ikan besar (paus) siluet berenang pelan; o.arah -1 = menghadap kiri",
+    "keterangan": "ikan besar (paus) siluet berenang pelan; arah -1 = menghadap kiri",
     "parameter": [
       "arah"
     ],
     "animasi": []
   },
   "gelap": {
-    "keterangan": "kegelapan menutup layar, menyisakan lingkaran cahaya kecil di (x,y) berjari-jari o.r",
+    "keterangan": "kegelapan menutup layar, menyisakan lingkaran cahaya kecil di (x,y) berjari-jari r",
     "parameter": [
       "pekat",
       "r"
@@ -395,7 +395,7 @@
     ]
   },
   "makam": {
-    "keterangan": "gundukan tanah + nisan; o.n = jumlah makam berjejer, o.baru = gundukan segar",
+    "keterangan": "gundukan tanah + nisan; n = jumlah makam berjejer, baru = gundukan segar",
     "parameter": [
       "baru",
       "jarak",
@@ -404,7 +404,7 @@
     "animasi": []
   },
   "jendela": {
-    "keterangan": "jendela kamar dengan cahaya Subuh masuk; o.terang 0-1",
+    "keterangan": "jendela kamar dengan cahaya Subuh masuk; terang 0-1",
     "parameter": [
       "terang"
     ],
@@ -413,7 +413,7 @@
     ]
   },
   "sapu": {
-    "keterangan": "sapu ijuk; o.rot = sudut (derajat), pangkal di (0,0)",
+    "keterangan": "sapu ijuk; rot = sudut (derajat), pangkal di (0,0)",
     "parameter": [
       "rot"
     ],
@@ -431,7 +431,7 @@
     "animasi": []
   },
   "jenazah": {
-    "keterangan": "jenazah berkafan putih di atas keranda kayu (sopan, tanpa wajah); o.kain = warna kain penutup opsional; o.dipikul = sedang diusung (tanpa bayangan/kaki)",
+    "keterangan": "jenazah berkafan putih di atas keranda kayu (sopan, tanpa wajah); kain = warna kain penutup opsional; dipikul = sedang diusung (tanpa bayangan/kaki)",
     "parameter": [
       "dipikul",
       "kain"
@@ -551,7 +551,7 @@
     "animasi": []
   },
   "dompet": {
-    "keterangan": "dompet terbuka; o.isi = jumlah lembar 0-3 (tipis = 1)",
+    "keterangan": "dompet terbuka; isi = jumlah lembar 0-3 (tipis = 1)",
     "parameter": [
       "isi"
     ],
@@ -898,7 +898,7 @@
     "animasi": []
   },
   "meja": {
-    "keterangan": "meja di depan (pakai depan:true); o.w lebar",
+    "keterangan": "meja di depan (pakai depan:true); w lebar",
     "parameter": [
       "w"
     ],
@@ -940,7 +940,7 @@
     "animasi": []
   },
   "retakan": {
-    "keterangan": "tanah merekah: celah gelap bercahaya dari dalam + debu naik. o.buka 0-1 (lebar celah), o.cahaya warna pijar, o.goyang getaran halus, o.seed varian bentuk",
+    "keterangan": "tanah merekah: celah gelap bercahaya dari dalam + debu naik. buka 0-1 (lebar celah), cahaya warna pijar, goyang getaran halus, seed varian bentuk",
     "parameter": [
       "buka",
       "cahaya",
@@ -951,7 +951,7 @@
     ]
   },
   "bayang_misteri": {
-    "keterangan": "massa gelap ambigu: bentuk TIDAK dipastikan (bukan tokoh/monster) - hanya siluet bergeser, berdenyut, dikelilingi cahaya retakan. o.besar skala, o.nafas amplitudo denyut, o.cahaya warna rim",
+    "keterangan": "massa gelap ambigu: bentuk TIDAK dipastikan (bukan tokoh/monster) - hanya siluet bergeser, berdenyut, dikelilingi cahaya retakan. besar skala, nafas amplitudo denyut, cahaya warna rim",
     "parameter": [
       "besar",
       "cahaya",
