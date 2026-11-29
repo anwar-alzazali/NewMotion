@@ -80,5 +80,6 @@ def test_ditolak_sebelum_tts(tmp_path, monkeypatch):
 
 def test_kunci_shot_membaca_kunci_efek_dari_modul_terpisah():
     assert {
-        "hujan", "kamera", "glitch", "kilat", "naungan", "retak", "resap"
+        "hujan", "kamera", "glitch", "kilat", "naungan", "retak", "resap",
+        "langit", "malam", "matahari", "latar_gambar", "redup", "boneka", "benda", "teks",
     } <= _kunci_shot()
