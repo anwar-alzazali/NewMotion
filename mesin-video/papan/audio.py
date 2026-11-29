@@ -38,3 +38,41 @@ def campur_rekaman(video, daftar, dur, dasar, duck=12, lufs=None):
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *masukan, "-filter_complex", ";".join(fc),
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", tmp], check=True)
     os.replace(tmp, video)
+
+
+
+def render_audio_final(spec, sfx, dur, suara, dasar, keluaran, tanpa_suara, html):
+    """Bangun trek audio final dengan parameter dan urutan filter lama."""
+    import json
+    import os
+    import subprocess
+    import papan_suara
+
+    dasar_keluaran = os.path.splitext(keluaran)[0]
+    json.dump(sfx, open(dasar_keluaran + ".sfx.json", "w"))
+    wav = papan_suara.campur(sfx, dur, dasar_keluaran + ".sfx.wav")
+    if tanpa_suara:
+        render_cepat(html, dur, keluaran)
+        return
+    sunyi = dasar_keluaran + "_sunyi.mp4"
+    render_cepat(html, dur, sunyi)
+    musik = spec.get("musik", "santai" if suara else None)
+    if suara and musik:
+        import papan_musik
+        mw = papan_musik.buat(musik, dur, dasar_keluaran + ".musik.wav", seed=spec.get("musik_seed", 3))
+        v, vm = spec.get("volume_efek", 0.45), spec.get("volume_musik", 0.2)
+        fc = (f"[1:a]apad,asplit[n1][n2];[2:a]volume={v}[s];[3:a]volume={vm}[m0];"
+              f"[m0][n2]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=350[m];"
+              f"[n1][s][m]amix=inputs=3:duration=longest:normalize=0,atrim=0:{dur}[a]")
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", sunyi, "-i", suara, "-i", wav, "-i", mw, "-filter_complex", fc,
+                        "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", keluaran], check=True)
+    elif suara:
+        v = spec.get("volume_efek", 0.45)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", sunyi, "-i", suara, "-i", wav, "-filter_complex",
+                        f"[1:a]apad[n];[2:a]volume={v}[s];[n][s]amix=inputs=2:duration=longest:normalize=0,atrim=0:{dur}[a]",
+                        "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", keluaran], check=True)
+    else:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", sunyi, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", keluaran], check=True)
+    os.remove(sunyi)
+    if spec.get("rekaman") and not tanpa_suara:
+        campur_rekaman(keluaran, spec["rekaman"], dur, dasar, spec.get("duck_rasio", 12), spec.get("keras_lufs"))
