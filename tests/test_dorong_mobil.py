@@ -9,7 +9,7 @@ sys.path.insert(0, str(AKAR / "mesin-video"))
 sys.path.insert(0, str(AKAR / "mesin-video" / "papan"))
 
 from karakter.gerak import GERAK_BERULANG, jadwal_gerak  # noqa: E402
-from karakter.integrasi import integrasikan_tokoh  # noqa: E402
+from karakter.integrasi import integrasikan_spec, integrasikan_tokoh  # noqa: E402
 from newmotion.application.kemampuan_tokoh import kemampuan, teks_kemampuan_tokoh  # noqa: E402
 
 
@@ -48,3 +48,33 @@ def test_katalog_kemampuan_membedakan_kait_dorong_dari_kait_duduk():
     teks = teks_kemampuan_tokoh()
     assert "titik kait dorong: mobil_luar" in teks
     assert "bisa dinaiki/diduduki (kait):" in teks
+
+
+def test_integrasi_spec_memastikan_titik_kait_merujuk_mobil_luar():
+    spec = {
+        "durasi": 3.0,
+        "cerita": {
+            "shot": [{
+                "at": 0,
+                "benda": [{"id": "mobil-1", "jenis": "mobil_luar", "x": 540, "y": 1500}],
+                "boneka": [{"karakter": {"gerak": "dorong_mobil", "kait": "mobil-1"}}],
+            }]
+        },
+    }
+    hasil = integrasikan_spec(spec)
+    assert hasil["cerita"]["shot"][0]["boneka"][0]["kait"] == "mobil-1"
+
+
+def test_integrasi_spec_menolak_titik_kait_ke_benda_bukan_mobil():
+    spec = {
+        "durasi": 3.0,
+        "cerita": {
+            "shot": [{
+                "at": 0,
+                "benda": [{"id": "benda-1", "jenis": "motor", "x": 540, "y": 1500}],
+                "boneka": [{"karakter": {"gerak": "dorong_mobil", "kait": "benda-1"}}],
+            }]
+        },
+    }
+    with pytest.raises(ValueError, match="mobil_luar"):
+        integrasikan_spec(spec)
