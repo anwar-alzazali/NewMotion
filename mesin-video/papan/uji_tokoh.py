@@ -211,6 +211,36 @@ def uji_kait(out: Path, chrome: str | None) -> list[dict]:
 
 
 # ---------------- lapis A ----------------
+def uji_dorong_mobil(out: Path, chrome: str | None) -> list[dict]:
+    """Uji kontak kedua tangan dan kedua kaki selama aksi dorong, bukan satu frame saja."""
+    nama, shot, sudut = next(x for x in ADEGAN_KAIT if x[0] == "mobil luar")
+    spek = {
+        "latar": "gelap", "musik": False, "stempel": False, "dekor": False,
+        "durasi": 2.0,
+        "cerita": {"shot": [{"at": 0, "debu": 0, **shot}]},
+    }
+    waktu = [0.2, 0.6, 1.0, 1.4, 1.8]
+    gambar = render(spek, waktu, out, "dorong_mobil", chrome)
+    from io import BytesIO
+
+    from PIL import Image, ImageDraw, ImageFont
+
+    w, h = LEBAR // 4, TINGGI // 4
+    kanvas = Image.new("RGB", (w * len(gambar), h + 40), "white")
+    pena = ImageDraw.Draw(kanvas)
+    try:
+        font = ImageFont.truetype("DejaVuSans-Bold.ttf", 20)
+    except OSError:
+        font = ImageFont.load_default()
+    temuan = []
+    for i, ((png, catatan), t) in enumerate(zip(gambar, waktu)):
+        temuan += periksa_kait(catatan, nama, sudut)
+        kanvas.paste(Image.open(BytesIO(png)).convert("RGB").resize((w, h)), (w * i, 40))
+        pena.text((w * i + 8, 10), f"t={t:.1f}s", font=font, fill="black")
+    kanvas.save(out / "lembar_dorong_mobil.png")
+    return temuan
+
+
 def _jarak(a, b) -> float:
     return math.dist(a, b)
 
@@ -366,6 +396,7 @@ def main(argv=None) -> int:
             beri_label(buf.getvalue(), baris, f"Lembar gerak — sudut {sudut}", out / f"lembar_gerak_{sudut}_{h // BARIS + 1}.png")
 
     temuan += uji_kait(out, args.chrome)
+    temuan += uji_dorong_mobil(out, args.chrome)
 
     ring = ringkas(temuan)
     (out / "laporan.json").write_text(json.dumps({"acuan_tulang": acuan, "ringkasan": ring, "temuan": temuan},
