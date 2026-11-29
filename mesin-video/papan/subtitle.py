@@ -1,6 +1,4 @@
 """Pembentukan frasa subtitle dari kata-kata yang memiliki cap waktu."""
-import re
-
 def frasa(kata, maks=4):
     """Kata berwaktu -> frasa subtitle: potong di tanda baca / jeda >0,35 dtk / `maks` kata; ekor satu kata digabung."""
     import re
