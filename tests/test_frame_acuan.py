@@ -110,6 +110,11 @@ def test_setiap_kasus_memiliki_sumber_waktu_resolusi_kategori_dan_identitas():
         data = by_id[kasus["id"]]
         assert data["kategori"] == kasus["kategori"]
         assert data["kemampuan"] == kasus["kemampuan"]
+        if kasus["kategori"] == "parameter_benda":
+            assert data["parameter"] == kasus["parameter"]
+            assert data["nilai_uji"] == kasus["nilai_uji"]
+        if kasus["kategori"] == "gerak_transisi":
+            assert data["jadwal_gerak"] == kasus["jadwal_gerak"]
         assert data["manifest"] == "tests/data/frame_acuan/manifest.json"
         assert data["resolusi"] == [1080, 1920]
         assert data["waktu_detik"] == kasus["waktu_detik"]
@@ -124,6 +129,8 @@ def test_kasus_mencakup_semua_kemampuan_terdaftar():
         per_kategori.setdefault(item["kategori"], set()).add(item["kemampuan"])
 
     assert per_kategori["benda"] == {item["nama"] for item in MANIFEST["kategori"]["benda"]}
+    assert per_kategori["parameter_benda"] == {f"{item[\"nama\"]}:{p}" for item in MANIFEST["kategori"]["benda"] for p in item["parameter"]}
+    assert per_kategori["gerak_transisi"] == {"jadwal_transisi_semua_aksi"}
     assert per_kategori["latar"] == set(MANIFEST["kategori"]["latar"])
     assert per_kategori["tanah"] == set(MANIFEST["kategori"]["tanah"])
     assert per_kategori["ruang"] == {
@@ -596,3 +603,88 @@ def test_membuat_lembar_semua_gerak_dan_jadwal_transisi_multiwaktu():
         kanvas.paste(panel, (x, y + 24))
     kanvas.save(tujuan / "frame-acuan-jadwal-transisi.png")
     assert len(hasil) == len(jadwal) == 34
+
+
+def test_membuat_lembar_visual_semua_parameter_benda():
+    """Setiap parameter terdaftar dirender; parameter animasi diambil pada dua waktu."""
+    import io
+
+    from PIL import Image, ImageDraw, ImageFont
+    from papan_buat import buat_html
+    import lembar_semua_benda
+    from playwright.sync_api import sync_playwright
+
+    ukuran = json.loads(lembar_semua_benda.UKURAN.read_text(encoding="utf-8"))
+    kasus = [item for item in MANIFEST["kasus"] if item["kategori"] == "parameter_benda"]
+    shot = []
+    waktu_sampel = []
+    label = []
+    for i, item in enumerate(kasus):
+        nama, parameter = item["kemampuan"], item["parameter"]
+        tambahan = dict(lembar_semua_benda.PROPERTI_UJI.get(nama, {}))
+        x, y, skala = lembar_semua_benda.penempatan(ukuran.get(nama))
+        nilai = item["nilai_uji"]
+        info = next(x for x in MANIFEST["kategori"]["benda"] if x["nama"] == nama)
+        if parameter in info["parameter_animasi"]:
+            rendah, tinggi = lembar_semua_benda.rentang(nama, parameter)
+            nilai = [[0, rendah], [2.4, tinggi]]
+        tambahan[parameter] = nilai
+        awal = i * 3.0
+        shot.append({
+            "at": awal, "horizon": 1990, "palet": "pagi", "debu": 0,
+            "kamera": {"z": 1, "x": 540, "y": 960},
+            "benda": [{"jenis": nama, "x": x, "y": y, "s": skala, **tambahan}],
+        })
+        waktu_sampel.append((awal + 0.6, awal + 2.8) if parameter in info["parameter_animasi"] else (awal + 1.5,))
+        label.append(f"{nama}.{parameter}")
+
+    spek = {
+        "latar": "gelap", "musik": False, "stempel": False, "dekor": False,
+        "durasi": 3.0 * len(shot), "cerita": {"shot": shot},
+    }
+    html = AKAR / "hasil" / "frame-acuan-parameter.html"
+    html.parent.mkdir(parents=True, exist_ok=True)
+    html.write_text(buat_html(spek, str(AKAR / "mesin-video" / "papan"), sudah_dijaga=True), encoding="utf-8")
+    hasil = []
+    galat = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+        page.on("pageerror", lambda error: galat.append(str(error)))
+        page.goto("file://" + str(html.resolve()))
+        page.evaluate("document.fonts.ready")
+        page.wait_for_timeout(350)
+        for nama, sampel in zip(label, waktu_sampel):
+            for waktu in sampel:
+                page.evaluate(f"setT({waktu})")
+                jenis = nama.split(".", 1)[0]
+                if page.locator(f'g[data-j="{jenis}"]').count() == 0:
+                    galat.append(f"{nama}: elemen benda tidak ditemukan")
+                png = page.screenshot(clip={"x": 140, "y": 900, "width": 800, "height": 800}, type="png")
+                panel = Image.open(io.BytesIO(png)).convert("RGB").resize((156, 156))
+                hasil.append((f"{nama} @ {waktu:.1f}s", panel))
+        browser.close()
+    html.unlink(missing_ok=True)
+
+    per_halaman = 60
+    kolom, lebar_sel, tinggi_sel = 4, 360, 196
+    folder = AKAR / "hasil" / "uji_tokoh"
+    folder.mkdir(parents=True, exist_ok=True)
+    try:
+        font = ImageFont.truetype("DejaVuSans.ttf", 12)
+    except OSError:
+        font = ImageFont.load_default()
+    for halaman, mulai in enumerate(range(0, len(hasil), per_halaman), 1):
+        bagian = hasil[mulai:mulai + per_halaman]
+        baris = (len(bagian) + kolom - 1) // kolom
+        kanvas = Image.new("RGB", (kolom * lebar_sel, baris * tinggi_sel), "#f3eee5")
+        gambar = ImageDraw.Draw(kanvas)
+        for i, (nama, panel) in enumerate(bagian):
+            x, y = (i % kolom) * lebar_sel, (i // kolom) * tinggi_sel
+            gambar.text((x + 8, y + 5), nama, fill="#17130f", font=font)
+            kanvas.paste(panel, (x + 8, y + 26))
+        kanvas.save(folder / f"frame-acuan-parameter-{halaman:02d}.png")
+
+    assert len(hasil) >= len(kasus)
+    assert len(kasus) == 309
+    assert not galat, "; ".join(galat[:10])
