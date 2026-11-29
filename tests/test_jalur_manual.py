@@ -92,6 +92,13 @@ def test_narasi_arab_dan_shot_diam_tanpa_durasi_ditolak():
         J.susun_teks_narasi({"cerita": {"shot": [{"narasi": "Satu dua"}, {}]}})
 
 
+def test_bekal_papan_manual_membaca_penutup_kepala_dari_modul_wajah():
+    from newmotion.application.kemampuan_tokoh import kemampuan
+
+    penutup = kemampuan()["penutup_kepala"]
+    assert penutup == ["imamah", "kain", "kopiah", "mahkota", "nemes"]
+
+
 def test_bekal_papan_manual_sesuai_kode():
     """docs/BEKAL_PAPAN_MANUAL.md dibuat dari kode; CI test-runtime memperbaruinya otomatis di branch tugas-*.
     Bila gagal: python -m newmotion.application.jalur_manual --bekal > docs/BEKAL_PAPAN_MANUAL.md"""
