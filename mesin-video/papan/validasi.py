@@ -1,6 +1,4 @@
-"""Validasi spek, resolusi waktu, efek kartu, dan gerbang adab/dalil."""
-# Lambda merupakan bentuk warisan yang dipindahkan tanpa mengubah perilaku.
-# ruff: noqa: E731
+"""Gerbang adab/dalil dan pemeriksaan penataan panggung sebelum render."""
 import os
 import sys
 
