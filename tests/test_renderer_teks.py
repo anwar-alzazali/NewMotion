@@ -24,6 +24,12 @@ def test_semua_renderer_teks_dimiliki_modul_teks():
         assert simbol not in SUMBER
 
 
+def test_renderer_teks_disiapkan_sebelum_renderer_benda():
+    assert SUMBER.index("const rendererTeks = window.buatRendererTeks") < SUMBER.index(
+        "const benda = window.buatRendererBenda"
+    )
+
+
 def test_renderer_teks_dimuat_sebelum_renderer_adegan():
     urutan = [
         PEMBENTUK.index('cerita_latar.js'),
