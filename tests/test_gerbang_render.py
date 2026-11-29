@@ -112,5 +112,6 @@ def test_gateway_meneruskan_kegagalan_renderer_tanpa_menganggapnya_sukses(monkey
         raise subprocess.CalledProcessError(3, perintah, stderr="RENDER DIBATALKAN")
 
     monkeypatch.setattr(gerbang_render.subprocess, "run", gagal)
-    with pytest.raises(subprocess.CalledProcessError, match="RENDER DIBATALKAN"):
+    with pytest.raises(subprocess.CalledProcessError) as galat:
         gerbang_render.render_papan(tmp_path / "papan.json", tmp_path / "hasil.mp4")
+    assert galat.value.stderr == "RENDER DIBATALKAN"
