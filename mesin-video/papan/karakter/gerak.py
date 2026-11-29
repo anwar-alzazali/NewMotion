@@ -15,7 +15,7 @@ GERAK_STATIS = {
 }
 GERAK_BERULANG = {
     "jalan", "lari", "joget", "lompat", "duduk", "melambai", "palu",
-    "gali", "menggeleng", "mengangguk", "tertawa", "tergelincir", "bangkit",
+    "gali", "menggeleng", "mengangguk", "tertawa", "tergelincir", "bangkit", "dorong",
 }
 SEMUA = frozenset(GERAK_STATIS | GERAK_BERULANG)
 
