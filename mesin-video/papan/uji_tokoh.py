@@ -61,7 +61,7 @@ SKALA = 0.30
 
 
 def daftar_pose(sumber: str) -> list[str]:
-    """Nama pose badan dari objek POSE di cerita.js (urutan asli, tanpa duplikat)."""
+    """Nama pose badan dari objek POSE di cerita_pose.js (urutan asli, tanpa duplikat)."""
     awal = sumber.index("const POSE = {")
     blok = sumber[awal: sumber.index("\n  };", awal)]
     nama = re.findall(r"^\s{4}(\w+): \{", blok, re.M)
@@ -302,7 +302,7 @@ def main(argv=None) -> int:
     out = Path(args.keluaran)
     out.mkdir(parents=True, exist_ok=True)
 
-    pose_semua = daftar_pose((PAPAN / "cerita.js").read_text(encoding="utf-8"))
+    pose_semua = daftar_pose((PAPAN / "cerita_pose.js").read_text(encoding="utf-8"))
     temuan: list[dict] = []
     acuan: dict[str, float] = {}
 

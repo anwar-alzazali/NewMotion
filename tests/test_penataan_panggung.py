@@ -159,10 +159,11 @@ def test_renderer_mendukung_pengendara_terikat_dan_lepas_saat_jatuh():
     akar = Path(__file__).parents[1] / "mesin-video" / "papan"
     sumber = (akar / "cerita.js").read_text(encoding="utf-8")
     kait = (akar / "cerita_kait.js").read_text(encoding="utf-8")
-    # Kontrak kendaraan dimiliki modul kait; status lepas dan pose tetap di renderer.
+    pose = (akar / "cerita_pose.js").read_text(encoding="utf-8")
+    # Status lepas dan integrasi kendaraan tetap di renderer; pose berkendara dimiliki modul pose.
     assert "b.kendaraan_id" in kait
     assert "b.lepas_kendaraan_at" in sumber
-    assert "mengendarai_motor:" in sumber
+    assert "mengendarai_motor:" in pose
     assert "kaitDunia(S, b, tl, d)" in sumber
 
 
@@ -170,6 +171,7 @@ def test_pengendara_menghadap_samping_dan_memegang_setang():
     akar = Path(__file__).resolve().parents[1]
     cerita = __import__("json").loads((akar / "tests/data/adegan_uji_visual.json").read_text())["cerita"]
     sumber = (akar / "mesin-video/papan/cerita.js").read_text()
+    pose = (akar / "mesin-video/papan/cerita_pose.js").read_text()
     for indeks in (0, 1, 2):
         pengendara = next(b for b in cerita["shot"][indeks]["boneka"] if b["id"] == 1)
         assert pengendara["profil"] == "kanan"
@@ -180,11 +182,11 @@ def test_pengendara_menghadap_samping_dan_memegang_setang():
     # Konfigurasi titik kait dan solver IK berada di modul baru; renderer tetap memakainya.
     assert 'motor: { sudut: "samping"' in kait
     assert "function ik2(A, P, l1, l2, atas)" in kait
-    assert "ik2(H, F0, 104, 100, true)" in sumber
-    assert 'M -30 ${-396 + nafas} Q 22 ${-420 + nafas}' in sumber
-    assert "Kaki tampak samping umum" in sumber  # 27 Nov: kaki samping dipetakan dari pose, bukan titik tetap
+    assert "ik2(H, F0, 104, 100, true)" in pose
+    assert 'M -30 ${-396 + nafas} Q 22 ${-420 + nafas}' in pose
+    assert "Kaki tampak samping umum" in pose  # 27 Nov: kaki samping dipetakan dari pose, bukan titik tetap
     assert 'M -4 ${-414 + nafas} L 34 ${-414 + nafas}' in sumber
-    assert 'S = o.profilMotor ? [34 + (sg < 0 ? -8 : 8)' in sumber
+    assert 'S = o.profilMotor ? [34 + (sg < 0 ? -8 : 8)' in pose
 
 
 

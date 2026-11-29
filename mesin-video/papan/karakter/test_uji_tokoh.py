@@ -17,8 +17,8 @@ def _catat(**lain):
     return dasar
 
 
-def test_daftar_pose_dibaca_dari_cerita_js():
-    pose = U.daftar_pose((U.PAPAN / "cerita.js").read_text(encoding="utf-8"))
+def test_daftar_pose_dibaca_dari_modul_pose():
+    pose = U.daftar_pose((U.PAPAN / "cerita_pose.js").read_text(encoding="utf-8"))
     assert "berdiri" in pose and "duduk" in pose and len(pose) == len(set(pose))
 
 
