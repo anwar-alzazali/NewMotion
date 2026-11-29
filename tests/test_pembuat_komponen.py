@@ -100,6 +100,26 @@ def test_penerbit_menyisipkan_cabang_baru_sebelum_return_tanpa_mengubah_cabang_l
         R.sisipkan_cabang(hasil, KODE, "kendi_besar")
 
 
+def test_penerbit_menyisipkan_cabang_dengan_indentasi_factory_renderer():
+    sumber = '''(function () {
+  function benda(o, t, d) {
+        if (j === "lama") {
+          g = "lama";
+        }
+        return g;
+  }
+  // ---- TITIK KAIT
+})();
+'''
+    hasil = R.sisipkan_cabang(sumber, KODE, "kendi_besar")
+    assert '} else if (j === "kendi_besar") {' in hasil
+    assert hasil.index('j === "kendi_besar"') < hasil.index("return g;")
+
+
+
+def test_penerbit_menargetkan_modul_renderer_benda_terpisah():
+    assert R.CERITA_BENDA_JS.name == "cerita_benda.js"
+
 
 def test_antrean_menandai_kebutuhan_sebagai_draf(tmp_path):
     from newmotion.application import kebutuhan_renderer as K

@@ -19,6 +19,8 @@ DIREKTORI = AKAR / "tests" / "data" / "frame_acuan"
 MANIFEST = json.loads((DIREKTORI / "manifest.json").read_text(encoding="utf-8"))
 KASUS = json.loads((DIREKTORI / "kasus.json").read_text(encoding="utf-8"))["kasus"]
 SUMBER = (AKAR / "mesin-video" / "papan" / "cerita.js").read_text(encoding="utf-8")
+SUMBER_BENDA = (AKAR / "mesin-video" / "papan" / "cerita_benda.js").read_text(encoding="utf-8")
+KATALOG_BENDA_SEBELUM = json.loads((AKAR / "tests" / "data" / "katalog_benda_sebelum_tugas_17.json").read_text(encoding="utf-8"))
 SUMBER_LATAR = (AKAR / "mesin-video" / "papan" / "cerita_latar.js").read_text(encoding="utf-8")
 
 
@@ -47,6 +49,9 @@ def _cabang(teks: str) -> set[str]:
 
 def test_inventaris_benda_mencakup_semua_jenis_dan_parameter_renderer():
     aktual = katalog()
+    assert aktual == KATALOG_BENDA_SEBELUM
+    assert "function benda(o, t, d)" in SUMBER_BENDA
+    assert "function benda(o, t, d)" not in SUMBER
     tercatat = {item["nama"]: item for item in MANIFEST["kategori"]["benda"]}
 
     assert set(tercatat) == set(aktual)
@@ -110,7 +115,7 @@ def test_inventaris_teks_efek_dan_transisi_menunjuk_ke_implementasi():
         else:
             assert f"function {nama}(" in SUMBER
     assert set(MANIFEST["kategori"]["transisi"]) == {"kartu_dalil.jatuh", "kartu_dalil.geser", "kartu_dalil.geserkanan", "kartu_dalil.zoom", "tokoh_masuk.kiri", "tokoh_masuk.kanan", "tokoh_masuk.pop", "tokoh_masuk.bawah", "adegan_glitch.shot", "adegan_glitch.global", "adegan_glitch.timestamp", "potong.kilat", "serah_terima"}
-    assert all(f'"{gaya}"' in SUMBER for gaya in ("jatuh", "geser", "geserkanan", "zoom"))
+    assert all(f'"{gaya}"' in SUMBER_BENDA for gaya in ("jatuh", "geser", "geserkanan", "zoom"))
     assert "b.masuk" in SUMBER and "S.glitch" in SUMBER and "C.glitch_t" in SUMBER
     assert "serah_terima" in SUMBER
 

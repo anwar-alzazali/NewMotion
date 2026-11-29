@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 from pathlib import Path
 
 from newmotion.application.kebutuhan_renderer import tandai_draf
 
 AKAR = Path(__file__).resolve().parents[2]
+CERITA_BENDA_JS = AKAR / "mesin-video" / "papan" / "cerita_benda.js"
 
 
 def jalankan(perintah: list[str], *, cwd: Path = AKAR) -> str:
@@ -19,19 +21,19 @@ def jalankan(perintah: list[str], *, cwd: Path = AKAR) -> str:
 
 def sisipkan_cabang(sumber: str, codigo: str, nome: str) -> str:
     if f'j === "{nome}"' in sumber:
-        raise ValueError(f"{nome} sudah ada di cerita.js")
+        raise ValueError(f"{nome} sudah ada di cerita_benda.js")
     inicio = sumber.find("function benda(o, t, d)")
     fim = sumber.find("// ---- TITIK KAIT", inicio)
     if inicio < 0 or fim < 0:
         raise ValueError("fungsi benda() atau batas TITIK KAIT tidak ditemukan")
-    pos = sumber[inicio:fim].rfind("    return ")
-    if pos < 1:
+    hasil = list(re.finditer(r"(?m)^( *)return ", sumber[inicio:fim]))
+    if not hasil:
         raise ValueError("return akhir fungsi benda() tidak ditemukan")
-    absolute = inicio + pos
-    if sumber[absolute - 1] != "\n":
+    baris = inicio + hasil[-1].start()
+    if baris < 1 or sumber[baris - 1] != "\n":
         raise ValueError("format return akhir fungsi benda() berubah")
     cabang = " " + codigo.strip() + "\n"
-    return sumber[:absolute - 1] + cabang + sumber[absolute:]
+    return sumber[:baris - 1] + cabang + sumber[baris:]
 
 
 def terbitkan(data: dict, *, akar: Path = AKAR) -> str:
@@ -42,7 +44,7 @@ def terbitkan(data: dict, *, akar: Path = AKAR) -> str:
         raise RuntimeError("working tree harus bersih")
     cabang = "komponen-draf-" + nama
     jalankan(["git", "switch", "-c", cabang], cwd=akar)
-    cerita = akar / "mesin-video" / "papan" / "cerita.js"
+    cerita = akar / CERITA_BENDA_JS.relative_to(AKAR)
     sumber = cerita.read_text(encoding="utf-8")
     cerita.write_text(sisipkan_cabang(sumber, data["kode"], nama), encoding="utf-8")
     folder = akar / "hasil" / "komponen-draf"
@@ -52,7 +54,7 @@ def terbitkan(data: dict, *, akar: Path = AKAR) -> str:
     )
     tandai_draf(data, jalur=akar / "newmotion" / "application" / "data" / "kebutuhan_renderer.json")
     jalankan([
-        "git", "add", "mesin-video/papan/cerita.js",
+        "git", "add", "mesin-video/papan/cerita_benda.js",
         "hasil/komponen-draf/komponen_draf.json",
         "newmotion/application/data/kebutuhan_renderer.json",
     ], cwd=akar)

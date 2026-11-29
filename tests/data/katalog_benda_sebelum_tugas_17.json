@@ -1,0 +1,1314 @@
+{
+  "ngarai": {
+    "keterangan": "dinding besi-tembaga Zulkarnain di celah dua gunung (QS 18:93-97). x,y = kaki dinding; lubang 0-1 (galian, inti terang = hampir tembus), jebol 0-1, kilap = detik dinding \"utuh kembali\"",
+    "parameter": [
+      "gaya",
+      "jebol",
+      "kilap",
+      "lubang",
+      "lx",
+      "ly"
+    ],
+    "animasi": [
+      "jebol",
+      "lubang"
+    ]
+  },
+  "penggali": {
+    "keterangan": "siluet mengayun beliung ke satu titik. x,y = titik gali; aktif 0|1, pulang 0-1 (berbalik lalu pergi ke samping-depan), n, rim",
+    "parameter": [
+      "aktif",
+      "n",
+      "pulang",
+      "rim"
+    ],
+    "animasi": [
+      "aktif",
+      "pulang",
+      "rim"
+    ]
+  },
+  "pemimpin": {
+    "keterangan": "siluet pemimpin di atas batu; angkat 0-1 = lengan terangkat",
+    "parameter": [
+      "angkat",
+      "rim"
+    ],
+    "animasi": [
+      "angkat",
+      "rim"
+    ]
+  },
+  "arus": {
+    "keterangan": "kerumunan siluet bergerak. mode lereng (turun dari dua punggung bukit ke (0,0)), cahaya (berlari masuk ke cahaya di (0,0)), lari (mendatar ke kanan), lorong (masuk menjauh ke ujung lorong laut_terbelah; otomatis menempel",
+    "parameter": [
+      "jauh",
+      "maju",
+      "mode",
+      "n",
+      "rebah",
+      "rim",
+      "rimwarna",
+      "tombak"
+    ],
+    "animasi": [
+      "maju",
+      "rebah"
+    ]
+  },
+  "ombak": {
+    "keterangan": "banjir / laut badai berlapis (15 Nov): y = permukaan air; tinggi = amplitudo px (300 = \"laksana gunung\"); lapis, jarak, panjang, cepat, warna [atas, bawah], buih",
+    "parameter": [
+      "buih",
+      "cepat",
+      "jarak",
+      "kilap",
+      "lapis",
+      "panjang",
+      "tinggi"
+    ],
+    "animasi": [
+      "kilap",
+      "tinggi"
+    ]
+  },
+  "laut_terbelah": {
+    "keterangan": "laut terbelah dua (QS 26:63), gaya air sama dengan ombak kisah Nuh: lorong dasar laut kering di antara dua dinding air \"laksana gunung\", dilihat dari pangkal lorong; (0,0) = tengah pangkal lorong. belah 0-1 (0 = laut ber",
+    "parameter": [
+      "belah",
+      "buih",
+      "jauh",
+      "lapis",
+      "lebar",
+      "tinggi"
+    ],
+    "animasi": [
+      "belah"
+    ]
+  },
+  "bahtera": {
+    "keterangan": "kapal Nabi Nuh dari papan dan pasak (QS 54:13), tampak samping; (0,0) = lunas. jadi 0-1 (rusuk -> papan -> rumah geladak), goyang (derajat), cahaya 0-1, orang n (siluet kecil di geladak), pintu 0-1 (+titian), darat (peny",
+    "parameter": [
+      "cahaya",
+      "darat",
+      "goyang",
+      "jadi",
+      "orang",
+      "pintu"
+    ],
+    "animasi": [
+      "cahaya",
+      "goyang",
+      "jadi",
+      "pintu"
+    ]
+  },
+  "hewan": {
+    "keterangan": "siluet hewan berpasangan berjalan ke kanan (QS 11:40); macam gajah|jerapah|unta|rusa|burung; pasang:false = satu; jalan 0-1; cahaya dari kiri-atas (garis tepi emas)",
+    "parameter": [
+      "jalan",
+      "macam",
+      "pasang",
+      "rim"
+    ],
+    "animasi": [
+      "jalan"
+    ]
+  },
+  "petir": {
+    "keterangan": "kilat bercabang + kilasan langit; saat = [detik relatif shot, ...]; (0,0) = pangkal di atas",
+    "parameter": [
+      "saat"
+    ],
+    "animasi": []
+  },
+  "pancar": {
+    "keterangan": "mata air memancar dari bumi (QS 54:12): kuat 0-1, tinggi px",
+    "parameter": [
+      "kuat",
+      "tinggi"
+    ],
+    "animasi": [
+      "kuat"
+    ]
+  },
+  "tebing": {
+    "keterangan": "puncak batu curam; (0,0) = pijakan di puncak; cahaya dari kiri-atas",
+    "parameter": [],
+    "animasi": []
+  },
+  "danau": {
+    "keterangan": "",
+    "parameter": [
+      "isi"
+    ],
+    "animasi": [
+      "isi"
+    ]
+  },
+  "batu": {
+    "keterangan": "batu gelap latar depan (pakai kabur:true agar tampak dekat kamera)",
+    "parameter": [],
+    "animasi": []
+  },
+  "masjid": {
+    "keterangan": "",
+    "parameter": [],
+    "animasi": []
+  },
+  "timbangan": {
+    "keterangan": "timbangan emas berornamen",
+    "parameter": [
+      "miring"
+    ],
+    "animasi": [
+      "miring"
+    ]
+  },
+  "genangan_tubuh": {
+    "keterangan": "KHUSUS keringat Padang Mahsyar: diagram air di tubuh + label mata kaki/lutut/pinggang/dada/mulut (bukan air laut/banjir/tenggelam); tinggi 0-500 dari telapak (35 mata kaki, 110 lutut, 210 pinggang, 320 dada, 440 mulut), ",
+    "parameter": [
+      "riak",
+      "tinggi"
+    ],
+    "animasi": [
+      "riak",
+      "tinggi"
+    ]
+  },
+  "resapan_tanah": {
+    "keterangan": "penampang tanah; kedalaman 0-1, alir 0-1, garis rembesan bergerak",
+    "parameter": [
+      "alir",
+      "kedalaman"
+    ],
+    "animasi": [
+      "alir",
+      "kedalaman"
+    ]
+  },
+  "naungan_kelompok": {
+    "keterangan": "awan peneduh + bayangan nyata untuk kelompok; luas 0-1, kuat 0-1",
+    "parameter": [
+      "kuat",
+      "luas"
+    ],
+    "animasi": [
+      "kuat",
+      "luas"
+    ]
+  },
+  "bulan": {
+    "keterangan": "",
+    "parameter": [],
+    "animasi": []
+  },
+  "bintang": {
+    "keterangan": "",
+    "parameter": [
+      "n",
+      "tinggi"
+    ],
+    "animasi": []
+  },
+  "kantong": {
+    "keterangan": "kantong pahala: kain keemasan, tali, koin mengintip, berkilau",
+    "parameter": [],
+    "animasi": []
+  },
+  "hati": {
+    "keterangan": "",
+    "parameter": [],
+    "animasi": []
+  },
+  "sajadah": {
+    "keterangan": "",
+    "parameter": [],
+    "animasi": []
+  },
+  "telaga": {
+    "keterangan": "",
+    "parameter": [
+      "h",
+      "kilau",
+      "w"
+    ],
+    "animasi": []
+  },
+  "api": {
+    "keterangan": "(16 Nov, diperhalus) api unggun: lidah api bergradasi berkedip + kayu + pendar lembut",
+    "parameter": [],
+    "animasi": []
+  },
+  "pohon": {
+    "keterangan": "",
+    "parameter": [],
+    "animasi": []
+  },
+  "menara": {
+    "keterangan": "menara putih (pilot tanda kiamat): badan pucat, satu sisi tersinari emas, balkon dua tingkat, kubah kecil; cahaya 0-1 = pendar di sekelilingnya",
+    "parameter": [
+      "cahaya"
+    ],
+    "animasi": [
+      "cahaya"
+    ]
+  },
+  "kota": {
+    "keterangan": "siluet kota tua (kubah, menara kecil, rumah bertingkat) dengan beberapa jendela menyala; w lebar, seed",
+    "parameter": [
+      "w"
+    ],
+    "animasi": []
+  },
+  "gapura": {
+    "keterangan": "gerbang batu (gerbang Ludd): dua tiang + lengkung, cahaya emas dari dalam; cahaya 0-1",
+    "parameter": [
+      "cahaya"
+    ],
+    "animasi": [
+      "cahaya"
+    ]
+  },
+  "saf": {
+    "keterangan": "barisan orang tampak belakang (siluet, cahaya tepi emas dari depan); n per baris, baris, jarak",
+    "parameter": [
+      "baris",
+      "jarak",
+      "n"
+    ],
+    "animasi": []
+  },
+  "surya": {
+    "keterangan": "matahari besar di cakrawala (piringan + pendar emas + sinar tipis); r jari-jari, terang 0-1",
+    "parameter": [
+      "r",
+      "terang"
+    ],
+    "animasi": [
+      "r",
+      "terang"
+    ]
+  },
+  "gunung": {
+    "keterangan": "",
+    "parameter": [
+      "bentuk",
+      "kilau"
+    ],
+    "animasi": []
+  },
+  "rumah": {
+    "keterangan": "",
+    "parameter": [],
+    "animasi": []
+  },
+  "awan": {
+    "keterangan": "",
+    "parameter": [],
+    "animasi": []
+  },
+  "gua": {
+    "keterangan": "",
+    "parameter": [],
+    "animasi": []
+  },
+  "unta": {
+    "keterangan": "",
+    "parameter": [],
+    "animasi": []
+  },
+  "gedung": {
+    "keterangan": "deretan gedung pencakar langit; tumbuh 0-1 = gedung naik dari tanah (berlomba meninggikan bangunan)",
+    "parameter": [
+      "derek",
+      "lebar",
+      "malam",
+      "n",
+      "tinggi",
+      "tumbuh"
+    ],
+    "animasi": [
+      "tumbuh"
+    ]
+  },
+  "hp": {
+    "keterangan": "ponsel menyala di tangan",
+    "parameter": [],
+    "animasi": []
+  },
+  "gerbang": {
+    "keterangan": "gerbang bercahaya (pintu surga): buka 0-1 = daun pintu terbuka",
+    "parameter": [
+      "buka",
+      "nama"
+    ],
+    "animasi": [
+      "buka"
+    ]
+  },
+  "jembatan_desa": {
+    "keterangan": "jembatan desa: badan jembatan kayu/beton melintasi sungai, dengan pagar dan tiang penyangga",
+    "parameter": [
+      "air",
+      "lebar",
+      "warna_pagar"
+    ],
+    "animasi": []
+  },
+  "jembatan": {
+    "keterangan": "shirath: jembatan sangat tipis di atas jurang api",
+    "parameter": [],
+    "animasi": []
+  },
+  "laut": {
+    "keterangan": "permukaan laut malam: y = garis permukaan; pantul = x pantulan bulan (relatif)",
+    "parameter": [
+      "pantul"
+    ],
+    "animasi": []
+  },
+  "bawah_laut": {
+    "keterangan": "kedalaman laut: berkas cahaya samar, gelembung naik, partikel",
+    "parameter": [
+      "terang"
+    ],
+    "animasi": [
+      "terang"
+    ]
+  },
+  "ikan": {
+    "keterangan": "ikan besar (paus) siluet berenang pelan; arah -1 = menghadap kiri",
+    "parameter": [
+      "arah"
+    ],
+    "animasi": []
+  },
+  "gelap": {
+    "keterangan": "kegelapan menutup layar, menyisakan lingkaran cahaya kecil di (x,y) berjari-jari r",
+    "parameter": [
+      "pekat",
+      "r"
+    ],
+    "animasi": [
+      "r"
+    ]
+  },
+  "makam": {
+    "keterangan": "gundukan tanah + nisan; n = jumlah makam berjejer, baru = gundukan segar",
+    "parameter": [
+      "baru",
+      "jarak",
+      "n"
+    ],
+    "animasi": []
+  },
+  "jendela": {
+    "keterangan": "jendela kamar dengan cahaya Subuh masuk; terang 0-1",
+    "parameter": [
+      "terang"
+    ],
+    "animasi": [
+      "terang"
+    ]
+  },
+  "sapu": {
+    "keterangan": "sapu ijuk; rot = sudut (derajat), pangkal di (0,0)",
+    "parameter": [
+      "rot"
+    ],
+    "animasi": [
+      "rot"
+    ]
+  },
+  "nur": {
+    "keterangan": "cahaya lembut setinggi orang menandai nabi (TIDAK digambar sosoknya): fokus, tidak silau, nama di bawah (nama_letak \"atas\" = di atas cahaya)",
+    "parameter": [
+      "nama",
+      "nama_letak",
+      "nama_s"
+    ],
+    "animasi": []
+  },
+  "jenazah": {
+    "keterangan": "jenazah berkafan putih di atas keranda kayu (sopan, tanpa wajah); kain = warna kain penutup opsional; dipikul = sedang diusung (tanpa bayangan/kaki)",
+    "parameter": [
+      "dipikul",
+      "kain"
+    ],
+    "animasi": []
+  },
+  "buku": {
+    "keterangan": "kitab terbuka + label sumber: {teks (baris di halaman), sub (pil sumber), buka 0-1}",
+    "parameter": [
+      "buka",
+      "sub",
+      "teks",
+      "ukuran"
+    ],
+    "animasi": [
+      "buka"
+    ]
+  },
+  "kartu_dalil": {
+    "keterangan": "kartu dalil 2D: {kitab:\"HR. Bukhari\", no:\"6507\", teks, sorot:\"frasa\", arab:\"teks Arab terverifikasi\", label:\"DALIL\", ukuran, sorot_at, masuk:\"jatuh\"|\"geser\"|\"geserkanan\"|\"zoom\", rot}; efek suara masuk otomatis",
+    "parameter": [
+      "arab",
+      "arab_at",
+      "arab_baris",
+      "arab_ukuran",
+      "kitab",
+      "label",
+      "latar",
+      "masuk",
+      "no",
+      "rot",
+      "sorot",
+      "sorot_at",
+      "teks",
+      "tulis",
+      "tulis_at",
+      "ukuran"
+    ],
+    "animasi": []
+  },
+  "ponsel": {
+    "keterangan": "HP besar (bidikan dekat) dengan notifikasi: {judul, teks, jam, getar 0-1, notif_at (detik relatif shot), merah}",
+    "parameter": [
+      "aplikasi",
+      "getar",
+      "jam",
+      "judul",
+      "merah",
+      "notif",
+      "notif_at",
+      "tanggal",
+      "teks"
+    ],
+    "animasi": [
+      "getar"
+    ]
+  },
+  "chat": {
+    "keterangan": "HP layar chat: {nama, pesan:[[at, teks, waktu, kanan]], bisu, ketik:{at, teks, kirim}}",
+    "parameter": [
+      "bisu",
+      "ketik",
+      "nama",
+      "pesan"
+    ],
+    "animasi": []
+  },
+  "kue": {
+    "keterangan": "kue ulang tahun kecil + lilin menyala: {nyala 0-1}",
+    "parameter": [
+      "nyala"
+    ],
+    "animasi": [
+      "nyala"
+    ]
+  },
+  "kalender": {
+    "keterangan": "kalender dinding, tanggal dilingkari merah: {bulan, tgl, mulai (indeks hari tgl 1, 0=Sen), lingkar 0-1, teks}",
+    "parameter": [
+      "bulan",
+      "hari",
+      "lingkar",
+      "mulai",
+      "teks",
+      "tgl"
+    ],
+    "animasi": [
+      "lingkar"
+    ]
+  },
+  "koin": {
+    "keterangan": "koin emas (dinar): {n, jatuh 0-1}",
+    "parameter": [
+      "jatuh",
+      "n"
+    ],
+    "animasi": [
+      "jatuh"
+    ]
+  },
+  "uang": {
+    "keterangan": "tumpukan uang kertas generik dikipas: {n, kipas 0-1, nilai}",
+    "parameter": [
+      "kipas",
+      "n",
+      "nilai"
+    ],
+    "animasi": [
+      "kipas"
+    ]
+  },
+  "amplop": {
+    "keterangan": "amplop uang",
+    "parameter": [
+      "uang"
+    ],
+    "animasi": []
+  },
+  "dompet": {
+    "keterangan": "dompet terbuka; isi = jumlah lembar 0-3 (tipis = 1)",
+    "parameter": [
+      "isi"
+    ],
+    "animasi": [
+      "isi"
+    ]
+  },
+  "obat": {
+    "keterangan": "botol obat + strip",
+    "parameter": [],
+    "animasi": []
+  },
+  "kasur": {
+    "keterangan": "kasur dilihat dari kaki ranjang; permukaan duduk y -130 (pas dengan pose duduk). {w, seprai, selimut, kayu}",
+    "parameter": [
+      "kayu",
+      "selimut",
+      "seprai",
+      "w"
+    ],
+    "animasi": []
+  },
+  "kursi": {
+    "keterangan": "kursi kayu; dudukan y -125. {warna, sandaran:false}",
+    "parameter": [
+      "sandaran"
+    ],
+    "animasi": []
+  },
+  "sofa": {
+    "keterangan": "sofa; dudukan y -125. {w, warna, bantal}",
+    "parameter": [
+      "bantal",
+      "w"
+    ],
+    "animasi": []
+  },
+  "lemari": {
+    "keterangan": "lemari pakaian dua pintu; {w, warna, buka 0-1}",
+    "parameter": [
+      "buka",
+      "w"
+    ],
+    "animasi": [
+      "buka"
+    ]
+  },
+  "rak_buku": {
+    "keterangan": "rak buku 4 susun berisi buku warna-warni; {w, warna, seed}",
+    "parameter": [
+      "w"
+    ],
+    "animasi": []
+  },
+  "tv": {
+    "keterangan": "meja TV + televisi; {nyala 0-1, warna_layar}",
+    "parameter": [
+      "nyala",
+      "warna_layar"
+    ],
+    "animasi": [
+      "nyala"
+    ]
+  },
+  "kipas": {
+    "keterangan": "kipas angin berdiri, baling-baling berputar; {putar 0-1}",
+    "parameter": [
+      "putar"
+    ],
+    "animasi": [
+      "putar"
+    ]
+  },
+  "kulkas": {
+    "keterangan": "kulkas dua pintu + magnet",
+    "parameter": [],
+    "animasi": []
+  },
+  "kompor": {
+    "keterangan": "meja dapur + kompor gas; {nyala 0-1}",
+    "parameter": [
+      "nyala"
+    ],
+    "animasi": [
+      "nyala"
+    ]
+  },
+  "motor": {
+    "keterangan": "motor matic tampak samping; {warna, arah -1}. Titik kait: KAIT.motor (jok, setang, dek kaki)",
+    "parameter": [
+      "arah"
+    ],
+    "animasi": []
+  },
+  "pot": {
+    "keterangan": "tanaman pot; {jenis: monstera|palem|bunga, warna_pot}",
+    "parameter": [
+      "tanaman",
+      "warna_pot"
+    ],
+    "animasi": []
+  },
+  "meja_belajar": {
+    "keterangan": "meja + lampu + buku + laptop; {lampu 0-1, laptop}",
+    "parameter": [
+      "lampu",
+      "laptop"
+    ],
+    "animasi": [
+      "lampu"
+    ]
+  },
+  "rumah_kampung": {
+    "keterangan": "rumah kampung: dinding, atap genteng, pintu, jendela, teras; {w, dinding, atap, pintu, lampu 0-1, buka 0-1}",
+    "parameter": [
+      "atap",
+      "buka",
+      "dinding",
+      "lampu",
+      "pintu",
+      "w"
+    ],
+    "animasi": [
+      "buka",
+      "lampu"
+    ]
+  },
+  "warung": {
+    "keterangan": "warung kelontong: etalase, kanopi garis, toples, papan nama {nama}",
+    "parameter": [
+      "kanopi",
+      "nama",
+      "w"
+    ],
+    "animasi": []
+  },
+  "masjid_kampung": {
+    "keterangan": "masjid kampung berwarna: kubah hijau, menara, pagar",
+    "parameter": [
+      "dinding",
+      "kubah"
+    ],
+    "animasi": []
+  },
+  "sekolah": {
+    "keterangan": "gedung sekolah dua lantai + tiang bendera + papan nama",
+    "parameter": [
+      "atap",
+      "dinding",
+      "nama"
+    ],
+    "animasi": []
+  },
+  "toko": {
+    "keterangan": "ruko/toko kota: rolling door, papan nama {nama, warna}",
+    "parameter": [
+      "nama"
+    ],
+    "animasi": []
+  },
+  "pagar": {
+    "keterangan": "pagar besi/kayu sepanjang w; {w, warna, model: kayu|tembok}",
+    "parameter": [
+      "model",
+      "w"
+    ],
+    "animasi": []
+  },
+  "tiang_listrik": {
+    "keterangan": "tiang listrik + kabel menjuntai ke kanan/kiri",
+    "parameter": [
+      "kabel"
+    ],
+    "animasi": []
+  },
+  "jalan": {
+    "keterangan": "jalan aspal + garis tengah putus-putus + trotoar; {w, y_lebar}",
+    "parameter": [
+      "lebar",
+      "w"
+    ],
+    "animasi": []
+  },
+  "pisang": {
+    "keterangan": "pohon pisang",
+    "parameter": [
+      "buah"
+    ],
+    "animasi": []
+  },
+  "kelapa": {
+    "keterangan": "pohon kelapa melengkung",
+    "parameter": [
+      "lengkung"
+    ],
+    "animasi": []
+  },
+  "mangga": {
+    "keterangan": "pohon rindang (mangga/beringin kecil), opsional buah",
+    "parameter": [
+      "buah",
+      "lebar"
+    ],
+    "animasi": []
+  },
+  "bambu": {
+    "keterangan": "rumpun bambu",
+    "parameter": [],
+    "animasi": []
+  },
+  "semak": {
+    "keterangan": "semak/perdu, opsional bunga",
+    "parameter": [
+      "bunga",
+      "w"
+    ],
+    "animasi": []
+  },
+  "rumput": {
+    "keterangan": "rumpun rumput bergoyang; {n, w}",
+    "parameter": [
+      "n",
+      "w"
+    ],
+    "animasi": []
+  },
+  "sawah": {
+    "keterangan": "hamparan sawah bertingkat dari cakrawala (y=0) ke depan; {w, gubuk, hijau 0-1 (0 = menguning)}",
+    "parameter": [
+      "gubuk",
+      "hijau",
+      "w"
+    ],
+    "animasi": [
+      "hijau"
+    ]
+  },
+  "lapak": {
+    "keterangan": "lapak pasar: meja + terpal + dagangan; {terpal, isi: buah|sayur|ikan}",
+    "parameter": [
+      "isi",
+      "terpal"
+    ],
+    "animasi": []
+  },
+  "rumah_sakit_gedung": {
+    "keterangan": "gedung rumah sakit (tampak luar)",
+    "parameter": [
+      "nama"
+    ],
+    "animasi": []
+  },
+  "ranjang_rs": {
+    "keterangan": "ranjang rumah sakit + selimut; dudukan/permukaan y -150",
+    "parameter": [
+      "pagar"
+    ],
+    "animasi": []
+  },
+  "infus": {
+    "keterangan": "tiang infus dengan kantong cairan menetes",
+    "parameter": [],
+    "animasi": []
+  },
+  "meja_kantor": {
+    "keterangan": "meja kerja + monitor + kursi kantor; {layar}",
+    "parameter": [
+      "layar"
+    ],
+    "animasi": []
+  },
+  "pantai": {
+    "keterangan": "pantai: laut dari cakrawala (y=-ting) ke garis pantai (y=0) + pasir; ombak bergerak; {tinggi, warna [jauh, dekat]}",
+    "parameter": [
+      "tinggi"
+    ],
+    "animasi": []
+  },
+  "kamboja": {
+    "keterangan": "pohon kamboja (kuburan) berbunga putih-kuning",
+    "parameter": [],
+    "animasi": []
+  },
+  "kantor_gedung": {
+    "keterangan": "gedung kantor kaca (tampak luar) {nama}",
+    "parameter": [
+      "nama"
+    ],
+    "animasi": []
+  },
+  "monitor": {
+    "keterangan": "layar besar di dinding (7 Nov): {w, h, judul (layar diam), nama, teks, komentar (detik relatif benda), suka}; komentar muncul membesar + teks diketik",
+    "parameter": [
+      "h",
+      "judul",
+      "komentar",
+      "nama",
+      "suka",
+      "teks",
+      "ukuran",
+      "w"
+    ],
+    "animasi": []
+  },
+  "mobil_luar": {
+    "keterangan": "mobil taksi online tampak samping + stiker pintu (7 Nov): {warna, aksen, stiker, sub, arah ±1, jalan px/dtk roda berputar}",
+    "parameter": [
+      "aksen",
+      "aksen2",
+      "arah",
+      "jalan",
+      "stiker",
+      "sub"
+    ],
+    "animasi": [
+      "jalan"
+    ]
+  },
+  "logo_app": {
+    "keterangan": "logo aplikasi fiktif (7 Nov): {teks, sub, warna, aksen}",
+    "parameter": [
+      "aksen",
+      "sub",
+      "teks",
+      "ukuran"
+    ],
+    "animasi": []
+  },
+  "setir": {
+    "keterangan": "setir mobil di depan pengemudi (7 Nov): {putar derajat|[[t,v]]}",
+    "parameter": [
+      "putar"
+    ],
+    "animasi": [
+      "putar"
+    ]
+  },
+  "mik": {
+    "keterangan": "mikrofon podcast di meja (7 Nov): {arah ±1 = arah mulut, tinggi}; pangkal di (0,0) = permukaan meja",
+    "parameter": [
+      "arah",
+      "tinggi"
+    ],
+    "animasi": []
+  },
+  "meja": {
+    "keterangan": "meja di depan (pakai depan:true); w lebar",
+    "parameter": [
+      "w"
+    ],
+    "animasi": []
+  },
+  "rincian": {
+    "keterangan": "kartu rincian gaji terpotong (gaya Papan): {judul, gaji, baris:[[detik,\"label\",nominal]], akhir:\"teks\", ukuran}",
+    "parameter": [
+      "akhir",
+      "akhir_at",
+      "baris",
+      "gaji",
+      "judul"
+    ],
+    "animasi": []
+  },
+  "rantai": {
+    "keterangan": "rantai tanggungan (gaya Papan): {node:[{teks,warna}], jeda, loop:true}",
+    "parameter": [
+      "jeda",
+      "node"
+    ],
+    "animasi": []
+  },
+  "stempel": {
+    "keterangan": "stempel merah dicap: membesar lalu menghentak ke ukuran normal",
+    "parameter": [
+      "rot",
+      "teks",
+      "ukuran"
+    ],
+    "animasi": []
+  },
+  "tanda": {
+    "keterangan": "lencana besar ✓ / ✗",
+    "parameter": [
+      "ok"
+    ],
+    "animasi": []
+  },
+  "retakan": {
+    "keterangan": "tanah merekah: celah gelap bercahaya dari dalam + debu naik. buka 0-1 (lebar celah), cahaya warna pijar, goyang getaran halus, seed varian bentuk",
+    "parameter": [
+      "buka",
+      "cahaya",
+      "goyang"
+    ],
+    "animasi": [
+      "buka"
+    ]
+  },
+  "bayang_misteri": {
+    "keterangan": "massa gelap ambigu: bentuk TIDAK dipastikan (bukan tokoh/monster) - hanya siluet bergeser, berdenyut, dikelilingi cahaya retakan. besar skala, nafas amplitudo denyut, cahaya warna rim",
+    "parameter": [
+      "besar",
+      "cahaya",
+      "nafas"
+    ],
+    "animasi": [
+      "besar"
+    ]
+  },
+  "kerumunan": {
+    "keterangan": "(16 Nov) kerumunan siluet DIAM menghadap cahaya. tombak true = pasukan. n, w sebar, baris, k skala, seed, rim 0-1 (+rimwarna), sisi 1 = cahaya dari kanan / -1 kiri (bawaan: ke arah tengah), pose berdiri|telinga|wajah|ang",
+    "parameter": [
+      "api",
+      "bara",
+      "baris",
+      "hangus",
+      "k",
+      "n",
+      "pose",
+      "rim",
+      "rimwarna",
+      "sisi",
+      "tombak",
+      "w"
+    ],
+    "animasi": [
+      "api",
+      "bara",
+      "hangus",
+      "rim"
+    ]
+  },
+  "belah": {
+    "keterangan": "(16 Nov) bumi terbelah dalam PERSPEKTIF (tampak samping): (0,0) = ujung celah di cakrawala; celah melebar ke arah kamera sampai y = H. buka 0-1, lebar px di bawah, cahaya warna, goyang px, seed",
+    "parameter": [
+      "buka",
+      "cahaya",
+      "debu",
+      "goyang",
+      "lebar",
+      "tanah",
+      "tanah_atas"
+    ],
+    "animasi": [
+      "buka"
+    ]
+  },
+  "jurang": {
+    "keterangan": "(16 Nov) jurang neraka dilihat dari tepi atas: cincin tebing mengecil ke dasar membara. jatuh 0-1 (batu dari atas ke dasar), dasar 0-1 terang, cahaya warna",
+    "parameter": [
+      "cahaya",
+      "dasar",
+      "jatuh"
+    ],
+    "animasi": [
+      "dasar",
+      "jatuh"
+    ]
+  },
+  "zaqqum": {
+    "keterangan": "(16 Nov) pohon zaqqum: batang hitam berpilin, dahan berduri, buah bara menyala (QS 44:43-46). tumbuh 0-1, nyala 0-1",
+    "parameter": [
+      "nyala",
+      "tumbuh"
+    ],
+    "animasi": [
+      "nyala",
+      "tumbuh"
+    ]
+  },
+  "cawan": {
+    "keterangan": "(16 Nov) periuk/bejana berisi cairan mendidih: gelembung + uap (QS 47:15; HR Bukhari 6562 'seperti periuk'). didih 0-1, warna cairan, uap 0-1",
+    "parameter": [
+      "didih",
+      "uap"
+    ],
+    "animasi": [
+      "didih",
+      "uap"
+    ]
+  },
+  "rantai_tarik": {
+    "keterangan": "(16 Nov) puluhan rantai tegang dari luar layar menuju (0,0); tarik = jarak geser mata rantai (px, boleh [[t,v]]); n; malaikat TIDAK digambar",
+    "parameter": [
+      "n",
+      "putar",
+      "r0",
+      "tarik"
+    ],
+    "animasi": [
+      "tarik"
+    ]
+  },
+  "massa_api": {
+    "keterangan": "(16 Nov) massa api raksasa berdenyut (neraka didatangkan); r jari-jari, kuat 0-1",
+    "parameter": [
+      "kuat",
+      "r"
+    ],
+    "animasi": [
+      "kuat",
+      "r"
+    ]
+  },
+  "lahar": {
+    "keterangan": "(16 Nov) dataran batu hitam berurat lava dalam perspektif: (0,0) = tengah cakrawala, sampai y = H. seed, cahaya warna, kuat 0-1",
+    "parameter": [
+      "cahaya",
+      "kuat"
+    ],
+    "animasi": [
+      "kuat"
+    ]
+  },
+  "bingkai": {
+    "keterangan": "(16 Nov) foto/gambar beredar: bingkai miring berisi bentuk gelap kabur + tanda tanya (bukan gambaran makhluk). rot derajat",
+    "parameter": [
+      "rot"
+    ],
+    "animasi": []
+  },
+  "tenda_badui": {
+    "keterangan": "tenda badui kain bergaris; buka 0-1 membuka tirai",
+    "parameter": [
+      "buka"
+    ],
+    "animasi": [
+      "buka"
+    ]
+  },
+  "sumur": {
+    "keterangan": "sumur batu; air 0-1 mengatur tinggi air",
+    "parameter": [
+      "air",
+      "timba"
+    ],
+    "animasi": [
+      "air",
+      "timba"
+    ]
+  },
+  "kebun_kurma": {
+    "keterangan": "kebun kurma berbaris; buah 0-1 menampakkan tandan",
+    "parameter": [
+      "buah",
+      "n"
+    ],
+    "animasi": [
+      "buah"
+    ]
+  },
+  "ladang_gandum": {
+    "keterangan": "hamparan batang gandum berbulir; matang 0-1, angin mengayunkan malai",
+    "parameter": [
+      "angin",
+      "matang",
+      "n"
+    ],
+    "animasi": [
+      "angin",
+      "matang"
+    ]
+  },
+  "sungai": {
+    "keterangan": "sungai bertepi jelas; arus 0-1 mengatur kecepatan riak yang bergerak",
+    "parameter": [
+      "arus",
+      "lebar"
+    ],
+    "animasi": [
+      "arus"
+    ]
+  },
+  "perahu_kecil": {
+    "keterangan": "perahu kecil kayu; goyang 0-1 mengatur olengan",
+    "parameter": [
+      "goyang",
+      "muatan"
+    ],
+    "animasi": [
+      "goyang",
+      "muatan"
+    ]
+  },
+  "lentera": {
+    "keterangan": "lentera minyak; nyala 0-1 mengatur cahaya",
+    "parameter": [
+      "nyala"
+    ],
+    "animasi": [
+      "nyala"
+    ]
+  },
+  "api_unggun": {
+    "keterangan": "api unggun dan kayu; nyala 0-1 mengatur besar api",
+    "parameter": [
+      "nyala"
+    ],
+    "animasi": [
+      "nyala"
+    ]
+  },
+  "pintu_kota_kuno": {
+    "keterangan": "pintu gerbang kota kuno; buka 0-1 membuka daun pintu",
+    "parameter": [
+      "buka",
+      "tinggi"
+    ],
+    "animasi": [
+      "buka"
+    ]
+  },
+  "karung": {
+    "keterangan": "karung dagangan; penuh 0-1 mengatur volume",
+    "parameter": [
+      "penuh"
+    ],
+    "animasi": [
+      "penuh"
+    ]
+  },
+  "keranjang": {
+    "keterangan": "keranjang anyaman; penuh 0-1 mengatur isi",
+    "parameter": [
+      "isi",
+      "penuh"
+    ],
+    "animasi": [
+      "penuh"
+    ]
+  },
+  "kambing": {
+    "keterangan": "kambing kampung bertubuh berisi, tanduk pendek, telinga jatuh, berjanggut",
+    "parameter": [
+      "jalan"
+    ],
+    "animasi": [
+      "jalan"
+    ]
+  },
+  "domba": {
+    "keterangan": "domba berbulu; jalan 0-1 menggerakkan langkah",
+    "parameter": [
+      "jalan"
+    ],
+    "animasi": [
+      "jalan"
+    ]
+  },
+  "burung_kawanan": {
+    "keterangan": "kawanan burung; terbang 0-1 mengatur kepak sayap",
+    "parameter": [
+      "n",
+      "terbang"
+    ],
+    "animasi": [
+      "terbang"
+    ]
+  },
+  "ular_siluet": {
+    "keterangan": "ular berupa siluet sederhana, tidak agresif; gerak 0-1 mengubah gelombang",
+    "parameter": [
+      "gerak"
+    ],
+    "animasi": [
+      "gerak"
+    ]
+  },
+  "kapal_dagang": {
+    "keterangan": "kapal dagang layar; muatan 0-1 mengatur peti di geladak",
+    "parameter": [
+      "layar",
+      "muatan"
+    ],
+    "animasi": [
+      "layar",
+      "muatan"
+    ]
+  },
+  "menara_pengawas": {
+    "keterangan": "menara pengawas; penjaga 0-1 membuka celah pengamatan",
+    "parameter": [
+      "penjaga"
+    ],
+    "animasi": [
+      "penjaga"
+    ]
+  },
+  "rak_kitab": {
+    "keterangan": "rak kitab kayu; isi 0-1 mengatur kepadatan kitab",
+    "parameter": [
+      "isi"
+    ],
+    "animasi": [
+      "isi"
+    ]
+  },
+  "jam_pasir": {
+    "keterangan": "jam pasir; sisa 0-1 menunjukkan pasir di ruang atas",
+    "parameter": [
+      "sisa"
+    ],
+    "animasi": [
+      "sisa"
+    ]
+  },
+  "rantai_belenggu": {
+    "keterangan": "mata rantai besar dan borgol; tegang 0 kendur, 1 lurus",
+    "parameter": [
+      "n",
+      "tegang"
+    ],
+    "animasi": [
+      "tegang"
+    ]
+  },
+  "pedang_tersarung": {
+    "keterangan": "pedang selalu tersarung; tidak menyediakan adegan kekerasan",
+    "parameter": [
+      "ornamen"
+    ],
+    "animasi": [
+      "ornamen"
+    ]
+  },
+  "awan_badai": {
+    "keterangan": "awan badai; hujan 0-1 mengatur hujan dan gelap 0-1 warna awan",
+    "parameter": [
+      "gelap",
+      "hujan"
+    ],
+    "animasi": [
+      "gelap",
+      "hujan"
+    ]
+  },
+  "kios_pasar": {
+    "keterangan": "kios pasar beratap kain; dagangan 0-1 mengatur isi meja",
+    "parameter": [
+      "dagangan"
+    ],
+    "animasi": [
+      "dagangan"
+    ]
+  },
+  "awan_gelap": {
+    "keterangan": "awan gelap; kilat 0-1 mengatur kilatan",
+    "parameter": [
+      "kilat"
+    ],
+    "animasi": [
+      "kilat"
+    ]
+  },
+  "cahaya": {
+    "keterangan": "berkas cahaya turun dari atas",
+    "parameter": [],
+    "animasi": []
+  }
+}

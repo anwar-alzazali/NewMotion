@@ -139,27 +139,29 @@ SUPPORTED_JENIS = frozenset({
     "uang", "unta", "warung", "zaqqum",
 })
 CERITA_JS = ROOT / "mesin-video" / "papan" / "cerita.js"
+CERITA_BENDA_JS = ROOT / "mesin-video" / "papan" / "cerita_benda.js"
 CERITA_LATAR_JS = ROOT / "mesin-video" / "papan" / "cerita_latar.js"
 
 
 def _jenis_dari_cerita_js() -> dict[str, frozenset]:
-    """Baca kosakata NYATA dari renderer: benda/pose dari cerita.js, ruang/palet dari cerita_latar.js."""
+    """Baca kosakata NYATA dari renderer: benda dari cerita_benda.js, pose dari cerita.js, ruang/palet dari cerita_latar.js."""
     src = CERITA_JS.read_text(encoding="utf-8")
+    benda_src = CERITA_BENDA_JS.read_text(encoding="utf-8")
     latar = CERITA_LATAR_JS.read_text(encoding="utf-8")
 
-    def potong(mulai: str, akhir: str) -> str:
-        a = src.index(mulai)
-        return src[a:src.index(akhir, a)]
+    def potong(sumber: str, mulai: str, akhir: str) -> str:
+        a = sumber.index(mulai)
+        return sumber[a:sumber.index(akhir, a)]
 
     jenis = lambda bag: frozenset(re.findall(r'j === "([a-z_0-9]+)"', bag))
-    pose = potong("const POSE = {", "\n  };")
+    pose = potong(src, "const POSE = {", "\n  };")
     if "const PALET = {" in src:
-        palet = potong("const PALET = {", "\n  };")
+        palet = potong(src, "const PALET = {", "\n  };")
     else:
         awal_palet = latar.index("const PALET = {")
         palet = latar[awal_palet:latar.index("};", awal_palet) + 2]
     return {
-        "benda": jenis(potong("function benda(o, t, d)", "// ---- RANGKA BERSENDI")),
+        "benda": jenis(potong(benda_src, "function benda(o, t, d)", "// ---- TITIK KAIT")),
         "ruang": jenis(latar[latar.index("function ruang(R, t)"):latar.index("function kerumunan(")]),
         "pose": frozenset(re.findall(r"^\s+([a-z_0-9]+): \{", pose, re.M) + re.findall(r"\b([a-z_0-9]+): \{", pose)),
         "palet": frozenset(re.findall(r"\b([a-z_]+): \{ langit", palet)),
