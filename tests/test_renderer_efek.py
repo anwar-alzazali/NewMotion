@@ -12,6 +12,7 @@ PEMBENTUK = (PAPAN / "pembentuk_html.py").read_text(encoding="utf-8")
 def test_semua_renderer_efek_umum_dimiliki_modul_efek():
     for simbol in (
         "function retak(",
+        "function lidah(",
         "function resap(",
         "function naungan(",
         "function lapisanTanah(",
@@ -60,6 +61,8 @@ def test_transisi_tokoh_kilat_glitch_dan_serah_terima_tetap_terhubung():
     assert "b.masuk" in EFEK
     assert "S.glitch" in EFEK and "C.glitch_t" in EFEK
     assert "S.kilat" in EFEK and "C.kilat" in EFEK
+    assert "rendererEfek.lidah(" in SUMBER
+    assert "lidah: rendererEfek.lidah" in SUMBER
     assert "rendererEfek.kilat(S, C, tl)" in SUMBER
     assert "rendererEfek.glitch(adegan, S, C, t, tl)" in SUMBER
     assert "serah_terima" in SUMBER
