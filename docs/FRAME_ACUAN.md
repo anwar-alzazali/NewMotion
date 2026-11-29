@@ -25,7 +25,8 @@ spesifikasi cerita maupun hasil video lama.
 
 Daftar parameter setiap benda dan penanda parameter animasinya disimpan di
 `tests/data/frame_acuan/manifest.json`. Indeks kasus, waktu sampel, resolusi, identitas kemampuan,
-dan tautan ke manifest sumber disimpan di `tests/data/frame_acuan/kasus.json`.
+dan tautan ke pembangkit spek uji disimpan di `tests/data/frame_acuan/kasus.json`. Setiap kasus
+menunjuk ke `tests/test_frame_acuan.py`, tempat spek render keluarga kasus dibangun secara deterministik.
 
 ## Kontrak setiap kasus
 
