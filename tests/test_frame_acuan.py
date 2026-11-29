@@ -19,7 +19,9 @@ DIREKTORI = AKAR / "tests" / "data" / "frame_acuan"
 MANIFEST = json.loads((DIREKTORI / "manifest.json").read_text(encoding="utf-8"))
 KASUS = json.loads((DIREKTORI / "kasus.json").read_text(encoding="utf-8"))["kasus"]
 SUMBER = (AKAR / "mesin-video" / "papan" / "cerita.js").read_text(encoding="utf-8")
-SUMBER_PANGGUNG = (AKAR / "mesin-video" / "papan" / "cerita_panggung.js").read_text(encoding="utf-8")
+SUMBER_PANGGUNG = (AKAR / "mesin-video" / "papan" / "cerita_panggung.js").read_text(
+    encoding="utf-8"
+)
 SUMBER_POSE = (AKAR / "mesin-video" / "papan" / "cerita_pose.js").read_text(encoding="utf-8")
 SUMBER_BENDA = (AKAR / "mesin-video" / "papan" / "cerita_benda.js").read_text(encoding="utf-8")
 KATALOG_BENDA_SEBELUM = json.loads((AKAR / "tests" / "data" / "katalog_benda_sebelum_tugas_17.json").read_text(encoding="utf-8"))
