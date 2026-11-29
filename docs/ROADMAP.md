@@ -2,7 +2,7 @@
 
 Prioritas pemilik: **Kisah Islami dulu**. Genre lain (komedi, edukasi/NGOPAI, cerita anak) baru dibuka setelah
 beberapa video Kisah Islami lengkap dibuat lewat jalur ini, lulus `periksa.py`, dan disetujui pemilik secara
-konsisten — satu video yang kebetulan berhasil belum cukup. Diperbarui 27 Nov 2026.
+konsisten — satu video yang kebetulan berhasil belum cukup. Diperbarui 29 Nov 2026.
 
 ## Sudah jadi (di main)
 
@@ -46,3 +46,11 @@ konsisten — satu video yang kebetulan berhasil belum cukup. Diperbarui 27 Nov 
 - Gambar AI di Kisah Islami (renderer vektor tetap satu-satunya sumber visual).
 - Workflow yang berjalan otomatis pada setiap push (kuota Actions).
 - Proyek paralel baru sebelum ada bukti video yang konsisten.
+
+
+## Perapian arsitektur
+
+Batas pemilik proses dan tanggung jawab: [docs/TANGGUNG_JAWAB.md](TANGGUNG_JAWAB.md). Urutan tugas,
+kriteria selesai, dan aturan pengerjaan: [docs/TUGAS_GPT.md](TUGAS_GPT.md). Satu-satunya papan status:
+[docs/STATUS_PERAPIAN.md](STATUS_PERAPIAN.md). Perapian dilakukan satu tugas per PR dan tidak boleh
+mengubah hasil video lama. Pose/titik kait untuk mendorong mobil dicatat sebagai fitur terpisah.
