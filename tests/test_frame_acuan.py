@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 
 from newmotion.application.katalog_renderer import katalog
-from mesin_video.papan.karakter.gerak import GERAK_BERULANG, GERAK_STATIS
+from karakter.gerak import GERAK_BERULANG, GERAK_STATIS
 
 
 AKAR = Path(__file__).resolve().parents[1]
@@ -24,13 +24,13 @@ def _blok(mulai: str, akhir: str) -> str:
 
 
 def _kunci_objek(teks: str) -> set[str]:
-    return set(re.findall(r"^\\s{4}([a-zA-Z_][\\w]*)\\s*:", teks, re.MULTILINE))
+    return set(re.findall(r"^\s{4}([a-zA-Z_][\w]*)\s*:", teks, re.MULTILINE))
 
 
 def _cabang(teks: str) -> set[str]:
     return set(
         re.findall(
-            r'(?:if|else if)\\s*\\(\\s*j\\s*===\\s*"([^"]+)"',
+            r'(?:if|else if)\s*\(\s*j\s*===\s*"([^"]+)"',
             teks,
         )
     )
@@ -94,7 +94,7 @@ def test_inventaris_teks_efek_dan_transisi_menunjuk_ke_implementasi():
         else:
             assert f"function {nama}(" in SUMBER
     assert set(MANIFEST["kategori"]["transisi"]) == {"jatuh"}
-    assert re.search(r'masuk\\s*:\\s*["\']jatuh["\']', SUMBER)
+    assert re.search(r'masuk\s*:\s*["\']jatuh["\']', SUMBER)
 
 
 def test_setiap_kasus_memiliki_sumber_waktu_resolusi_kategori_dan_identitas():
