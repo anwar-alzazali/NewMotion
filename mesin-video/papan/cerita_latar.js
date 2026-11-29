@@ -246,6 +246,6 @@
     
     
 
-    return { PALET, langit, matahari, cakrawala, tanah, ruang, kerumunan, debu, panas };
+    return { PALET, VAR, langit, matahari, cakrawala, tanah, ruang, kerumunan, debu, panas };
   };
 })(window);
