@@ -19,6 +19,7 @@ DIREKTORI = AKAR / "tests" / "data" / "frame_acuan"
 MANIFEST = json.loads((DIREKTORI / "manifest.json").read_text(encoding="utf-8"))
 KASUS = json.loads((DIREKTORI / "kasus.json").read_text(encoding="utf-8"))["kasus"]
 SUMBER = (AKAR / "mesin-video" / "papan" / "cerita.js").read_text(encoding="utf-8")
+SUMBER_PANGGUNG = (AKAR / "mesin-video" / "papan" / "cerita_panggung.js").read_text(encoding="utf-8")
 SUMBER_POSE = (AKAR / "mesin-video" / "papan" / "cerita_pose.js").read_text(encoding="utf-8")
 SUMBER_BENDA = (AKAR / "mesin-video" / "papan" / "cerita_benda.js").read_text(encoding="utf-8")
 KATALOG_BENDA_SEBELUM = json.loads((AKAR / "tests" / "data" / "katalog_benda_sebelum_tugas_17.json").read_text(encoding="utf-8"))
@@ -30,8 +31,8 @@ SUMBER_EFEK = (AKAR / "mesin-video" / "papan" / "cerita_efek.js").read_text(
 
 
 def _blok(mulai: str, akhir: str) -> str:
-    a = SUMBER.index(mulai)
-    b = SUMBER.index(akhir, a + len(mulai))
+    a = SUMBER_PANGGUNG.index(mulai)
+    b = SUMBER_PANGGUNG.index(akhir, a + len(mulai))
     return SUMBER[a:b]
 
 
@@ -77,7 +78,7 @@ def test_inventaris_latar_tanah_dan_ruang_lengkap():
     assert set(MANIFEST["kategori"]["ruang"]) == _cabang(ruang)
     assert set(MANIFEST["kategori"]["tanah"]) == {"garis"} | _cabang(tanah)
     assert set(MANIFEST["kategori"]["variasi_latar"]) == {"langit.terang", "langit.gelap", "malam.siang", "malam.gelap", "matahari", "latar_gambar", "latar_gambar.redup", "gaya.cerah"}
-    assert all(k in SUMBER for k in ("S.langit", "S.malam", "S.matahari", "S.latar_gambar", "S.redup", "C.cerah"))
+    assert all(k in SUMBER_PANGGUNG for k in ("S.langit", "S.malam", "S.matahari", "S.latar_gambar", "S.redup", "C.cerah"))
 
 
 def test_inventaris_pose_dan_gerak_lengkap():
@@ -124,7 +125,7 @@ def test_inventaris_teks_efek_dan_transisi_menunjuk_ke_implementasi():
     assert "b.masuk" in SUMBER_EFEK
     assert "S.glitch" in SUMBER_EFEK and "C.glitch_t" in SUMBER_EFEK
     assert "function kilat(" in SUMBER_EFEK
-    assert "serah_terima" in SUMBER
+    assert "serah_terima" in SUMBER_PANGGUNG
 
 
 def test_setiap_kasus_memiliki_sumber_waktu_resolusi_kategori_dan_identitas():
