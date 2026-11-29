@@ -101,6 +101,10 @@ def test_penerbit_menyisipkan_cabang_baru_sebelum_return_tanpa_mengubah_cabang_l
 
 
 
+def test_penerbit_menargetkan_modul_renderer_benda_terpisah():
+    assert R.CERITA_BENDA_JS.name == "cerita_benda.js"
+
+
 def test_antrean_menandai_kebutuhan_sebagai_draf(tmp_path):
     from newmotion.application import kebutuhan_renderer as K
 
