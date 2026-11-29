@@ -20,3 +20,31 @@ def render_cepat(html, durasi, out, fps=30):
     ff.stdin.close(); ff.wait()
     if ff.returncode:
         raise SystemExit("ffmpeg gagal")
+
+def periksa_html(html, durasi_paksa=None, pratinjau=None, awalan_output=None):
+    """Periksa HTML, ambil durasi/efek, dan buat cuplikan bila mode pratinjau aktif."""
+    import sys
+    from playwright.sync_api import sync_playwright
+
+    with sync_playwright() as p:
+        b = p.chromium.launch()
+        pg = b.new_page(viewport={"width": 1080, "height": 1920})
+        errs = []
+        pg.on("pageerror", lambda e: errs.append(str(e)))
+        pg.goto("file://" + os.path.abspath(html))
+        pg.evaluate("document.fonts.ready")
+        pg.wait_for_timeout(300)
+        if errs:
+            print("GALAT halaman:", errs[0], file=sys.stderr)
+            sys.exit(1)
+        dur = durasi_paksa or pg.evaluate("window.__durasi")
+        sfx = pg.evaluate("window.__sfx") or []
+        if pratinjau:
+            for t in [float(x) for x in pratinjau.split(",")]:
+                pg.evaluate(f"setT({t})")
+                pg.screenshot(path=f"{awalan_output}_{t}.png")
+            b.close()
+            print("durasi", dur)
+            return dur, sfx, True
+        b.close()
+    return dur, sfx, False
