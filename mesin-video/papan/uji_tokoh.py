@@ -1,7 +1,7 @@
 """Lembar uji tokoh: ukuran "bagus" untuk renderer boneka bersendi di cerita_panggung.js.
 
 Merender setiap pose/aksi dari beberapa sudut lewat jalur yang sama dengan video
-(papan_buat.buat_html + cerita_panggung.js di Chromium), lalu:
+(HTML dari papan_buat.buat_html yang memuat cerita_panggung.js, di Chromium), lalu:
 
   Lapis A (otomatis, dari kait window.__catatBoneka di cerita_panggung.js)
     A1 panjang tulang tetap      paha, betis, lengan atas, lengan bawah tidak memanjang/memendek
