@@ -5,6 +5,8 @@ from newmotion.domain.tata_letak import (
     TEPI,
     TINGGI_BONEKA,
     TUTUP_MAKS,
+    _irisan,
+    _luas,
     bidang,
     kotak_benda,
     kotak_boneka,
@@ -14,5 +16,5 @@ from newmotion.domain.tata_letak import (
 
 __all__ = [
     "DATA", "LEBAR_BONEKA", "TEPI", "TINGGI_BONEKA", "TUTUP_MAKS",
-    "bidang", "kotak_benda", "kotak_boneka", "tata_shot", "ukuran",
+    "_irisan", "_luas", "bidang", "kotak_benda", "kotak_boneka", "tata_shot", "ukuran",
 ]
