@@ -198,6 +198,32 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 - **Selesai bila:** (1) seluruh aturan legacy dipindahkan dan ditinjau; (2) cakupan tes mencakup aturan lama dan kasus batas; (3) pencarian repo dan tes membuktikan tidak ada pemanggil yang tertinggal; (4) hasil penjaga aktif setara atau lebih ketat tanpa pelanggaran yang lolos; (5) pemilik menyetujui penghapusan secara tertulis. Tanpa satu syarat pun, tugas tetap belum selesai dan shim/legacy dipertahankan.
 - **Cara membatalkan:** pulihkan shim/legacy; jangan menonaktifkan atau mengurangi penjaga aktif.
 
+### Tugas 26 — Adopsi kemampuan Video2d dan penyelesai duduk umum
+- **Tujuan:** memilih dan mengadopsi bagian Video2d yang benar-benar berguna (IK dua ruas dengan penanda jangkauan
+  dan arah tekuk, kontrak anchor universal, rig/pose, dan lainnya yang ditemukan di pemetaan) agar NewMotion punya
+  penyelesai duduk yang berlaku umum untuk benda apa pun, tanpa angka tambalan per benda.
+  Kasus acuan: tokoh duduk di jok mobil, dengan paha bertumpu pada dudukan, lutut di tepi depan, telapak
+  menapak, dan tangan menjangkau setir.
+- **Tahap A (satu PR, hanya dokumen, tanpa kode):** pemetaan kemampuan Video2d terhadap NewMotion, dengan usul
+  adopsi/tunda/tolak beserta alasan per butir. Rujukan awal: `src/video2d/characters/kinematics.py`,
+  `titik_kait.py`, `assets/anchors.py`, `characters/anchors.py`, `characters/rig.py`, pada tag
+  `baseline-character-system-v0.1`. Berhenti dan menunggu keputusan pemilik.
+- **Tahap B (satu PR per butir yang disetujui):** pelaksanaan butir yang disetujui. Kontrak data benda
+  (bidang dudukan, tepi depan, lantai/pijakan, pegangan) dan penyelesai membaca data itu, bukan angka khusus benda.
+- **Batas wajib:**
+  - Benda lama (motor, perahu, kursi, sofa, kasur) tetap di jalur lama sampai datanya dimigrasikan.
+  - Frame acuan kait dibuat dulu sebagai pembanding. Baseline Tugas 10 belum mencakup kait.
+  - Uji otomatis untuk semua benda berkait: paha tidak menembus permukaan, lutut tidak melewati tepi, telapak menapak, tangan dalam jangkauan.
+  - Bila sasaran tak terjangkau, penyelesai memberi peringatan, tidak diam-diam menembus atau melayang.
+  - Perubahan hasil visual menunggu pemeriksaan pemilik.
+- **Di luar lingkup:** fitur dorong mobil (Tugas 11), pose atau gerak baru di luar butir yang disetujui, perubahan aset.
+- **Bergantung pada:** Tugas 18, 19, dan 25.
+- **Aturan anti-melebar:** satu tahap, satu PR. Satu putaran perbaikan CI; bila masih gagal, tandai `MACET`,
+  catat penyebab di log, lalu berhenti. Jangan mengerjakan butir yang belum disetujui.
+- **Selesai bila:** Tahap A disetujui; tiap butir Tahap B lulus uji dan acuan; kasus mobil dan minimal satu
+  kursi/sofa lolos dengan data saja tanpa cabang khusus.
+- **Cara membatalkan:** hapus modul dan data baru; jalur lama tidak pernah dihapus di tugas ini.
+
 ## Protokol setiap sesi (WAJIB)
 
 1. Baca dokumen ini sampai habis, lalu log terbaru di `docs/log_kerja/` menurut urutan nama. Jangan mengulang pekerjaan selesai atau membuka keputusan tanpa masalah tercatat.
