@@ -23,7 +23,7 @@
 
 ### Pengarah naskah
 - `newmotion/paket_genre/kisah_islami/pengarah_naskah.py:141,144–148`: pembaca runtime yang nyata.
-- `newmotion/paket_genre/cerita_umum/pengarah_naskah.py:16`: hanya komentar yang menyebut `papan/cerita.js` untuk penyelarasan palet/ruang; pada file ini tidak ditemukan pembacaan/penulisan sumber.
+- `newmotion/paket_genre/cerita_umum/pengarah_naskah.py:16`: hanya komentar yang menyebut `papan/cerita.js` untuk penyelarasan palet/ruang; pada file ini tidak ditemukan pembacaan/penulisan sumber, tetapi daftar statis palet/ruang tetap perlu diselaraskan ketika kontrak dipisah.
 - `newmotion/application/pengarah_naskah.py` tidak ada pada pohon repo snapshot ini. Nama yang benar untuk pengarah naskah adalah dua file di `newmotion/paket_genre/` tersebut.
 
 ## Tes dan workflow yang ditemukan
@@ -34,6 +34,8 @@
 - `tests/test_pustaka_benda.py:20`: menguji katalog benda yang bersumber dari renderer.
 - `tests/test_validasi_papan_manual.py`: menguji validator manual yang membaca `CERITA_JS` melalui modul application.
 - `tests/test_pembuat_komponen.py:9,85–95`: menguji penyisipan cabang yang dipakai oleh penerbit komponen.
+- `tests/test_lembar_semua_benda.py:8,20`: menguji katalog benda melalui `katalog_renderer`.
+- `mesin-video/papan/lembar_semua_benda.py:111,114` dan `mesin-video/papan/ukur_benda.py:28,33`: alat ukur/lembar bukti yang memakai katalog hasil ekstraksi sumber.
 - `.github/workflows/test-runtime.yml:47,110`: `node --check` pada renderer dan menjalankan `uji_tokoh.py`.
 - `.github/workflows/test-karakter.yml:5–20,40`: perubahan `cerita.js`/`uji_tokoh.py` memicu workflow; workflow memeriksa sintaks renderer.
 - `.github/workflows/uji-tokoh.yml:33` dan `.github/workflows/uji-renderer.yml:30`: menjalankan `uji_tokoh.py`.
@@ -44,7 +46,7 @@
 Pencarian literal `cerita.js` dan `CERITA_JS` diminta pada seluruh repo, termasuk tes dan `.github/workflows`.
 - GitHub Code Search API mengembalikan `total_count=0` dengan `incomplete_results=true`; hasil kosong itu tidak dapat dianggap bukti tidak ada kecocokan.
 - Pencarian GitHub connector juga tidak memberi hasil.
-- Pohon Git rekursif pada commit dasar berisi 453 berkas. Direktori `.github/workflows` (21 berkas) diperiksa; direktori tes dipindai sebagian, dan sebagian modul/berkas terpilih diperiksa langsung. Tidak semua blob repo berhasil dipindai dalam sesi ini.
+- Pohon Git rekursif pada commit dasar berisi 453 berkas. Seluruh 21 berkas di `.github/workflows` diperiksa untuk kedua string; direktori tes dipindai sebagian (sebagian file tes belum terambil karena batas jumlah panggilan), dan modul/alat renderer yang relevan diperiksa langsung. Tidak semua blob repo berhasil dipindai dalam sesi ini.
 
 **Kesimpulan:** inventaris di atas adalah temuan yang terbukti, bukan daftar menyeluruh. Pencarian repo penuh harus menjadi syarat awal Tugas 16; tidak boleh ada pemindahan kode sebelum seluruh pohon dipindai, semua hasil ditinjau, dan daftar `boleh disentuh` diperbarui. Ulangi pencarian pada awal setiap Tugas 17–23.
 
