@@ -7,8 +7,8 @@ Basis: `gpt/integrasi`
 ## Pekerjaan
 
 - Menyusun manifest kemampuan renderer dan indeks kasus terpisah.
-- Menginventarisasi 142 jenis benda dan 309 parameter benda.
-- Memetakan 16 palet, 5 jenis tanah, 11 jenis ruang dalam tiga waktu, 39 pose dalam lima sudut, 34 gerak, satu jadwal transisi multiwaktu, sembilan jenis teks, delapan efek, dan satu transisi masuk.
+- Menginventarisasi 142 jenis benda dan 309 pasangan parameter benda.
+- Memetakan 16 palet, 5 jenis tanah, 11 jenis ruang dalam tiga waktu, 39 pose dalam lima sudut, 34 gerak, satu jadwal transisi multiwaktu, sembilan jenis teks, delapan efek, dan empat transisi masuk.
 - Menambahkan pemeriksaan bahwa inventaris dan indeks kasus konsisten dengan sumber renderer dan kamus gerak.
 - Menambahkan pembangkitan lembar visual kandidat untuk benda, parameter, latar/ruang, pose, gerak, teks, efek, dan transisi.
 - Menambahkan matriks cakupan dan aturan gerbang persetujuan pemilik.
