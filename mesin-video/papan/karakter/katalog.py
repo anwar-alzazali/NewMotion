@@ -29,19 +29,20 @@ KELOMPOK_LAMA = {
 }
 
 
-def _daftar_renderer(teks: str) -> tuple[set[str], set[str]]:
-    """Ambil kunci POSE dan nama yang benar-benar dievaluasi poseGerak()."""
-    awal_pose = teks.index("const POSE = {")
-    akhir_pose = teks.index("// ---- TOKOH HIDUP", awal_pose)
-    blok_pose = teks[awal_pose:akhir_pose]
+def _daftar_renderer(teks: str, teks_pose: str | None = None) -> tuple[set[str], set[str]]:
+    """Ambil daftar pose dan gerak, baik dari renderer lama maupun modul terpisah."""
+    sumber_pose = teks if teks_pose is None else teks_pose
+    awal_pose = sumber_pose.index("const POSE = {")
+    akhir_pose = sumber_pose.index("// ---- TOKOH HIDUP", awal_pose)
+    blok_pose = sumber_pose[awal_pose:akhir_pose]
     pose = set(re.findall(r"(?<![\w$])([A-Za-z_]\w*)\s*:\s*\{", blok_pose))
 
-    awal_gerak = teks.index("function poseGerak(")
-    akhir_gerak = teks.index("\n  }\n", awal_gerak)
-    blok_gerak = teks[awal_gerak:akhir_gerak]
+    awal_gerak = sumber_pose.index("function poseGerak(")
+    akhir_gerak = sumber_pose.index("\n  }\n", awal_gerak)
+    blok_gerak = sumber_pose[awal_gerak:akhir_gerak]
     gerak = set(re.findall(r'nama\s*===\s*"([A-Za-z_]\w*)"', blok_gerak))
     if not pose or not gerak:
-        raise ValueError("katalog pose/gerak tidak dapat dibaca dari cerita.js")
+        raise ValueError("katalog pose/gerak tidak dapat dibaca dari modul renderer")
     return pose, gerak
 
 
@@ -49,7 +50,9 @@ def _daftar_renderer(teks: str) -> tuple[set[str], set[str]]:
 def _baca(jalur: str) -> tuple[dict, ...]:
     sumber = Path(jalur)
     teks = sumber.read_text(encoding="utf-8")
-    pose, gerak = _daftar_renderer(teks)
+    modul_pose = sumber.with_name("cerita_pose.js")
+    teks_pose = modul_pose.read_text(encoding="utf-8") if modul_pose.is_file() else None
+    pose, gerak = _daftar_renderer(teks, teks_pose)
     entri = []
     for jenis, nama_nama in (("pose", pose), ("gerak", gerak)):
         for nama in sorted(nama_nama):
