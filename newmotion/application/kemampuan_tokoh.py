@@ -1,9 +1,4 @@
-"""Kemampuan tokoh renderer, dibaca langsung dari mesin-video/papan/cerita.js.
-
-Sutradara hanya boleh meminta yang benar-benar bisa digambar: pose diam (POSE), aksi
-berulang (poseGerak), benda yang bisa dinaiki/diduduki (KAIT), arah hadap, dan suku
-figuran. Dibaca dari kode agar daftar di skill tidak pernah tertinggal dari renderer.
-"""
+"""Kemampuan tokoh renderer dari katalog kanonis dan titik kait cerita.js."""
 from __future__ import annotations
 
 import re
@@ -11,6 +6,7 @@ from functools import lru_cache
 from pathlib import Path
 
 from newmotion.application.katalog_renderer import CERITA_JS
+from newmotion.domain.katalog_kemampuan import katalog_kemampuan
 
 HADAP = ("depan", "kanan", "kiri")
 SUKU = ("umum", "arab")
@@ -18,22 +14,34 @@ SUKU = ("umum", "arab")
 
 @lru_cache(maxsize=2)
 def _baca(jalur: str) -> dict:
-    s = Path(jalur).read_text(encoding="utf-8")
+    sumber = Path(jalur)
+    s = sumber.read_text(encoding="utf-8")
+    katalog = katalog_kemampuan(sumber)
+    pose = [item["nama"] for item in katalog if item["jenis"] == "pose"]
+    aksi = [item["nama"] for item in katalog if item["jenis"] == "gerak"]
+
     a = s.index("const POSE = {")
-    blok_pose = s[a:s.index("\n  };", a)]
-    pose = list(dict.fromkeys(re.findall(r"^\s{4}(\w+): \{", blok_pose, re.MULTILINE)))
-    pegang = sorted(set(re.findall(r'pegang:\s*"([a-z_]+)"', blok_pose)))
-    a = s.index("function poseGerak")
-    aksi = sorted(set(re.findall(r'nama === "(\w+)"', s[a:s.index("\n  }\n", a)])))
+    blok_pose = s[a:s.index("// ---- TOKOH HIDUP", a)]
+    pegang = sorted(set(re.findall(r'pegang:\\s*"([a-z_]+)"', blok_pose)))
     a = s.index("const KAIT = {")
-    blok = s[a:s.index("\n  };", a)]
-    kait = {m.group(1): m.group(2) for m in re.finditer(r'^\s{4}(\w+): \{ sudut: "(\w+)"', blok, re.MULTILINE)}
-    penutup = sorted(set(re.findall(r'b\.penutup_kepala === "([a-z_]+)"', s)))
-    return {"pose": pose, "aksi": aksi, "kait": kait, "pegang": pegang, "penutup_kepala": penutup}
+    blok = s[a:s.index("\\n  };", a)]
+    kait = {
+        m.group(1): m.group(2)
+        for m in re.finditer(r'^\\s{4}(\\w+): \\{ sudut: "(\\w+)"', blok, re.MULTILINE)
+    }
+    penutup = sorted(set(re.findall(r'b\\.penutup_kepala === "([a-z_]+)"', s)))
+    return {
+        "pose": pose,
+        "aksi": aksi,
+        "katalog": list(katalog),
+        "kait": kait,
+        "pegang": pegang,
+        "penutup_kepala": penutup,
+    }
 
 
 def kemampuan(jalur: Path = CERITA_JS) -> dict:
-    return _baca(str(jalur))
+    return _baca(str(Path(jalur).resolve()))
 
 
 def gerak_sah(jalur: Path = CERITA_JS) -> set[str]:
@@ -44,9 +52,9 @@ def gerak_sah(jalur: Path = CERITA_JS) -> set[str]:
 def teks_kemampuan_tokoh(jalur: Path = CERITA_JS) -> str:
     k = kemampuan(jalur)
     kait = ", ".join(f"{j} ({s})" for j, s in k["kait"].items())
-    return "\n".join([
-        f"- pose diam: {', '.join(k['pose'])}",
-        f"- aksi berulang: {', '.join(k['aksi'])}",
+    return "\\n".join([
+        f"- pose: {', '.join(k['pose'])}",
+        f"- gerak berbasis waktu: {', '.join(k['aksi'])}",
         f"- hadap: {', '.join(HADAP)} (kanan/kiri = tampak samping utuh, badan dan kaki ikut menyamping)",
         f"- benda yang dapat dipegang: {', '.join(k['pegang'])}",
         f"- bisa dinaiki/diduduki (kait): {kait}. Tokoh menempel otomatis: duduk di jok, tangan di setang, kaki di pijakan",
