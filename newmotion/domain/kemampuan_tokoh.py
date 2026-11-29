@@ -30,8 +30,10 @@ def _baca(jalur: str) -> dict:
     a = s.index("const POSE = {")
     blok_pose = s[a:s.index("// ---- TOKOH HIDUP", a)]
     pegang = sorted(set(re.findall(r'pegang:\s*"([a-z_]+)"', blok_pose)))
-    a = s.index("const KAIT = {")
-    blok = s[a:s.index("\n  };", a)]
+    sumber_kait = sumber.with_name("cerita_kait.js")
+    teks_kait = sumber_kait.read_text(encoding="utf-8") if sumber_kait.exists() else s
+    a = teks_kait.index("const KAIT = {")
+    blok = teks_kait[a:teks_kait.index("\n  };", a)]
     kait = {
         m.group(1): m.group(2)
         for m in re.finditer(r'^\s{4}(\w+): \{ sudut: "(\w+)"', blok, re.MULTILINE)
