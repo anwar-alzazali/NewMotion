@@ -5,7 +5,7 @@ from pathlib import Path
 import pytest
 
 from newmotion.application import jalur_manual as J
-from newmotion.application.validasi_papan_manual import periksa
+from newmotion.application.validasi_papan_manual import _kunci_shot, periksa
 
 AKAR = Path(__file__).resolve().parents[1]
 
@@ -76,3 +76,7 @@ def test_ditolak_sebelum_tts(tmp_path, monkeypatch):
     finally:
         p.unlink()
     assert dipanggil == []
+
+
+def test_kunci_shot_membaca_kunci_efek_dari_modul_terpisah():
+    assert {"hujan", "kamera", "glitch", "kilat", "naungan", "retak", "resap"} <= _kunci_shot()
