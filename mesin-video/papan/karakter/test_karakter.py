@@ -96,7 +96,7 @@ def test_integrasi_spec_mengirim_semua_aksi_uji_ke_renderer_tunggal():
 
 
 def test_katalog_kanonis_mencakup_semua_kemampuan_renderer():
-    from newmotion.domain.katalog_kemampuan import katalog_kemampuan
+    from karakter.katalog import katalog_kemampuan
 
     katalog = katalog_kemampuan()
     pasangan = {(item["nama"], item["jenis"]) for item in katalog}
@@ -115,7 +115,7 @@ def test_katalog_kanonis_mencakup_semua_kemampuan_renderer():
 
 
 def test_katalog_menetapkan_jenis_menurut_evaluator_renderer():
-    from newmotion.domain.katalog_kemampuan import katalog_kemampuan
+    from karakter.katalog import katalog_kemampuan
 
     pasangan = {(item["nama"], item["jenis"]) for item in katalog_kemampuan()}
     assert ("mundur", "pose") in pasangan
@@ -135,7 +135,7 @@ def test_daftar_kompatibilitas_lama_diturunkan_dari_katalog():
 
 def test_kemampuan_sutradara_memakai_katalog_yang_sama():
     from newmotion.application.kemampuan_tokoh import kemampuan
-    from newmotion.domain.katalog_kemampuan import katalog_kemampuan
+    from karakter.katalog import katalog_kemampuan
 
     hasil = kemampuan()
     katalog = katalog_kemampuan()
