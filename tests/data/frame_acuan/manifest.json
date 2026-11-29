@@ -11024,7 +11024,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "keranjang",
       "parameter": "isi",
-      "nilai_uji": 1,
+      "nilai_uji": "#d69b43",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -11925,7 +11925,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "meja_kantor",
       "parameter": "layar",
-      "nilai_uji": 1,
+      "nilai_uji": "#7fc4ff",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
