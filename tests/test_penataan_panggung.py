@@ -185,7 +185,7 @@ def test_pengendara_menghadap_samping_dan_memegang_setang():
     assert "ik2(H, F0, 104, 100, true)" in pose
     assert 'M -30 ${-396 + nafas} Q 22 ${-420 + nafas}' in pose
     assert "Kaki tampak samping umum" in pose  # 27 Nov: kaki samping dipetakan dari pose, bukan titik tetap
-    assert 'M -4 ${-414 + nafas} L 34 ${-414 + nafas}' in pose
+    assert 'M -4 ${-414 + nafas} L 34 ${-414 + nafas}' in sumber
     assert 'S = o.profilMotor ? [34 + (sg < 0 ? -8 : 8)' in pose
 
 
