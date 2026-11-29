@@ -48,7 +48,6 @@ def render_audio_final(spec, sfx, dur, suara, dasar, keluaran, tanpa_suara, html
     import json
     import os
     import subprocess
-    import kartu
     import papan_suara
 
     dasar_keluaran = os.path.splitext(keluaran)[0]
