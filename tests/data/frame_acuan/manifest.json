@@ -1679,10 +1679,18 @@
       "kamera.guncang"
     ],
     "transisi": [
-      "jatuh",
-      "geser",
-      "geserkanan",
-      "zoom"
+      "kartu_dalil.jatuh",
+      "kartu_dalil.geser",
+      "kartu_dalil.geserkanan",
+      "kartu_dalil.zoom",
+      "tokoh_masuk.kiri",
+      "tokoh_masuk.kanan",
+      "tokoh_masuk.pop",
+      "tokoh_masuk.bawah",
+      "adegan_glitch.shot",
+      "adegan_glitch.global",
+      "adegan_glitch.timestamp",
+      "potong.kilat"
     ],
     "pose_sudut": [
       "depan",
@@ -14216,14 +14224,12 @@
       ]
     },
     {
-      "id": "transisi:jatuh",
+      "id": "transisi:kartu_dalil.jatuh",
       "kategori": "transisi",
-      "kemampuan": "jatuh",
+      "kemampuan": "kartu_dalil.jatuh",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
-        0.3,
-        1.2,
-        2.4
+        0.3
       ],
       "resolusi": [
         1080,
@@ -14231,14 +14237,12 @@
       ]
     },
     {
-      "id": "transisi:geser",
+      "id": "transisi:kartu_dalil.geser",
       "kategori": "transisi",
-      "kemampuan": "geser",
+      "kemampuan": "kartu_dalil.geser",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
-        0.3,
-        1.2,
-        2.4
+        0.3
       ],
       "resolusi": [
         1080,
@@ -14246,14 +14250,12 @@
       ]
     },
     {
-      "id": "transisi:geserkanan",
+      "id": "transisi:kartu_dalil.geserkanan",
       "kategori": "transisi",
-      "kemampuan": "geserkanan",
+      "kemampuan": "kartu_dalil.geserkanan",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
-        0.3,
-        1.2,
-        2.4
+        0.3
       ],
       "resolusi": [
         1080,
@@ -14261,14 +14263,116 @@
       ]
     },
     {
-      "id": "transisi:zoom",
+      "id": "transisi:kartu_dalil.zoom",
       "kategori": "transisi",
-      "kemampuan": "zoom",
+      "kemampuan": "kartu_dalil.zoom",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
-        0.3,
-        1.2,
-        2.4
+        0.3
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "transisi:tokoh_masuk.kiri",
+      "kategori": "transisi",
+      "kemampuan": "tokoh_masuk.kiri",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.35
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "transisi:tokoh_masuk.kanan",
+      "kategori": "transisi",
+      "kemampuan": "tokoh_masuk.kanan",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.35
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "transisi:tokoh_masuk.pop",
+      "kategori": "transisi",
+      "kemampuan": "tokoh_masuk.pop",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.35
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "transisi:tokoh_masuk.bawah",
+      "kategori": "transisi",
+      "kemampuan": "tokoh_masuk.bawah",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.35
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "transisi:adegan_glitch.shot",
+      "kategori": "transisi",
+      "kemampuan": "adegan_glitch.shot",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        3.05
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "transisi:adegan_glitch.global",
+      "kategori": "transisi",
+      "kemampuan": "adegan_glitch.global",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        3.05
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "transisi:adegan_glitch.timestamp",
+      "kategori": "transisi",
+      "kemampuan": "adegan_glitch.timestamp",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        0.25
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "transisi:potong.kilat",
+      "kategori": "transisi",
+      "kemampuan": "potong.kilat",
+      "sumber_spek": "tests/data/frame_acuan/kasus.json",
+      "waktu_detik": [
+        3.05
       ],
       "resolusi": [
         1080,
