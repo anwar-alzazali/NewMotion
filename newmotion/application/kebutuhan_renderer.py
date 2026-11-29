@@ -8,14 +8,14 @@ from pathlib import Path
 from typing import Any
 
 from newmotion.domain.katalog_renderer import katalog_subjek
-
-
 from newmotion.domain.kebutuhan_renderer import (
     dari_rencana,
     dari_temuan,
     normalisasi,
     validasi_kebutuhan,
 )
+
+
 
 AKAR = Path(__file__).resolve().parents[2]
 BERKAS = AKAR / "newmotion" / "application" / "data" / "kebutuhan_renderer.json"
