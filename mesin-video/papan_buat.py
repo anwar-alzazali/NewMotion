@@ -18,14 +18,14 @@ from papan.pembentuk_html import _buat_html_sudah_dijaga as _bangun_html
 from papan.pembentuk_html import sematkan_gambar
 from papan.jalur import cari
 from papan.lip_sync import data_tokoh, data_tokoh_tempel
-from papan.render import render_cepat
+from papan.render import periksa_html, render_cepat
 from papan.subtitle import frasa, pasang_waktu
 from papan.validasi import SpekDitolak, jaga_spek
 
 __all__ = [
     'cari', 'data_tokoh', 'data_tokoh_tempel', 'frasa', 'pasang_waktu',
     'efek_kartu_dalil', 'sematkan_gambar', 'render_cepat', 'durasi_audio',
-    'campur_rekaman', 'SpekDitolak', 'jaga_spek', 'buat_html',
+    'campur_rekaman', 'SpekDitolak', 'jaga_spek', 'buat_html', 'periksa_html',
     '_buat_html_sudah_dijaga', 'main',
 ]
 
@@ -59,21 +59,9 @@ def main():
         spec["durasi"] = round(durasi_audio(suara) + spec.get("ekor_suara", 1.2), 2)
     html = a.html or (os.path.splitext(a.o or a.spec)[0] + "_papan.html")
     open(html, "w", encoding="utf-8").write(_buat_html_sudah_dijaga(spec, dasar))
-    from playwright.sync_api import sync_playwright
-    with sync_playwright() as p:
-        b = p.chromium.launch(); pg = b.new_page(viewport={"width": 1080, "height": 1920})
-        errs = []
-        pg.on("pageerror", lambda e: errs.append(str(e)))
-        pg.goto("file://" + os.path.abspath(html)); pg.evaluate("document.fonts.ready"); pg.wait_for_timeout(300)
-        if errs:
-            print("GALAT halaman:", errs[0], file=sys.stderr); sys.exit(1)
-        dur = a.d or pg.evaluate("window.__durasi")
-        sfx = pg.evaluate("window.__sfx") or []
-        if a.pratinjau:
-            for t in [float(x) for x in a.pratinjau.split(",")]:
-                pg.evaluate(f"setT({t})"); pg.screenshot(path=f"{a.o}_{t}.png")
-            b.close(); print("durasi", dur); return
-        b.close()
+    dur, sfx, pratinjau_selesai = periksa_html(html, a.d, a.pratinjau, a.o)
+    if pratinjau_selesai:
+        return
     if a.o:
         from papan.audio import render_audio_final
         render_audio_final(spec, sfx, dur, suara, dasar, a.o, a.tanpa_suara, html)
