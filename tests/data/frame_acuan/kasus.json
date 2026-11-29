@@ -13443,6 +13443,146 @@
       ],
       "manifest": "tests/data/frame_acuan/manifest.json",
       "sumber_spek": "tests/test_frame_acuan.py"
+    },
+    {
+      "id": "variasi_latar:langit.terang",
+      "kategori": "variasi_latar",
+      "kemampuan": "langit.terang",
+      "waktu_detik": [
+        1.5
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "variasi_latar:langit.gelap",
+      "kategori": "variasi_latar",
+      "kemampuan": "langit.gelap",
+      "waktu_detik": [
+        1.5
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "variasi_latar:malam.siang",
+      "kategori": "variasi_latar",
+      "kemampuan": "malam.siang",
+      "waktu_detik": [
+        1.5
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "variasi_latar:malam.gelap",
+      "kategori": "variasi_latar",
+      "kemampuan": "malam.gelap",
+      "waktu_detik": [
+        1.5
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "variasi_latar:matahari",
+      "kategori": "variasi_latar",
+      "kemampuan": "matahari",
+      "waktu_detik": [
+        1.5
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "variasi_latar:latar_gambar",
+      "kategori": "variasi_latar",
+      "kemampuan": "latar_gambar",
+      "waktu_detik": [
+        1.5
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "variasi_latar:latar_gambar.redup",
+      "kategori": "variasi_latar",
+      "kemampuan": "latar_gambar.redup",
+      "waktu_detik": [
+        1.5
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "variasi_latar:gaya.cerah",
+      "kategori": "variasi_latar",
+      "kemampuan": "gaya.cerah",
+      "waktu_detik": [
+        1.5
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "efek:hujan",
+      "kategori": "efek",
+      "kemampuan": "hujan",
+      "waktu_detik": [
+        0.7
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "transisi:serah_terima",
+      "kategori": "transisi",
+      "kemampuan": "serah_terima",
+      "waktu_detik": [
+        0.9
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "manifest": "tests/data/frame_acuan/manifest.json"
     }
   ]
 }
