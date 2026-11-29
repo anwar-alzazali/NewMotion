@@ -95,7 +95,11 @@ def validasi_lengkap(rencana: Any, naskah: Mapping, *, arahkan_naskah_fn=None) -
     if salah:
         return [f"beat {salah}: kartu_dalil hanya untuk beat yang bertanda [dalil: ...]"]
     if arahkan_naskah_fn is None:
-        from .pengarah_naskah import arahkan as arahkan_naskah_fn
+        from .pengarah_naskah import arahkan as arahkan_paket
+
+        def arahkan_naskah_fn(data):
+            spek = arahkan_paket(data)
+            return spek, "kisah_islami", len(spek["cerita"]["shot"])
 
     from .penjaga_tokoh import periksa_adab_tokoh
 
