@@ -86,3 +86,20 @@ def test_cli_mendelegasikan_pemeriksaan_html_dan_pratinjau_ke_renderer():
     utama = sumber[sumber.index("def main():"):]
     assert "periksa_html(html, a.d, a.pratinjau, a.o)" in utama
     assert "sync_playwright" not in utama
+
+
+def test_pembentuk_html_memuat_modul_renderer_berurutan_sebelum_bootstrap():
+    sumber = (AKAR / "mesin-video" / "papan" / "pembentuk_html.py").read_text(encoding="utf-8")
+    urutan = (
+        "cerita_latar.js",
+        "cerita_benda.js",
+        "cerita_kait.js",
+        "cerita_pose.js",
+        "cerita_wajah.js",
+        "cerita_teks.js",
+        "cerita_efek.js",
+        "cerita_panggung.js",
+        "cerita.js",
+    )
+    posisi = [sumber.index(nama) for nama in urutan]
+    assert posisi == sorted(posisi)
