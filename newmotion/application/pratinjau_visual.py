@@ -224,7 +224,28 @@ def buat_pratinjau(id_: str, *, folder: Path = ANTREAN, keluaran: Path | None = 
     if sumber["genre"] == "kisah_islami":  # sutradara hibrida (rencana LLM + periksa visual), jatuh ke aturan
         from newmotion.paket_genre.kisah_islami.sutradara_hibrida import arahkan_hibrida
 
-        spek, info_sutradara = arahkan_hibrida(sumber, d, genre=sumber["genre"])
+        from newmotion.application.lembar_periksa import buat_lembar
+
+        spek, info_sutradara = arahkan_hibrida(
+            sumber,
+            d,
+            genre=sumber["genre"],
+            arahkan_naskah_fn=arahkan_naskah,
+            buat_lembar_fn=buat_lembar,
+        )
+        if info_sutradara.get("mode") == "llm" and info_sutradara.get("model") != "rencana tersimpan":
+            from newmotion.application.kebutuhan_renderer import catat, dari_rencana, dari_temuan
+
+            jalur_rencana = d / "rencana.json"
+            if jalur_rencana.is_file():
+                rencana_tersimpan = json.loads(jalur_rencana.read_text(encoding="utf-8"))
+                catat(dari_rencana(rencana_tersimpan), sumber="sutradara", kisah=sumber["judul"])
+            jalur_periksa = d / "periksa.json"
+            if jalur_periksa.is_file():
+                for putaran in json.loads(jalur_periksa.read_text(encoding="utf-8")):
+                    temuan = putaran.get("temuan")
+                    if isinstance(temuan, dict):
+                        catat(dari_temuan(temuan), sumber="pemeriksa", kisah=sumber["judul"])
         nama_paket, jumlah_shot = sumber["genre"], len(spek["cerita"]["shot"])
     else:
         spek, nama_paket, jumlah_shot = arahkan_naskah(
