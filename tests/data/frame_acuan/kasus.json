@@ -4263,21 +4263,6 @@
       "manifest": "tests/data/frame_acuan/manifest.json"
     },
     {
-      "id": "transisi:jatuh",
-      "kategori": "transisi",
-      "kemampuan": "jatuh",
-      "waktu_detik": [
-        0.3,
-        1.2,
-        2.4
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ],
-      "manifest": "tests/data/frame_acuan/manifest.json"
-    },
-    {
       "id": "pose:angkat_bahu:depan",
       "kategori": "pose",
       "kemampuan": "angkat_bahu",
@@ -12512,6 +12497,66 @@
       "waktu_detik": [
         0.6,
         2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "transisi:jatuh",
+      "kategori": "transisi",
+      "kemampuan": "jatuh",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "transisi:geser",
+      "kategori": "transisi",
+      "kemampuan": "geser",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "transisi:geserkanan",
+      "kategori": "transisi",
+      "kemampuan": "geserkanan",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "transisi:zoom",
+      "kategori": "transisi",
+      "kemampuan": "zoom",
+      "waktu_detik": [
+        0.3,
+        1.2,
+        2.4
       ],
       "resolusi": [
         1080,
