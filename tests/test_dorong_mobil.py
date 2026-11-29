@@ -44,7 +44,7 @@ def test_katalog_kemampuan_membedakan_kait_dorong_dari_kait_duduk():
     data = kemampuan()
     assert "dorong_mobil" in data["aksi"]
     assert "mobil_luar" in data["kait_dorong"]
-    assert "mobil_luar" not in data["kait"]
+    assert data["kait"]["mobil_luar"] == "samping"
     teks = teks_kemampuan_tokoh()
     assert "titik kait dorong: mobil_luar" in teks
     assert "bisa dinaiki/diduduki (kait):" in teks
