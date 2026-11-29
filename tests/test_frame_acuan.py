@@ -362,3 +362,149 @@ def test_render_kandidat_jadwal_transisi_seluruh_gerak_untuk_bukti_ci():
         ukuran=(160, 300),
     )
     assert tujuan.is_file()
+
+
+def test_membuat_lembar_visual_seluruh_benda_untuk_artifak_ci():
+    """Hasil kandidat benda 142 jenis, dua waktu per jenis; tidak menimpa baseline."""
+    import shutil
+
+    import lembar_semua_benda
+
+    assert lembar_semua_benda.main() == 0
+    sumber = AKAR / "hasil" / "lembar-semua-benda.png"
+    tujuan = AKAR / "hasil" / "uji_tokoh" / "frame-acuan-semua-benda.png"
+    assert sumber.is_file()
+    tujuan.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copy2(sumber, tujuan)
+
+    laporan = json.loads((AKAR / "hasil" / "manifest-renderer.json").read_text(encoding="utf-8"))
+    assert laporan["jumlah_benda"] == len(MANIFEST["kategori"]["benda"]) == 142
+    assert not laporan["galat_javascript"]
+
+
+def test_membuat_lembar_visual_latar_teks_efek_dan_transisi():
+    """Render satu lembar kandidat untuk setiap variasi non-benda yang terdaftar."""
+    import io
+
+    from PIL import Image, ImageDraw, ImageFont
+    from papan_buat import buat_html
+    from playwright.sync_api import sync_playwright
+
+    kasus = [
+        item for item in MANIFEST["kasus"]
+        if item["kategori"] in {"latar", "tanah", "ruang", "teks", "efek", "transisi"}
+    ]
+    cerita = {
+        "shot": [],
+        "tengah": [],
+        "dialog": [],
+        "label": None,
+    }
+    for i, item in enumerate(kasus):
+        awal = i * 3.0
+        shot = {
+            "at": awal,
+            "horizon": 1180,
+            "palet": "pagi",
+            "kamera": {"z": 1, "x": 540, "y": 960},
+        }
+        kategori, nama = item["kategori"], item["kemampuan"]
+        if kategori == "latar":
+            shot["palet"] = nama
+        elif kategori == "tanah":
+            shot["tanah"] = nama
+        elif kategori == "ruang":
+            jenis, waktu = nama.split(":")
+            shot["ruang"] = {"jenis": jenis, "waktu": waktu}
+        elif kategori == "teks":
+            if nama in {"teks_biasa", "subtitle", "sapuan", "neon"}:
+                teks = {"at": 0.2, "teks": "Contoh frame acuan", "y": 520, "ukuran": 72}
+                if nama == "subtitle":
+                    teks["sub"] = "Subtitle uji"
+                elif nama in {"sapuan", "neon"}:
+                    teks["gaya"] = nama
+                shot["teks"] = [teks]
+            elif nama == "kata_per_kata":
+                cerita["tengah"].append({
+                    "t0": awal + 0.2, "t1": awal + 2.6,
+                    "kata": [[awal + 0.2, "Contoh"], [awal + 1.0, "kata"], [awal + 1.8, "berjalan"]],
+                })
+            elif nama == "dialog_gelembung":
+                cerita["dialog"].append({
+                    "t0": awal + 0.2, "t1": awal + 2.6, "x": 540, "y": 540,
+                    "ekor": [540, 760],
+                    "kata": [[awal + 0.2, "Dialog"], [awal + 1.0, "uji"]],
+                })
+            elif nama == "urutan_kata":
+                cerita["urutan"] = {"at": awal + 0.1, "sampai": awal + 2.8, "n": 5, "aktif": [[awal + 1.0, 3]]}
+            elif nama == "meteran_label":
+                cerita["meteran"] = {"at": awal + 0.1, "sampai": awal + 2.8, "nilai": [[awal + 1.0, 0.7]], "label": "Uji"}
+            elif nama == "label":
+                cerita["label"] = "FRAME ACUAN"
+        elif kategori == "efek":
+            if nama == "debu":
+                shot["debu"] = 40
+            elif nama == "panas":
+                shot["panas"] = 1
+            elif nama == "retak":
+                shot["retak"] = {"p": 1, "x": 540, "y": 1500}
+            elif nama == "resap":
+                shot["resap"] = {"p": 1, "dalam": 700}
+            elif nama == "naungan":
+                shot["naungan"] = {"kuat": 1, "x": 540, "y": 1100, "r": 260}
+            elif nama == "kerumunan":
+                shot["kerumunan"] = {"n": 120, "y0": 4, "y1": 260, "besar": 0.2}
+            elif nama == "kamera.hentak":
+                shot["kamera"]["hentak"] = [[0.6, 0.1]]
+            elif nama == "kamera.guncang":
+                shot["kamera"]["guncang"] = [[0.6, 18]]
+        elif kategori == "transisi":
+            shot["benda"] = [{
+                "jenis": "kartu_dalil", "x": 540, "y": 800, "s": 1,
+                "kitab": "UJI", "no": "01", "teks": "Transisi masuk", "masuk": nama,
+            }]
+        cerita["shot"].append(shot)
+
+    spek = {
+        "latar": "gelap", "musik": False, "stempel": False, "dekor": False,
+        "durasi": 3.0 * len(kasus), "cerita": cerita,
+    }
+    html = AKAR / "hasil" / "frame-acuan-keluarga.html"
+    html.parent.mkdir(parents=True, exist_ok=True)
+    html.write_text(buat_html(spek, str(AKAR / "mesin-video" / "papan"), sudah_dijaga=True), encoding="utf-8")
+
+    ubin = []
+    galat = []
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+        page.on("pageerror", lambda error: galat.append(str(error)))
+        page.goto("file://" + str(html.resolve()))
+        page.evaluate("document.fonts.ready")
+        page.wait_for_timeout(350)
+        for i, item in enumerate(kasus):
+            page.evaluate(f"setT({i * 3.0 + 1.5})")
+            png = page.screenshot(type="png")
+            ubin.append((item["id"], Image.open(io.BytesIO(png)).convert("RGB").resize((270, 480))))
+        browser.close()
+    html.unlink(missing_ok=True)
+
+    kolom = 4
+    lebar_sel, tinggi_sel = 270, 510
+    baris = (len(ubin) + kolom - 1) // kolom
+    kanvas = Image.new("RGB", (kolom * lebar_sel, baris * tinggi_sel), "#f3eee5")
+    gambar = ImageDraw.Draw(kanvas)
+    try:
+        font = ImageFont.truetype("DejaVuSans.ttf", 12)
+    except OSError:
+        font = ImageFont.load_default()
+    for i, (nama, panel) in enumerate(ubin):
+        x, y = (i % kolom) * lebar_sel, (i // kolom) * tinggi_sel
+        gambar.text((x + 5, y + 4), nama, fill="#17130f", font=font)
+        kanvas.paste(panel, (x, y + 24))
+
+    tujuan = AKAR / "hasil" / "uji_tokoh" / "frame-acuan-keluarga.png"
+    tujuan.parent.mkdir(parents=True, exist_ok=True)
+    kanvas.save(tujuan)
+    assert not galat, "; ".join(galat)
+    assert len(ubin) == len(kasus)
