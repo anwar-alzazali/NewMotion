@@ -12,7 +12,7 @@ PR #96 hanya menambahkan dokumen perencanaan; PR tersebut bukan pelaksanaan Tuga
 | 13 | Satu pintu render dengan gerbang adab dan dalil | SELESAI | #100 | 29 Nov 2026 | `docs/log_kerja/2026-11-29-2135-tugas-13-satu-pintu-render.md` |
 | 14 | Pisahkan tanggung jawab `papan_buat.py` | SELESAI | #101 | 29 Nov 2026 | `docs/log_kerja/2026-11-29-2145-tugas-14-pemisahan-papan-buat.md` |
 | 15 | Luruskan arah impor application dan paket_genre | SELESAI | #103 | 29 Nov 2026 | `docs/log_kerja/2026-11-29-2240-tugas-15.md` |
-| 16 | Pisahkan renderer latar dan ruang dari `cerita.js` | BELUM | — | — | — |
+| 16 | Pisahkan renderer latar dan ruang dari `cerita.js` | DIKERJAKAN | — | 29 Nov 2026 | — |
 | 17 | Pisahkan renderer benda dari `cerita.js` | BELUM | — | — | — |
 | 18 | Pisahkan titik kait dan IK dari `cerita.js` | BELUM | — | — | — |
 | 19 | Pisahkan pose dan gerak dari `cerita.js` | BELUM | — | — | — |
