@@ -68,7 +68,7 @@ def main():
         b.close()
     if a.o:
         from papan.audio import render_audio_final
-        render_audio_final(spec, sfx, dur, suara, dasar, a.o, a.tanpa_suara)
+        render_audio_final(spec, sfx, dur, suara, dasar, a.o, a.tanpa_suara, html)
         print("selesai", a.o, dur, "dtk;", len(sfx), "efek suara")
     else:
         print("html", html, "durasi", dur)
