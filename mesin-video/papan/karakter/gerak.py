@@ -3,10 +3,7 @@ from __future__ import annotations
 
 import math
 
-from newmotion.domain.katalog_kemampuan import (
-    katalog_kemampuan,
-    kelompok_kompatibilitas,
-)
+from .katalog import katalog_kemampuan, kelompok_kompatibilitas
 
 KATALOG = katalog_kemampuan()
 KELOMPOK_LAMA = kelompok_kompatibilitas()
