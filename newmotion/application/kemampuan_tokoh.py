@@ -53,8 +53,8 @@ def teks_kemampuan_tokoh(jalur: Path = CERITA_JS) -> str:
     k = kemampuan(jalur)
     kait = ", ".join(f"{j} ({s})" for j, s in k["kait"].items())
     return "\n".join([
-        f"- pose: {', '.join(k['pose'])}",
-        f"- gerak berbasis waktu: {', '.join(k['aksi'])}",
+        f"- pose diam: {', '.join(k['pose'])}",
+        f"- aksi berulang: {', '.join(k['aksi'])}",
         f"- hadap: {', '.join(HADAP)} (kanan/kiri = tampak samping utuh, badan dan kaki ikut menyamping)",
         f"- benda yang dapat dipegang: {', '.join(k['pegang'])}",
         f"- bisa dinaiki/diduduki (kait): {kait}. Tokoh menempel otomatis: duduk di jok, tangan di setang, kaki di pijakan",
