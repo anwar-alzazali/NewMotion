@@ -9294,7 +9294,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "arus",
       "parameter": "rimwarna",
-      "nilai_uji": 1,
+      "nilai_uji": "#8a7257",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -9468,10 +9468,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "bahtera",
       "parameter": "pintu",
-      "nilai_uji": [
-        0,
-        1
-      ],
+      "nilai_uji": "#8a7257",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6,
@@ -9649,7 +9646,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "belah",
       "parameter": "tanah_atas",
-      "nilai_uji": 1,
+      "nilai_uji": "#8a7257",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -10346,7 +10343,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "jembatan_desa",
       "parameter": "air",
-      "nilai_uji": 1,
+      "nilai_uji": "#8a7257",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -10406,7 +10403,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "jenazah",
       "parameter": "kain",
-      "nilai_uji": "Uji kain",
+      "nilai_uji": "#8a7257",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -10918,7 +10915,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kasur",
       "parameter": "kayu",
-      "nilai_uji": 1,
+      "nilai_uji": "#8a7257",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -10933,7 +10930,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kasur",
       "parameter": "selimut",
-      "nilai_uji": 1,
+      "nilai_uji": "#8a7257",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -10948,7 +10945,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kasur",
       "parameter": "seprai",
-      "nilai_uji": 1,
+      "nilai_uji": "#8a7257",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -11197,7 +11194,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kerumunan",
       "parameter": "rimwarna",
-      "nilai_uji": 1,
+      "nilai_uji": "#8a7257",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -11811,7 +11808,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "masjid_kampung",
       "parameter": "dinding",
-      "nilai_uji": 1,
+      "nilai_uji": "#8a7257",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -11826,7 +11823,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "masjid_kampung",
       "parameter": "kubah",
-      "nilai_uji": 1,
+      "nilai_uji": "#8a7257",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -13352,7 +13349,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "rumah_kampung",
       "parameter": "atap",
-      "nilai_uji": 1,
+      "nilai_uji": "#8a7257",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -13386,7 +13383,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "rumah_kampung",
       "parameter": "dinding",
-      "nilai_uji": 1,
+      "nilai_uji": "#8a7257",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -13420,7 +13417,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "rumah_kampung",
       "parameter": "pintu",
-      "nilai_uji": 1,
+      "nilai_uji": "#8a7257",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -13608,7 +13605,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "sekolah",
       "parameter": "atap",
-      "nilai_uji": 1,
+      "nilai_uji": "#8a7257",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -13623,7 +13620,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "sekolah",
       "parameter": "dinding",
-      "nilai_uji": 1,
+      "nilai_uji": "#8a7257",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -13777,10 +13774,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "sumur",
       "parameter": "air",
-      "nilai_uji": [
-        0,
-        1
-      ],
+      "nilai_uji": "#8a7257",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6,
