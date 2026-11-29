@@ -343,7 +343,6 @@ def test_render_kandidat_teks_efek_dan_transisi_untuk_bukti_ci():
         offset = 0.52 if nama in {"kamera.hentak", "kamera.guncang"} else 0.7 if nama in {"debu", "panas"} else 1.5
         tambah("efek:" + nama, data, offset=offset)
 
-    cerita_glitch = False
     glitch_waktu = []
     for nama in transisi:
         if nama.startswith("kartu_dalil."):
@@ -361,8 +360,7 @@ def test_render_kandidat_teks_efek_dan_transisi_untuk_bukti_ci():
         elif nama == "adegan_glitch.shot":
             tambah("transisi:" + nama, {"glitch": True}, offset=0.05)
         elif nama == "adegan_glitch.global":
-            tambah("transisi:" + nama, {}, offset=0.05)
-            cerita_glitch = True
+            continue
         elif nama == "adegan_glitch.timestamp":
             at = len(shot) * 3.0
             tambah("transisi:" + nama, {}, offset=0.25)
@@ -374,8 +372,6 @@ def test_render_kandidat_teks_efek_dan_transisi_untuk_bukti_ci():
         "shot": shot, "tengah": tengah, "dialog": dialog, "urutan": urutan,
         "meteran": meteran, "label": label_panggung,
     }
-    if cerita_glitch:
-        cerita["glitch"] = True
     if glitch_waktu:
         cerita["glitch_t"] = glitch_waktu
     spek = {
@@ -383,6 +379,27 @@ def test_render_kandidat_teks_efek_dan_transisi_untuk_bukti_ci():
         "durasi": len(shot) * 3.0, "cerita": cerita,
     }
     tujuan = _render_lembar_kandidat(spek, waktu, label, "frame-acuan-teks-efek")
+    assert tujuan.is_file()
+
+
+def test_render_kandidat_glitch_global_untuk_bukti_ci():
+    """Glitch global diuji terpisah agar tidak menutupi kasus transisi lain."""
+    at = 3.0
+    spek = {
+        "latar": "gelap", "musik": False, "stempel": False, "dekor": False,
+        "durasi": 4.0,
+        "cerita": {
+            "glitch": True,
+            "shot": [{
+                "at": at, "palet": "pagi", "tanah": "garis",
+                "kamera": {"z": 1, "x": 540, "y": 960},
+                "benda": [{"jenis": "buku", "x": 540, "y": 1450, "s": 0.8}],
+            }],
+        },
+    }
+    tujuan = _render_lembar_kandidat(
+        spek, [at + 0.05], ["adegan_glitch.global"], "frame-acuan-glitch-global"
+    )
     assert tujuan.is_file()
 
 
