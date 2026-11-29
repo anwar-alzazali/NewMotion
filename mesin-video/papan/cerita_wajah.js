@@ -1,6 +1,6 @@
 /* Renderer wajah, lip-sync, dan pakaian tokoh. Geometri dipertahankan dari renderer lama. */
 (function () {
-  window.buatRendererWajah = function ({ clamp, mix, warna, rng, v, balik, INK, KULIT }) {
+  window.buatRendererWajah = function ({ clamp, mix, warna, rng, v, balik, INK, KULIT, esc }) {
   // wajah: a = alis [dalam, luar] (+ = turun), ay = tinggi alis, mr = skala mata, pu = skala pupil, kl = kelopak 0-1, lirik [x,y], mu = mulut; L/R menimpa satu sisi (L = kiri layar)
   const WJ = {
     netral: { a: [0, 0], mu: "garis" }, senang: { a: [-3, 1], ay: -5, mu: "senyum_buka", sen: 1 }, lega: { a: [-2, 2], ay: -2, mu: "senyum", sen: 1 },
