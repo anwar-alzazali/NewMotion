@@ -9522,7 +9522,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "bayang_misteri",
       "parameter": "cahaya",
-      "nilai_uji": 1,
+      "nilai_uji": "#ff8a3c",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -9571,7 +9571,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "belah",
       "parameter": "cahaya",
-      "nilai_uji": 1,
+      "nilai_uji": "#ff7a2a",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -11447,7 +11447,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "lahar",
       "parameter": "cahaya",
-      "nilai_uji": 1,
+      "nilai_uji": "#ff6a24",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
@@ -13244,7 +13244,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "retakan",
       "parameter": "cahaya",
-      "nilai_uji": 1,
+      "nilai_uji": "#ff8a3c",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
