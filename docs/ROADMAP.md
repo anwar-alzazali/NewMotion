@@ -62,7 +62,7 @@ aturan dipindahkan, diuji, dan disetujui pemilik.
 Pemisahan `cerita.js` harus mempertahankan hasil katalog sebelum/sesudah identik. Pembaca/penulis yang
 sudah teridentifikasi mencakup `mesin-video/papan_buat.py`, `newmotion/application/katalog_renderer.py`,
 `newmotion/application/kemampuan_tokoh.py`, `newmotion/application/validasi_papan_manual.py`,
-`newmotion/paket_genre/kisah_islami/pengarah_naskah.py`, `mesin-video/papan/uji_tokoh.py`, dan
+`newmotion/paket_genre/kisah_islami/pengarah_naskah.py`, daftar palet/ruang di `newmotion/paket_genre/cerita_umum/pengarah_naskah.py`, `mesin-video/papan/uji_tokoh.py`, dan
 penulis `newmotion/application/penerbit_komponen.py`. Tes dan workflow terkait juga tercantum di
 `docs/TUGAS_GPT.md`. Pencarian literal menyeluruh seluruh repo belum terverifikasi; sebelum Tugas 16
 boleh dimulai, pencarian `cerita.js` dan `CERITA_JS` wajib dituntaskan pada seluruh pohon repo,
