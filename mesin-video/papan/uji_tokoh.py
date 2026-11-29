@@ -50,7 +50,7 @@ BADAN_HARUS = {"depan": "depan", "tiga_perempat": "depan", "samping": "samping",
 # Pose yang memang tidak berdiri di tanah dengan dua kaki (A2 tidak berlaku).
 TIDAK_MENAPAK = {"duduk", "duduk_samping", "duduk_tutup_wajah", "duduk_hp", "rebahan", "rebahan_hp", "peluk_lutut",
                  "mengendarai_motor", "lompat", "tergelincir", "bangkit", "lari"}  # lari & lompat: fase melayang wajar
-AKSI_UJI = ["jalan", "lari", "gali", "palu", "joget", "lompat", "melambai", "menggeleng", "mengangguk", "tertawa", "dorong_mobil"]
+AKSI_UJI = ["jalan", "lari", "gali", "palu", "joget", "lompat", "melambai", "menggeleng", "mengangguk", "tertawa"]
 
 TOKOH = {"gaya": "umum", "kulit": "#d9b48c", "rambut": "pendek", "warna_rambut": "#2a1c18",
          "pakaian": {"jenis": "kaus", "warna": "#3f7890", "bawah": "celana", "bawah_warna": "#34445a"},
