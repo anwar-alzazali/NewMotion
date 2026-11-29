@@ -1,11 +1,23 @@
 {
   "schema_version": 1,
-  "deskripsi": "Indeks kasus kandidat frame acuan; setiap kasus memiliki waktu, resolusi, kategori, identitas kemampuan, dan rujukan sumber pada manifest.json. Tidak ada gambar yang ditetapkan sebagai baseline sebelum persetujuan pemilik.",
+  "deskripsi": "Indeks kasus kandidat frame acuan; seluruh kasus mencantumkan identitas kemampuan, waktu, resolusi, dan manifest sumber. Frame belum menjadi baseline sampai disetujui pemilik.",
   "kasus": [
     {
       "id": "benda:ngarai",
       "kategori": "benda",
       "kemampuan": "ngarai",
+      "parameter_diuji": [
+        "gaya",
+        "jebol",
+        "kilap",
+        "lubang",
+        "lx",
+        "ly"
+      ],
+      "parameter_animasi": [
+        "jebol",
+        "lubang"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -20,6 +32,17 @@
       "id": "benda:penggali",
       "kategori": "benda",
       "kemampuan": "penggali",
+      "parameter_diuji": [
+        "aktif",
+        "n",
+        "pulang",
+        "rim"
+      ],
+      "parameter_animasi": [
+        "aktif",
+        "pulang",
+        "rim"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -34,6 +57,14 @@
       "id": "benda:pemimpin",
       "kategori": "benda",
       "kemampuan": "pemimpin",
+      "parameter_diuji": [
+        "angkat",
+        "rim"
+      ],
+      "parameter_animasi": [
+        "angkat",
+        "rim"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -48,6 +79,20 @@
       "id": "benda:arus",
       "kategori": "benda",
       "kemampuan": "arus",
+      "parameter_diuji": [
+        "jauh",
+        "maju",
+        "mode",
+        "n",
+        "rebah",
+        "rim",
+        "rimwarna",
+        "tombak"
+      ],
+      "parameter_animasi": [
+        "maju",
+        "rebah"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -62,6 +107,19 @@
       "id": "benda:ombak",
       "kategori": "benda",
       "kemampuan": "ombak",
+      "parameter_diuji": [
+        "buih",
+        "cepat",
+        "jarak",
+        "kilap",
+        "lapis",
+        "panjang",
+        "tinggi"
+      ],
+      "parameter_animasi": [
+        "kilap",
+        "tinggi"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -76,6 +134,17 @@
       "id": "benda:laut_terbelah",
       "kategori": "benda",
       "kemampuan": "laut_terbelah",
+      "parameter_diuji": [
+        "belah",
+        "buih",
+        "jauh",
+        "lapis",
+        "lebar",
+        "tinggi"
+      ],
+      "parameter_animasi": [
+        "belah"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -90,6 +159,20 @@
       "id": "benda:bahtera",
       "kategori": "benda",
       "kemampuan": "bahtera",
+      "parameter_diuji": [
+        "cahaya",
+        "darat",
+        "goyang",
+        "jadi",
+        "orang",
+        "pintu"
+      ],
+      "parameter_animasi": [
+        "cahaya",
+        "goyang",
+        "jadi",
+        "pintu"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -104,6 +187,15 @@
       "id": "benda:hewan",
       "kategori": "benda",
       "kemampuan": "hewan",
+      "parameter_diuji": [
+        "jalan",
+        "macam",
+        "pasang",
+        "rim"
+      ],
+      "parameter_animasi": [
+        "jalan"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -118,6 +210,10 @@
       "id": "benda:petir",
       "kategori": "benda",
       "kemampuan": "petir",
+      "parameter_diuji": [
+        "saat"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -132,6 +228,13 @@
       "id": "benda:pancar",
       "kategori": "benda",
       "kemampuan": "pancar",
+      "parameter_diuji": [
+        "kuat",
+        "tinggi"
+      ],
+      "parameter_animasi": [
+        "kuat"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -146,6 +249,8 @@
       "id": "benda:tebing",
       "kategori": "benda",
       "kemampuan": "tebing",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -160,6 +265,12 @@
       "id": "benda:danau",
       "kategori": "benda",
       "kemampuan": "danau",
+      "parameter_diuji": [
+        "isi"
+      ],
+      "parameter_animasi": [
+        "isi"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -174,6 +285,8 @@
       "id": "benda:batu",
       "kategori": "benda",
       "kemampuan": "batu",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -188,6 +301,8 @@
       "id": "benda:masjid",
       "kategori": "benda",
       "kemampuan": "masjid",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -202,6 +317,12 @@
       "id": "benda:timbangan",
       "kategori": "benda",
       "kemampuan": "timbangan",
+      "parameter_diuji": [
+        "miring"
+      ],
+      "parameter_animasi": [
+        "miring"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -216,6 +337,14 @@
       "id": "benda:genangan_tubuh",
       "kategori": "benda",
       "kemampuan": "genangan_tubuh",
+      "parameter_diuji": [
+        "riak",
+        "tinggi"
+      ],
+      "parameter_animasi": [
+        "riak",
+        "tinggi"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -230,6 +359,14 @@
       "id": "benda:resapan_tanah",
       "kategori": "benda",
       "kemampuan": "resapan_tanah",
+      "parameter_diuji": [
+        "alir",
+        "kedalaman"
+      ],
+      "parameter_animasi": [
+        "alir",
+        "kedalaman"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -244,6 +381,14 @@
       "id": "benda:naungan_kelompok",
       "kategori": "benda",
       "kemampuan": "naungan_kelompok",
+      "parameter_diuji": [
+        "kuat",
+        "luas"
+      ],
+      "parameter_animasi": [
+        "kuat",
+        "luas"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -258,6 +403,8 @@
       "id": "benda:bulan",
       "kategori": "benda",
       "kemampuan": "bulan",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -272,6 +419,11 @@
       "id": "benda:bintang",
       "kategori": "benda",
       "kemampuan": "bintang",
+      "parameter_diuji": [
+        "n",
+        "tinggi"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -286,6 +438,8 @@
       "id": "benda:kantong",
       "kategori": "benda",
       "kemampuan": "kantong",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -300,6 +454,8 @@
       "id": "benda:hati",
       "kategori": "benda",
       "kemampuan": "hati",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -314,6 +470,8 @@
       "id": "benda:sajadah",
       "kategori": "benda",
       "kemampuan": "sajadah",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -328,6 +486,12 @@
       "id": "benda:telaga",
       "kategori": "benda",
       "kemampuan": "telaga",
+      "parameter_diuji": [
+        "h",
+        "kilau",
+        "w"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -342,6 +506,8 @@
       "id": "benda:api",
       "kategori": "benda",
       "kemampuan": "api",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -356,6 +522,8 @@
       "id": "benda:pohon",
       "kategori": "benda",
       "kemampuan": "pohon",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -370,6 +538,12 @@
       "id": "benda:menara",
       "kategori": "benda",
       "kemampuan": "menara",
+      "parameter_diuji": [
+        "cahaya"
+      ],
+      "parameter_animasi": [
+        "cahaya"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -384,6 +558,10 @@
       "id": "benda:kota",
       "kategori": "benda",
       "kemampuan": "kota",
+      "parameter_diuji": [
+        "w"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -398,6 +576,12 @@
       "id": "benda:gapura",
       "kategori": "benda",
       "kemampuan": "gapura",
+      "parameter_diuji": [
+        "cahaya"
+      ],
+      "parameter_animasi": [
+        "cahaya"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -412,6 +596,12 @@
       "id": "benda:saf",
       "kategori": "benda",
       "kemampuan": "saf",
+      "parameter_diuji": [
+        "baris",
+        "jarak",
+        "n"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -426,6 +616,14 @@
       "id": "benda:surya",
       "kategori": "benda",
       "kemampuan": "surya",
+      "parameter_diuji": [
+        "r",
+        "terang"
+      ],
+      "parameter_animasi": [
+        "r",
+        "terang"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -440,6 +638,11 @@
       "id": "benda:gunung",
       "kategori": "benda",
       "kemampuan": "gunung",
+      "parameter_diuji": [
+        "bentuk",
+        "kilau"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -454,6 +657,8 @@
       "id": "benda:rumah",
       "kategori": "benda",
       "kemampuan": "rumah",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -468,6 +673,8 @@
       "id": "benda:awan",
       "kategori": "benda",
       "kemampuan": "awan",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -482,6 +689,8 @@
       "id": "benda:gua",
       "kategori": "benda",
       "kemampuan": "gua",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -496,6 +705,8 @@
       "id": "benda:unta",
       "kategori": "benda",
       "kemampuan": "unta",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -510,6 +721,17 @@
       "id": "benda:gedung",
       "kategori": "benda",
       "kemampuan": "gedung",
+      "parameter_diuji": [
+        "derek",
+        "lebar",
+        "malam",
+        "n",
+        "tinggi",
+        "tumbuh"
+      ],
+      "parameter_animasi": [
+        "tumbuh"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -524,6 +746,8 @@
       "id": "benda:hp",
       "kategori": "benda",
       "kemampuan": "hp",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -538,6 +762,13 @@
       "id": "benda:gerbang",
       "kategori": "benda",
       "kemampuan": "gerbang",
+      "parameter_diuji": [
+        "buka",
+        "nama"
+      ],
+      "parameter_animasi": [
+        "buka"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -552,6 +783,12 @@
       "id": "benda:jembatan_desa",
       "kategori": "benda",
       "kemampuan": "jembatan_desa",
+      "parameter_diuji": [
+        "air",
+        "lebar",
+        "warna_pagar"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -566,6 +803,8 @@
       "id": "benda:jembatan",
       "kategori": "benda",
       "kemampuan": "jembatan",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -580,6 +819,10 @@
       "id": "benda:laut",
       "kategori": "benda",
       "kemampuan": "laut",
+      "parameter_diuji": [
+        "pantul"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -594,6 +837,12 @@
       "id": "benda:bawah_laut",
       "kategori": "benda",
       "kemampuan": "bawah_laut",
+      "parameter_diuji": [
+        "terang"
+      ],
+      "parameter_animasi": [
+        "terang"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -608,6 +857,10 @@
       "id": "benda:ikan",
       "kategori": "benda",
       "kemampuan": "ikan",
+      "parameter_diuji": [
+        "arah"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -622,6 +875,13 @@
       "id": "benda:gelap",
       "kategori": "benda",
       "kemampuan": "gelap",
+      "parameter_diuji": [
+        "pekat",
+        "r"
+      ],
+      "parameter_animasi": [
+        "r"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -636,6 +896,12 @@
       "id": "benda:makam",
       "kategori": "benda",
       "kemampuan": "makam",
+      "parameter_diuji": [
+        "baru",
+        "jarak",
+        "n"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -650,6 +916,12 @@
       "id": "benda:jendela",
       "kategori": "benda",
       "kemampuan": "jendela",
+      "parameter_diuji": [
+        "terang"
+      ],
+      "parameter_animasi": [
+        "terang"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -664,6 +936,12 @@
       "id": "benda:sapu",
       "kategori": "benda",
       "kemampuan": "sapu",
+      "parameter_diuji": [
+        "rot"
+      ],
+      "parameter_animasi": [
+        "rot"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -678,6 +956,12 @@
       "id": "benda:nur",
       "kategori": "benda",
       "kemampuan": "nur",
+      "parameter_diuji": [
+        "nama",
+        "nama_letak",
+        "nama_s"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -692,6 +976,11 @@
       "id": "benda:jenazah",
       "kategori": "benda",
       "kemampuan": "jenazah",
+      "parameter_diuji": [
+        "dipikul",
+        "kain"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -706,6 +995,15 @@
       "id": "benda:buku",
       "kategori": "benda",
       "kemampuan": "buku",
+      "parameter_diuji": [
+        "buka",
+        "sub",
+        "teks",
+        "ukuran"
+      ],
+      "parameter_animasi": [
+        "buka"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -720,6 +1018,25 @@
       "id": "benda:kartu_dalil",
       "kategori": "benda",
       "kemampuan": "kartu_dalil",
+      "parameter_diuji": [
+        "arab",
+        "arab_at",
+        "arab_baris",
+        "arab_ukuran",
+        "kitab",
+        "label",
+        "latar",
+        "masuk",
+        "no",
+        "rot",
+        "sorot",
+        "sorot_at",
+        "teks",
+        "tulis",
+        "tulis_at",
+        "ukuran"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -734,6 +1051,20 @@
       "id": "benda:ponsel",
       "kategori": "benda",
       "kemampuan": "ponsel",
+      "parameter_diuji": [
+        "aplikasi",
+        "getar",
+        "jam",
+        "judul",
+        "merah",
+        "notif",
+        "notif_at",
+        "tanggal",
+        "teks"
+      ],
+      "parameter_animasi": [
+        "getar"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -748,6 +1079,13 @@
       "id": "benda:chat",
       "kategori": "benda",
       "kemampuan": "chat",
+      "parameter_diuji": [
+        "bisu",
+        "ketik",
+        "nama",
+        "pesan"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -762,6 +1100,12 @@
       "id": "benda:kue",
       "kategori": "benda",
       "kemampuan": "kue",
+      "parameter_diuji": [
+        "nyala"
+      ],
+      "parameter_animasi": [
+        "nyala"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -776,6 +1120,17 @@
       "id": "benda:kalender",
       "kategori": "benda",
       "kemampuan": "kalender",
+      "parameter_diuji": [
+        "bulan",
+        "hari",
+        "lingkar",
+        "mulai",
+        "teks",
+        "tgl"
+      ],
+      "parameter_animasi": [
+        "lingkar"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -790,6 +1145,13 @@
       "id": "benda:koin",
       "kategori": "benda",
       "kemampuan": "koin",
+      "parameter_diuji": [
+        "jatuh",
+        "n"
+      ],
+      "parameter_animasi": [
+        "jatuh"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -804,6 +1166,14 @@
       "id": "benda:uang",
       "kategori": "benda",
       "kemampuan": "uang",
+      "parameter_diuji": [
+        "kipas",
+        "n",
+        "nilai"
+      ],
+      "parameter_animasi": [
+        "kipas"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -818,6 +1188,10 @@
       "id": "benda:amplop",
       "kategori": "benda",
       "kemampuan": "amplop",
+      "parameter_diuji": [
+        "uang"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -832,6 +1206,12 @@
       "id": "benda:dompet",
       "kategori": "benda",
       "kemampuan": "dompet",
+      "parameter_diuji": [
+        "isi"
+      ],
+      "parameter_animasi": [
+        "isi"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -846,6 +1226,8 @@
       "id": "benda:obat",
       "kategori": "benda",
       "kemampuan": "obat",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -860,6 +1242,13 @@
       "id": "benda:kasur",
       "kategori": "benda",
       "kemampuan": "kasur",
+      "parameter_diuji": [
+        "kayu",
+        "selimut",
+        "seprai",
+        "w"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -874,6 +1263,10 @@
       "id": "benda:kursi",
       "kategori": "benda",
       "kemampuan": "kursi",
+      "parameter_diuji": [
+        "sandaran"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -888,6 +1281,11 @@
       "id": "benda:sofa",
       "kategori": "benda",
       "kemampuan": "sofa",
+      "parameter_diuji": [
+        "bantal",
+        "w"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -902,6 +1300,13 @@
       "id": "benda:lemari",
       "kategori": "benda",
       "kemampuan": "lemari",
+      "parameter_diuji": [
+        "buka",
+        "w"
+      ],
+      "parameter_animasi": [
+        "buka"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -916,6 +1321,10 @@
       "id": "benda:rak_buku",
       "kategori": "benda",
       "kemampuan": "rak_buku",
+      "parameter_diuji": [
+        "w"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -930,6 +1339,13 @@
       "id": "benda:tv",
       "kategori": "benda",
       "kemampuan": "tv",
+      "parameter_diuji": [
+        "nyala",
+        "warna_layar"
+      ],
+      "parameter_animasi": [
+        "nyala"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -944,6 +1360,12 @@
       "id": "benda:kipas",
       "kategori": "benda",
       "kemampuan": "kipas",
+      "parameter_diuji": [
+        "putar"
+      ],
+      "parameter_animasi": [
+        "putar"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -958,6 +1380,8 @@
       "id": "benda:kulkas",
       "kategori": "benda",
       "kemampuan": "kulkas",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -972,6 +1396,12 @@
       "id": "benda:kompor",
       "kategori": "benda",
       "kemampuan": "kompor",
+      "parameter_diuji": [
+        "nyala"
+      ],
+      "parameter_animasi": [
+        "nyala"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -986,6 +1416,10 @@
       "id": "benda:motor",
       "kategori": "benda",
       "kemampuan": "motor",
+      "parameter_diuji": [
+        "arah"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1000,6 +1434,11 @@
       "id": "benda:pot",
       "kategori": "benda",
       "kemampuan": "pot",
+      "parameter_diuji": [
+        "tanaman",
+        "warna_pot"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1014,6 +1453,13 @@
       "id": "benda:meja_belajar",
       "kategori": "benda",
       "kemampuan": "meja_belajar",
+      "parameter_diuji": [
+        "lampu",
+        "laptop"
+      ],
+      "parameter_animasi": [
+        "lampu"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1028,6 +1474,18 @@
       "id": "benda:rumah_kampung",
       "kategori": "benda",
       "kemampuan": "rumah_kampung",
+      "parameter_diuji": [
+        "atap",
+        "buka",
+        "dinding",
+        "lampu",
+        "pintu",
+        "w"
+      ],
+      "parameter_animasi": [
+        "buka",
+        "lampu"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1042,6 +1500,12 @@
       "id": "benda:warung",
       "kategori": "benda",
       "kemampuan": "warung",
+      "parameter_diuji": [
+        "kanopi",
+        "nama",
+        "w"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1056,6 +1520,11 @@
       "id": "benda:masjid_kampung",
       "kategori": "benda",
       "kemampuan": "masjid_kampung",
+      "parameter_diuji": [
+        "dinding",
+        "kubah"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1070,6 +1539,12 @@
       "id": "benda:sekolah",
       "kategori": "benda",
       "kemampuan": "sekolah",
+      "parameter_diuji": [
+        "atap",
+        "dinding",
+        "nama"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1084,6 +1559,10 @@
       "id": "benda:toko",
       "kategori": "benda",
       "kemampuan": "toko",
+      "parameter_diuji": [
+        "nama"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1098,6 +1577,11 @@
       "id": "benda:pagar",
       "kategori": "benda",
       "kemampuan": "pagar",
+      "parameter_diuji": [
+        "model",
+        "w"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1112,6 +1596,10 @@
       "id": "benda:tiang_listrik",
       "kategori": "benda",
       "kemampuan": "tiang_listrik",
+      "parameter_diuji": [
+        "kabel"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1126,6 +1614,11 @@
       "id": "benda:jalan",
       "kategori": "benda",
       "kemampuan": "jalan",
+      "parameter_diuji": [
+        "lebar",
+        "w"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1140,6 +1633,10 @@
       "id": "benda:pisang",
       "kategori": "benda",
       "kemampuan": "pisang",
+      "parameter_diuji": [
+        "buah"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1154,6 +1651,10 @@
       "id": "benda:kelapa",
       "kategori": "benda",
       "kemampuan": "kelapa",
+      "parameter_diuji": [
+        "lengkung"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1168,6 +1669,11 @@
       "id": "benda:mangga",
       "kategori": "benda",
       "kemampuan": "mangga",
+      "parameter_diuji": [
+        "buah",
+        "lebar"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1182,6 +1688,8 @@
       "id": "benda:bambu",
       "kategori": "benda",
       "kemampuan": "bambu",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1196,6 +1704,11 @@
       "id": "benda:semak",
       "kategori": "benda",
       "kemampuan": "semak",
+      "parameter_diuji": [
+        "bunga",
+        "w"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1210,6 +1723,11 @@
       "id": "benda:rumput",
       "kategori": "benda",
       "kemampuan": "rumput",
+      "parameter_diuji": [
+        "n",
+        "w"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1224,6 +1742,14 @@
       "id": "benda:sawah",
       "kategori": "benda",
       "kemampuan": "sawah",
+      "parameter_diuji": [
+        "gubuk",
+        "hijau",
+        "w"
+      ],
+      "parameter_animasi": [
+        "hijau"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1238,6 +1764,11 @@
       "id": "benda:lapak",
       "kategori": "benda",
       "kemampuan": "lapak",
+      "parameter_diuji": [
+        "isi",
+        "terpal"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1252,6 +1783,10 @@
       "id": "benda:rumah_sakit_gedung",
       "kategori": "benda",
       "kemampuan": "rumah_sakit_gedung",
+      "parameter_diuji": [
+        "nama"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1266,6 +1801,10 @@
       "id": "benda:ranjang_rs",
       "kategori": "benda",
       "kemampuan": "ranjang_rs",
+      "parameter_diuji": [
+        "pagar"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1280,6 +1819,8 @@
       "id": "benda:infus",
       "kategori": "benda",
       "kemampuan": "infus",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1294,6 +1835,10 @@
       "id": "benda:meja_kantor",
       "kategori": "benda",
       "kemampuan": "meja_kantor",
+      "parameter_diuji": [
+        "layar"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1308,6 +1853,10 @@
       "id": "benda:pantai",
       "kategori": "benda",
       "kemampuan": "pantai",
+      "parameter_diuji": [
+        "tinggi"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1322,6 +1871,8 @@
       "id": "benda:kamboja",
       "kategori": "benda",
       "kemampuan": "kamboja",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1336,6 +1887,10 @@
       "id": "benda:kantor_gedung",
       "kategori": "benda",
       "kemampuan": "kantor_gedung",
+      "parameter_diuji": [
+        "nama"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1350,6 +1905,17 @@
       "id": "benda:monitor",
       "kategori": "benda",
       "kemampuan": "monitor",
+      "parameter_diuji": [
+        "h",
+        "judul",
+        "komentar",
+        "nama",
+        "suka",
+        "teks",
+        "ukuran",
+        "w"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1364,6 +1930,17 @@
       "id": "benda:mobil_luar",
       "kategori": "benda",
       "kemampuan": "mobil_luar",
+      "parameter_diuji": [
+        "aksen",
+        "aksen2",
+        "arah",
+        "jalan",
+        "stiker",
+        "sub"
+      ],
+      "parameter_animasi": [
+        "jalan"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1378,6 +1955,13 @@
       "id": "benda:logo_app",
       "kategori": "benda",
       "kemampuan": "logo_app",
+      "parameter_diuji": [
+        "aksen",
+        "sub",
+        "teks",
+        "ukuran"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1392,6 +1976,12 @@
       "id": "benda:setir",
       "kategori": "benda",
       "kemampuan": "setir",
+      "parameter_diuji": [
+        "putar"
+      ],
+      "parameter_animasi": [
+        "putar"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1406,6 +1996,11 @@
       "id": "benda:mik",
       "kategori": "benda",
       "kemampuan": "mik",
+      "parameter_diuji": [
+        "arah",
+        "tinggi"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1420,6 +2015,10 @@
       "id": "benda:meja",
       "kategori": "benda",
       "kemampuan": "meja",
+      "parameter_diuji": [
+        "w"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1434,6 +2033,14 @@
       "id": "benda:rincian",
       "kategori": "benda",
       "kemampuan": "rincian",
+      "parameter_diuji": [
+        "akhir",
+        "akhir_at",
+        "baris",
+        "gaji",
+        "judul"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1448,6 +2055,11 @@
       "id": "benda:rantai",
       "kategori": "benda",
       "kemampuan": "rantai",
+      "parameter_diuji": [
+        "jeda",
+        "node"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1462,6 +2074,12 @@
       "id": "benda:stempel",
       "kategori": "benda",
       "kemampuan": "stempel",
+      "parameter_diuji": [
+        "rot",
+        "teks",
+        "ukuran"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1476,6 +2094,10 @@
       "id": "benda:tanda",
       "kategori": "benda",
       "kemampuan": "tanda",
+      "parameter_diuji": [
+        "ok"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1490,6 +2112,14 @@
       "id": "benda:retakan",
       "kategori": "benda",
       "kemampuan": "retakan",
+      "parameter_diuji": [
+        "buka",
+        "cahaya",
+        "goyang"
+      ],
+      "parameter_animasi": [
+        "buka"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1504,6 +2134,14 @@
       "id": "benda:bayang_misteri",
       "kategori": "benda",
       "kemampuan": "bayang_misteri",
+      "parameter_diuji": [
+        "besar",
+        "cahaya",
+        "nafas"
+      ],
+      "parameter_animasi": [
+        "besar"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1518,6 +2156,26 @@
       "id": "benda:kerumunan",
       "kategori": "benda",
       "kemampuan": "kerumunan",
+      "parameter_diuji": [
+        "api",
+        "bara",
+        "baris",
+        "hangus",
+        "k",
+        "n",
+        "pose",
+        "rim",
+        "rimwarna",
+        "sisi",
+        "tombak",
+        "w"
+      ],
+      "parameter_animasi": [
+        "api",
+        "bara",
+        "hangus",
+        "rim"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1532,6 +2190,18 @@
       "id": "benda:belah",
       "kategori": "benda",
       "kemampuan": "belah",
+      "parameter_diuji": [
+        "buka",
+        "cahaya",
+        "debu",
+        "goyang",
+        "lebar",
+        "tanah",
+        "tanah_atas"
+      ],
+      "parameter_animasi": [
+        "buka"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1546,6 +2216,15 @@
       "id": "benda:jurang",
       "kategori": "benda",
       "kemampuan": "jurang",
+      "parameter_diuji": [
+        "cahaya",
+        "dasar",
+        "jatuh"
+      ],
+      "parameter_animasi": [
+        "dasar",
+        "jatuh"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1560,6 +2239,14 @@
       "id": "benda:zaqqum",
       "kategori": "benda",
       "kemampuan": "zaqqum",
+      "parameter_diuji": [
+        "nyala",
+        "tumbuh"
+      ],
+      "parameter_animasi": [
+        "nyala",
+        "tumbuh"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1574,6 +2261,14 @@
       "id": "benda:cawan",
       "kategori": "benda",
       "kemampuan": "cawan",
+      "parameter_diuji": [
+        "didih",
+        "uap"
+      ],
+      "parameter_animasi": [
+        "didih",
+        "uap"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1588,6 +2283,15 @@
       "id": "benda:rantai_tarik",
       "kategori": "benda",
       "kemampuan": "rantai_tarik",
+      "parameter_diuji": [
+        "n",
+        "putar",
+        "r0",
+        "tarik"
+      ],
+      "parameter_animasi": [
+        "tarik"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1602,6 +2306,14 @@
       "id": "benda:massa_api",
       "kategori": "benda",
       "kemampuan": "massa_api",
+      "parameter_diuji": [
+        "kuat",
+        "r"
+      ],
+      "parameter_animasi": [
+        "kuat",
+        "r"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1616,6 +2328,13 @@
       "id": "benda:lahar",
       "kategori": "benda",
       "kemampuan": "lahar",
+      "parameter_diuji": [
+        "cahaya",
+        "kuat"
+      ],
+      "parameter_animasi": [
+        "kuat"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1630,6 +2349,10 @@
       "id": "benda:bingkai",
       "kategori": "benda",
       "kemampuan": "bingkai",
+      "parameter_diuji": [
+        "rot"
+      ],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -1644,6 +2367,12 @@
       "id": "benda:tenda_badui",
       "kategori": "benda",
       "kemampuan": "tenda_badui",
+      "parameter_diuji": [
+        "buka"
+      ],
+      "parameter_animasi": [
+        "buka"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1658,6 +2387,14 @@
       "id": "benda:sumur",
       "kategori": "benda",
       "kemampuan": "sumur",
+      "parameter_diuji": [
+        "air",
+        "timba"
+      ],
+      "parameter_animasi": [
+        "air",
+        "timba"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1672,6 +2409,13 @@
       "id": "benda:kebun_kurma",
       "kategori": "benda",
       "kemampuan": "kebun_kurma",
+      "parameter_diuji": [
+        "buah",
+        "n"
+      ],
+      "parameter_animasi": [
+        "buah"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1686,6 +2430,15 @@
       "id": "benda:ladang_gandum",
       "kategori": "benda",
       "kemampuan": "ladang_gandum",
+      "parameter_diuji": [
+        "angin",
+        "matang",
+        "n"
+      ],
+      "parameter_animasi": [
+        "angin",
+        "matang"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1700,6 +2453,13 @@
       "id": "benda:sungai",
       "kategori": "benda",
       "kemampuan": "sungai",
+      "parameter_diuji": [
+        "arus",
+        "lebar"
+      ],
+      "parameter_animasi": [
+        "arus"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1714,6 +2474,14 @@
       "id": "benda:perahu_kecil",
       "kategori": "benda",
       "kemampuan": "perahu_kecil",
+      "parameter_diuji": [
+        "goyang",
+        "muatan"
+      ],
+      "parameter_animasi": [
+        "goyang",
+        "muatan"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1728,6 +2496,12 @@
       "id": "benda:lentera",
       "kategori": "benda",
       "kemampuan": "lentera",
+      "parameter_diuji": [
+        "nyala"
+      ],
+      "parameter_animasi": [
+        "nyala"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1742,6 +2516,12 @@
       "id": "benda:api_unggun",
       "kategori": "benda",
       "kemampuan": "api_unggun",
+      "parameter_diuji": [
+        "nyala"
+      ],
+      "parameter_animasi": [
+        "nyala"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1756,6 +2536,13 @@
       "id": "benda:pintu_kota_kuno",
       "kategori": "benda",
       "kemampuan": "pintu_kota_kuno",
+      "parameter_diuji": [
+        "buka",
+        "tinggi"
+      ],
+      "parameter_animasi": [
+        "buka"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1770,6 +2557,12 @@
       "id": "benda:karung",
       "kategori": "benda",
       "kemampuan": "karung",
+      "parameter_diuji": [
+        "penuh"
+      ],
+      "parameter_animasi": [
+        "penuh"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1784,6 +2577,13 @@
       "id": "benda:keranjang",
       "kategori": "benda",
       "kemampuan": "keranjang",
+      "parameter_diuji": [
+        "isi",
+        "penuh"
+      ],
+      "parameter_animasi": [
+        "penuh"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1798,6 +2598,12 @@
       "id": "benda:kambing",
       "kategori": "benda",
       "kemampuan": "kambing",
+      "parameter_diuji": [
+        "jalan"
+      ],
+      "parameter_animasi": [
+        "jalan"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1812,6 +2618,12 @@
       "id": "benda:domba",
       "kategori": "benda",
       "kemampuan": "domba",
+      "parameter_diuji": [
+        "jalan"
+      ],
+      "parameter_animasi": [
+        "jalan"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1826,6 +2638,13 @@
       "id": "benda:burung_kawanan",
       "kategori": "benda",
       "kemampuan": "burung_kawanan",
+      "parameter_diuji": [
+        "n",
+        "terbang"
+      ],
+      "parameter_animasi": [
+        "terbang"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1840,6 +2659,12 @@
       "id": "benda:ular_siluet",
       "kategori": "benda",
       "kemampuan": "ular_siluet",
+      "parameter_diuji": [
+        "gerak"
+      ],
+      "parameter_animasi": [
+        "gerak"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1854,6 +2679,14 @@
       "id": "benda:kapal_dagang",
       "kategori": "benda",
       "kemampuan": "kapal_dagang",
+      "parameter_diuji": [
+        "layar",
+        "muatan"
+      ],
+      "parameter_animasi": [
+        "layar",
+        "muatan"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1868,6 +2701,12 @@
       "id": "benda:menara_pengawas",
       "kategori": "benda",
       "kemampuan": "menara_pengawas",
+      "parameter_diuji": [
+        "penjaga"
+      ],
+      "parameter_animasi": [
+        "penjaga"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1882,6 +2721,12 @@
       "id": "benda:rak_kitab",
       "kategori": "benda",
       "kemampuan": "rak_kitab",
+      "parameter_diuji": [
+        "isi"
+      ],
+      "parameter_animasi": [
+        "isi"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1896,6 +2741,12 @@
       "id": "benda:jam_pasir",
       "kategori": "benda",
       "kemampuan": "jam_pasir",
+      "parameter_diuji": [
+        "sisa"
+      ],
+      "parameter_animasi": [
+        "sisa"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1910,6 +2761,13 @@
       "id": "benda:rantai_belenggu",
       "kategori": "benda",
       "kemampuan": "rantai_belenggu",
+      "parameter_diuji": [
+        "n",
+        "tegang"
+      ],
+      "parameter_animasi": [
+        "tegang"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1924,6 +2782,12 @@
       "id": "benda:pedang_tersarung",
       "kategori": "benda",
       "kemampuan": "pedang_tersarung",
+      "parameter_diuji": [
+        "ornamen"
+      ],
+      "parameter_animasi": [
+        "ornamen"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1938,6 +2802,14 @@
       "id": "benda:awan_badai",
       "kategori": "benda",
       "kemampuan": "awan_badai",
+      "parameter_diuji": [
+        "gelap",
+        "hujan"
+      ],
+      "parameter_animasi": [
+        "gelap",
+        "hujan"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1952,6 +2824,12 @@
       "id": "benda:kios_pasar",
       "kategori": "benda",
       "kemampuan": "kios_pasar",
+      "parameter_diuji": [
+        "dagangan"
+      ],
+      "parameter_animasi": [
+        "dagangan"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1966,6 +2844,12 @@
       "id": "benda:awan_gelap",
       "kategori": "benda",
       "kemampuan": "awan_gelap",
+      "parameter_diuji": [
+        "kilat"
+      ],
+      "parameter_animasi": [
+        "kilat"
+      ],
       "waktu_detik": [
         0.6,
         2.8
@@ -1980,6 +2864,8 @@
       "id": "benda:cahaya",
       "kategori": "benda",
       "kemampuan": "cahaya",
+      "parameter_diuji": [],
+      "parameter_animasi": [],
       "waktu_detik": [
         0.6,
         2.8
@@ -6125,6 +7011,16 @@
       "id": "teks:teks_biasa",
       "kategori": "teks",
       "kemampuan": "teks_biasa",
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
+      ],
       "waktu_detik": [
         0.3,
         1.2,
@@ -6140,6 +7036,16 @@
       "id": "teks:subtitle",
       "kategori": "teks",
       "kemampuan": "subtitle",
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
+      ],
       "waktu_detik": [
         0.3,
         1.2,
@@ -6155,6 +7061,16 @@
       "id": "teks:sapuan",
       "kategori": "teks",
       "kemampuan": "sapuan",
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
+      ],
       "waktu_detik": [
         0.3,
         1.2,
@@ -6170,6 +7086,16 @@
       "id": "teks:neon",
       "kategori": "teks",
       "kemampuan": "neon",
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
+      ],
       "waktu_detik": [
         0.3,
         1.2,
@@ -6185,6 +7111,16 @@
       "id": "teks:kata_per_kata",
       "kategori": "teks",
       "kemampuan": "kata_per_kata",
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
+      ],
       "waktu_detik": [
         0.3,
         1.2,
@@ -6200,6 +7136,16 @@
       "id": "teks:dialog_gelembung",
       "kategori": "teks",
       "kemampuan": "dialog_gelembung",
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
+      ],
       "waktu_detik": [
         0.3,
         1.2,
@@ -6215,6 +7161,16 @@
       "id": "teks:urutan_kata",
       "kategori": "teks",
       "kemampuan": "urutan_kata",
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
+      ],
       "waktu_detik": [
         0.3,
         1.2,
@@ -6230,6 +7186,16 @@
       "id": "teks:meteran_label",
       "kategori": "teks",
       "kemampuan": "meteran_label",
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
+      ],
       "waktu_detik": [
         0.3,
         1.2,
@@ -6245,10 +7211,269 @@
       "id": "teks:label",
       "kategori": "teks",
       "kemampuan": "label",
+      "parameter_diuji": [
+        "teks",
+        "sub",
+        "gaya",
+        "at",
+        "sampai",
+        "warna",
+        "ukuran",
+        "y"
+      ],
       "waktu_detik": [
         0.3,
         1.2,
         2.4
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:jadwal_transisi_semua_aksi",
+      "kategori": "gerak_transisi",
+      "kemampuan": "jadwal_transisi_semua_aksi",
+      "jadwal_gerak": [
+        [
+          0,
+          "berdiri"
+        ],
+        [
+          2,
+          "jalan"
+        ],
+        [
+          4,
+          "lari"
+        ],
+        [
+          6,
+          "lompat"
+        ],
+        [
+          8,
+          "tergelincir"
+        ],
+        [
+          10,
+          "bangkit"
+        ],
+        [
+          12,
+          "duduk"
+        ],
+        [
+          14,
+          "menolong"
+        ],
+        [
+          16,
+          "tunjuk"
+        ],
+        [
+          18,
+          "ulurkan"
+        ],
+        [
+          20,
+          "angkat"
+        ],
+        [
+          22,
+          "silang"
+        ],
+        [
+          24,
+          "kaget"
+        ],
+        [
+          26,
+          "mundur"
+        ],
+        [
+          28,
+          "tutup"
+        ],
+        [
+          30,
+          "tutup_telinga"
+        ],
+        [
+          32,
+          "tutup_wajah"
+        ],
+        [
+          34,
+          "berdoa"
+        ],
+        [
+          36,
+          "menengadah"
+        ],
+        [
+          38,
+          "lemas"
+        ],
+        [
+          40,
+          "pinggang"
+        ],
+        [
+          42,
+          "dagu"
+        ],
+        [
+          44,
+          "kepala"
+        ],
+        [
+          46,
+          "mengendarai_motor"
+        ],
+        [
+          48,
+          "rebahan"
+        ],
+        [
+          50,
+          "lambai"
+        ],
+        [
+          52,
+          "menenangkan"
+        ],
+        [
+          54,
+          "joget"
+        ],
+        [
+          56,
+          "melambai"
+        ],
+        [
+          58,
+          "palu"
+        ],
+        [
+          60,
+          "gali"
+        ],
+        [
+          62,
+          "menggeleng"
+        ],
+        [
+          64,
+          "mengangguk"
+        ],
+        [
+          66,
+          "tertawa"
+        ]
+      ],
+      "waktu_detik": [
+        1.95,
+        2.2,
+        2.8,
+        3.95,
+        4.2,
+        4.8,
+        5.95,
+        6.2,
+        6.8,
+        7.95,
+        8.2,
+        8.8,
+        9.95,
+        10.2,
+        10.8,
+        11.95,
+        12.2,
+        12.8,
+        13.95,
+        14.2,
+        14.8,
+        15.95,
+        16.2,
+        16.8,
+        17.95,
+        18.2,
+        18.8,
+        19.95,
+        20.2,
+        20.8,
+        21.95,
+        22.2,
+        22.8,
+        23.95,
+        24.2,
+        24.8,
+        25.95,
+        26.2,
+        26.8,
+        27.95,
+        28.2,
+        28.8,
+        29.95,
+        30.2,
+        30.8,
+        31.95,
+        32.2,
+        32.8,
+        33.95,
+        34.2,
+        34.8,
+        35.95,
+        36.2,
+        36.8,
+        37.95,
+        38.2,
+        38.8,
+        39.95,
+        40.2,
+        40.8,
+        41.95,
+        42.2,
+        42.8,
+        43.95,
+        44.2,
+        44.8,
+        45.95,
+        46.2,
+        46.8,
+        47.95,
+        48.2,
+        48.8,
+        49.95,
+        50.2,
+        50.8,
+        51.95,
+        52.2,
+        52.8,
+        53.95,
+        54.2,
+        54.8,
+        55.95,
+        56.2,
+        56.8,
+        57.95,
+        58.2,
+        58.8,
+        59.95,
+        60.2,
+        60.8,
+        61.95,
+        62.2,
+        62.8,
+        63.95,
+        64.2,
+        64.8,
+        65.95,
+        66.2,
+        66.8
       ],
       "resolusi": [
         1080,
