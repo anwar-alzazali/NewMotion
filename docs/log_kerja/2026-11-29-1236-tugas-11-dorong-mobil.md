@@ -27,3 +27,8 @@ Tidak mengubah gerak lama, adegan lama, kebijakan adab, atau keluaran kasus fram
 - Tes kontrak Python ditambahkan pada `tests/test_dorong_mobil.py`.
 - Uji runtime GitHub Actions dan uji tokoh lapis A sedang berjalan pada PR #98.
 - Pemeriksaan visual pemilik masih diperlukan sebelum merge karena perubahan menambah perilaku dan keluaran visual baru.
+
+## Perbaikan CI lanjutan
+
+- Mengeluarkan `dorong_mobil` dari `AKSI_UJI` karena daftar tersebut hanya untuk lembar gerak umum tanpa benda; pengujian khusus `uji_dorong_mobil()` tetap menguji kontak kedua tangan dan kedua kaki. Validasi wajib `mobil_luar` pada integrasi tidak diubah.
+- Kegagalan CI sebelumnya berasal dari lembar gerak umum yang merender aksi tersebut tanpa benda. Verifikasi ulang dijalankan melalui workflow PR setelah perubahan ini.
