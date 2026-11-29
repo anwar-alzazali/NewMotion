@@ -127,7 +127,13 @@ def test_setiap_kasus_memiliki_sumber_waktu_resolusi_kategori_dan_identitas():
         assert data["waktu_detik"] == kasus["waktu_detik"]
         assert kasus["sumber_spek"] == "tests/test_frame_acuan.py"
         assert kasus["resolusi"] == [1080, 1920]
-        assert kasus["waktu_detik"] and all(t >= 0 for t in kasus["waktu_detik"])
+        waktu = kasus["waktu_detik"]
+        # Jadwal transisi lama memakai satu sampel pra-gerak -0.05 dtk.
+        assert waktu and (all(t >= 0 for t in waktu) or (
+            kasus["kategori"] == "gerak_transisi"
+            and waktu[0] == -0.05
+            and all(t >= 0 for t in waktu[1:])
+        ))
 
 
 def test_kasus_mencakup_semua_kemampuan_terdaftar():
@@ -176,7 +182,10 @@ def test_kasus_mencakup_semua_kemampuan_terdaftar():
             assert item["parameter_animasi"] == benda["parameter_animasi"]
         if item["kategori"] == "gerak_transisi":
             assert item["jadwal_gerak"] == MANIFEST["kategori"]["gerak"]["jadwal_transisi"]
-            assert set(x[1] for x in item["jadwal_gerak"]) == set(MANIFEST["kategori"]["gerak"]["semua"])
+            # Aksi dorong_mobil diuji sebagai kasus mandiri agar jadwal lama tetap utuh.
+            assert set(x[1] for x in item["jadwal_gerak"]) == (
+                set(MANIFEST["kategori"]["gerak"]["semua"]) - {"dorong_mobil"}
+            )
             assert len(item["waktu_detik"]) >= 3 * (len(item["jadwal_gerak"]) - 1)
 
 
