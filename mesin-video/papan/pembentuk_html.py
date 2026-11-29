@@ -61,6 +61,7 @@ def _buat_html_sudah_dijaga(spec, dasar="."):
         js += "\n" + open(os.path.join(HERE, "papan", "cerita_pose.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(HERE, "papan", "cerita_wajah.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(HERE, "papan", "cerita_teks.js"), encoding="utf-8").read()
+        js += "\n" + open(os.path.join(HERE, "papan", "cerita_efek.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(HERE, "papan", "cerita.js"), encoding="utf-8").read()
         fnt = os.path.join(HERE, "papan", "font", "caveat-700.woff2")  # tulisan tangan (OFL) untuk kitab
         if os.path.exists(fnt):
