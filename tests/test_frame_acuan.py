@@ -355,7 +355,7 @@ def test_render_kandidat_teks_efek_dan_transisi_untuk_bukti_ci():
             at = len(shot) * 3.0
             tambah("transisi:" + nama, {
                 "boneka": [{"x": 540, "y": 1500, "s": 1, "hidup": True, "pose": "berdiri",
-                            "masuk": {"dari": arah, "at": at + 0.1, "lama": 0.5}}]
+                            "masuk": {"dari": arah, "at": 0.1, "lama": 0.5}}]
             }, offset=0.35)
         elif nama == "adegan_glitch.shot":
             tambah("transisi:" + nama, {"glitch": True}, offset=0.05)
