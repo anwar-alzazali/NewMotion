@@ -1479,6 +1479,9 @@
   // Koordinat lokal benda menghadap kanan (sebelum translate/scale benda). Boneka {kait: id benda | "jok_depan" | "jok_belakang"}
   // ditempelkan: pinggul ke dudukan, kaki ke pijakan, tangan ke pegangan (IK dua tulang), sudut tokoh mengikuti benda.
   const KAIT = {
+    // Kait khusus dorong: badan condong ke mobil, dua tangan menekan panel belakang,
+    // kedua kaki menapak di tanah dan tidak mengikuti titik roda.
+    mobil_dorong: { sudut: "samping", badan: [-720, 8], pegang: [[-440, -190], [-440, -260]], pijak: [[-760, 8], [-680, 8]], skala: 1 },
     motor: { sudut: "samping", duduk: [-36, -250], pegang: [[118, -334], [110, -330]], pijak: [[44, -108], [56, -108]], skala: 0.85 },
     perahu_kecil: { sudut: "samping", duduk: [0, -120], pijak: [[-60, -90], [60, -90]], skala: 0.82 }, // penumpang duduk; tidak ada pegangan tetap
     kursi: { sudut: "depan", duduk: [0, -125], skala: 1 },
@@ -1496,11 +1499,14 @@
       return { sudut: "samping", arah: 1, skala: 1, duduk: [jx + 10, 1402], pijak: [[jx + 128, 1556], [jx + 142, 1556]], pegang };
     }
     const o = (S.benda || []).find((q) => q.id != null && String(q.id) === String(kid));
-    const K = o && KAIT[o.jenis];
+    const pose = b.pose;
+    const jadwalDorong = Array.isArray(pose) && pose.some((k) => k && k[1] === "dorong");
+    const dorong = b.aksi === "dorong" || pose === "dorong" || jadwalDorong;
+    const K = o && dorong && o.jenis === "mobil_luar" ? KAIT.mobil_dorong : o && KAIT[o.jenis];
     if (!K) return null;
     const ox = v(o.x, tl, d, 540), oy = v(o.y, tl, d, 1500), os = v(o.s, tl, d, 1), ar = o.arah === -1 ? -1 : 1;
     const W = (p) => [ox + ar * p[0] * os, oy + p[1] * os];
-    return { sudut: K.sudut, arah: ar, skala: os * K.skala, duduk: W(K.duduk), pijak: K.pijak && K.pijak.map(W), pegang: K.pegang && K.pegang.map(W) };
+    return { sudut: K.sudut, arah: ar, skala: os * K.skala, badan: K.badan && W(K.badan), duduk: K.duduk && W(K.duduk), pijak: K.pijak && K.pijak.map(W), pegang: K.pegang && K.pegang.map(W) };
   }
   // IK dua tulang: sendi tengah dari pangkal A ke sasaran P (panjang l1, l2); atas=true pilih sendi yang lebih tinggi (lutut duduk)
   function ik2(A, P, l1, l2, atas) {
@@ -1518,6 +1524,8 @@
   const POSE = {
     berdiri: { turun: 0, badan: 0, kepala: 0, la: [8, 4], ra: [8, 4], lk: [0, 0], rk: [0, 0], pp: 1, pk: 1, pp_ka: 1, pp_ki: 1, pk_ka: 1, pk_ki: 1, geser: 0, toleh: 0, angguk: 0, guling: 0, depan: 0, lambai: 0 },
     duduk: { turun: 70, pp: 0.34, lk: [40, -6], rk: [40, -6], la: [14, -34], ra: [14, -34] },
+    // Sikap dasar mendorong: badan maju, lutut menekuk, kedua lengan siap menekan.
+    dorong: { turun: 4, badan: 23, kepala: 3, pp: 0.92, lk: [14, 12], rk: [14, 12], la: [55, 75], ra: [55, 75] },
     // Pengendara duduk stabil, lutut menekuk dan kedua tangan menjangkau setang.
     mengendarai_motor: { turun: 70, pp: 0.3, lk: [18, 34], rk: [18, 34], la: [88, 88], ra: [88, 88], badan: -3 },
     duduk_samping: { turun: 70, badan: 4 }, // dipakai tokoh berkait tampak samping: kaki/tangan diatur titik kait
@@ -1657,6 +1665,11 @@
   // seluruh sudut rangka dihitung di sini agar tidak ada solver sendi kedua.
   function poseGerak(nama, t) {
     const f = 2 * Math.PI * t, s = Math.sin(f), c = Math.cos(f);
+    if (nama === "dorong") {
+      const u = (Math.sin(t * 2 * Math.PI * 0.8) + 1) / 2;
+      return { badan: 20 + 5 * u, turun: 2 + 4 * u, kepala: 3 + u, pp: 0.92,
+        lk: [14, 12], rk: [14, 12], la: [55, 75], ra: [55, 75] };
+    }
     if (nama === "tergelincir") {
       const u = clamp(t / 0.85);
       return { guling: -78 * u, turun: 8 * Math.sin(Math.PI * u), badan: 10 * u,
@@ -1779,16 +1792,17 @@
     const a = derajat * Math.PI / 180, x = p[0], y = p[1] + 200;
     return [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a) - 200];
   }
-  function tanganDunia(catatan, b) {
-    const H = catatan && catatan.sendi && catatan.sendi.lengan && catatan.sendi.lengan[1] && catatan.sendi.lengan[1][2];
-    if (!H) return null;
-    let p = putarTitik(H, catatan.sendi.badan || 0);
+  function titikRangkaDunia(titik, catatan, b) {
+    let p = putarTitik(titik, catatan.sendi.badan || 0);
     p[1] += (catatan.sendi.turun || 0) + (catatan.sendi.geserY || 0);
     p = putarTitik(p, catatan.guling || 0);
     p[1] += catatan.tubuh || 0;
-    const cermin = b.cermin || b.profil === "kiri";
-    const sk = catatan.s;
+    const cermin = b.cermin || b.profil === "kiri", sk = catatan.s;
     return [catatan.x + p[0] * sk * (cermin ? -1 : 1), catatan.y + p[1] * sk];
+  }
+  function tanganDunia(catatan, b, sisi = 1) {
+    const H = catatan && catatan.sendi && catatan.sendi.lengan && catatan.sendi.lengan[sisi] && catatan.sendi.lengan[sisi][2];
+    return H ? titikRangkaDunia(H, catatan, b) : null;
   }
   function targetTanganLokal(tujuan, x, y, sk, cermin, tubuh, J) {
     let p = [(tujuan[0] - x) / (sk * (cermin ? -1 : 1)), (tujuan[1] - y) / sk];
@@ -2106,8 +2120,17 @@
     const LBD = P && P.bisht ? P.bisht : BD, LW = P && P.bisht ? 46 : 36;
     const lenganKiri = `<line x1="${-SH}" y1="${-360 + nafas}" x2="${-SH - 22 - ayun * 0.3}" y2="${-200 + nafas}" stroke="${LBD}" stroke-width="${LW}" stroke-linecap="round"/>` + tangan(-SH - 22 - ayun * 0.3, -192 + nafas);
     if (BLK) g = lenganKiri + g; else g += lenganKiri; // (27 Nov) tampak belakang: lengan dan tangan di balik badan, hanya ujungnya mengintip di sisi
-    const kaitL = b._kaitDunia ? (() => { const cm = b.cermin || b.profil === "kiri" ? -1 : 1, L = (p) => [cm * (p[0] - x) / s, (p[1] - y) / s - tubuh], K = b._kaitDunia;
-      return { pijak: K.pijak && K.pijak.map(L), pegang: K.pegang && K.pegang.map(L) }; })() : null;
+    const kaitL = b._kaitDunia ? (() => {
+      const cm = b.cermin || b.profil === "kiri" ? -1 : 1;
+      const L = (p) => [cm * (p[0] - x) / s, (p[1] - y) / s - tubuh];
+      const K = b._kaitDunia;
+      // Untuk aksi dorong, balikkan transformasi badan pada sasaran kaki agar telapak
+      // tetap tepat di tanah walau pinggang condong dan turun selama siklus dorongan.
+      const kakiLokal = (p) => b.aksi === "dorong"
+        ? targetTanganLokal(p, x, y, s, cm < 0, tubuh, RIG)
+        : L(p);
+      return { pijak: K.pijak && K.pijak.map(kakiLokal), pegang: K.pegang && K.pegang.map(L) };
+    })() : null;
     if (RIG && b._serahTarget) {
       RIG.pegang = null;
       RIG.tanganTarget = targetTanganLokal(b._serahTarget, x, y, s, b.cermin || b.profil === "kiri", tubuh, RIG);
@@ -2121,7 +2144,17 @@
       RIG.ra = [40, 90];
     let RG = null; if (RIG) { RG = rangka(RIG, { P, BD, WC, KLB, belakang: BLK, nafas, ayun, bawahP, t: HD ? ta : t, gm: GM, aksi: RIG && RIG._aksi || b.aksi, id: b.npc != null ? b.npc : b.id, offset: b._gerak_offset, profilMotor: (b.profil === "kanan" || b.profil === true || b.profil === "kiri") && !!RIG,
       kait: kaitL, tanganTarget: RIG.tanganTarget }); g = RG.g;
-      if (window.__tanganBoneka) window.__tanganBoneka[b.id] = tanganDunia({ sendi: RG.sendi, x, y, s, tubuh, guling: RG.guling }, b);
+      const catatanRangka = { sendi: RG.sendi, x, y, s, tubuh, guling: RG.guling };
+      if (window.__tanganBoneka) window.__tanganBoneka[b.id] = tanganDunia(catatanRangka, b);
+      if (window.__catatDorong && b.aksi === "dorong" && b._kaitDunia) {
+        window.__catatDorong[b.id] = {
+          badan: [x, y], target_badan: b._kaitDunia.badan,
+          tangan: [0, 1].map((sisi) => tanganDunia(catatanRangka, b, sisi)),
+          target_tangan: b._kaitDunia.pegang,
+          kaki: (RG.sendi.kaki || []).map((rantai) => titikRangkaDunia(rantai[2], catatanRangka, b)),
+          target_kaki: b._kaitDunia.pijak,
+        };
+      }
     }
     let lenganKanan = RIG ? "" : `<line x1="${SH}" y1="${-360 + nafas}" x2="${SH + 22 + ayun * 0.3}" y2="${-200 + nafas}" stroke="${LBD}" stroke-width="${LW}" stroke-linecap="round"/>` + tangan(SH + 22 + ayun * 0.3, -192 + nafas);
     if (BLK && lenganKanan) { g = lenganKanan + g; lenganKanan = ""; }
@@ -2511,6 +2544,7 @@
     (S.benda || []).filter((o) => !(o.jenis === "bintang" || o.jenis === "bulan" || o.belakang) && !o.depan).forEach((o) => { isi += o.hias ? `<g data-hias="1">${benda(o, tl, d)}</g>` : benda(o, tl, d); });
     const serahList = S.serah_terima ? (Array.isArray(S.serah_terima) ? S.serah_terima : [S.serah_terima]) : [];
     window.__tanganBoneka = {};
+    window.__catatDorong = {};
     window.__catatSerahTerima = window.__catatSerahTerima || [];
     const lintasanSerah = serahList.map((r) => {
       const asal = (S.boneka || [])[r.dari], tujuan = (S.boneka || [])[r.ke];
@@ -2534,9 +2568,11 @@
       const waktuLepas = b.lepas_kendaraan_at == null ? b.lepas : b.lepas_kendaraan_at;
       const K = waktuLepas != null && tl >= waktuLepas ? null : kaitDunia(S, b, tl, d);
       let tokoh = b;
-      if (K) { // titik kait: pinggul di dudukan (pinggul boneka duduk = 130 px di atas kaki, skala s)
+      if (K) { // titik kait: badan atau pinggul mengikuti titik acuan benda
         const sb = b.s != null ? v(b.s, tl, d, 1) : K.skala;
-        tokoh = Object.assign({}, b, { x: K.duduk[0], y: K.duduk[1] + 130 * sb, s: sb });
+        const akar = K.badan || K.duduk;
+        const offsetBadan = K.badan ? 0 : 130 * sb;
+        tokoh = Object.assign({}, b, { x: akar[0], y: akar[1] + offsetBadan, s: sb });
         if (K.sudut === "samping") Object.assign(tokoh, { profil: true, cermin: K.arah < 0, pose: b.pose || "duduk_samping", _kaitDunia: K });
         else tokoh.pose = b.pose || "duduk";
       }
