@@ -5,7 +5,7 @@ kriteria selesai, dan pembatalan ada di `docs/TUGAS_GPT.md`.
 
 | Nomor | Tugas | Status | PR | Tanggal | Log |
 |---:|---|---|---|---|---|
-| 10 | Pemetaan tanggung jawab dan rencana perapian (dokumentasi saja) | DIKERJAKAN | `tugas-10-dokumentasi-arsitektur` | 2026-11-29 | `docs/log_kerja/2026-11-29-2000-tugas-10.md` |
+| 10 | Pemetaan tanggung jawab dan rencana perapian (dokumentasi saja) | SELESAI | [PR #96](https://github.com/anwar-alzazali/NewMotion/pull/96) | 2026-11-29 | `docs/log_kerja/2026-11-29-2000-tugas-10.md` |
 | 11 | Frame acuan sebagai pembanding | BELUM | — | — | — |
 | 12 | Satu pintu render dengan gerbang adab dan dalil | BELUM | — | — | — |
 | 13 | Satu daftar gerak karakter | BELUM | — | — | — |
