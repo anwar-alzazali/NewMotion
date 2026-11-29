@@ -27,8 +27,10 @@ def _baca(jalur: str) -> dict:
     pose = [item["nama"] for item in katalog if item["jenis"] == "pose"]
     aksi = [item["nama"] for item in katalog if item["jenis"] == "gerak"]
 
-    a = s.index("const POSE = {")
-    blok_pose = s[a:s.index("// ---- TOKOH HIDUP", a)]
+    sumber_pose = sumber.with_name("cerita_pose.js")
+    teks_pose = sumber_pose.read_text(encoding="utf-8") if sumber_pose.is_file() else s
+    a = teks_pose.index("const POSE = {")
+    blok_pose = teks_pose[a:teks_pose.index("// ---- TOKOH HIDUP", a)]
     pegang = sorted(set(re.findall(r'pegang:\s*"([a-z_]+)"', blok_pose)))
     sumber_kait = sumber.with_name("cerita_kait.js")
     teks_kait = sumber_kait.read_text(encoding="utf-8") if sumber_kait.exists() else s
