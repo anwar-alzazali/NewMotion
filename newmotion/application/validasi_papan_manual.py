@@ -18,7 +18,12 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-from newmotion.application.katalog_renderer import CERITA_JS, UMUM, katalog
+from newmotion.application.katalog_renderer import (
+    CERITA_EFEK_JS,
+    CERITA_JS,
+    UMUM,
+    katalog,
+)
 from newmotion.application.kemampuan_tokoh import HADAP, kemampuan
 
 AKAR = Path(__file__).resolve().parents[2]
@@ -34,7 +39,12 @@ KHUSUS = {"genangan_tubuh": ("mahsyar", "keringat", "kiamat", "hari pembalasan")
 
 @lru_cache(maxsize=1)
 def _kunci_shot() -> frozenset[str]:
-    s = CERITA_JS.read_text(encoding="utf-8")
+    s = "\n".join(
+        (
+            CERITA_JS.read_text(encoding="utf-8"),
+            CERITA_EFEK_JS.read_text(encoding="utf-8"),
+        )
+    )
     return frozenset(re.findall(r"\bS\.([a-z_][a-z_0-9]*)", s)) | KUNCI_SHOT_MANUAL
 
 

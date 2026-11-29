@@ -38,6 +38,7 @@ def test_renderer_teks_dimuat_sebelum_renderer_adegan():
         PEMBENTUK.index('cerita_pose.js'),
         PEMBENTUK.index('cerita_wajah.js'),
         PEMBENTUK.index('cerita_teks.js'),
+        PEMBENTUK.index('cerita_efek.js'),
         PEMBENTUK.index('cerita.js'),
     ]
     assert urutan == sorted(urutan)

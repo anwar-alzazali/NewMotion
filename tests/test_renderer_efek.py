@@ -1,0 +1,84 @@
+"""Kontrak kepemilikan efek visual, transisi, dan urutan pemuatan renderer."""
+from pathlib import Path
+
+AKAR = Path(__file__).resolve().parents[1]
+PAPAN = AKAR / "mesin-video" / "papan"
+SUMBER = (PAPAN / "cerita.js").read_text(encoding="utf-8")
+EFEK = (PAPAN / "cerita_efek.js").read_text(encoding="utf-8")
+LATAR = (PAPAN / "cerita_latar.js").read_text(encoding="utf-8")
+PEMBENTUK = (PAPAN / "pembentuk_html.py").read_text(encoding="utf-8")
+
+
+def test_semua_renderer_efek_umum_dimiliki_modul_efek():
+    for simbol in (
+        "function retak(",
+        "function lidah(",
+        "function resap(",
+        "function naungan(",
+        "function lapisanTanah(",
+        "function hujan(",
+        "function kamera(",
+        "function kilat(",
+        "function glitch(",
+        "function bayanganTokoh(",
+        "function cahaya(",
+        "function definisiFilter(",
+        "function masukTokoh(",
+    ):
+        assert simbol in EFEK
+        assert simbol not in SUMBER
+
+
+def test_efek_latar_yang_sudah_dimodulkan_tidak_diduplikasi():
+    for nama in ("debu", "panas", "kerumunan"):
+        assert f"function {nama}(" in LATAR
+        assert f"function {nama}(" not in EFEK
+
+
+def test_renderer_efek_dimuat_dan_disiapkan_sebelum_renderer_benda():
+    assert (
+        PEMBENTUK.index("cerita_teks.js")
+        < PEMBENTUK.index("cerita_efek.js")
+        < PEMBENTUK.index("cerita.js")
+    )
+    assert SUMBER.index("const rendererEfek = window.buatRendererEfek") < SUMBER.index(
+        "const benda = window.buatRendererBenda"
+    )
+
+
+def test_seed_waktu_dan_parameter_efek_tetap_dipertahankan():
+    for nilai in (
+        "rng(21)",
+        "rng(8)",
+        "rng(31)",
+        "rng(77)",
+        "rng(Math.floor(t * 30) * 13 + 7)",
+        "S.kamera.hentak",
+        "S.kamera.guncang",
+        "tl / 0.18",
+        "tl / 0.3",
+    ):
+        assert nilai in EFEK
+
+
+def test_transisi_tokoh_kilat_glitch_dan_serah_terima_tetap_terhubung():
+    assert "b.masuk" in EFEK
+    assert "S.glitch" in EFEK and "C.glitch_t" in EFEK
+    assert "S.kilat" in EFEK and "C.kilat" in EFEK
+    assert "rendererEfek.lidah(" in SUMBER
+    assert "lidah: rendererEfek.lidah" in SUMBER
+    assert "rendererEfek.kilat(S, C, tl)" in SUMBER
+    assert "rendererEfek.glitch(adegan, S, C, t, tl)" in SUMBER
+    assert "serah_terima" in SUMBER
+
+
+def test_urutan_lapisan_efek_tidak_berubah():
+    urutan = (
+        "LATAR.panas(",
+        "rendererEfek.lapisanTanah(S, tl, d, h)",
+        "LATAR.kerumunan(",
+        "LATAR.debu(",
+        "rendererEfek.hujan(S, t, tl, d)",
+    )
+    posisi = [SUMBER.index(nama) for nama in urutan]
+    assert posisi == sorted(posisi)

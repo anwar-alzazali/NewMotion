@@ -8,6 +8,8 @@ on:
       - 'mesin-video/papan/cerita.js'
       - 'mesin-video/papan/cerita_wajah.js'
       - 'mesin-video/papan/cerita_teks.js'
+      - 'mesin-video/papan/cerita_efek.js'
+      - 'tests/test_renderer_efek.py'
       - 'mesin-video/papan/cerita_pose.js'
       - 'mesin-video/papan/uji_tokoh.py'
       - 'mesin-video/papan/uji_interaksi.py'
@@ -45,6 +47,7 @@ jobs:
           node --check mesin-video/papan/cerita_pose.js
           node --check mesin-video/papan/cerita_wajah.js
           node --check mesin-video/papan/cerita_teks.js
+          node --check mesin-video/papan/cerita_efek.js
           node --check mesin-video/papan/cerita.js
       - name: Validasi JSON Visual 3
         run: python -m json.tool mesin-video/papan/kisah/yajuj2_visual3.json > /dev/null
@@ -63,6 +66,8 @@ jobs:
         run: python -m pytest tests/test_renderer_wajah.py -v
       - name: Uji kontrak renderer teks dan tipografi
         run: python -m pytest tests/test_renderer_teks.py -v
+      - name: Uji kontrak renderer efek dan transisi
+        run: python -m pytest tests/test_renderer_efek.py -v
       - name: Jalankan tes penataan panggung dan adegan motor
         run: python -m pytest tests/test_penataan_panggung.py -v
       - name: Uji jarak tangan dan lintasan serah-terima benda

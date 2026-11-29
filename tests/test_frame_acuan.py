@@ -24,6 +24,9 @@ SUMBER_BENDA = (AKAR / "mesin-video" / "papan" / "cerita_benda.js").read_text(en
 KATALOG_BENDA_SEBELUM = json.loads((AKAR / "tests" / "data" / "katalog_benda_sebelum_tugas_17.json").read_text(encoding="utf-8"))
 SUMBER_LATAR = (AKAR / "mesin-video" / "papan" / "cerita_latar.js").read_text(encoding="utf-8")
 SUMBER_TEKS = (AKAR / "mesin-video" / "papan" / "cerita_teks.js").read_text(encoding="utf-8")
+SUMBER_EFEK = (AKAR / "mesin-video" / "papan" / "cerita_efek.js").read_text(
+    encoding="utf-8"
+)
 
 
 def _blok(mulai: str, akhir: str) -> str:
@@ -109,17 +112,18 @@ def test_inventaris_teks_efek_dan_transisi_menunjuk_ke_implementasi():
         assert fungsi_teks[item["id"]] in SUMBER_TEKS
 
     for nama in MANIFEST["kategori"]["efek"]:
-        if nama == "hujan":
-            assert "S.hujan" in SUMBER
-        elif nama.startswith("kamera."):
-            assert nama.split(".", 1)[1] in SUMBER
-        elif nama in {"debu", "panas", "kerumunan"}:
+        if nama in {"debu", "panas", "kerumunan"}:
             assert f"function {nama}(" in SUMBER_LATAR
+        elif nama.startswith("kamera."):
+            assert "function kamera(S, tl, d)" in SUMBER_EFEK
+            assert f"S.kamera.{nama.split('.', 1)[1]}" in SUMBER_EFEK
         else:
-            assert f"function {nama}(" in SUMBER
+            assert f"function {nama}(" in SUMBER_EFEK
     assert set(MANIFEST["kategori"]["transisi"]) == {"kartu_dalil.jatuh", "kartu_dalil.geser", "kartu_dalil.geserkanan", "kartu_dalil.zoom", "tokoh_masuk.kiri", "tokoh_masuk.kanan", "tokoh_masuk.pop", "tokoh_masuk.bawah", "adegan_glitch.shot", "adegan_glitch.global", "adegan_glitch.timestamp", "potong.kilat", "serah_terima"}
     assert all(f'"{gaya}"' in SUMBER_BENDA for gaya in ("jatuh", "geser", "geserkanan", "zoom"))
-    assert "b.masuk" in SUMBER and "S.glitch" in SUMBER and "C.glitch_t" in SUMBER
+    assert "b.masuk" in SUMBER_EFEK
+    assert "S.glitch" in SUMBER_EFEK and "C.glitch_t" in SUMBER_EFEK
+    assert "function kilat(" in SUMBER_EFEK
     assert "serah_terima" in SUMBER
 
 
