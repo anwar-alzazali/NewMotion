@@ -14,6 +14,7 @@ from pathlib import Path
 AKAR = Path(__file__).resolve().parents[2]
 CERITA_JS = AKAR / "mesin-video" / "papan" / "cerita.js"
 CERITA_EFEK_JS = AKAR / "mesin-video" / "papan" / "cerita_efek.js"
+CERITA_PANGGUNG_JS = AKAR / "mesin-video" / "papan" / "cerita_panggung.js"
 CERITA_BENDA_JS = AKAR / "mesin-video" / "papan" / "cerita_benda.js"
 
 # Parameter umum yang dipakai renderer untuk semua jenis (posisi/tampilan), bukan keadaan cerita.
