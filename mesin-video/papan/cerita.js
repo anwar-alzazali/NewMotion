@@ -158,10 +158,7 @@
     s += `<g transform="translate(30 -196) rotate(${a})"><line x1="0" y1="0" x2="0" y2="92" stroke="${c}" stroke-width="24" stroke-linecap="round"/>` + (o.beliung ? `<g transform="translate(0 92)"><line x1="0" y1="-14" x2="0" y2="118" stroke="#3a2c22" stroke-width="11" stroke-linecap="round"/><path d="M -50 100 Q 0 126 50 100 L 42 118 Q 0 140 -42 118 Z" fill="#9aa0ad" stroke="#14151c" stroke-width="3"/></g>` : "") + `</g>`;
     return s + "</g>";
   }
-  function lidah(x, y, w, h, ph, fill, op = 1) { // (16 Nov) satu lidah api berbentuk tetes, ujung bergoyang
-    const sx = Math.sin(ph) * w * 0.18, sx2 = Math.sin(ph * 1.7 + 1) * w * 0.12;
-    return `<path d="M ${x - w / 2} ${y} C ${x - w / 2} ${y - h * 0.45} ${x - w * 0.15 + sx2} ${y - h * 0.6} ${x + sx} ${y - h} C ${x + w * 0.2 + sx2} ${y - h * 0.62} ${x + w / 2} ${y - h * 0.45} ${x + w / 2} ${y} Q ${x} ${y + w * 0.25} ${x - w / 2} ${y} Z" fill="${fill}" opacity="${op}"/>`;
-  }
+
   function figur(x, y, k, o = {}) { // (16 Nov) siluet diam dengan pose lengan: berdiri|telinga|wajah|angkat|tunduk|tolak; rim di sisi cahaya; bara/api/hangus
     const c = o.warna ? o.warna : campur(warna("#120e1a", "#000000", 0), "#000000", o.gelap || 0), rim = o.rim || 0, rw = o.rimwarna || "#ffb05a", sd = o.sisi || 1, t = o.t || 0, ps = o.pose || "berdiri";
     const sw = Math.sin(t * 1.3) * 2.5, tk = ps === "tunduk" ? 1 : 0;
@@ -181,8 +178,8 @@
     if (ps === "wajah") s += `<path d="M -52 -280 Q 0 -310 52 -280 L 46 -226 Q 0 -212 -46 -226 Z" fill="${c}"/>`; // baju ditutupkan ke wajah
     if (rim) s += `<path d="M ${hx + sd * -4} ${hy - 36} A 36 36 0 0 ${sd > 0 ? 1 : 0} ${hx + sd * 34} ${hy + 12}" stroke="${rw}" stroke-width="6" fill="none" opacity="${rim}" stroke-linecap="round"/><path d="M ${sd * 40} -196 L ${sd * 40} -96" stroke="${rw}" stroke-width="5" opacity="${rim * 0.7}" stroke-linecap="round"/><path d="M ${sd * 18} -60 L ${sd * 18} -8" stroke="${rw}" stroke-width="4" opacity="${rim * 0.5}" stroke-linecap="round"/>`;
     if (o.hangus) { const R = rng(7); for (let i = 0; i < 9; i++) { const ax = -30 + R() * 60, ay = -210 + R() * 200; s += `<path d="M ${ax} ${ay} l ${R() * 20 - 10} ${14 + R() * 12} l ${R() * 16 - 8} ${12}" stroke="#ff8a3a" stroke-width="4" fill="none" opacity="${o.hangus}"/>`; } }
-    if (o.api) { const fl = ["#ff4a12", "#ff8a2a", "#ffc061"]; for (let i = 0; i < 8; i++) { const sdx = i % 2 ? 1 : -1, ax = sdx * (38 + (i % 3) * 8), ay = -20 - Math.floor(i / 2) * 64; s += lidah(ax, ay, 46, 80 + 30 * Math.sin(t * 7 + i * 1.9), t * 8 + i, fl[i % 3], 0.9 * o.api); }
-      s += lidah(0, -290, 60, 110 + 30 * Math.sin(t * 6), t * 7, "#ff6a1a", 0.9 * o.api) + lidah(0, -296, 34, 70 + 20 * Math.sin(t * 9), t * 9, "#ffd27a", o.api); }
+    if (o.api) { const fl = ["#ff4a12", "#ff8a2a", "#ffc061"]; for (let i = 0; i < 8; i++) { const sdx = i % 2 ? 1 : -1, ax = sdx * (38 + (i % 3) * 8), ay = -20 - Math.floor(i / 2) * 64; s += rendererEfek.lidah(ax, ay, 46, 80 + 30 * Math.sin(t * 7 + i * 1.9), t * 8 + i, fl[i % 3], 0.9 * o.api); }
+      s += rendererEfek.lidah(0, -290, 60, 110 + 30 * Math.sin(t * 6), t * 7, "#ff6a1a", 0.9 * o.api) + rendererEfek.lidah(0, -296, 34, 70 + 20 * Math.sin(t * 9), t * 9, "#ffd27a", o.api); }
     if (o.bara) for (let i = 0; i < 3; i++) { const fz = (t * 0.5 + i / 3) % 1; s += `<path d="M ${hx - 14 + i * 14} ${hy - 40} q ${Math.sin(t * 3 + i) * 14} -30 0 ${-60 * fz - 20}" stroke="#e8e0d8" stroke-width="${10 * (1 - fz)}" fill="none" opacity="${0.4 * o.bara * (1 - fz)}" stroke-linecap="round"/>`; }
     if (o.tombak) s += `<line x1="${52 * sd}" y1="-330" x2="${40 * sd}" y2="10" stroke="${c}" stroke-width="9" stroke-linecap="round"/><path d="M ${52 * sd} -330 l ${-12 * sd} -40 l ${22 * sd} 0 Z" fill="${c}"/>`; // (27 Nov) tombak: penanda pasukan
     return s + "</g>";
@@ -194,7 +191,7 @@
   const rendererEfek = window.buatRendererEfek({ clamp, rng, v, balik, warna, INK });
   const benda = window.buatRendererBenda({
     C, CERAH, clamp, halus, mix, warna, rng, esc, v, INK, campur, VAR,
-    retak: rendererEfek.retak, garis2, bintik4, lembar, kitab, sosok, lidah, figur,
+    retak: rendererEfek.retak, garis2, bintik4, lembar, kitab, sosok, lidah: rendererEfek.lidah, figur,
     teks, tengah, gelembung, gambar,
   });
   // ---- TITIK KAIT (27 Nov): benda/ruang menyediakan dudukan, pegangan, pijakan, dan sudut pandang tokoh.
