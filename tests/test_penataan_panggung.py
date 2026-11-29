@@ -157,7 +157,7 @@ def test_renderer_mendukung_pengendara_terikat_dan_lepas_saat_jatuh():
     from pathlib import Path
 
     akar = Path(__file__).parents[1] / "mesin-video" / "papan"
-    sumber = (akar / "cerita.js").read_text(encoding="utf-8")
+    sumber = (akar / "cerita_panggung.js").read_text(encoding="utf-8")
     kait = (akar / "cerita_kait.js").read_text(encoding="utf-8")
     pose = (akar / "cerita_pose.js").read_text(encoding="utf-8")
     # Status lepas dan integrasi kendaraan tetap di renderer; pose berkendara dimiliki modul pose.
@@ -170,7 +170,7 @@ def test_renderer_mendukung_pengendara_terikat_dan_lepas_saat_jatuh():
 def test_pengendara_menghadap_samping_dan_memegang_setang():
     akar = Path(__file__).resolve().parents[1]
     cerita = __import__("json").loads((akar / "tests/data/adegan_uji_visual.json").read_text())["cerita"]
-    sumber = (akar / "mesin-video/papan/cerita.js").read_text()
+    sumber = (akar / "mesin-video/papan/cerita_panggung.js").read_text()
     pose = (akar / "mesin-video/papan/cerita_pose.js").read_text()
     wajah = (akar / "mesin-video/papan/cerita_wajah.js").read_text()
     for indeks in (0, 1, 2):
