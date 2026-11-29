@@ -15,5 +15,5 @@ from newmotion.domain.katalog_suara import (
 
 __all__ = [
     "EFEK", "FOLDER", "INTONASI", "JALUR_SPEK", "KERAS", "SUASANA",
-    "VOL_SUASANA", "berkas", "katalog_suara", "teks_katalog_suara",
+    "VOL_SUASANA", "berkas", "katalog_suara", "teks_katalog_suara", "_ada",
 ]
