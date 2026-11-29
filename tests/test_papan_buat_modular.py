@@ -30,8 +30,8 @@ def test_papan_buat_hanya_mengatur_alur_dan_mengekspor_api_kompatibilitas():
 def test_fungsi_lama_dimiliki_modul_tanggung_jawabnya():
     assert papan_buat.cari is jalur.cari
     assert papan_buat.frasa is subtitle.frasa
-    assert papan_buat.pasang_waktu is validasi.pasang_waktu
-    assert papan_buat.efek_kartu_dalil is validasi.efek_kartu_dalil
+    assert papan_buat.pasang_waktu is subtitle.pasang_waktu
+    assert papan_buat.efek_kartu_dalil is audio.efek_kartu_dalil
     assert papan_buat.jaga_spek is validasi.jaga_spek
     assert papan_buat.SpekDitolak is validasi.SpekDitolak
     assert papan_buat.data_tokoh is lip_sync.data_tokoh
