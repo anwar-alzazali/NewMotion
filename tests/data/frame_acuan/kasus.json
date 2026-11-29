@@ -7505,7 +7505,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "arus",
       "parameter": "jauh",
-      "nilai_uji": 1,
+      "nilai_uji": 560,
       "waktu_detik": [
         0.6
       ],
@@ -7539,7 +7539,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "arus",
       "parameter": "mode",
-      "nilai_uji": 1,
+      "nilai_uji": "lereng",
       "waktu_detik": [
         0.6
       ],
@@ -7554,7 +7554,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "arus",
       "parameter": "n",
-      "nilai_uji": 1,
+      "nilai_uji": 18,
       "waktu_detik": [
         0.6
       ],
@@ -7588,7 +7588,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "arus",
       "parameter": "rim",
-      "nilai_uji": 1,
+      "nilai_uji": 0.7,
       "waktu_detik": [
         0.6
       ],
@@ -7762,7 +7762,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "bahtera",
       "parameter": "orang",
-      "nilai_uji": 1,
+      "nilai_uji": 4,
       "waktu_detik": [
         0.6
       ],
@@ -7846,7 +7846,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "bayang_misteri",
       "parameter": "nafas",
-      "nilai_uji": 1,
+      "nilai_uji": 0.8,
       "waktu_detik": [
         0.6
       ],
@@ -7895,7 +7895,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "belah",
       "parameter": "debu",
-      "nilai_uji": 1,
+      "nilai_uji": 80,
       "waktu_detik": [
         0.6
       ],
@@ -7910,7 +7910,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "belah",
       "parameter": "goyang",
-      "nilai_uji": 1,
+      "nilai_uji": 4,
       "waktu_detik": [
         0.6
       ],
@@ -7925,7 +7925,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "belah",
       "parameter": "lebar",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -7970,7 +7970,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "bingkai",
       "parameter": "rot",
-      "nilai_uji": 1,
+      "nilai_uji": 20,
       "waktu_detik": [
         0.6
       ],
@@ -7985,7 +7985,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "bintang",
       "parameter": "n",
-      "nilai_uji": 1,
+      "nilai_uji": 8,
       "waktu_detik": [
         0.6
       ],
@@ -8000,7 +8000,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "bintang",
       "parameter": "tinggi",
-      "nilai_uji": 1,
+      "nilai_uji": 350,
       "waktu_detik": [
         0.6
       ],
@@ -8064,7 +8064,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "buku",
       "parameter": "ukuran",
-      "nilai_uji": 1,
+      "nilai_uji": 80,
       "waktu_detik": [
         0.6
       ],
@@ -8079,7 +8079,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "burung_kawanan",
       "parameter": "n",
-      "nilai_uji": 1,
+      "nilai_uji": 12,
       "waktu_detik": [
         0.6
       ],
@@ -8309,7 +8309,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "gedung",
       "parameter": "lebar",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -8339,7 +8339,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "gedung",
       "parameter": "n",
-      "nilai_uji": 1,
+      "nilai_uji": 6,
       "waktu_detik": [
         0.6
       ],
@@ -8354,7 +8354,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "gedung",
       "parameter": "tinggi",
-      "nilai_uji": 1,
+      "nilai_uji": 800,
       "waktu_detik": [
         0.6
       ],
@@ -8388,7 +8388,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "gelap",
       "parameter": "pekat",
-      "nilai_uji": 1,
+      "nilai_uji": 0.8,
       "waktu_detik": [
         0.6
       ],
@@ -8543,7 +8543,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "hewan",
       "parameter": "macam",
-      "nilai_uji": "Uji macam",
+      "nilai_uji": "unta",
       "waktu_detik": [
         0.6
       ],
@@ -8603,7 +8603,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "jalan",
       "parameter": "lebar",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -8618,7 +8618,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "jalan",
       "parameter": "w",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -8667,7 +8667,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "jembatan_desa",
       "parameter": "lebar",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -8848,7 +8848,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kalender",
       "parameter": "mulai",
-      "nilai_uji": 1,
+      "nilai_uji": 0,
       "waktu_detik": [
         0.6
       ],
@@ -8878,7 +8878,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kalender",
       "parameter": "tgl",
-      "nilai_uji": 1,
+      "nilai_uji": 15,
       "waktu_detik": [
         0.6
       ],
@@ -8980,7 +8980,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kartu_dalil",
       "parameter": "arab_at",
-      "nilai_uji": 1,
+      "nilai_uji": 0.5,
       "waktu_detik": [
         0.6
       ],
@@ -9012,7 +9012,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kartu_dalil",
       "parameter": "arab_ukuran",
-      "nilai_uji": 1,
+      "nilai_uji": 56,
       "waktu_detik": [
         0.6
       ],
@@ -9102,7 +9102,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kartu_dalil",
       "parameter": "rot",
-      "nilai_uji": 1,
+      "nilai_uji": 20,
       "waktu_detik": [
         0.6
       ],
@@ -9132,7 +9132,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kartu_dalil",
       "parameter": "sorot_at",
-      "nilai_uji": 1,
+      "nilai_uji": 0.5,
       "waktu_detik": [
         0.6
       ],
@@ -9177,7 +9177,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kartu_dalil",
       "parameter": "tulis_at",
-      "nilai_uji": 1,
+      "nilai_uji": 0.5,
       "waktu_detik": [
         0.6
       ],
@@ -9192,7 +9192,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kartu_dalil",
       "parameter": "ukuran",
-      "nilai_uji": 1,
+      "nilai_uji": 80,
       "waktu_detik": [
         0.6
       ],
@@ -9271,7 +9271,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kasur",
       "parameter": "w",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -9305,7 +9305,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kebun_kurma",
       "parameter": "n",
-      "nilai_uji": 1,
+      "nilai_uji": 8,
       "waktu_detik": [
         0.6
       ],
@@ -9320,7 +9320,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kelapa",
       "parameter": "lengkung",
-      "nilai_uji": 1,
+      "nilai_uji": 0.8,
       "waktu_detik": [
         0.6
       ],
@@ -9407,7 +9407,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kerumunan",
       "parameter": "baris",
-      "nilai_uji": 1,
+      "nilai_uji": 3,
       "waktu_detik": [
         0.6
       ],
@@ -9441,7 +9441,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kerumunan",
       "parameter": "k",
-      "nilai_uji": 1,
+      "nilai_uji": 1.2,
       "waktu_detik": [
         0.6
       ],
@@ -9456,7 +9456,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kerumunan",
       "parameter": "n",
-      "nilai_uji": 1,
+      "nilai_uji": 80,
       "waktu_detik": [
         0.6
       ],
@@ -9520,7 +9520,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kerumunan",
       "parameter": "sisi",
-      "nilai_uji": "Uji sisi",
+      "nilai_uji": 1,
       "waktu_detik": [
         0.6
       ],
@@ -9550,7 +9550,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kerumunan",
       "parameter": "w",
-      "nilai_uji": 1,
+      "nilai_uji": 900,
       "waktu_detik": [
         0.6
       ],
@@ -9622,7 +9622,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "koin",
       "parameter": "n",
-      "nilai_uji": 1,
+      "nilai_uji": 4,
       "waktu_detik": [
         0.6
       ],
@@ -9656,7 +9656,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kota",
       "parameter": "w",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -9743,7 +9743,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "ladang_gandum",
       "parameter": "n",
-      "nilai_uji": 1,
+      "nilai_uji": 8,
       "waktu_detik": [
         0.6
       ],
@@ -9822,7 +9822,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "laut",
       "parameter": "pantul",
-      "nilai_uji": 1,
+      "nilai_uji": 0.7,
       "waktu_detik": [
         0.6
       ],
@@ -9871,7 +9871,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "laut_terbelah",
       "parameter": "jauh",
-      "nilai_uji": 1,
+      "nilai_uji": 560,
       "waktu_detik": [
         0.6
       ],
@@ -9886,7 +9886,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "laut_terbelah",
       "parameter": "lapis",
-      "nilai_uji": 1,
+      "nilai_uji": 4,
       "waktu_detik": [
         0.6
       ],
@@ -9901,7 +9901,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "laut_terbelah",
       "parameter": "lebar",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -9916,7 +9916,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "laut_terbelah",
       "parameter": "tinggi",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -9950,7 +9950,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "lemari",
       "parameter": "w",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -10029,7 +10029,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "logo_app",
       "parameter": "ukuran",
-      "nilai_uji": 1,
+      "nilai_uji": 80,
       "waktu_detik": [
         0.6
       ],
@@ -10059,7 +10059,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "makam",
       "parameter": "jarak",
-      "nilai_uji": 1,
+      "nilai_uji": 180,
       "waktu_detik": [
         0.6
       ],
@@ -10074,7 +10074,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "makam",
       "parameter": "n",
-      "nilai_uji": 1,
+      "nilai_uji": 3,
       "waktu_detik": [
         0.6
       ],
@@ -10089,7 +10089,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "mangga",
       "parameter": "buah",
-      "nilai_uji": 1,
+      "nilai_uji": 4,
       "waktu_detik": [
         0.6
       ],
@@ -10104,7 +10104,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "mangga",
       "parameter": "lebar",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -10187,7 +10187,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "meja",
       "parameter": "w",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -10304,7 +10304,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "mik",
       "parameter": "tinggi",
-      "nilai_uji": 1,
+      "nilai_uji": 300,
       "waktu_detik": [
         0.6
       ],
@@ -10413,7 +10413,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "monitor",
       "parameter": "h",
-      "nilai_uji": 1,
+      "nilai_uji": 400,
       "waktu_detik": [
         0.6
       ],
@@ -10473,7 +10473,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "monitor",
       "parameter": "suka",
-      "nilai_uji": 1,
+      "nilai_uji": 10,
       "waktu_detik": [
         0.6
       ],
@@ -10503,7 +10503,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "monitor",
       "parameter": "ukuran",
-      "nilai_uji": 1,
+      "nilai_uji": 80,
       "waktu_detik": [
         0.6
       ],
@@ -10518,7 +10518,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "monitor",
       "parameter": "w",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -10586,7 +10586,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "ngarai",
       "parameter": "gaya",
-      "nilai_uji": 1,
+      "nilai_uji": "batu_kapur",
       "waktu_detik": [
         0.6
       ],
@@ -10620,7 +10620,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "ngarai",
       "parameter": "kilap",
-      "nilai_uji": 1,
+      "nilai_uji": 0.8,
       "waktu_detik": [
         0.6
       ],
@@ -10654,7 +10654,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "ngarai",
       "parameter": "lx",
-      "nilai_uji": 1,
+      "nilai_uji": 540,
       "waktu_detik": [
         0.6
       ],
@@ -10669,7 +10669,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "ngarai",
       "parameter": "ly",
-      "nilai_uji": 1,
+      "nilai_uji": 960,
       "waktu_detik": [
         0.6
       ],
@@ -10744,7 +10744,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "ombak",
       "parameter": "cepat",
-      "nilai_uji": 1,
+      "nilai_uji": 2,
       "waktu_detik": [
         0.6
       ],
@@ -10759,7 +10759,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "ombak",
       "parameter": "jarak",
-      "nilai_uji": 1,
+      "nilai_uji": 180,
       "waktu_detik": [
         0.6
       ],
@@ -10793,7 +10793,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "ombak",
       "parameter": "lapis",
-      "nilai_uji": 1,
+      "nilai_uji": 4,
       "waktu_detik": [
         0.6
       ],
@@ -10808,7 +10808,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "ombak",
       "parameter": "panjang",
-      "nilai_uji": 1,
+      "nilai_uji": 400,
       "waktu_detik": [
         0.6
       ],
@@ -10842,7 +10842,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "pagar",
       "parameter": "model",
-      "nilai_uji": "Uji model",
+      "nilai_uji": "kayu",
       "waktu_detik": [
         0.6
       ],
@@ -10857,7 +10857,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "pagar",
       "parameter": "w",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -10891,7 +10891,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "pancar",
       "parameter": "tinggi",
-      "nilai_uji": 1,
+      "nilai_uji": 400,
       "waktu_detik": [
         0.6
       ],
@@ -10906,7 +10906,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "pantai",
       "parameter": "tinggi",
-      "nilai_uji": 1,
+      "nilai_uji": 350,
       "waktu_detik": [
         0.6
       ],
@@ -10997,7 +10997,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "penggali",
       "parameter": "n",
-      "nilai_uji": 1,
+      "nilai_uji": 8,
       "waktu_detik": [
         0.6
       ],
@@ -11126,7 +11126,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "pintu_kota_kuno",
       "parameter": "tinggi",
-      "nilai_uji": 1,
+      "nilai_uji": 350,
       "waktu_detik": [
         0.6
       ],
@@ -11141,7 +11141,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "pisang",
       "parameter": "buah",
-      "nilai_uji": 1,
+      "nilai_uji": 4,
       "waktu_detik": [
         0.6
       ],
@@ -11295,7 +11295,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "pot",
       "parameter": "tanaman",
-      "nilai_uji": 1,
+      "nilai_uji": "monstera",
       "waktu_detik": [
         0.6
       ],
@@ -11325,7 +11325,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "rak_buku",
       "parameter": "w",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -11374,7 +11374,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "rantai",
       "parameter": "jeda",
-      "nilai_uji": 1,
+      "nilai_uji": 0.9,
       "waktu_detik": [
         0.6
       ],
@@ -11413,7 +11413,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "rantai_belenggu",
       "parameter": "n",
-      "nilai_uji": 1,
+      "nilai_uji": 8,
       "waktu_detik": [
         0.6
       ],
@@ -11447,7 +11447,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "rantai_tarik",
       "parameter": "n",
-      "nilai_uji": 1,
+      "nilai_uji": 8,
       "waktu_detik": [
         0.6
       ],
@@ -11462,7 +11462,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "rantai_tarik",
       "parameter": "putar",
-      "nilai_uji": 1,
+      "nilai_uji": 0.5,
       "waktu_detik": [
         0.6
       ],
@@ -11477,7 +11477,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "rantai_tarik",
       "parameter": "r0",
-      "nilai_uji": 1,
+      "nilai_uji": 120,
       "waktu_detik": [
         0.6
       ],
@@ -11583,7 +11583,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "retakan",
       "parameter": "goyang",
-      "nilai_uji": 1,
+      "nilai_uji": 4,
       "waktu_detik": [
         0.6
       ],
@@ -11613,7 +11613,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "rincian",
       "parameter": "akhir_at",
-      "nilai_uji": 1,
+      "nilai_uji": 2,
       "waktu_detik": [
         0.6
       ],
@@ -11654,7 +11654,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "rincian",
       "parameter": "gaji",
-      "nilai_uji": 1,
+      "nilai_uji": 1000000,
       "waktu_detik": [
         0.6
       ],
@@ -11767,7 +11767,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "rumah_kampung",
       "parameter": "w",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -11797,7 +11797,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "rumput",
       "parameter": "n",
-      "nilai_uji": 1,
+      "nilai_uji": 8,
       "waktu_detik": [
         0.6
       ],
@@ -11812,7 +11812,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "rumput",
       "parameter": "w",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -11827,7 +11827,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "saf",
       "parameter": "baris",
-      "nilai_uji": 1,
+      "nilai_uji": 3,
       "waktu_detik": [
         0.6
       ],
@@ -11842,7 +11842,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "saf",
       "parameter": "jarak",
-      "nilai_uji": 1,
+      "nilai_uji": 180,
       "waktu_detik": [
         0.6
       ],
@@ -11857,7 +11857,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "saf",
       "parameter": "n",
-      "nilai_uji": 1,
+      "nilai_uji": 18,
       "waktu_detik": [
         0.6
       ],
@@ -11925,7 +11925,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "sawah",
       "parameter": "w",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -12000,7 +12000,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "semak",
       "parameter": "w",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -12049,7 +12049,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "sofa",
       "parameter": "w",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -12064,7 +12064,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "stempel",
       "parameter": "rot",
-      "nilai_uji": 1,
+      "nilai_uji": 20,
       "waktu_detik": [
         0.6
       ],
@@ -12094,7 +12094,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "stempel",
       "parameter": "ukuran",
-      "nilai_uji": 1,
+      "nilai_uji": 80,
       "waktu_detik": [
         0.6
       ],
@@ -12163,7 +12163,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "sungai",
       "parameter": "lebar",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -12231,7 +12231,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "telaga",
       "parameter": "h",
-      "nilai_uji": 1,
+      "nilai_uji": 400,
       "waktu_detik": [
         0.6
       ],
@@ -12261,7 +12261,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "telaga",
       "parameter": "w",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
@@ -12397,7 +12397,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "uang",
       "parameter": "n",
-      "nilai_uji": 1,
+      "nilai_uji": 4,
       "waktu_detik": [
         0.6
       ],
@@ -12412,7 +12412,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "uang",
       "parameter": "nilai",
-      "nilai_uji": 1,
+      "nilai_uji": 100000,
       "waktu_detik": [
         0.6
       ],
@@ -12476,7 +12476,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "warung",
       "parameter": "w",
-      "nilai_uji": 1,
+      "nilai_uji": 600,
       "waktu_detik": [
         0.6
       ],
