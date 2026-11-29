@@ -169,9 +169,11 @@ def test_adapter_renderer_dijalankan_setelah_gerbang_adab():
     posisi_gerbang = api_publik.index("jaga_spek(spec)")
     posisi_panggil_internal = api_publik.index("_buat_html_sudah_dijaga(spec, dasar)")
 
-    awal_internal = sumber.index("def _buat_html_sudah_dijaga(")
-    akhir_internal = sumber.index("\ndef buat_html(", awal_internal)
-    implementasi = sumber[awal_internal:akhir_internal]
+    html = (
+        Path(__file__).parents[1] / "mesin-video" / "papan" / "pembentuk_html.py"
+    ).read_text(encoding="utf-8")
+    awal_internal = html.index("def _buat_html_sudah_dijaga(")
+    implementasi = html[awal_internal:]
     posisi_adapter = implementasi.index("terapkan_rencana_visual_tokoh(spec)")
     posisi_integrasi = implementasi.index("integrasikan_spec(spec)")
 
