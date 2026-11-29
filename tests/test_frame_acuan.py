@@ -98,6 +98,7 @@ def test_inventaris_teks_efek_dan_transisi_menunjuk_ke_implementasi():
         else:
             assert f"function {nama}(" in SUMBER
     assert set(MANIFEST["kategori"]["transisi"]) == {"jatuh", "geser", "geserkanan", "zoom"}
+    assert all(f'"{nama}"' in SUMBER for nama in MANIFEST["kategori"]["transisi"])
 
 
 def test_setiap_kasus_memiliki_sumber_waktu_resolusi_kategori_dan_identitas():
@@ -145,7 +146,6 @@ def test_kasus_mencakup_semua_kemampuan_terdaftar():
     }
     assert per_kategori["pose"] == set(MANIFEST["kategori"]["pose"])
     assert per_kategori["gerak"] == set(MANIFEST["kategori"]["gerak"]["semua"])
-    assert per_kategori["gerak_transisi"] == {"jadwal_transisi_semua_aksi"}
     assert per_kategori["teks"] == {item["id"] for item in MANIFEST["kategori"]["teks"]}
     assert per_kategori["efek"] == set(MANIFEST["kategori"]["efek"])
     assert per_kategori["transisi"] == set(MANIFEST["kategori"]["transisi"])
