@@ -40,7 +40,11 @@ def arahkan_hibrida(naskah: Mapping, folder: str | Path, *, genre: str = "kisah_
                     arahkan_naskah_fn=None, buat_lembar_fn=None, http=None) -> tuple[dict, dict]:
     """Kembalikan (spek, info). info: mode, model, biaya_usd, periksa, catatan."""
     if arahkan_naskah_fn is None:
-        from .pengarah_naskah import arahkan as arahkan_naskah_fn
+        from .pengarah_naskah import arahkan as arahkan_paket
+
+        def arahkan_naskah_fn(data):
+            spek = arahkan_paket(data)
+            return spek, "kisah_islami", len(spek["cerita"]["shot"])
 
     folder = Path(folder)
     k = konfigurasi_produksi()
