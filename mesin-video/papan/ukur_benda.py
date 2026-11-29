@@ -39,7 +39,7 @@ def main() -> int:
     spek = {"latar": "gelap", "musik": False, "stempel": False, "dekor": False, "durasi": DUR * len(jenis),
             "cerita": {"shot": shot}}
     html = AKAR / "hasil_ukur_benda.html"
-    html.write_text(buat_html(spek, str(AKAR / "mesin-video" / "papan"), sudah_dijaga=True), encoding="utf-8")
+    html.write_text(buat_html(spek, str(AKAR / "mesin-video" / "papan")), encoding="utf-8")
     hasil = dict(lama)
     with sync_playwright() as p:
         br = p.chromium.launch()
