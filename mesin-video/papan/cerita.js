@@ -221,6 +221,7 @@
   const benda = window.buatRendererBenda({
     C, CERAH, clamp, halus, mix, warna, rng, esc, v, INK, campur, VAR,
     retak, garis2, bintik4, lembar, kitab, sosok, lidah, figur,
+    teks, tengah, gelembung, gambar,
   });
   // ---- TITIK KAIT (27 Nov): benda/ruang menyediakan dudukan, pegangan, pijakan, dan sudut pandang tokoh.
   // Koordinat lokal benda menghadap kanan (sebelum translate/scale benda). Boneka {kait: id benda | "jok_depan" | "jok_belakang"}
