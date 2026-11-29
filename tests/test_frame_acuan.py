@@ -9,6 +9,7 @@ import sys
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(AKAR / "mesin-video"))
 sys.path.insert(0, str(AKAR / "mesin-video" / "papan"))
 
 from newmotion.application.katalog_renderer import katalog  # noqa: E402
@@ -508,3 +509,90 @@ def test_membuat_lembar_visual_latar_teks_efek_dan_transisi():
     kanvas.save(tujuan)
     assert not galat, "; ".join(galat)
     assert len(ubin) == len(kasus)
+
+
+def test_membuat_lembar_semua_gerak_dan_jadwal_transisi_multiwaktu():
+    """Bukti visual semua nama aksi serta 34 transisi pada jadwal berurutan."""
+    import io
+
+    from PIL import Image, ImageDraw, ImageFont
+    import uji_tokoh
+
+    tujuan = AKAR / "hasil" / "uji_tokoh"
+    tujuan.mkdir(parents=True, exist_ok=True)
+    kerja = AKAR / "hasil" / "frame-acuan-gerak"
+    kerja.mkdir(parents=True, exist_ok=True)
+
+    gerak = MANIFEST["kategori"]["gerak"]["semua"]
+    lebar, tinggi = 1080, 1920
+    kolom = 5
+    baris = (len(gerak) + kolom - 1) // kolom
+    x0, y0 = 100, 260
+    jarak_x, jarak_y = 210, 235
+    boneka = []
+    for i, nama in enumerate(gerak):
+        boneka.append({
+            **json.loads(json.dumps(uji_tokoh.TOKOH)),
+            "id": i,
+            "pose": nama,
+            "x": x0 + (i % kolom) * jarak_x,
+            "y": y0 + (i // kolom) * jarak_y,
+            "s": 0.28,
+        })
+    spek = {
+        "latar": "gelap", "musik": False, "stempel": False, "dekor": False,
+        "durasi": 3.2,
+        "cerita": {"shot": [{
+            "at": 0, "horizon": 1990, "palet": "pagi",
+            "kamera": {"z": 1, "x": 540, "y": 960},
+            "boneka": boneka,
+        }]},
+    }
+    for waktu in (0.6, 1.5, 2.8):
+        hasil = uji_tokoh.render(spek, [waktu], kerja, f"gerak-{waktu}", None)
+        gambar = Image.open(io.BytesIO(hasil[0][0])).convert("RGB")
+        draw = ImageDraw.Draw(gambar)
+        try:
+            font = ImageFont.truetype("DejaVuSans.ttf", 15)
+        except OSError:
+            font = ImageFont.load_default()
+        for i, nama in enumerate(gerak):
+            x, y = x0 + (i % kolom) * jarak_x, y0 + (i // kolom) * jarak_y
+            draw.text((x - 85, y + 70), nama, fill="#ffffff", font=font)
+        gambar.save(tujuan / f"frame-acuan-gerak-{waktu:.1f}.png")
+    assert baris == 7
+
+    jadwal = next(
+        item["jadwal_gerak"] for item in MANIFEST["kasus"]
+        if item["kategori"] == "gerak_transisi"
+    )
+    waktu_sampel = [awal + 0.6 for awal, _ in jadwal]
+    spek_jadwal = {
+        "latar": "gelap", "musik": False, "stempel": False, "dekor": False,
+        "durasi": 68,
+        "cerita": {"shot": [{
+            "at": 0, "horizon": 1990, "palet": "pagi",
+            "kamera": {"z": 1, "x": 540, "y": 960},
+            "boneka": [{
+                **json.loads(json.dumps(uji_tokoh.TOKOH)),
+                "id": 0, "pose": jadwal, "x": 540, "y": 1600, "s": 0.8,
+            }],
+        }]},
+    }
+    hasil = uji_tokoh.render(spek_jadwal, waktu_sampel, kerja, "jadwal-gerak", None)
+    lebar_sel, tinggi_sel = 216, 384
+    kolom = 5
+    baris = (len(hasil) + kolom - 1) // kolom
+    kanvas = Image.new("RGB", (kolom * lebar_sel, baris * (tinggi_sel + 24)), "#f3eee5")
+    draw = ImageDraw.Draw(kanvas)
+    try:
+        font = ImageFont.truetype("DejaVuSans.ttf", 11)
+    except OSError:
+        font = ImageFont.load_default()
+    for i, ((png, _), (_, nama)) in enumerate(zip(hasil, jadwal)):
+        x, y = (i % kolom) * lebar_sel, (i // kolom) * (tinggi_sel + 24)
+        draw.text((x + 4, y + 3), f"{i + 1}. {nama}", fill="#17130f", font=font)
+        panel = Image.open(io.BytesIO(png)).convert("RGB").resize((lebar_sel, tinggi_sel))
+        kanvas.paste(panel, (x, y + 24))
+    kanvas.save(tujuan / "frame-acuan-jadwal-transisi.png")
+    assert len(hasil) == len(jadwal) == 34
