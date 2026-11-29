@@ -10437,7 +10437,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "jurang",
       "parameter": "cahaya",
-      "nilai_uji": 1,
+      "nilai_uji": "#ff6a24",
       "sumber_spek": "tests/data/frame_acuan/kasus.json",
       "waktu_detik": [
         0.6
