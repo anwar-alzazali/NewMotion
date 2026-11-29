@@ -219,7 +219,7 @@ Lembar kontak + video + hasil `periksa.py`. GAGAL = kerusakan teknis atau batas 
 - hadap: depan, kanan, kiri (kanan/kiri = tampak samping utuh, badan dan kaki ikut menyamping)
 - benda yang dapat dipegang: gulungan, hp, karung_kecil, kendi, keranjang, koin, lentera, roti, surat, tasbih, tongkat
 - bisa dinaiki/diduduki (kait): motor (samping), perahu_kecil (samping), kursi (depan), sofa (depan), kasur (depan). Tokoh menempel otomatis: duduk di jok, tangan di setang, kaki di pijakan
-- penutup_kepala tokoh:  (warna_penutup opsional). nemes = kain kepala bergaris raja Mesir kuno (+ kobra kecil di dahi; ureus: false untuk membuang); mahkota = mahkota emas raja. Raja Mesir kuno/Firaun: penutup_kepala "nemes" + janggut true + janggut_model "firaun" + pakaian {"jenis": "jubah", "bisht": true, "kalung": "usekh"}. Jasad/tak bernyawa: pose rebahan + mata "tutup", tanpa luka
+- penutup_kepala tokoh: imamah, kain, kopiah, mahkota, nemes (warna_penutup opsional). nemes = kain kepala bergaris raja Mesir kuno (+ kobra kecil di dahi; ureus: false untuk membuang); mahkota = mahkota emas raja. Raja Mesir kuno/Firaun: penutup_kepala "nemes" + janggut true + janggut_model "firaun" + pakaian {"jenis": "jubah", "bisht": true, "kalung": "usekh"}. Jasad/tak bernyawa: pose rebahan + mata "tutup", tanpa luka
 - suku figuran: umum, arab. arab = laki-laki berjubah dengan imamah/ghutrah/peci (sebagian berbisht), perempuan berkerudung dan abaya gelap
 
 ## Katalog efek suara (rekaman[].berkas = ../../aset/suara/<nama>.mp3)
