@@ -57,12 +57,12 @@ def kemampuan(jalur: Path = CERITA_PANGGUNG_JS) -> dict:
     return _baca(str(Path(jalur).resolve()))
 
 
-def gerak_sah(jalur: Path = CERITA_JS) -> set[str]:
+def gerak_sah(jalur: Path = CERITA_PANGGUNG_JS) -> set[str]:
     k = kemampuan(jalur)
     return set(k["pose"]) | set(k["aksi"])
 
 
-def teks_kemampuan_tokoh(jalur: Path = CERITA_JS) -> str:
+def teks_kemampuan_tokoh(jalur: Path = CERITA_PANGGUNG_JS) -> str:
     k = kemampuan(jalur)
     kait = ", ".join(f"{j} ({s})" for j, s in k["kait"].items())
     return "\n".join([
