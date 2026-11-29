@@ -19,7 +19,7 @@ from functools import lru_cache
 from itertools import pairwise
 from pathlib import Path
 
-DATA = Path(__file__).resolve().parents[1] / "application" / "data" / "ukuran_benda.json"
+DATA = Path(__file__).resolve().parent / "data" / "ukuran_benda.json"
 TEPI = 36            # jarak minimum dari tepi bingkai (px dunia)
 TUTUP_MAKS = 0.25    # bagian subjek yang boleh tertutup
 LEBAR_BONEKA, TINGGI_BONEKA = 190, 640  # boneka skala 1, kaki di (0, 0)
