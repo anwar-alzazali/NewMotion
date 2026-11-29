@@ -364,7 +364,7 @@
     let lenganKanan = RIG ? "" : `<line x1="${SH}" y1="${-360 + nafas}" x2="${SH + 22 + ayun * 0.3}" y2="${-200 + nafas}" stroke="${LBD}" stroke-width="${LW}" stroke-linecap="round"/>` + tangan(SH + 22 + ayun * 0.3, -192 + nafas);
     if (BLK && lenganKanan) { g = lenganKanan + g; lenganKanan = ""; }
     const kepala = rendererWajah.gambarKepala({
-      b, t, d, nafas, arah, tunduk, mata, wajah, keringat, HD, H, ta, P, KLB, BADAN, KB, BAYANG, PANAS,
+      b, t, d, nafas, arah, tunduk, mata, wajah, keringat, kedip, HD, H, ta, P, KLB, BADAN, KB, BAYANG, PANAS,
     });
     let k = kepala.k;
     const { hx, hy, ex, ey, muka, KL, gaya, belakang } = kepala;
