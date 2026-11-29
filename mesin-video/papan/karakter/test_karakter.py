@@ -1,7 +1,7 @@
 """Uji kontrak semantik karakter Python -> renderer JavaScript."""
 import pytest
 
-from karakter.gerak import GERAK_BERULANG, SEMUA, jadwal_gerak
+from karakter.gerak import GERAK_BERULANG, GERAK_STATIS, SEMUA, jadwal_gerak
 from karakter.integrasi import integrasikan_spec, integrasikan_tokoh
 
 
@@ -93,3 +93,43 @@ def test_integrasi_spec_mengirim_semua_aksi_uji_ke_renderer_tunggal():
     ]
     assert spec["cerita"]["shot"][4]["boneka"][0]["pose"][-1] == [3.8, "bangkit"]
     assert spec["cerita"]["shot"][0]["boneka"][0]["pakaian"]["warna"] == "#3f7890"
+
+
+def test_katalog_kanonis_mencakup_semua_kemampuan_renderer():
+    from karakter.katalog import katalog_kemampuan
+
+    katalog = katalog_kemampuan()
+    pasangan = {(item["nama"], item["jenis"]) for item in katalog}
+    pose = {nama for nama, jenis in pasangan if jenis == "pose"}
+    gerak = {nama for nama, jenis in pasangan if jenis == "gerak"}
+
+    assert len(pose) == 48
+    assert len(gerak) == 22
+    assert pose | gerak == SEMUA
+    assert len(pasangan) == len(katalog)
+    assert all(item["dukungan_renderer"] is True for item in katalog)
+    assert all(item["parameter"] == [] for item in katalog)
+    assert all(item["jadwal_multiwaktu"] is True for item in katalog)
+    assert all(item["waktu"] == ("statis" if item["jenis"] == "pose" else "berbasis_waktu")
+               for item in katalog)
+
+
+def test_katalog_menetapkan_jenis_menurut_evaluator_renderer():
+    from karakter.katalog import katalog_kemampuan
+
+    pasangan = {(item["nama"], item["jenis"]) for item in katalog_kemampuan()}
+    assert ("mundur", "pose") in pasangan
+    assert ("duduk", "pose") in pasangan
+    assert ("menenangkan", "gerak") in pasangan
+    assert ("duduk", "gerak") not in pasangan
+
+
+def test_daftar_kompatibilitas_lama_diturunkan_dari_katalog():
+    assert "duduk" in GERAK_STATIS
+    assert "duduk" in GERAK_BERULANG
+    assert "mundur" in GERAK_STATIS
+    assert "mundur" not in GERAK_BERULANG
+    assert "menenangkan" in GERAK_STATIS
+    assert "menenangkan" not in GERAK_BERULANG
+
+

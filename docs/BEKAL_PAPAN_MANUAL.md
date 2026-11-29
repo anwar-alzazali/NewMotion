@@ -214,7 +214,7 @@ Lembar kontak + video + hasil `periksa.py`. GAGAL = kerusakan teknis atau batas 
 - zaqqum: (16 Nov) pohon zaqqum: batang hitam berpilin, dahan berduri, buah bara menyala (QS 44:43-46). tumbuh 0-1, nyala 0-1 [keadaan: nyala*, tumbuh*]
 
 ## Kemampuan tokoh (shot.boneka[])
-- pose diam: berdiri, duduk, mengendarai_motor, duduk_samping, pegang_tongkat, pegang_kendi, pegang_lentera, pegang_keranjang, pegang_tasbih, pegang_surat, pegang_gulungan, pegang_karung_kecil, pegang_roti, pegang_koin, menolong, peluk_lutut, tutup_wajah, duduk_tutup_wajah, pegang_hp, duduk_hp, telepon, lambai, tangan_dada, doa, tunjuk, berkacak, tepuk, kaget, rebahan, rebahan_hp, jelaskan, angkat_bahu, tunjuk_atas, stop, dua_naik, silang, tepuk_dahi, condong, lemas
+- pose diam: angkat_bahu, berdiri, berkacak, buka2, condong, doa, dua_naik, duduk, duduk_hp, duduk_samping, duduk_tutup_wajah, garuk_kepala, jelaskan, jelaskan_kiri, kaget, kepal, lambai, lemas, mengendarai_motor, menolong, mundur, pegang_gulungan, pegang_hp, pegang_karung_kecil, pegang_kendi, pegang_keranjang, pegang_koin, pegang_lentera, pegang_roti, pegang_surat, pegang_tasbih, pegang_tongkat, peluk_lutut, pinggang1, rebahan, rebahan_hp, silang, stop, stop2, tangan_dada, telepon, tepuk, tepuk_dahi, tunjuk, tunjuk_atas, tunjuk_bawah, tunjuk_kiri, tutup_wajah
 - aksi berulang: angkat, bangkit, berdoa, dagu, gali, jalan, joget, kepala, lari, lompat, melambai, menenangkan, menengadah, mengangguk, menggeleng, palu, pinggang, tergelincir, tertawa, tutup, tutup_telinga, ulurkan
 - hadap: depan, kanan, kiri (kanan/kiri = tampak samping utuh, badan dan kaki ikut menyamping)
 - benda yang dapat dipegang: gulungan, hp, karung_kecil, kendi, keranjang, koin, lentera, roti, surat, tasbih, tongkat
