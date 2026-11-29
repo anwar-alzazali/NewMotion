@@ -14,13 +14,20 @@ if HERE not in sys.path:
     sys.path.insert(0, HERE)
 
 from papan.audio import campur_rekaman, durasi_audio
-from papan.html import _buat_html_sudah_dijaga as _bangun_html
-from papan.html import sematkan_gambar
+from papan.pembentuk_html import _buat_html_sudah_dijaga as _bangun_html
+from papan.pembentuk_html import sematkan_gambar
 from papan.jalur import cari
 from papan.lip_sync import data_tokoh, data_tokoh_tempel
 from papan.render import render_cepat
 from papan.subtitle import frasa
 from papan.validasi import SpekDitolak, efek_kartu_dalil, jaga_spek, pasang_waktu
+
+__all__ = [
+    'cari', 'data_tokoh', 'data_tokoh_tempel', 'frasa', 'pasang_waktu',
+    'efek_kartu_dalil', 'sematkan_gambar', 'render_cepat', 'durasi_audio',
+    'campur_rekaman', 'SpekDitolak', 'jaga_spek', 'buat_html',
+    '_buat_html_sudah_dijaga', 'main',
+]
 
 
 def _buat_html_sudah_dijaga(spec, dasar="."):
