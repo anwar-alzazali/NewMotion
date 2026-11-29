@@ -103,6 +103,15 @@ def integrasikan_tokoh(boneka, karakter, durasi, fps=None):
     _terapkan_tampilan(boneka, karakter)
     jadwal = jadwal_gerak(karakter.get("gerak", "berdiri"))
     nama_gerak = {nama for _, nama in jadwal}
+    if "dorong_mobil" in nama_gerak:
+        kait = karakter.get("kait")
+        if kait is None:
+            kait = karakter.get("kendaraan_id")
+        if kait is None:
+            kait = boneka.get("kait", boneka.get("kendaraan_id"))
+        if kait is None or kait == "":
+            raise ValueError("gerak dorong_mobil memerlukan karakter.kait berupa ID benda mobil_luar")
+        boneka["kait"] = kait
     alat = karakter.get("alat")
     if alat is None:
         alat = "beliung" if "gali" in nama_gerak else ("palu" if "palu" in nama_gerak else None)
