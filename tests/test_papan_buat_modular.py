@@ -1,0 +1,62 @@
+"""Kontrak pemisahan pemilik proses papan_buat tanpa mengubah API lama."""
+
+from __future__ import annotations
+
+import ast
+import sys
+from pathlib import Path
+
+AKAR = Path(__file__).resolve().parents[1]
+MESIN_VIDEO = AKAR / "mesin-video"
+sys.path.insert(0, str(MESIN_VIDEO))
+
+import papan_buat  # noqa: E402
+from papan import audio, html, jalur, lip_sync, render, subtitle, validasi  # noqa: E402
+
+
+def test_papan_buat_hanya_mengatur_alur_dan_mengekspor_api_kompatibilitas():
+    sumber = (MESIN_VIDEO / "papan_buat.py").read_text(encoding="utf-8")
+    pohon = ast.parse(sumber)
+    fungsi = {
+        node.name
+        for node in pohon.body
+        if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
+    }
+
+    assert fungsi == {"_buat_html_sudah_dijaga", "buat_html", "main"}
+    assert len(sumber.splitlines()) < 140
+
+
+def test_fungsi_lama_dimiliki_modul_tanggung_jawabnya():
+    assert papan_buat.cari is jalur.cari
+    assert papan_buat.frasa is subtitle.frasa
+    assert papan_buat.pasang_waktu is validasi.pasang_waktu
+    assert papan_buat.efek_kartu_dalil is validasi.efek_kartu_dalil
+    assert papan_buat.jaga_spek is validasi.jaga_spek
+    assert papan_buat.SpekDitolak is validasi.SpekDitolak
+    assert papan_buat.data_tokoh is lip_sync.data_tokoh
+    assert papan_buat.data_tokoh_tempel is lip_sync.data_tokoh_tempel
+    assert papan_buat.durasi_audio is audio.durasi_audio
+    assert papan_buat.campur_rekaman is audio.campur_rekaman
+    assert papan_buat.render_cepat is render.render_cepat
+    assert papan_buat.sematkan_gambar is html.sematkan_gambar
+
+
+def test_cli_lama_tetap_menyediakan_semua_opsi():
+    sumber = (MESIN_VIDEO / "papan_buat.py").read_text(encoding="utf-8")
+    pohon = ast.parse(sumber)
+    main = next(
+        node for node in pohon.body
+        if isinstance(node, ast.FunctionDef) and node.name == "main"
+    )
+    opsi = {
+        arg.value
+        for node in ast.walk(main)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Attribute)
+        and node.func.attr == "add_argument"
+        for arg in node.args
+        if isinstance(arg, ast.Constant) and isinstance(arg.value, str)
+    }
+
+    assert {"spec", "-o", "--html", "--pratinjau", "-d", "--tanpa-suara"} <= opsi
