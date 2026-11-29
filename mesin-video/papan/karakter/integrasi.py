@@ -115,6 +115,15 @@ def integrasikan_tokoh(boneka, karakter, durasi, fps=None):
     # JS menerima nama aksi dan waktu mulai; bukan sudut sendi atau pose per-frame.
     boneka["pose"] = jadwal
     boneka["_gabungan"] = True
+    if "dorong" in nama_gerak:
+        kait = karakter.get("kait", boneka.get("kait"))
+        if kait is None or (isinstance(kait, str) and not kait.strip()):
+            raise ValueError("aksi dorong memerlukan karakter.kait berupa id benda mobil_luar")
+        boneka["kait"] = kait
+        boneka["aksi"] = "dorong"
+        boneka["keringat"] = karakter.get("keringat", 1)
+        if karakter.get("wajah") is None:
+            boneka["wajah"] = "lelah"
     if "gali" in nama_gerak:
         if karakter.get("arah") is None:
             boneka["belakang"] = True
@@ -123,6 +132,8 @@ def integrasikan_tokoh(boneka, karakter, durasi, fps=None):
         boneka["aksi"] = "gali"
     elif "palu" in nama_gerak:
         boneka["aksi"] = "palu"
+    elif "dorong" in nama_gerak:
+        boneka["aksi"] = "dorong"
     return boneka
 
 
