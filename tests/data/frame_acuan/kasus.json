@@ -12525,13 +12525,11 @@
       "manifest": "tests/data/frame_acuan/manifest.json"
     },
     {
-      "id": "transisi:jatuh",
+      "id": "transisi:kartu_dalil.jatuh",
       "kategori": "transisi",
-      "kemampuan": "jatuh",
+      "kemampuan": "kartu_dalil.jatuh",
       "waktu_detik": [
-        0.3,
-        1.2,
-        2.4
+        0.3
       ],
       "resolusi": [
         1080,
@@ -12540,13 +12538,11 @@
       "manifest": "tests/data/frame_acuan/manifest.json"
     },
     {
-      "id": "transisi:geser",
+      "id": "transisi:kartu_dalil.geser",
       "kategori": "transisi",
-      "kemampuan": "geser",
+      "kemampuan": "kartu_dalil.geser",
       "waktu_detik": [
-        0.3,
-        1.2,
-        2.4
+        0.3
       ],
       "resolusi": [
         1080,
@@ -12555,13 +12551,11 @@
       "manifest": "tests/data/frame_acuan/manifest.json"
     },
     {
-      "id": "transisi:geserkanan",
+      "id": "transisi:kartu_dalil.geserkanan",
       "kategori": "transisi",
-      "kemampuan": "geserkanan",
+      "kemampuan": "kartu_dalil.geserkanan",
       "waktu_detik": [
-        0.3,
-        1.2,
-        2.4
+        0.3
       ],
       "resolusi": [
         1080,
@@ -12570,13 +12564,115 @@
       "manifest": "tests/data/frame_acuan/manifest.json"
     },
     {
-      "id": "transisi:zoom",
+      "id": "transisi:kartu_dalil.zoom",
       "kategori": "transisi",
-      "kemampuan": "zoom",
+      "kemampuan": "kartu_dalil.zoom",
       "waktu_detik": [
-        0.3,
-        1.2,
-        2.4
+        0.3
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "transisi:tokoh_masuk.kiri",
+      "kategori": "transisi",
+      "kemampuan": "tokoh_masuk.kiri",
+      "waktu_detik": [
+        0.35
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "transisi:tokoh_masuk.kanan",
+      "kategori": "transisi",
+      "kemampuan": "tokoh_masuk.kanan",
+      "waktu_detik": [
+        0.35
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "transisi:tokoh_masuk.pop",
+      "kategori": "transisi",
+      "kemampuan": "tokoh_masuk.pop",
+      "waktu_detik": [
+        0.35
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "transisi:tokoh_masuk.bawah",
+      "kategori": "transisi",
+      "kemampuan": "tokoh_masuk.bawah",
+      "waktu_detik": [
+        0.35
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "transisi:adegan_glitch.shot",
+      "kategori": "transisi",
+      "kemampuan": "adegan_glitch.shot",
+      "waktu_detik": [
+        3.05
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "transisi:adegan_glitch.global",
+      "kategori": "transisi",
+      "kemampuan": "adegan_glitch.global",
+      "waktu_detik": [
+        3.05
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "transisi:adegan_glitch.timestamp",
+      "kategori": "transisi",
+      "kemampuan": "adegan_glitch.timestamp",
+      "waktu_detik": [
+        0.25
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "transisi:potong.kilat",
+      "kategori": "transisi",
+      "kemampuan": "potong.kilat",
+      "waktu_detik": [
+        3.05
       ],
       "resolusi": [
         1080,
