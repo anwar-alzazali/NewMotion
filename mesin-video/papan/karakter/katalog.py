@@ -1,7 +1,7 @@
 """Katalog kanonis kemampuan karakter yang benar-benar didukung renderer.
 
 Renderer JavaScript tetap menjadi pemilik implementasi pose dan gerak. Modul ini
-membaca kedua daftar dari cerita.js, mengklasifikasikan berdasarkan tempat kemampuan
+membaca daftar dari cerita_pose.js (atau cerita.js pada renderer lama), mengklasifikasikan berdasarkan tempat kemampuan
 dievaluasi, lalu menyediakan satu bentuk katalog untuk Python dan sutradara.
 Daftar Python lama hanya dipertahankan sebagai tampilan kompatibilitas.
 """
