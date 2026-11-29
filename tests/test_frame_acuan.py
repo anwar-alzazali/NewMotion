@@ -29,7 +29,11 @@ def _blok(mulai: str, akhir: str) -> str:
 
 
 def _kunci_objek(teks: str) -> set[str]:
-    return set(re.findall(r"^\s+([a-zA-Z_][\w]*)\s*:", teks, re.MULTILINE))
+    cocok = re.findall(r"^(\s+)([a-zA-Z_][\w]*)\s*:", teks, re.MULTILINE)
+    if not cocok:
+        return set()
+    indent = min(len(spasi) for spasi, _ in cocok)
+    return {nama for spasi, nama in cocok if len(spasi) == indent}
 
 
 def _cabang(teks: str) -> set[str]:
