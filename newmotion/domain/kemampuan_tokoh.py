@@ -1,4 +1,4 @@
-"""Kemampuan tokoh renderer dari katalog kanonis dan titik kait cerita.js."""
+"""Kemampuan tokoh renderer dari katalog kanonis dan titik kait cerita_panggung.js."""
 from __future__ import annotations
 
 import re
@@ -6,7 +6,7 @@ import sys
 from functools import lru_cache
 from pathlib import Path
 
-from newmotion.domain.katalog_renderer import CERITA_JS
+from newmotion.domain.katalog_renderer import CERITA_PANGGUNG_JS
 
 AKAR = Path(__file__).resolve().parents[2]
 PAKET_RENDERER = AKAR / "mesin-video" / "papan"
@@ -53,7 +53,7 @@ def _baca(jalur: str) -> dict:
     }
 
 
-def kemampuan(jalur: Path = CERITA_JS) -> dict:
+def kemampuan(jalur: Path = CERITA_PANGGUNG_JS) -> dict:
     return _baca(str(Path(jalur).resolve()))
 
 
