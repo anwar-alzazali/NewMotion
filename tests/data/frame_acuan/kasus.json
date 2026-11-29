@@ -7831,7 +7831,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "bayang_misteri",
       "parameter": "cahaya",
-      "nilai_uji": 1,
+      "nilai_uji": "#ff8a3c",
       "waktu_detik": [
         0.6
       ],
@@ -7880,7 +7880,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "belah",
       "parameter": "cahaya",
-      "nilai_uji": 1,
+      "nilai_uji": "#ff7a2a",
       "waktu_detik": [
         0.6
       ],
@@ -9756,7 +9756,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "lahar",
       "parameter": "cahaya",
-      "nilai_uji": 1,
+      "nilai_uji": "#ff6a24",
       "waktu_detik": [
         0.6
       ],
@@ -11553,7 +11553,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "retakan",
       "parameter": "cahaya",
-      "nilai_uji": 1,
+      "nilai_uji": "#ff8a3c",
       "waktu_detik": [
         0.6
       ],
