@@ -1,4 +1,6 @@
 """Pembuatan data tokoh dan sinkronisasi bentuk mulut terhadap audio."""
+# Kode dipindahkan verbatim; pertahankan gaya lama agar algoritme lip-sync tidak berubah.
+# ruff: noqa: E401, E702, E741
 import os
 
 from papan.jalur import cari
