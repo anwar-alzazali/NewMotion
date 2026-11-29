@@ -75,35 +75,8 @@ def main():
             b.close(); print("durasi", dur); return
         b.close()
     if a.o:
-        import kartu, subprocess, papan_suara
-        base = os.path.splitext(a.o)[0]
-        json.dump(sfx, open(base + ".sfx.json", "w"))
-        wav = papan_suara.campur(sfx, dur, base + ".sfx.wav")
-        if a.tanpa_suara:
-            render_cepat(html, dur, a.o)
-        else:
-            sunyi = base + "_sunyi.mp4"
-            render_cepat(html, dur, sunyi)
-            musik = spec.get("musik", "santai" if suara else None)
-            if suara and musik:  # narasi + efek + musik latar yang otomatis mengecil saat narasi bicara (ducking)
-                import papan_musik
-                mw = papan_musik.buat(musik, dur, base + ".musik.wav", seed=spec.get("musik_seed", 3))
-                v, vm = spec.get("volume_efek", 0.45), spec.get("volume_musik", 0.2)
-                fc = (f"[1:a]apad,asplit[n1][n2];[2:a]volume={v}[s];[3:a]volume={vm}[m0];"
-                      f"[m0][n2]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=350[m];"
-                      f"[n1][s][m]amix=inputs=3:duration=longest:normalize=0,atrim=0:{dur}[a]")
-                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", sunyi, "-i", suara, "-i", wav, "-i", mw, "-filter_complex", fc,
-                                "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", a.o], check=True)
-            elif suara:  # narasi + efek suara (efek dikecilkan supaya tidak menutupi suara)
-                v = spec.get("volume_efek", 0.45)
-                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", sunyi, "-i", suara, "-i", wav, "-filter_complex",
-                                f"[1:a]apad[n];[2:a]volume={v}[s];[n][s]amix=inputs=2:duration=longest:normalize=0,atrim=0:{dur}[a]",
-                                "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", a.o], check=True)
-            else:
-                subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", sunyi, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", a.o], check=True)
-            os.remove(sunyi)
-        if spec.get("rekaman") and not a.tanpa_suara:
-            campur_rekaman(a.o, spec["rekaman"], dur, dasar, spec.get("duck_rasio", 12), spec.get("keras_lufs"))
+        from papan.audio import render_audio_final
+        render_audio_final(spec, sfx, dur, suara, dasar, a.o, a.tanpa_suara, html)
         print("selesai", a.o, dur, "dtk;", len(sfx), "efek suara")
     else:
         print("html", html, "durasi", dur)
