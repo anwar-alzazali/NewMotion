@@ -148,7 +148,13 @@ def integrasikan_spec(spec, fps=None):
             karakter = boneka.get("karakter")
             if karakter is not None and not boneka.get("_gabungan"):
                 integrasikan_tokoh(boneka, karakter, durasi)
-            if any(nama == "dorong_mobil" for _, nama in boneka.get("pose") or []):
+            jadwal_boneka = boneka.get("pose") or []
+            if isinstance(jadwal_boneka, str):
+                jadwal_boneka = [[0.0, jadwal_boneka]]
+            if any(
+                isinstance(langkah, (list, tuple)) and len(langkah) == 2 and langkah[1] == "dorong_mobil"
+                for langkah in jadwal_boneka
+            ):
                 id_mobil = boneka.get("kait")
                 mobil = next(
                     (b for b in shot.get("benda") or []
