@@ -16,9 +16,9 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from newmotion.application.katalog_renderer import teks_katalog
-from newmotion.application.katalog_suara import teks_katalog_suara
-from newmotion.application.kemampuan_tokoh import teks_kemampuan_tokoh
+from newmotion.domain.katalog_renderer import teks_katalog
+from newmotion.domain.katalog_suara import teks_katalog_suara
+from newmotion.domain.kemampuan_tokoh import teks_kemampuan_tokoh
 
 from .rencana_sutradara import terapkan_rencana, validasi_rencana
 
