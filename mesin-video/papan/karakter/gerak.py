@@ -1,27 +1,23 @@
-"""Kamus aksi karakter untuk kontrak Python -> renderer JavaScript.
-
-Modul ini sengaja tidak menghitung pose, sudut sendi, IK, atau keyframe visual.
-Evaluasi gerak dan seluruh geometri rangka menjadi tanggung jawab cerita.js.
-"""
+"""Kamus kompatibilitas gerak yang diturunkan dari katalog kanonis renderer."""
 from __future__ import annotations
 
 import math
 
-GERAK_STATIS = {
-    "berdiri", "tunjuk", "ulurkan", "angkat", "silang", "kaget", "mundur",
-    "tutup", "tutup_telinga", "tutup_wajah", "berdoa", "menengadah",
-    "lemas", "pinggang", "dagu", "kepala", "mengendarai_motor",
-    "menolong", "rebahan", "duduk", "kaget", "lambai", "menenangkan",
-}
-GERAK_BERULANG = {
-    "jalan", "lari", "joget", "lompat", "duduk", "melambai", "palu",
-    "gali", "menggeleng", "mengangguk", "tertawa", "tergelincir", "bangkit",
-}
-SEMUA = frozenset(GERAK_STATIS | GERAK_BERULANG)
+from newmotion.domain.katalog_kemampuan import (
+    katalog_kemampuan,
+    kelompok_kompatibilitas,
+)
+
+KATALOG = katalog_kemampuan()
+KELOMPOK_LAMA = kelompok_kompatibilitas()
+GERAK_STATIS = KELOMPOK_LAMA["statis"]
+GERAK_BERULANG = KELOMPOK_LAMA["berulang"]
+# Semua kemampuan renderer boleh dipakai dalam jadwal pose/gerak.
+SEMUA = frozenset(item["nama"] for item in KATALOG)
 
 
 def jadwal_gerak(spec) -> list[list[float | str]]:
-    """Validasi dan normalkan nama aksi atau jadwal [[detik, nama], ...]."""
+    """Validasi dan normalkan nama kemampuan atau jadwal [[detik, nama], ...]."""
     if isinstance(spec, str):
         jadwal = [[0.0, spec]]
     elif isinstance(spec, list) and spec:
