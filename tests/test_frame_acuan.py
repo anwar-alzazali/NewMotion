@@ -342,15 +342,41 @@ def test_render_kandidat_teks_efek_dan_transisi_untuk_bukti_ci():
         offset = 0.52 if nama in {"kamera.hentak", "kamera.guncang"} else 0.7 if nama in {"debu", "panas"} else 1.5
         tambah("efek:" + nama, data, offset=offset)
 
+    cerita_glitch = False
+    glitch_waktu = []
     for nama in transisi:
-        tambah("transisi:" + nama, {
-            "benda": [{"jenis": "kartu_dalil", "x": 540, "y": 1450, "s": 0.8, "kitab": "UJI", "no": "01", "teks": "Transisi masuk", "masuk": nama}]
-        }, offset=0.3)
+        if nama.startswith("kartu_dalil."):
+            gaya = nama.split(".", 1)[1]
+            tambah("transisi:" + nama, {
+                "benda": [{"jenis": "kartu_dalil", "x": 540, "y": 1450, "s": 0.8, "kitab": "UJI", "no": "01", "teks": "Transisi masuk", "masuk": gaya}]
+            }, offset=0.3)
+        elif nama.startswith("tokoh_masuk."):
+            arah = nama.split(".", 1)[1]
+            at = len(shot) * 3.0
+            tambah("transisi:" + nama, {
+                "boneka": [{"x": 540, "y": 1500, "s": 1, "pose": "berdiri",
+                            "masuk": {"dari": arah, "at": at + 0.1, "lama": 0.5}}]
+            }, offset=0.35)
+        elif nama == "adegan_glitch.shot":
+            tambah("transisi:" + nama, {"glitch": True}, offset=0.05)
+        elif nama == "adegan_glitch.global":
+            tambah("transisi:" + nama, {}, offset=0.05)
+            cerita_glitch = True
+        elif nama == "adegan_glitch.timestamp":
+            at = len(shot) * 3.0
+            tambah("transisi:" + nama, {}, offset=0.25)
+            glitch_waktu.append(at + 0.1)
+        elif nama == "potong.kilat":
+            tambah("transisi:" + nama, {"kilat": True}, offset=0.05)
 
     cerita = {
         "shot": shot, "tengah": tengah, "dialog": dialog, "urutan": urutan,
         "meteran": meteran, "label": label_panggung,
     }
+    if cerita_glitch:
+        cerita["glitch"] = True
+    if glitch_waktu:
+        cerita["glitch_t"] = glitch_waktu
     spek = {
         "latar": "gelap", "musik": False, "stempel": False, "dekor": False,
         "durasi": len(shot) * 3.0, "cerita": cerita,
