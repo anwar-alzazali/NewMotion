@@ -106,8 +106,7 @@ def test_inventaris_teks_efek_dan_transisi_menunjuk_ke_implementasi():
     }
     assert {item["id"] for item in teks} == set(fungsi_teks)
     for item in teks:
-        sumber = SUMBER if item["id"] == "label" else SUMBER_TEKS
-        assert fungsi_teks[item["id"]] in sumber
+        assert fungsi_teks[item["id"]] in SUMBER_TEKS
 
     for nama in MANIFEST["kategori"]["efek"]:
         if nama == "hujan":
