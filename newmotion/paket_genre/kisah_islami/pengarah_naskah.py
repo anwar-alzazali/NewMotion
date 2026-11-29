@@ -156,7 +156,7 @@ def _jenis_dari_cerita_js() -> dict[str, frozenset]:
         return sumber[a:sumber.index(akhir, a)]
 
     jenis = lambda bag: frozenset(re.findall(r'j === "([a-z_0-9]+)"', bag))
-    pose = potong(src, "const POSE = {", "\n  };")
+    pose = potong(pose_src, "const POSE = {", "function poseGerak(")
     if "const PALET = {" in src:
         palet = potong(src, "const PALET = {", "\n  };")
     else:
