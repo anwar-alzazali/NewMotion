@@ -1620,10 +1620,6 @@
         [
           66,
           "tertawa"
-        ],
-        [
-          68,
-          "dorong_mobil"
         ]
       ]
     },
@@ -4800,21 +4796,6 @@
         1080,
         1920
       ]
-    },
-    {
-      "id": "gerak:dorong_mobil",
-      "kategori": "gerak",
-      "kemampuan": "dorong_mobil",
-      "waktu_detik": [
-        0.6,
-        1.5,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ],
-      "sumber_spek": "tests/test_frame_acuan.py"
     },
     {
       "id": "gerak:duduk",
@@ -14546,6 +14527,23 @@
       "sumber_spek": "tests/test_frame_acuan.py",
       "waktu_detik": [
         1.5
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "gerak:dorong_mobil",
+      "kategori": "gerak",
+      "kemampuan": "dorong_mobil",
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "waktu_detik": [
+        0.2,
+        0.6,
+        1,
+        1.4,
+        1.8
       ],
       "resolusi": [
         1080,
