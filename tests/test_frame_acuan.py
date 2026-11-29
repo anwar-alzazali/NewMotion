@@ -97,8 +97,7 @@ def test_inventaris_teks_efek_dan_transisi_menunjuk_ke_implementasi():
             assert nama.split(".", 1)[1] in SUMBER
         else:
             assert f"function {nama}(" in SUMBER
-    assert set(MANIFEST["kategori"]["transisi"]) == {"jatuh"}
-    assert re.search(r'masuk\s*:\s*["\']jatuh["\']', SUMBER)
+    assert set(MANIFEST["kategori"]["transisi"]) == {"jatuh", "geser", "geserkanan", "zoom"}
 
 
 def test_setiap_kasus_memiliki_sumber_waktu_resolusi_kategori_dan_identitas():
@@ -344,7 +343,7 @@ def test_render_kandidat_teks_efek_dan_transisi_untuk_bukti_ci():
 
     for nama in transisi:
         tambah("transisi:" + nama, {
-            "benda": [{"jenis": "buku", "x": 540, "y": 1450, "s": 0.8, "masuk": nama}]
+            "benda": [{"jenis": "kartu_dalil", "x": 540, "y": 1450, "s": 0.8, "kitab": "UJI", "no": "01", "teks": "Transisi masuk", "masuk": nama}]
         })
 
     cerita = {
