@@ -55,7 +55,10 @@ def test_renderer_disiapkan_di_panggung_dalam_urutan_ketergantungan():
     )
     posisi = [PANGGUNG.index(simbol) for simbol in urutan]
     assert posisi == sorted(posisi)
-    assert PANGGUNG.index("const rendererWajah =") < PANGGUNG.index("rendererPose = window.buatRendererPose")
+    assert (
+        PANGGUNG.index("const rendererWajah =")
+        < PANGGUNG.index("rendererPose = window.buatRendererPose")
+    )
 
 
 def test_html_memuat_panggung_setelah_semua_pemilik_dan_sebelum_bootstrap():
@@ -75,9 +78,23 @@ def test_html_memuat_panggung_setelah_semua_pemilik_dan_sebelum_bootstrap():
 
 
 def test_pembaca_sumber_menggunakan_modul_panggung_baru():
-    katalog = (AKAR / "newmotion" / "domain" / "katalog_renderer.py").read_text(encoding="utf-8")
-    kemampuan = (AKAR / "newmotion" / "domain" / "kemampuan_tokoh.py").read_text(encoding="utf-8")
-    validasi = (AKAR / "newmotion" / "application" / "validasi_papan_manual.py").read_text(encoding="utf-8")
+    katalog = (AKAR / "newmotion" / "domain" / "katalog_renderer.py").read_text(
+        encoding="utf-8"
+    )
+    kemampuan = (AKAR / "newmotion" / "domain" / "kemampuan_tokoh.py").read_text(
+        encoding="utf-8"
+    )
+    validasi = (AKAR / "newmotion" / "application" / "validasi_papan_manual.py").read_text(
+        encoding="utf-8"
+    )
+    katalog_karakter = (
+        AKAR / "mesin-video" / "papan" / "karakter" / "katalog.py"
+    ).read_text(encoding="utf-8")
+    katalog_aplikasi = (AKAR / "newmotion" / "application" / "katalog_renderer.py").read_text(
+        encoding="utf-8"
+    )
     assert "CERITA_PANGGUNG_JS" in katalog
     assert "CERITA_PANGGUNG_JS" in kemampuan
     assert "CERITA_PANGGUNG_JS.read_text" in validasi
+    assert "CERITA_PANGGUNG_JS" in katalog_karakter
+    assert "CERITA_PANGGUNG_JS" in katalog_aplikasi
