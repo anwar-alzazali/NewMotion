@@ -81,7 +81,8 @@ def test_inventaris_latar_tanah_dan_ruang_lengkap():
     assert set(MANIFEST["kategori"]["ruang"]) == _cabang(ruang)
     assert set(MANIFEST["kategori"]["tanah"]) == {"garis"} | _cabang(tanah)
     assert set(MANIFEST["kategori"]["variasi_latar"]) == {"langit.terang", "langit.gelap", "malam.siang", "malam.gelap", "matahari", "latar_gambar", "latar_gambar.redup", "gaya.cerah"}
-    assert all(k in SUMBER_PANGGUNG for k in ("S.langit", "S.malam", "S.matahari", "S.latar_gambar", "S.redup", "C.cerah"))
+    assert all(k in SUMBER_PANGGUNG for k in ("S.langit", "S.malam", "S.matahari", "S.latar_gambar", "S.redup", "CERAH"))
+    assert "C.cerah" in SUMBER
 
 
 def test_inventaris_pose_dan_gerak_lengkap():
