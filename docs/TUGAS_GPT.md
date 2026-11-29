@@ -73,37 +73,34 @@ penetapan frame acuan; bukan bagian dari perapian renderer.
 
 **Batas bersama yang wajib untuk setiap Tugas 16–23:**
 
-**Daftar berkas pendukung yang boleh disentuh oleh Tugas 16–23** (hanya bagian yang diperlukan oleh pemisahan aktif; daftar ini bukan izin untuk perubahan perilaku):
-- Pembaca/penyisip sumber:
-  - `mesin-video/papan_buat.py:374` — membaca teks sumber dan menyisipkannya ke JavaScript HTML.
-  - `newmotion/application/katalog_renderer.py:15,27` — menetapkan `CERITA_JS` dan membaca sumber untuk mengekstrak katalog benda.
-  - `newmotion/application/kemampuan_tokoh.py:13,21` — membaca sumber untuk mengekstrak pose, aksi, kait, dan kemampuan tokoh.
-  - `newmotion/application/validasi_papan_manual.py:21,37` — mengimpor `CERITA_JS` dari katalog renderer lalu membaca sumber untuk membangun daftar kunci shot.
-  - `newmotion/paket_genre/kisah_islami/pengarah_naskah.py:141,144–148` — menetapkan jalur `CERITA_JS` dan membaca sumber melalui `_jenis_dari_cerita_js()` untuk benda, ruang, pose, dan palet.
-  - `newmotion/paket_genre/cerita_umum/pengarah_naskah.py:16` — tidak membaca sumber pada snapshot ini, tetapi menyimpan daftar palet/ruang yang secara eksplisit diselaraskan dengan `cerita.js`; perlu diselaraskan saat kontrak latar/ruang dipindahkan.
-  - `mesin-video/papan/uji_tokoh.py:64,305` — mengurai daftar pose dari objek `POSE` di sumber.
-- Penulis sumber:
-  - `newmotion/application/penerbit_komponen.py:45–47,55` — membaca lalu **menulis ulang** `mesin-video/papan/cerita.js` dengan menyisipkan cabang komponen; perintah Git-nya juga menambahkan berkas tersebut. Ini satu-satunya penulis langsung yang teridentifikasi dalam pemeriksaan terarah ini.
-- Tes yang membaca, menguji, atau memakai kontrak pembaca/penulis:
-  - `mesin-video/papan/karakter/test_uji_tokoh.py:20–21` — membaca sumber untuk menguji daftar pose.
-  - `tests/test_konsep_abstrak.py:89–91` — membaca sumber untuk memastikan label konsep.
-  - `tests/test_penataan_panggung.py:159,168` — membaca sumber untuk menguji dukungan kendaraan, profil, dan titik kait.
-  - `tests/test_pustaka_benda.py:20` — memverifikasi katalog benda yang berasal dari sumber.
-  - `tests/test_validasi_papan_manual.py` — menguji validator yang membaca sumber melalui `CERITA_JS`.
-  - `tests/test_pembuat_komponen.py:9,85–95` — menguji penyisipan cabang yang digunakan penerbit komponen.
-  - `tests/test_lembar_semua_benda.py:8,20` — menguji data katalog yang dibaca melalui `katalog_renderer`.
-  - `mesin-video/papan/lembar_semua_benda.py:111,114` dan `mesin-video/papan/ukur_benda.py:28,33` — alat ukur/lembar bukti yang memakai katalog hasil ekstraksi sumber.
-- Workflow yang memeriksa sumber atau menjalankan tes/pembaca terkait:
-  - `.github/workflows/test-runtime.yml:47,110` — memeriksa sintaks `cerita.js` dan menjalankan `uji_tokoh.py`.
-  - `.github/workflows/test-karakter.yml:5–20,40` — menjadikan `cerita.js` dan `uji_tokoh.py` pemicu workflow, lalu memeriksa sintaks renderer.
-  - `.github/workflows/uji-tokoh.yml:33` dan `.github/workflows/uji-renderer.yml:30` — menjalankan `uji_tokoh.py`.
+**Inventaris ketergantungan `cerita.js` (hasil pencarian penuh pada commit `4378c2b`):**
 
-**Hasil pemeriksaan pengarah naskah:**
-- `newmotion/paket_genre/kisah_islami/pengarah_naskah.py` benar-benar membaca `cerita.js` pada runtime melalui `CERITA_JS.read_text()`.
-- `newmotion/paket_genre/cerita_umum/pengarah_naskah.py:16` hanya menyebut `cerita.js` dalam komentar penyelarasan palet/ruang; pada berkas yang diperiksa tidak ada pembacaan atau penulisan sumber.
-- `newmotion/application/pengarah_naskah.py` tidak ditemukan pada pohon berkas cabang dasar; dua berkas pengarah naskah yang ditemukan berada di paket genre seperti di atas.
+- **Pembaca langsung dan penyisip HTML:**
+  - `mesin-video/papan_buat.py:379` — membaca teks `cerita.js` dan menyisipkannya ke HTML melalui `buat_html()`. Semua pemanggil `buat_html()` ikut terpengaruh bila cara penyisipan berubah. Kelompok pemanggil tidak langsung meliputi `mesin-video/periksa.py`, `otomatis.py`, `papan_musik.py`, `papan/efek_suara.py`, `papan/lembar_*.py`, `papan/ukur_benda.py`, `papan/uji_tokoh.py`, `newmotion/application/{jalur_manual,katalog_suara,lembar_periksa,pratinjau_visual,produksi_final,validasi_job}.py`, `newmotion/infrastructure/render/papan_lama.py`, dan `newmotion/paket_genre/kisah_islami/{kartu_dalil,pengarah_naskah,penjaga_tokoh_legacy}.py`, beserta beberapa tes dan workflow render. Kelompok ini dicatat melalui titik tunggal `papan_buat.py`; pelaksana tidak perlu menyentuh semua pemanggil satu per satu.
+  - `newmotion/application/katalog_renderer.py:15,27` — menetapkan `CERITA_JS` dan membaca sumber untuk katalog benda.
+  - `newmotion/application/kemampuan_tokoh.py:13,21` — membaca sumber untuk kemampuan tokoh, pose, aksi, dan kait.
+  - `newmotion/application/validasi_papan_manual.py:21,37` — memakai `CERITA_JS` dari katalog renderer untuk membaca kunci shot.
+  - `newmotion/paket_genre/kisah_islami/pengarah_naskah.py:141,144–148` — membaca sumber melalui `CERITA_JS` untuk jenis benda, ruang, pose, dan palet.
+  - `mesin-video/papan/uji_tokoh.py:64,305` — mengurai daftar pose dari sumber.
+- **Penulis tunggal:**
+  - `newmotion/application/penerbit_komponen.py:45–47,55` — satu-satunya penulis `cerita.js`. Penerbit mencari teks `function benda(o, t, d)`, penanda `// ---- TITIK KAIT`, dan pola `j === "nama"` untuk menyisipkan cabang komponen.
+- **Ketergantungan tidak langsung/penyelarasan:**
+  - `newmotion/paket_genre/cerita_umum/pengarah_naskah.py:16` hanya memuat komentar dan daftar palet/ruang yang perlu diselaraskan; bukan pembaca langsung.
+  - Semua pemanggil `buat_html()` tercakup dalam kelompok titik tunggal `mesin-video/papan_buat.py:379` di atas.
+- **Tes dan alat yang mengunci kontrak:**
+  - `mesin-video/papan/karakter/test_uji_tokoh.py:20–21`, `tests/test_konsep_abstrak.py:89–91`, `tests/test_penataan_panggung.py:159,168`, `tests/test_pustaka_benda.py:20`, `tests/test_validasi_papan_manual.py`, `tests/test_pembuat_komponen.py:9,85–95`, dan `tests/test_lembar_semua_benda.py:8,20`.
+  - Alat katalog/bukti: `mesin-video/papan/lembar_semua_benda.py:111,114` dan `mesin-video/papan/ukur_benda.py:28,33`.
+  - `tests/test_genre.py:154` hanya membaca `direktur.py` dan `arah_visual.py`, bukan `cerita.js`.
+- **Workflow terkait:**
+  - `.github/workflows/test-runtime.yml:47,110`, `.github/workflows/test-karakter.yml:5–20,40`, `.github/workflows/uji-tokoh.yml:33`, dan `.github/workflows/uji-renderer.yml:30`.
+- **Batas hasil pencarian:** tidak ditemukan pembaca lain yang menyusun nama `cerita.js` secara dinamis maupun pola glob `*.js`. Daftar ini adalah inventaris final berdasarkan pencarian penuh pada commit `4378c2b`; bukan permintaan untuk mengulang audit penuh.
 
-**Syarat awal wajib sebelum Tugas 16 dimulai:** pencarian menyeluruh seluruh repo belum dapat dinyatakan tuntas. GitHub Code Search mengembalikan `total_count=0` dengan `incomplete_results=true`; pencarian connector juga tidak mengembalikan hasil. Pohon repo rekursif memuat 453 berkas; pemeriksaan langsung telah menemukan pembaca/penulis dan rujukan tes/workflow di atas, tetapi tidak semua blob repo berhasil dipindai. Karena itu, sebelum menyentuh `cerita.js`, pelaksana Tugas 16 wajib melakukan pencarian literal `cerita.js` dan `CERITA_JS` pada seluruh pohon kerja (termasuk seluruh folder tes, skrip, konfigurasi, dan `.github/workflows`), menyimpan hasil pencarian, meninjau setiap kecocokan untuk klasifikasi baca/tulis/uji/pemicu, lalu memperbarui daftar ini dan daftar `boleh disentuh`. **Tidak boleh mulai pemindahan kode sebelum syarat ini terpenuhi.** Setiap tugas 17–23 mengulang pencarian pada cabang terbarunya karena pemanggil baru dapat ditambahkan setelah tahap sebelumnya.
+**Syarat ringan untuk tugas 17–23:** pada awal setiap tugas, jalankan satu pencarian untuk menangkap rujukan baru sejak inventaris dasar:
+```sh
+grep -RInE 'cerita\.js|CERITA_JS' --exclude-dir=.git .
+```
+Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengulang audit penuh. Jika ada rujukan baru, klasifikasikan dan tambahkan ke daftar berkas pendukung sebelum mengubah kode.
+
 
 - Semua pembaca dan penulis sumber di atas harus disesuaikan bila kontrak pemisahan memerlukannya; seluruh tes/workflow terkait harus tetap berjalan dan tidak boleh mengubah atau melewati perilaku lama.
 - Sebelum dan sesudah setiap pemisahan, hasil katalog harus **sama persis**: himpunan nama, jenis, parameter, penanda animasi/waktu, kait, dan kemampuan yang diekspos. Simpan hasil sebelum sebagai bukti; bandingkan hasil sesudah secara otomatis. Tidak boleh ada entri hilang/bertambah/berubah akibat pemindahan.
@@ -122,7 +119,7 @@ penetapan frame acuan; bukan bagian dari perapian renderer.
 - **Berkas yang boleh disentuh:** `cerita.js`, modul baru `cerita_benda.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/application/katalog_renderer.py`, `newmotion/application/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes dan workflow terkait), serta bukti.
 - **Di luar lingkup:** latar, karakter, kait, IK, pose, wajah, lip-sync, pakaian, teks, efek, penambahan benda.
 - **Bergantung pada:** Tugas 16.
-- **Selesai bila:** renderer benda terpisah; ketiga pembaca sumber tetap bekerja; katalog sebelum/sesudah identik; semua benda lama terdaftar; frame acuan identik.
+- **Selesai bila:** renderer benda terpisah; ketiga pembaca sumber tetap bekerja; katalog sebelum/sesudah identik; semua benda lama terdaftar; frame acuan identik; **kontrak penerbit komponen tetap utuh**: teks `function benda(o, t, d)`, penanda `// ---- TITIK KAIT`, dan pola `j === "nama"` tetap tersedia di modul tempat fungsi benda dipindahkan atau `penerbit_komponen.py` diarahkan ke modul tersebut; `tests/test_pembuat_komponen.py` lulus.
 - **Cara membatalkan:** kembalikan fungsi benda ke file asal tanpa mengubah katalog.
 
 ### Tugas 18 — Pisahkan titik kait dan IK
