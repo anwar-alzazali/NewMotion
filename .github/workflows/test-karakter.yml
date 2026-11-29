@@ -9,6 +9,7 @@ on:
       - 'mesin-video/papan/cerita_wajah.js'
       - 'mesin-video/papan/cerita_teks.js'
       - 'mesin-video/papan/cerita_efek.js'
+      - 'tests/test_renderer_efek.py'
       - 'mesin-video/papan/cerita_pose.js'
       - 'mesin-video/papan/uji_tokoh.py'
       - 'mesin-video/papan/uji_interaksi.py'
