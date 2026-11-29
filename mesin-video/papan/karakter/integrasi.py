@@ -148,13 +148,13 @@ def integrasikan_spec(spec, fps=None):
             karakter = boneka.get("karakter")
             if karakter is not None and not boneka.get("_gabungan"):
                 integrasikan_tokoh(boneka, karakter, durasi)
-                if any(nama == "dorong_mobil" for _, nama in boneka.get("pose") or []):
-                    id_mobil = boneka.get("kait")
-                    mobil = next(
-                        (b for b in shot.get("benda") or []
-                         if b.get("id") is not None and str(b["id"]) == str(id_mobil)),
-                        None,
-                    )
-                    if mobil is None or mobil.get("jenis") != "mobil_luar":
-                        raise ValueError("gerak dorong_mobil harus mengait ke benda berjenis mobil_luar pada shot yang sama")
+            if any(nama == "dorong_mobil" for _, nama in boneka.get("pose") or []):
+                id_mobil = boneka.get("kait")
+                mobil = next(
+                    (b for b in shot.get("benda") or []
+                     if b.get("id") is not None and str(b["id"]) == str(id_mobil)),
+                    None,
+                )
+                if mobil is None or mobil.get("jenis") != "mobil_luar":
+                    raise ValueError("gerak dorong_mobil harus mengait ke benda berjenis mobil_luar pada shot yang sama")
     return spec
