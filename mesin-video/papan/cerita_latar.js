@@ -45,7 +45,7 @@
         return s;
       }
       // (27 Nov) variasi per video: cerita.variasi (mis. judul) -> bilangan acak tetap; tanpa itu bentuk lama dipakai
-      const VAR = C.variasi == null ? null : String(C.variasi).split("").reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 100003, 7);
+      const VAR = ctx.C.variasi == null ? null : String(C.variasi).split("").reduce((a, ch) => (a * 31 + ch.charCodeAt(0)) % 100003, 7);
       function tanah(h, p, jenis) {
         let s = `<rect x="-2000" y="${h}" width="5080" height="4000" fill="url(#tg)"/>`;
         const r = ctx.rng(VAR == null ? 11 : 11 + VAR), j = jenis || "garis", y_ = () => h + 30 + Math.pow(r(), 1.6) * 900;
