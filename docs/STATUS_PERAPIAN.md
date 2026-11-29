@@ -6,7 +6,7 @@ PR #96 hanya menambahkan dokumen perencanaan; PR tersebut bukan pelaksanaan Tuga
 
 | Nomor | Tugas | Status | PR | Tanggal | Log |
 |---:|---|---|---|---|---|
-| 10 | Frame acuan menyeluruh semua kategori renderer | DIKERJAKAN | — | 29 Nov 2026 | — |
+| 10 | Frame acuan menyeluruh semua kategori renderer | DIKERJAKAN | #97 | 29 Nov 2026 | `docs/log_kerja/2026-11-29-tugas-10-frame-acuan.md` |
 | 11 | Fitur: pose dan titik kait untuk mendorong mobil | BELUM | — | — | — |
 | 12 | Satu katalog kanonis kemampuan karakter dengan kolom jenis | BELUM | — | — | — |
 | 13 | Satu pintu render dengan gerbang adab dan dalil | BELUM | — | — | — |
