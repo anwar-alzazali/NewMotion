@@ -6,6 +6,7 @@ on:
     paths:
       - 'mesin-video/papan/karakter/**'
       - 'mesin-video/papan/cerita.js'
+      - 'mesin-video/papan/cerita_pose.js'
       - 'mesin-video/papan/uji_tokoh.py'
       - 'mesin-video/papan/uji_interaksi.py'
       - 'mesin-video/papan_buat.py'
