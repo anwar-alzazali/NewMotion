@@ -91,7 +91,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add newmotion/application/data/ukuran_benda.json docs/BEKAL_PAPAN_MANUAL.md
+          git add newmotion/domain/data/ukuran_benda.json docs/BEKAL_PAPAN_MANUAL.md
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Ukuran benda dan bekal papan manual diperbarui oleh CI"
           for i in 1 2 3; do
