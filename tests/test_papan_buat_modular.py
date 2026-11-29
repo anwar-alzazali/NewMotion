@@ -60,3 +60,21 @@ def test_cli_lama_tetap_menyediakan_semua_opsi():
     }
 
     assert {"spec", "-o", "--html", "--pratinjau", "-d", "--tanpa-suara"} <= opsi
+
+
+def test_audio_final_dimiliki_modul_audio_dan_dipanggil_cli():
+    sumber = (MESIN_VIDEO / "papan_buat.py").read_text(encoding="utf-8")
+    pohon = ast.parse(sumber)
+    main = next(
+        node for node in pohon.body
+        if isinstance(node, ast.FunctionDef) and node.name == "main"
+    )
+    panggilan = [
+        node for node in ast.walk(main)
+        if isinstance(node, ast.Call)
+        and isinstance(node.func, ast.Name)
+        and node.func.id == "render_audio_final"
+    ]
+    assert len(panggilan) == 1
+    assert len(panggilan[0].args) == 8
+    assert hasattr(audio, "render_audio_final")
