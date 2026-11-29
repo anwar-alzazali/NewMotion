@@ -9070,7 +9070,7 @@
       "kategori": "parameter_benda",
       "kemampuan": "kartu_dalil",
       "parameter": "masuk",
-      "nilai_uji": 1,
+      "nilai_uji": "jatuh",
       "waktu_detik": [
         0.6
       ],
