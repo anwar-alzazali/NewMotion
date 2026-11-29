@@ -226,10 +226,11 @@
   // ---- TITIK KAIT (27 Nov): benda/ruang menyediakan dudukan, pegangan, pijakan, dan sudut pandang tokoh.
   // Koordinat lokal benda menghadap kanan (sebelum translate/scale benda). Boneka {kait: id benda | "jok_depan" | "jok_belakang"}
   // ditempelkan: pinggul ke dudukan, kaki ke pijakan, tangan ke pegangan (IK dua tulang), sudut tokoh mengikuti benda.
-  let ik2Pose, keTPose;
-  const { POSE, poseGerak, isiPose, paduPose, poseKini, rangka } = window.buatRendererPose({ clamp, mix, halus, sentak, BADAN, warna, get ik2() { return ik2Pose; }, get keT() { return keTPose; }, rng, INK, bajuDetail });
+  let rendererPose;
+  const poseKini = (...args) => rendererPose.poseKini(...args);
   const { KAIT, kaitDunia, ik2, keT, putarTitik, tanganDunia, targetTanganLokal, posisiTanganBawaan } = window.buatRendererKait({ v, clamp, poseKini });
-  ik2Pose = ik2; keTPose = keT;
+  rendererPose = window.buatRendererPose({ clamp, mix, halus, sentak, BADAN, warna, ik2, keT, rng, INK, bajuDetail });
+  const { POSE, poseGerak, isiPose, paduPose, rangka } = rendererPose;
 
 
   // ---- RANGKA BERSENDI (6 Nov): boneka.pose = nama | {sendi...} | [[t, nama|{...}], ...] (relatif shot; transisi `lama` 0,45 dtk)
