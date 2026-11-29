@@ -26,6 +26,8 @@ def test_pakaian_dimiliki_modul_wajah():
     assert "function bajuDetail(" in WAJAH
     assert "function siapkanPakaian(" in WAJAH
     assert "function bajuDetail(" not in SUMBER
+    assert 'M -4 ${-414 + nafas} L 34 ${-414 + nafas}' in WAJAH
+    assert 'M -4 ${-414 + nafas} L 34 ${-414 + nafas}' not in SUMBER
     assert "rendererWajah.siapkanPakaian(" in SUMBER
 
 
