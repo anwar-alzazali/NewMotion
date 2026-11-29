@@ -21,3 +21,14 @@ def test_kemampuan_sutradara_memakai_katalog_kanonis_yang_sama():
     assert set(hasil["aksi"]) == {
         item["nama"] for item in katalog if item["jenis"] == "gerak"
     }
+
+
+def test_katalog_kait_dibaca_dari_modul_pemilik():
+    hasil = kemampuan()
+    assert hasil["kait"] == {
+        "motor": "samping",
+        "perahu_kecil": "samping",
+        "kursi": "depan",
+        "sofa": "depan",
+        "kasur": "depan",
+    }
