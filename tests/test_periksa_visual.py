@@ -5,7 +5,7 @@ from pathlib import Path
 
 import pytest
 
-from newmotion.application.lembar_periksa import waktu_frame
+from newmotion.application.lembar_periksa import buat_lembar, waktu_frame
 from newmotion.application.pengarah_inti import arahkan_naskah
 from newmotion.paket_genre.kisah_islami import periksa_visual as P
 from newmotion.paket_genre.kisah_islami.rencana_sutradara import terapkan_rencana
@@ -66,7 +66,7 @@ def test_berputar_revisi_sampai_lulus(tmp_path, monkeypatch):
     temuan = {"lulus": False, "temuan": [{"beat": 5, "berat": "berat", "masalah": "lubang masih terlihat",
                                           "saran": "lubang 0"}], "catatan": "-"}
     http, catat = _palsu([json.dumps(temuan), json.dumps(baru), json.dumps({"lulus": True, "temuan": []})])
-    rencana, _, log = P.berputar(NASKAH, RENCANA, tmp_path, putaran=2, http=http)
+    rencana, _, log = P.berputar(NASKAH, RENCANA, tmp_path, putaran=2, arahkan_naskah_fn=arahkan_naskah, buat_lembar_fn=buat_lembar, http=http)
     assert len(catat) == 3 and rencana["beat"][4]["teks_layar"] == "UTUH LAGI"
     assert [e["putaran"] for e in log] == [0, 1] and log[0]["revisi"] == "claude-sonnet-5-5"
     assert catat[0]["messages"][0]["content"][0]["type"] == "image"       # lembar dikirim sebagai gambar
