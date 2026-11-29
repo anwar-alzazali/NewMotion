@@ -8995,7 +8995,9 @@
       "kategori": "parameter_benda",
       "kemampuan": "kartu_dalil",
       "parameter": "arab_baris",
-      "nilai_uji": 1,
+      "nilai_uji": [
+        "نص تجريبي"
+      ],
       "waktu_detik": [
         0.6
       ],
@@ -11387,7 +11389,16 @@
       "kategori": "parameter_benda",
       "kemampuan": "rantai",
       "parameter": "node",
-      "nilai_uji": 1,
+      "nilai_uji": [
+        {
+          "teks": "Awal",
+          "warna": "#f2a54a"
+        },
+        {
+          "teks": "Akhir",
+          "warna": "#7fb3e8"
+        }
+      ],
       "waktu_detik": [
         0.6
       ],
@@ -11617,7 +11628,18 @@
       "kategori": "parameter_benda",
       "kemampuan": "rincian",
       "parameter": "baris",
-      "nilai_uji": 1,
+      "nilai_uji": [
+        [
+          0.2,
+          "Pendapatan",
+          100000
+        ],
+        [
+          1.2,
+          "Potongan",
+          25000
+        ]
+      ],
       "waktu_detik": [
         0.6
       ],
