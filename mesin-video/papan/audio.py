@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import os
-import subprocess
 
 from papan.berkas import cari
 from papan.render import render_cepat
@@ -76,4 +75,6 @@ def render_audio_final(spec, sfx, dur, suara, dasar, keluaran, tanpa_suara, html
     else:
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", sunyi, "-i", wav, "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "160k", "-shortest", keluaran], check=True)
     os.remove(sunyi)
+    if spec.get("rekaman") and not tanpa_suara:
+        campur_rekaman(keluaran, spec["rekaman"], dur, dasar, spec.get("duck_rasio", 12), spec.get("keras_lufs"))
 
