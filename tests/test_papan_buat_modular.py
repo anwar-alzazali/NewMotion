@@ -39,6 +39,7 @@ def test_fungsi_lama_dimiliki_modul_tanggung_jawabnya():
     assert papan_buat.durasi_audio is audio.durasi_audio
     assert papan_buat.campur_rekaman is audio.campur_rekaman
     assert papan_buat.render_cepat is render.render_cepat
+    assert papan_buat.periksa_html is render.periksa_html
     assert papan_buat.sematkan_gambar is pembentuk_html.sematkan_gambar
 
 
@@ -78,3 +79,10 @@ def test_audio_final_dimiliki_modul_audio_dan_dipanggil_cli():
     assert len(panggilan) == 1
     assert len(panggilan[0].args) == 8
     assert hasattr(audio, "render_audio_final")
+
+
+def test_cli_mendelegasikan_pemeriksaan_html_dan_pratinjau_ke_renderer():
+    sumber = (MESIN_VIDEO / "papan_buat.py").read_text(encoding="utf-8")
+    utama = sumber[sumber.index("def main():"):]
+    assert "periksa_html(html, a.d, a.pratinjau, a.o)" in utama
+    assert "sync_playwright" not in utama
