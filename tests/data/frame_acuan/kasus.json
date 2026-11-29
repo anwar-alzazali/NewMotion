@@ -3241,22 +3241,6 @@
       "sumber_spek": "tests/test_frame_acuan.py"
     },
     {
-      "id": "gerak:dorong_mobil",
-      "kategori": "gerak",
-      "kemampuan": "dorong_mobil",
-      "waktu_detik": [
-        0.6,
-        1.5,
-        2.8
-      ],
-      "resolusi": [
-        1080,
-        1920
-      ],
-      "sumber_spek": "tests/test_frame_acuan.py",
-      "manifest": "tests/data/frame_acuan/manifest.json"
-    },
-    {
       "id": "gerak:duduk",
       "kategori": "gerak",
       "kemampuan": "duduk",
@@ -13608,6 +13592,24 @@
         1920
       ],
       "sumber_spek": "tests/test_frame_acuan.py",
+      "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "gerak:dorong_mobil",
+      "kategori": "gerak",
+      "kemampuan": "dorong_mobil",
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "waktu_detik": [
+        0.2,
+        0.6,
+        1,
+        1.4,
+        1.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
       "manifest": "tests/data/frame_acuan/manifest.json"
     }
   ]
