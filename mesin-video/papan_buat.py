@@ -19,6 +19,14 @@ from papan.lipsink import data_tokoh, data_tokoh_tempel
 from papan.audio import campur_rekaman, durasi_audio
 from papan.render import render_cepat
 from papan.validasi import SpekDitolak, jaga_spek
+
+from papan.html import (
+    _buat_html_sudah_dijaga,
+    efek_kartu_dalil,
+    sematkan_gambar,
+)
+
+
 __all__ = [
     "cari", "frasa", "pasang_waktu", "data_tokoh", "data_tokoh_tempel",
     "campur_rekaman", "durasi_audio", "render_cepat", "SpekDitolak",
@@ -26,12 +34,6 @@ __all__ = [
     "efek_kartu_dalil", "sematkan_gambar",
 ]
 
-from papan.html import (
-    _buat_html_sudah_dijaga,
-    buat_html as _buat_html_publik,
-    efek_kartu_dalil,
-    sematkan_gambar,
-)
 
 
 def buat_html(spec, dasar="."):
@@ -79,8 +81,6 @@ def main():
         print("selesai", a.o, dur, "dtk;", len(sfx), "efek suara")
     else:
         print("html", html, "durasi", dur)
-
-
 
 if __name__ == "__main__":
     main()
