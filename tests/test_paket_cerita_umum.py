@@ -101,8 +101,7 @@ def test_paket_cerita_umum_lolos_integrasi_html_tanpa_render():
     import papan_buat
 
     spek, _, _ = arahkan_naskah(_naskah())
-    papan_buat.jaga_spek(spek)
-    html = papan_buat.buat_html(spek, dasar=str(akar), sudah_dijaga=True)
+    html = papan_buat.buat_html(spek, dasar=str(akar))
 
     assert 'motor-beat-001' in html
     assert 'mengendarai_motor' in html
