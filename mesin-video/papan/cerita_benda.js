@@ -4,6 +4,7 @@
     const {
       C, CERAH, clamp, halus, mix, warna, rng, esc, v, INK, campur, VAR,
       retak, garis2, bintik4, lembar, kitab, sosok, lidah, figur,
+      teks, tengah, gelembung, gambar,
     } = ctx;
 
     function benda(o, t, d) {
