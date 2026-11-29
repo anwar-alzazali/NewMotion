@@ -120,10 +120,9 @@ def test_kontrak_menolak_penjaga_dalil_yang_bukan_fungsi():
 
 def test_renderer_menjadi_satu_satunya_gerbang_penjaga_genre():
     akar = Path(__file__).resolve().parents[1]
-    sumber = (akar / "mesin-video" / "papan_buat.py").read_text(encoding="utf-8")
+    sumber = (akar / "mesin-video" / "papan" / "validasi.py").read_text(encoding="utf-8")
     awal = sumber.index("def jaga_spek(spec):")
-    akhir = sumber.index("\ndef buat_html", awal)
-    gerbang = sumber[awal:akhir]
+    gerbang = sumber[awal:]
     assert "for penjaga in penjaga_tokoh:" in gerbang
     assert "for penjaga in penjaga_dalil:" in gerbang
     assert "dict.fromkeys(" in gerbang
