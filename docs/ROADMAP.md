@@ -59,12 +59,15 @@ Tugas 16–23 pemecahan lengkap `cerita.js` (latar, benda, kait/IK, pose/gerak, 
 teks, efek, perakitan panggung) → Tugas 24 antrean naskah → Tugas 25 penghapusan shim/legacy setelah
 aturan dipindahkan, diuji, dan disetujui pemilik.
 
-Pemisahan `cerita.js` harus mempertahankan hasil katalog sebelum/sesudah identik. Pembaca/penulis yang
-sudah teridentifikasi mencakup `mesin-video/papan_buat.py`, `newmotion/application/katalog_renderer.py`,
-`newmotion/application/kemampuan_tokoh.py`, `newmotion/application/validasi_papan_manual.py`,
-`newmotion/paket_genre/kisah_islami/pengarah_naskah.py`, daftar palet/ruang di `newmotion/paket_genre/cerita_umum/pengarah_naskah.py`, `mesin-video/papan/uji_tokoh.py`, dan
-penulis `newmotion/application/penerbit_komponen.py`. Tes dan workflow terkait juga tercantum di
-`docs/TUGAS_GPT.md`. Pencarian literal menyeluruh seluruh repo belum terverifikasi; sebelum Tugas 16
-boleh dimulai, pencarian `cerita.js` dan `CERITA_JS` wajib dituntaskan pada seluruh pohon repo,
-termasuk tes dan `.github/workflows`, lalu daftar berkas diperbarui. Perapian tidak boleh mengubah hasil
-video lama; setiap perubahan visual menunggu pemeriksaan pemilik.
+Pemisahan `cerita.js` harus mempertahankan hasil katalog sebelum/sesudah identik. Inventaris final
+berdasarkan pencarian penuh pada commit `4378c2b` tercantum di `docs/TUGAS_GPT.md`: pembaca langsung
+mencakup `mesin-video/papan_buat.py:379` (titik tunggal penyisipan melalui `buat_html()`), katalog
+renderer, kemampuan tokoh, validator papan manual, pengarah naskah Kisah Islami, dan `uji_tokoh.py`;
+penulis tunggal adalah `newmotion/application/penerbit_komponen.py`. Semua pemanggil `buat_html()`
+tercakup sebagai satu kelompok tidak langsung, bukan daftar berkas yang harus diubah satu per satu.
+Penerbit bergantung pada penanda fungsi benda dan titik kait; rincian tes, workflow, serta syarat
+mempertahankan penanda tercantum di `docs/TUGAS_GPT.md`. Tidak ditemukan pembaca dinamis lain atau
+glob `*.js`; `test_genre.py:154` tidak membaca `cerita.js`. Pada awal Tugas 17–23 cukup jalankan
+perintah grep ringan yang ditetapkan di `docs/TUGAS_GPT.md` untuk menangkap rujukan baru, bukan
+mengulang audit penuh. Perapian tidak boleh mengubah hasil video lama; setiap perubahan visual
+menunggu pemeriksaan pemilik.
