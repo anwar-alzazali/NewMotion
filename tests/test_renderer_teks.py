@@ -4,6 +4,7 @@ from pathlib import Path
 AKAR = Path(__file__).resolve().parents[1]
 PAPAN = AKAR / "mesin-video" / "papan"
 SUMBER = (PAPAN / "cerita.js").read_text(encoding="utf-8")
+PANGGUNG = (PAPAN / "cerita_panggung.js").read_text(encoding="utf-8")
 TEKS = (PAPAN / "cerita_teks.js").read_text(encoding="utf-8")
 PEMBENTUK = (PAPAN / "pembentuk_html.py").read_text(encoding="utf-8")
 
@@ -22,10 +23,11 @@ def test_semua_renderer_teks_dimiliki_modul_teks():
     ):
         assert simbol in TEKS
         assert simbol not in SUMBER
+        assert simbol not in PANGGUNG
 
 
 def test_renderer_teks_disiapkan_sebelum_renderer_benda():
-    assert SUMBER.index("const rendererTeks = window.buatRendererTeks") < SUMBER.index(
+    assert PANGGUNG.index("const rendererTeks = window.buatRendererTeks") < PANGGUNG.index(
         "const benda = window.buatRendererBenda"
     )
 
@@ -39,16 +41,19 @@ def test_renderer_teks_dimuat_sebelum_renderer_adegan():
         PEMBENTUK.index('cerita_wajah.js'),
         PEMBENTUK.index('cerita_teks.js'),
         PEMBENTUK.index('cerita_efek.js'),
+        PEMBENTUK.index('cerita_panggung.js'),
         PEMBENTUK.index('cerita.js'),
     ]
     assert urutan == sorted(urutan)
 
 
 def test_renderer_adegan_memakai_pemilik_label_tokoh_dan_panggung():
-    assert "rendererTeks.labelTokoh(b.nama)" in SUMBER
-    assert "rendererTeks.labelAdegan(C.label)" in SUMBER
+    assert "rendererTeks.labelTokoh(b.nama)" in PANGGUNG
+    assert "rendererTeks.labelAdegan(C.label)" in PANGGUNG
     assert "function labelTokoh(" not in SUMBER
+    assert "function labelTokoh(" not in PANGGUNG
     assert "function labelAdegan(" not in SUMBER
+    assert "function labelAdegan(" not in PANGGUNG
 
 
 def test_urutan_lapisan_teks_tidak_berubah():
@@ -59,5 +64,5 @@ def test_urutan_lapisan_teks_tidak_berubah():
         "tengah(C.tengah, t)",
         "gelembung(C.dialog, t)",
     )
-    posisi = [SUMBER.index(teks) for teks in pemanggilan]
+    posisi = [PANGGUNG.index(teks) for teks in pemanggilan]
     assert posisi == sorted(posisi)
