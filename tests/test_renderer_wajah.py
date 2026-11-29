@@ -41,5 +41,7 @@ def test_renderer_wajah_dimuat_sebelum_renderer_adegan():
 
 def test_renderer_adegan_menggunakan_pemilik_wajah():
     assert "rendererWajah.gambarKepala(" in SUMBER
+    assert "KL, gaya, belakang" in SUMBER
+    assert "KL, gaya, belakang" in WAJAH
     assert "mukaHidup(b, {" in WAJAH
     assert "simbolH(b.simbol, ta)" in WAJAH

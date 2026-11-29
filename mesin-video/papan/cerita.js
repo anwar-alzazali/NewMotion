@@ -248,7 +248,6 @@
   }
   const kunciAkhir = (x, t) => { let r = -9; if (Array.isArray(x) && Array.isArray(x[0])) x.forEach(([k], i) => { if (i > 0 && t >= k) r = k; }); return r; };
   const rendererWajah = window.buatRendererWajah({ clamp, mix, warna, rng, v, balik, INK, KULIT });
-  // wajah: a = alis [dalam, luar] (+ = turun), ay = tinggi alis, mr = skala mata, pu = skala pupil, kl = kelopak 0-1, lirik [x,y], mu = mulut; L/R menimpa satu sisi (L = kiri layar)
   function gambarBendaSerah(jenis, x, y, sk = 1) {
     let isi = "";
     if (jenis === "surat") isi = `<rect x="-34" y="-42" width="68" height="84" rx="4" fill="#f5e7c4" stroke="#8b6b42" stroke-width="5"/><path d="M -22 -20 L 22 -20 M -22 -4 L 22 -4 M -22 12 L 12 12" stroke="#9c8059" stroke-width="4"/>`;
@@ -368,7 +367,7 @@
       b, t, d, nafas, arah, tunduk, mata, wajah, keringat, HD, H, ta, P, KLB, BADAN, KB, BAYANG, PANAS,
     });
     let k = kepala.k;
-    const { hx, hy, ex, ey, muka } = kepala;
+    const { hx, hy, ex, ey, muka, KL, gaya, belakang } = kepala;
     if (!RIG && (lengan === "doa" || lengan === "beri" || lengan === "tolak")) {
       const lk = (sg, ex2, ey2, ex3, ey3) => `<polyline points="${sg * 62},${-360 + nafas} ${ex2},${ey2 + nafas} ${ex3},${ey3 + nafas}" fill="none" stroke="${LBD}" stroke-width="${LW}" stroke-linecap="round" stroke-linejoin="round"/>`;
       if (lengan === "doa") { g = g.replace(lenganKiri, ""); lenganKanan = lk(-1, -96, -250, -56, -330) + lk(1, 96, -250, 56, -330) + `<ellipse cx="-50" cy="${-338 + nafas}" rx="26" ry="16" fill="${b.kulit || KL}" stroke="${INK}" stroke-width="5"/><ellipse cx="50" cy="${-338 + nafas}" rx="26" ry="16" fill="${b.kulit || KL}" stroke="${INK}" stroke-width="5"/>`; }

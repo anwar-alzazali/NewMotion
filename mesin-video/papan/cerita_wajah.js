@@ -1,6 +1,7 @@
 /* Renderer wajah, lip-sync, dan pakaian tokoh. Geometri dipertahankan dari renderer lama. */
 (function () {
   window.buatRendererWajah = function ({ clamp, mix, warna, rng, v, balik, INK, KULIT }) {
+  // wajah: a = alis [dalam, luar] (+ = turun), ay = tinggi alis, mr = skala mata, pu = skala pupil, kl = kelopak 0-1, lirik [x,y], mu = mulut; L/R menimpa satu sisi (L = kiri layar)
   const WJ = {
     netral: { a: [0, 0], mu: "garis" }, senang: { a: [-3, 1], ay: -5, mu: "senyum_buka", sen: 1 }, lega: { a: [-2, 2], ay: -2, mu: "senyum", sen: 1 },
     nyengir: { a: [-3, 1], ay: -4, mu: "gigi", sen: 1 }, tawa: { a: [-2, 2], ay: -8, mata: "lengkung", mu: "tawa", sen: 1 },
@@ -367,7 +368,7 @@
     if (pc && !belakang && b.rambut !== "kerudung") k += `<path d="M -70 -44 L -64 -98 Q 0 -114 64 -98 L 70 -44 Q 0 -58 -70 -44 Z" fill="${pc === true ? "#1d1520" : pc === "putih" ? "#ffffff" : pc}" stroke="${INK}" stroke-width="6"/>` + (pc === "#ffffff" || pc === "putih" ? `<path d="M -60 -60 Q 0 -72 60 -60" stroke="#d8d2c4" stroke-width="4" fill="none"/>` : "");
     k += `</g>`;
 
-      return { k, muka, hx, hy, ex, ey };
+      return { k, muka, hx, hy, ex, ey, KL, gaya, belakang };
     }
 
     return { mukaHidup, simbolH, bajuDetail, siapkanPakaian, gambarKepala };
