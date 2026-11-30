@@ -93,8 +93,13 @@ def test_pembaca_sumber_menggunakan_modul_panggung_baru():
     katalog_aplikasi = (AKAR / "newmotion" / "application" / "katalog_renderer.py").read_text(
         encoding="utf-8"
     )
+    pengarah = (
+        AKAR / "newmotion" / "paket_genre" / "kisah_islami" / "pengarah_naskah.py"
+    ).read_text(encoding="utf-8")
     assert "CERITA_PANGGUNG_JS" in katalog
     assert "CERITA_PANGGUNG_JS" in kemampuan
     assert "CERITA_PANGGUNG_JS.read_text" in validasi
     assert "CERITA_PANGGUNG_JS" in katalog_karakter
     assert "CERITA_PANGGUNG_JS" in katalog_aplikasi
+    assert "CERITA_JS" not in pengarah
+    assert "const PALET = {" in pengarah
