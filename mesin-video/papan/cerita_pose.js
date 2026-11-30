@@ -124,12 +124,14 @@
     const { P, BD, WC, KLB, nafas, ayun, bawahP, t, aksi, id, offset } = o, GM = o.gm || 0, R = Math.PI / 180, hy0 = -200 + J.turun;
     const pakaiP = !!P, wKaki = !P ? 44 : bawahP === "celana" ? 46 : bawahP === "gamis" ? 72 : 64, wnK = !P ? BADAN : bawahP === "gamis" ? BD : WC;
     const titik = [];
+    const petaRig = o.rigOptIn && o.rigData ? rendererRig.petakanBagian(o.rigData) : null;
     let kaki = "", geserY = 0; // geserY: badan ikut turun/naik bila kaki samping digeser ke tanah
     if (o.profilMotor && o.kait) {
       // Kaki tampak samping menempel di pijakan benda: paha sepanjang dudukan, lutut menekuk (IK).
       const pj = o.kait.pijak || [[150, hy0 + 150], [162, hy0 + 150]];
       [[-1, pj[0]], [1, pj[1] || pj[0]]].forEach(([sg, F0]) => {
         const H = [sg < 0 ? -6 : 10, hy0], [K, F] = ik2(H, F0, 104, 100, true);
+        if (petaRig) { const r = rendererRig.titikAnggota(petaRig, "kaki", sg < 0 ? "kiri" : "kanan"); H = r.pangkal; K = r.sendi; F = r.ujung; }
         titik.push([H, K, F]);
         kaki += `<polyline points="${H} ${K} ${F}" fill="none" stroke="${sg < 0 ? warna(wnK, "#000000", 0.24) : wnK}" stroke-width="${wKaki}" stroke-linecap="round" stroke-linejoin="round"/>`;
         kaki += `<path d="M ${F[0] - 22} ${F[1] - 8} q 30 -12 62 4 l 10 14 q -36 10 -72 -2 Z" fill="#2a2024"/>`;
@@ -144,7 +146,7 @@
         const sw = (sg < 0 ? ayun : -ayun) * R;
         const p1 = angkat(pp) - 0.5 * Math.max(0, angkat(ppLawan) - angkat(pp)) + sw, p2 = p1 - (pk < 1 ? angkat(pk) : 0) - Math.max(0, -(s2 ? s2[1] : 0)) * 1.4 * R;
         const tekuk = pp <= 0.6 && J.turun >= 50 ? Math.min(p2, 0.12) : p2; // duduk: betis turun tegak
-        const H = [sg < 0 ? -6 : 10, hy0];
+        let H = [sg < 0 ? -6 : 10, hy0];
         let K, F;
         if (aksi === "menolong" || aksi === "gali") {
           // Kedua kaki tetap menapak saat badan merendah; lutut menekuk dengan IK.
@@ -220,7 +222,8 @@
     // lengan
     const lengan = (sg, s) => {
       let a1 = s[0], a2 = s[1]; if (sg > 0 && J.lambai) a2 += Math.sin(t * 9) * 26 * J.lambai;
-      const sw = ayun * 0.6 * -sg, S = o.profilMotor ? [34 + (sg < 0 ? -8 : 8), -360 + nafas] : [sg * (62 + 26 * GM), -360 + nafas];
+      const sw = ayun * 0.6 * -sg;
+      let S = o.profilMotor ? [34 + (sg < 0 ? -8 : 8), -360 + nafas] : [sg * (62 + 26 * GM), -360 + nafas];
       // Bahu dan kedua lengan berada di bidang samping torso; lengan jauh sedikit lebih tinggi.
       let E = o.profilMotor ? [112 + (sg < 0 ? -8 : 8), -320 + nafas] : [S[0] + sg * Math.sin((a1 + sw) * R) * 85, S[1] + Math.cos((a1 + sw) * R) * 85];
       let H = o.profilMotor ? [218, -284 + nafas + (sg < 0 ? -7 : 0)] : [E[0] + sg * Math.sin((a2 + sw) * R) * 80, E[1] + Math.cos((a2 + sw) * R) * 80];
@@ -237,6 +240,7 @@
         [E, H] = ik2(S, q, 85, 80, false);
       }
       if (sg > 0 && o.tanganTarget) [E, H] = ik2(S, o.tanganTarget, 85, 80, false);
+      if (petaRig) { const r = rendererRig.titikAnggota(petaRig, "lengan", sg < 0 ? "kiri" : "kanan"); S = r.pangkal; E = r.sendi; H = r.ujung; }
       const LB = P && P.bisht ? P.bisht : BD, lb = P && P.bisht ? 46 : 0, man = P && P.bisht ? `<line x1="${mix(E[0], H[0], 0.72)}" y1="${mix(E[1], H[1], 0.72)}" x2="${H[0]}" y2="${H[1]}" stroke="${BD}" stroke-width="28" stroke-linecap="round"/>` : ""; // (27 Nov) bisht: lengan di dalam lengan bisht yang lebar, ujung lengan jubah tampak di pergelangan
       const jalurUtuh = o.rigOptIn
         ? rendererRig.jalurMelaluiSendi(S, E, H, lb || 36).replace("<path ", `<path stroke="${LB}" `)
