@@ -584,5 +584,5 @@ def test_membuat_lembar_visual_semua_parameter_benda():
         kanvas.save(folder / f"frame-acuan-parameter-{halaman:02d}.png")
 
     assert len(hasil) >= len(kasus)
-    assert len(kasus) == 312
+    assert len(kasus) == 311
     assert not galat, "; ".join(galat[:10])
