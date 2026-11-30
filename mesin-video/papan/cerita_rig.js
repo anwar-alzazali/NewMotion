@@ -63,16 +63,23 @@
       const sudutArah = Math.atan2(dy, dx);
       const cosA = clamp((l1*l1 + jarak*jarak - l2*l2) / (2*l1*jarak), -1, 1);
       const sudut = Math.acos(cosA) * (arahTekuk < 0 ? -1 : 1);
-      const siku = [A[0] + Math.cos(sudutArah + sudut) * l1, A[1] + Math.sin(sudutArah + sudut) * l1];
-      const ujung = [A[0] + Math.cos(sudutArah) * jarak, A[1] + Math.sin(sudutArah) * jarak];
-      const sudutAtas = Math.atan2(siku[1] - A[1], siku[0] - A[0]) * 180 / Math.PI;
-      const sudutBawah = (Math.atan2(ujung[1] - siku[1], ujung[0] - siku[0]) -
-        Math.atan2(siku[1] - A[1], siku[0] - A[0])) * 180 / Math.PI;
+      const sikuAwal = [A[0] + Math.cos(sudutArah + sudut) * l1, A[1] + Math.sin(sudutArah + sudut) * l1];
+      const ujungTarget = [A[0] + Math.cos(sudutArah) * jarak, A[1] + Math.sin(sudutArah) * jarak];
+      const atasAwal = Math.atan2(sikuAwal[1] - A[1], sikuAwal[0] - A[0]) * 180 / Math.PI;
+      const bawahAwal = (Math.atan2(ujungTarget[1] - sikuAwal[1], ujungTarget[0] - sikuAwal[0]) -
+        Math.atan2(sikuAwal[1] - A[1], sikuAwal[0] - A[0])) * 180 / Math.PI;
       const aMin = batas.min == null ? -180 : batas.min, aMaks = batas.maks == null ? 180 : batas.maks;
+      const sudutAtas = clamp(atasAwal, aMin, aMaks);
+      const sudutBawah = clamp(bawahAwal, batas.bawah_min == null ? -180 : batas.bawah_min,
+        batas.bawah_maks == null ? 180 : batas.bawah_maks);
+      const radAtas = sudutAtas * Math.PI / 180;
+      const radBawah = radAtas + sudutBawah * Math.PI / 180;
+      const siku = [A[0] + Math.cos(radAtas) * l1, A[1] + Math.sin(radAtas) * l1];
+      const ujung = [siku[0] + Math.cos(radBawah) * l2, siku[1] + Math.sin(radBawah) * l2];
+      const sisa = Math.hypot(target[0] - ujung[0], target[1] - ujung[1]);
       return { pangkal: A.slice(), siku, ujung, panjang: [l1, l2],
-        terjangkau: jarakAsli >= minimum && jarakAsli <= maksimum,
-        sisa: Math.max(0, jarakAsli - maksimum, minimum - jarakAsli),
-        sudut: [clamp(sudutAtas, aMin, aMaks), clamp(sudutBawah, aMin, aMaks)] };
+        terjangkau: sisa <= 0.5,
+        sisa, sudut: [sudutAtas, sudutBawah] };
     }
     function ik2(A, P, l1, l2, atas) {
       const hasil = selesaikanDuaRuas(A, P, l1, l2, atas ? -1 : 1);
