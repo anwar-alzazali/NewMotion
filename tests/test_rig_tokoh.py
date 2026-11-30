@@ -15,7 +15,7 @@ from newmotion.domain.rig_tokoh import (
 
 def _rig():
     return RigTokoh(ruas=(
-        RuasRig("badan", None, 0, (10, 20), 90, bagian="badan"),
+        RuasRig("badan", None, 215, (10, 20), 90, bagian="badan"),
         RuasRig("bahu_kanan", "badan", 12, (0, -5), bagian="bahu", lapisan=2),
         RuasRig("lengan_atas_kanan", "bahu_kanan", 85, (8, 0), 20,
                 -45, 120, 1, 3, "lengan"),
@@ -47,7 +47,7 @@ def test_rig_tidak_aktif_tanpa_opt_in_eksplisit():
 
 
 @pytest.mark.parametrize("ruas,pesan", [
-    ((RuasRig("akar", None, 0), RuasRig("akar", None, 0)), "ID ruas duplikat"),
+    ((RuasRig("akar", None, 10), RuasRig("akar", None, 0)), "ID ruas duplikat"),
     ((RuasRig("akar", None, 0), RuasRig("anak", "hilang", 4)), "induk tidak ditemukan"),
     ((RuasRig("akar", "anak", 4), RuasRig("anak", "akar", 4)), "siklus hierarki"),
     ((RuasRig("akar", None, 0), RuasRig("anak", "akar", 0)), "panjang ruas harus positif"),
@@ -67,7 +67,28 @@ def test_aktivasi_opt_in_menolak_rig_tidak_valid():
 
 def test_rig_mendukung_badan_dua_ruas_tanpa_skinning():
     rig = RigTokoh(ruas=(
-        RuasRig("badan_bawah", None, 0, bagian="badan"),
+        RuasRig("badan_bawah", None, 90, bagian="badan"),
         RuasRig("badan_atas", "badan_bawah", 90, bagian="badan"),
     ), ruas_badan=2)
     assert validasi_rig(rig) == ()
+
+
+
+@pytest.mark.parametrize("panjang", [0, -1, float("inf"), float("nan")])
+def test_validator_menolak_panjang_akar_tidak_valid(panjang):
+    rig = RigTokoh(ruas=(RuasRig("akar", None, panjang),))
+    assert any("panjang ruas harus positif dan finite" in masalah
+               for masalah in validasi_rig(rig))
+
+
+@pytest.mark.parametrize("arah", [True, False, 0, 2])
+def test_validator_menolak_arah_tekuk_nonkanonis(arah):
+    rig = RigTokoh(ruas=(RuasRig("akar", None, 10, arah_tekuk=arah),))
+    assert any("arah_tekuk harus -1 atau 1" in masalah
+               for masalah in validasi_rig(rig))
+
+
+def test_validator_menolak_nilai_geometri_nonangka_tanpa_typeerror():
+    rig = RigTokoh(ruas=(RuasRig("akar", None, 10, pivot=("x", 0)),))
+    assert any("nilai geometri harus finite" in masalah
+               for masalah in validasi_rig(rig))
