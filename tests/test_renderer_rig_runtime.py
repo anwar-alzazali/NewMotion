@@ -87,3 +87,40 @@ process.stdout.write(JSON.stringify(kasus));
     assert any("sudut_tidak_sah" in masalah for masalah in data["batas_terbalik"])
     assert "versi_tidak_didukung" in data["versi"]
     assert "ruas_badan_tidak_sah" in data["ruas_badan"]
+
+
+def test_evaluasi_rig_menghasilkan_pangkal_ujung_dan_transformasi_hierarki():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node.js tidak tersedia")
+    akar = Path(__file__).resolve().parents[1]
+    sumber = akar / "mesin-video" / "papan" / "cerita_rig.js"
+    program = r"""
+const fs = require("fs");
+global.window = {};
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+eval(fs.readFileSync(process.argv[1], "utf8"));
+const runtime = window.buatRendererRig({ clamp });
+const data = { versi: 1, ruas_badan: 1, ruas: [
+  { id: "akar", induk: null, panjang: 100, pivot: [10, 20],
+    sudut: 90, batas_min: -180, batas_maks: 180, arah_tekuk: 1, lapisan: 0, bagian: "badan" },
+  { id: "anak", induk: "akar", panjang: 40, pivot: [100, 0],
+    sudut: 0, batas_min: -180, batas_maks: 180, arah_tekuk: 1, lapisan: 2, bagian: "lengan" }
+]};
+const hasil = runtime.evaluasi(data);
+process.stdout.write(JSON.stringify({
+  akar: hasil.get("akar"), anak: hasil.get("anak")
+}));
+"""
+    hasil = subprocess.run(
+        [node, "-e", program, str(sumber)],
+        check=True, capture_output=True, text=True,
+    )
+    data = json.loads(hasil.stdout)
+    assert data["akar"]["posisi"] == pytest.approx([10, 20])
+    assert data["akar"]["ujung"] == pytest.approx([10, 120])
+    assert data["akar"]["sudut"] == pytest.approx(90)
+    assert data["akar"]["bagian"] == "badan"
+    assert data["anak"]["posisi"] == pytest.approx([10, 120])
+    assert data["anak"]["ujung"] == pytest.approx([10, 160])
+    assert data["anak"]["lapisan"] == 2
