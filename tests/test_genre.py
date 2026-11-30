@@ -26,7 +26,7 @@ def test_manifest_kisah_islami_memuat_referensi_kompatibilitas():
     paket = ambil("kisah_islami")
     assert paket.nama == "kisah_islami"
     assert set(paket.modul_legacy) == {
-        "pengarah", "arah_visual", "penjaga_dalil", "penjaga_tokoh_suci"
+        "pengarah", "arah_visual"
     }
 
 
