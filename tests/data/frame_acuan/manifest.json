@@ -819,6 +819,17 @@
         ]
       },
       {
+        "nama": "neuron",
+        "parameter": [
+          "aktif",
+          "kecepatan"
+        ],
+        "parameter_animasi": [
+          "aktif",
+          "kecepatan"
+        ]
+      },
+      {
         "nama": "ngarai",
         "parameter": [
           "gaya",
