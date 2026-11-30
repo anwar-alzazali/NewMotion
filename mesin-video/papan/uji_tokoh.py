@@ -70,7 +70,7 @@ def daftar_pose(sumber: str) -> list[str]:
 
 def _sel(i: int, j: int) -> tuple[int, int]:
     lebar_sel, tinggi_sel = LEBAR // KOLOM, (TINGGI - 120) // BARIS
-    return lebar_sel * j + lebar_sel // 2, 120 + tinggi_sel * (i + 1) - 60
+    return lebar_sel * j + lebar_sel // 2, 120 + tinggi_sel * i + tinggi_sel // 2
 
 
 def spek_lembar(baris: list[tuple[str, list[tuple[str, dict]]]], durasi: float) -> dict:
