@@ -17,7 +17,7 @@ from newmotion.application.validasi_naskah import (
     normalisasi, _rapikan_suasana, _sakral, _rapikan_dialog, validasi,
     _polos, narasi_utuh, paragraf, _JENIS, _ARAB, _RUJUKAN,
 )
-from newmotion.application.revisi_naskah import simpan_revisi, simpan_contoh_disetujui
+from newmotion.application import revisi_naskah as _revisi
 from newmotion.application.telegram_antrean import tg, tombol_kartu, perbarui_kartu, teks_tinjauan
 from newmotion.application import penulisan_naskah as _penulisan
 from newmotion.application import alur_antrean_naskah as _alur
@@ -38,6 +38,14 @@ __all__ = [
     "_sakral", "_rapikan_dialog", "_polos", "_JENIS", "_ARAB", "_RUJUKAN",
     "_PATH_SKILL",
 ]
+
+def simpan_revisi(d, catatan, sebelum, sesudah):
+    _revisi.AKAR = AKAR
+    return _revisi.simpan_revisi(d, catatan, sebelum, sesudah)
+
+def simpan_contoh_disetujui(d, naskah, status):
+    _revisi.AKAR = AKAR
+    return _revisi.simpan_contoh_disetujui(d, naskah, status)
 
 def buat_naskah(mode, masukan, naskah_lama=None, *, tanya=None):
     # Sinkronkan seam lama yang dipakai pengujian dan pemanggil internal.
