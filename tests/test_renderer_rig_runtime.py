@@ -124,3 +124,50 @@ process.stdout.write(JSON.stringify({
     assert data["anak"]["posisi"] == pytest.approx([10, 120])
     assert data["anak"]["ujung"] == pytest.approx([10, 160])
     assert data["anak"]["lapisan"] == 2
+
+
+def test_adapter_bagian_anatomi_memetakan_titik_dunia_dan_menolak_duplikasi():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node.js tidak tersedia")
+    akar = Path(__file__).resolve().parents[1]
+    sumber = akar / "mesin-video" / "papan" / "cerita_rig.js"
+    program = r"""
+const fs = require("fs");
+global.window = {};
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+eval(fs.readFileSync(process.argv[1], "utf8"));
+const runtime = window.buatRendererRig({ clamp });
+const dasar = { versi: 1, ruas_badan: 1, ruas: [
+  { id: "bahu", induk: null, panjang: 30, pivot: [10, 20],
+    sudut: 0, batas_min: -180, batas_maks: 180, arah_tekuk: 1, lapisan: 2,
+    bagian: "bahu_kiri" },
+  { id: "siku", induk: "bahu", panjang: 20, pivot: [30, 0],
+    sudut: 90, batas_min: -180, batas_maks: 180, arah_tekuk: 1, lapisan: 3,
+    bagian: "siku_kiri" }
+]};
+const peta = runtime.petakanBagian(dasar);
+const duplikat = JSON.parse(JSON.stringify(dasar));
+duplikat.ruas[1].bagian = "bahu_kiri";
+let galatDuplikat = "";
+try { runtime.petakanBagian(duplikat); } catch (e) { galatDuplikat = e.message; }
+const asing = JSON.parse(JSON.stringify(dasar));
+asing.ruas[1].bagian = "lengan";
+let galatAsing = "";
+try { runtime.petakanBagian(asing); } catch (e) { galatAsing = e.message; }
+process.stdout.write(JSON.stringify({
+  bahu: peta.get("bahu_kiri"), siku: peta.get("siku_kiri"),
+  galatDuplikat, galatAsing
+}));
+"""
+    hasil = subprocess.run(
+        [node, "-e", program, str(sumber)],
+        check=True, capture_output=True, text=True,
+    )
+    data = json.loads(hasil.stdout)
+    assert data["bahu"]["pangkal"] == pytest.approx([10, 20])
+    assert data["bahu"]["ujung"] == pytest.approx([40, 20])
+    assert data["siku"]["pangkal"] == pytest.approx([40, 20])
+    assert data["siku"]["ujung"] == pytest.approx([40, 40])
+    assert "Bagian anatomi ganda" in data["galatDuplikat"]
+    assert "Bagian anatomi tidak dikenal" in data["galatAsing"]
