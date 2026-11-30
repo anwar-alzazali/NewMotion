@@ -25,8 +25,10 @@ def test_fasad_lama_mempertahankan_kontrak_pemanggil():
     assert antrean_naskah.status_baru is status_antrean.status_baru
     assert antrean_naskah.validasi is validasi_naskah.validasi
     assert antrean_naskah.normalisasi is validasi_naskah.normalisasi
-    assert antrean_naskah.simpan_revisi is revisi_naskah.simpan_revisi
+    # Fasad membungkus layanan agar AKAR lama tetap dapat diinjeksi pemanggil.
     assert antrean_naskah.tombol_kartu is telegram_antrean.tombol_kartu
+    assert callable(antrean_naskah.simpan_revisi)
+    assert callable(antrean_naskah.simpan_contoh_disetujui)
     assert callable(antrean_naskah.buat_naskah)
     assert callable(antrean_naskah.proses)
 
