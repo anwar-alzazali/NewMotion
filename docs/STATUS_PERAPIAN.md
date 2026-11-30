@@ -15,8 +15,8 @@ PR #96 hanya menambahkan dokumen perencanaan; PR tersebut bukan pelaksanaan Tuga
 | 16 | Pisahkan renderer latar dan ruang dari `cerita.js` | SELESAI | #104 | 29 Nov 2026 | `docs/log_kerja/2026-11-29-2310-tugas-16.md` |
 | 17 | Pisahkan renderer benda dari `cerita.js` | SELESAI | #106 | 29 Nov 2026 | `docs/log_kerja/2026-11-30-tugas-17-penutupan.md` |
 | 18 | Pisahkan titik kait dan IK dari `cerita.js` | SELESAI | #107 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-tugas-18-penutupan.md` |
-| 19 | Pisahkan pose dan gerak dari `cerita.js` | MACET | #110 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-0505-tugas-19.md` |
-| 20 | Pisahkan wajah, lip-sync, dan pakaian dari `cerita.js` | DIKERJAKAN | #111 | 30 Nov 2026 | — |
+| 19 | Pisahkan pose dan gerak dari `cerita.js` | SELESAI | #110 | 29 Nov 2026 | `docs/log_kerja/2026-11-30-0830-tugas-19-penutupan.md` |
+| 20 | Pisahkan wajah, lip-sync, dan pakaian dari `cerita.js` | SELESAI | #111 | 29 Nov 2026 | `docs/log_kerja/2026-11-30-0831-tugas-20-penutupan.md` |
 | 21 | Pisahkan renderer teks dari `cerita.js` | SELESAI | #112 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-0624-tugas-21.md` |
 | 22 | Pisahkan renderer efek dari `cerita.js` | SELESAI | #113 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-0638-tugas-22.md` |
 | 23 | Pisahkan perakitan panggung/adegan dari `cerita.js` | SELESAI | #114 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-0703-tugas-23.md` |
