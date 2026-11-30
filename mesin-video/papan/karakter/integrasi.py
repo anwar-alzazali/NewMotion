@@ -100,9 +100,7 @@ def _rig_dari_karakter(karakter):
     """Validasi dan serialisasikan rig hanya saat opt-in dinyatakan eksplisit."""
     # Impor domain ditunda agar modul renderer lama tetap dapat dimuat mandiri.
     from dataclasses import asdict
-    import sys
-    from pathlib import Path
-
+        
     akar_repo = Path(__file__).resolve().parents[3]
     if str(akar_repo) not in sys.path:
         sys.path.insert(0, str(akar_repo))
