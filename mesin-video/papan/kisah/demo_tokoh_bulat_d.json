@@ -1,0 +1,31 @@
+{
+  "latar": "terang",
+  "cerita": {
+    "label": "Uji Tokoh Bulat",
+    "shot": [
+      {
+        "durasi": 4.0,
+        "langit": 0.25,
+        "horizon": 1510,
+        "boneka": [
+          {
+            "x": 540,
+            "y": 1900,
+            "s": 1.5,
+            "utama": true,
+            "pose": "berdiri",
+            "hadap": "depan",
+            "penutup_kepala": "kopiah",
+            "warna_penutup": "#f7f1df",
+            "pakaian": {
+              "jenis": "jubah",
+              "warna": "#f4ecd8",
+              "bisht": "#3c8b78"
+            },
+            "wajah": [[0, "netral"]]
+          }
+        ]
+      }
+    ]
+  }
+}
