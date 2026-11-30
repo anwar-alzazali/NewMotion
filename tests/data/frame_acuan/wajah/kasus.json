@@ -1,0 +1,155 @@
+{
+  "schema_version": 1,
+  "tujuan": "Matriks pembanding wajah profil untuk memeriksa ekspresi netral, lelah, dan marah.",
+  "kontrol": {
+    "resolusi": [
+      1080,
+      1920
+    ],
+    "waktu_detik": 1,
+    "posisi": [
+      540,
+      1550
+    ],
+    "skala": 0.8,
+    "latar": "gelap",
+    "palet": "pagi",
+    "rambut_pria": "pendek",
+    "penutup_kepala_perempuan": "kerudung",
+    "ekspresi": [
+      "netral",
+      "lelah",
+      "marah"
+    ],
+    "profil": [
+      "kanan",
+      "kiri"
+    ],
+    "gender": [
+      "pria",
+      "perempuan"
+    ]
+  },
+  "kasus": [
+    {
+      "id": "wajah:pria:profil-kanan:netral",
+      "gender": "pria",
+      "profil": "kanan",
+      "ekspresi": "netral",
+      "jenis_kelamin": "pria",
+      "rambut": "pendek",
+      "warna_rambut": "#2a1c18",
+      "kerudung": null
+    },
+    {
+      "id": "wajah:pria:profil-kanan:lelah",
+      "gender": "pria",
+      "profil": "kanan",
+      "ekspresi": "lelah",
+      "jenis_kelamin": "pria",
+      "rambut": "pendek",
+      "warna_rambut": "#2a1c18",
+      "kerudung": null
+    },
+    {
+      "id": "wajah:pria:profil-kanan:marah",
+      "gender": "pria",
+      "profil": "kanan",
+      "ekspresi": "marah",
+      "jenis_kelamin": "pria",
+      "rambut": "pendek",
+      "warna_rambut": "#2a1c18",
+      "kerudung": null
+    },
+    {
+      "id": "wajah:pria:profil-kiri:netral",
+      "gender": "pria",
+      "profil": "kiri",
+      "ekspresi": "netral",
+      "jenis_kelamin": "pria",
+      "rambut": "pendek",
+      "warna_rambut": "#2a1c18",
+      "kerudung": null
+    },
+    {
+      "id": "wajah:pria:profil-kiri:lelah",
+      "gender": "pria",
+      "profil": "kiri",
+      "ekspresi": "lelah",
+      "jenis_kelamin": "pria",
+      "rambut": "pendek",
+      "warna_rambut": "#2a1c18",
+      "kerudung": null
+    },
+    {
+      "id": "wajah:pria:profil-kiri:marah",
+      "gender": "pria",
+      "profil": "kiri",
+      "ekspresi": "marah",
+      "jenis_kelamin": "pria",
+      "rambut": "pendek",
+      "warna_rambut": "#2a1c18",
+      "kerudung": null
+    },
+    {
+      "id": "wajah:perempuan:profil-kanan:netral",
+      "gender": "perempuan",
+      "profil": "kanan",
+      "ekspresi": "netral",
+      "jenis_kelamin": "perempuan",
+      "rambut": "kerudung",
+      "warna_rambut": null,
+      "kerudung": "#6aa6a0"
+    },
+    {
+      "id": "wajah:perempuan:profil-kanan:lelah",
+      "gender": "perempuan",
+      "profil": "kanan",
+      "ekspresi": "lelah",
+      "jenis_kelamin": "perempuan",
+      "rambut": "kerudung",
+      "warna_rambut": null,
+      "kerudung": "#6aa6a0"
+    },
+    {
+      "id": "wajah:perempuan:profil-kanan:marah",
+      "gender": "perempuan",
+      "profil": "kanan",
+      "ekspresi": "marah",
+      "jenis_kelamin": "perempuan",
+      "rambut": "kerudung",
+      "warna_rambut": null,
+      "kerudung": "#6aa6a0"
+    },
+    {
+      "id": "wajah:perempuan:profil-kiri:netral",
+      "gender": "perempuan",
+      "profil": "kiri",
+      "ekspresi": "netral",
+      "jenis_kelamin": "perempuan",
+      "rambut": "kerudung",
+      "warna_rambut": null,
+      "kerudung": "#6aa6a0"
+    },
+    {
+      "id": "wajah:perempuan:profil-kiri:lelah",
+      "gender": "perempuan",
+      "profil": "kiri",
+      "ekspresi": "lelah",
+      "jenis_kelamin": "perempuan",
+      "rambut": "kerudung",
+      "warna_rambut": null,
+      "kerudung": "#6aa6a0"
+    },
+    {
+      "id": "wajah:perempuan:profil-kiri:marah",
+      "gender": "perempuan",
+      "profil": "kiri",
+      "ekspresi": "marah",
+      "jenis_kelamin": "perempuan",
+      "rambut": "kerudung",
+      "warna_rambut": null,
+      "kerudung": "#6aa6a0"
+    }
+  ]
+}

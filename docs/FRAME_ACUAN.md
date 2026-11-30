@@ -41,6 +41,27 @@ menunjuk ke `tests/test_frame_acuan.py`, tempat spek render keluarga kasus diban
 - Ruang diuji pada tiga kondisi waktu. Palet dan jenis tanah memiliki kasus masing-masing.
 - Teks, efek, serta transisi mempunyai identitas kasus tersendiri.
 
+## Delta Tugas 26B — kait dan wajah profil
+
+Delta ini disimpan terpisah dari manifest dan indeks 774 kasus Tugas 10. Tidak ada kasus lama,
+manifest Tugas 10, atau PNG lama yang ditimpa.
+
+| Keluarga delta | Kasus | Sumber spek / harness | Bukti keluaran |
+|---|---:|---|---|
+| Kait | 6 skenario yang sudah tersedia: motor, perahu kecil, motor arah kiri, jok mobil depan-belakang, kursi, sofa | `tests/data/frame_acuan/kait/kasus.json`; `mesin-video/papan/uji_tokoh.py::ADEGAN_KAIT` | `hasil/uji_tokoh/lembar_kait.png` |
+| Wajah profil | 12 kombinasi: 2 gender × 2 arah profil × 3 ekspresi | `tests/data/frame_acuan/wajah/kasus.json`; render terkendali di `tests/test_frame_acuan_delta.py` | 12 PNG individual dan `hasil/uji_tokoh/lembar-wajah-profil-26b.png` |
+| Pose/gerak | Tidak ditambah | 39 pose × 5 sudut, 34 gerak dan jadwal transisi telah tercakup Tugas 10 | Menggunakan bukti Tugas 10 yang sudah ada |
+
+Pengujian wajah memakai posisi, skala, latar, kamera, waktu, dan atribut tokoh yang tetap; hanya
+gender, arah profil, dan ekspresi yang berubah. SHA-256 tiap render dicatat di keluaran CI untuk
+mengukur apakah netral/lelah/marah menghasilkan gambar berbeda. Pengukuran ini tidak menganggap
+perbedaan sebagai syarat kelulusan 26B: bila gambar identik, itu adalah temuan celah yang dicatat
+untuk perbaikan 26F, bukan alasan mengubah renderer pada tahap acuan ini.
+
+Enam skenario kait merupakan cakupan delta terhadap Tugas 10, bukan bukti bahwa tabel kait saat ini
+sudah universal. Indeks ini mengikuti harness yang telah dipakai oleh uji tokoh; tidak mengubah
+geometri, metadata, maupun perilaku renderer.
+
 ## Bukti dan persetujuan
 
 Uji `tests/test_frame_acuan.py` membandingkan inventaris terhadap sumber renderer dan memastikan
@@ -51,4 +72,5 @@ Lembar pose per sudut dan lembar aksi juga dihasilkan oleh uji tokoh.
 Berkas kandidat CI adalah bukti untuk pemeriksaan pemilik, bukan baseline yang otomatis disetujui.
 Belum ada PNG yang ditetapkan sebagai baseline. Setelah pemilik menyetujui hasil visual kandidat,
 PNG yang disetujui dapat disimpan di `tests/data/frame_acuan/` dan uji dapat mengunci perbandingan
-pixel. Tidak ada gambar lama yang ditimpa atau diubah pada tahap ini.
+pixel. Tidak ada gambar lama yang ditimpa atau diubah pada tahap ini. Delta 26B juga menunggu
+pemeriksaan dan persetujuan pemilik sebelum dinyatakan selesai atau digabung.
