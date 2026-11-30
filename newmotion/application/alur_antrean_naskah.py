@@ -116,7 +116,7 @@ def proses(id_: str, mode: str, *, folder: Path = ANTREAN, tanya=None, quran=Non
                     "Sertakan uji_cerita lengkap.",
                 ],
             }
-            revisi, meta_penulis = buat_naskah(
+            revisi, meta_penulis = pembuat(
                 "revisi", "PERBAIKAN WAJIB BERDASARKAN PEMERIKSA INDEPENDEN:\n"
                 + json.dumps(arahan, ensure_ascii=False), n
             )
