@@ -293,6 +293,21 @@ def ringkas(temuan: list[dict]) -> dict:
     return hasil
 
 
+def uji_rig_opt_in(out: Path, chrome: str | None) -> None:
+    """Bukti render rig opt-in dari depan dan dua profil; tidak mengganti lembar lama."""
+    kolom = [
+        ("depan", {"rig_opt_in": True, "rig_ruas_badan": 1}),
+        ("profil kanan", {"profil": "kanan", "rig_opt_in": True, "rig_ruas_badan": 2}),
+        ("profil kiri", {"profil": "kiri", "rig_opt_in": True, "rig_ruas_badan": 2}),
+    ]
+    # Pose menolong memperlihatkan tekukan badan dan jangkauan lengan, bukan pose berdiri hampir netral.
+    baris = [("Rig opt-in — menolong", [(nama, {**kunci, "pose": "menolong"}) for nama, kunci in kolom])]
+    spek = spek_lembar(baris, 2.0)
+    [(png, _)] = render(spek, [1.0], out, "rig_opt_in", chrome)
+    beri_label(png, baris, "Bukti rig opt-in — depan / profil kanan / profil kiri", out / "lembar_rig_opt_in.png")
+
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("-o", "--keluaran", default="hasil/uji_tokoh")
@@ -358,6 +373,7 @@ def main(argv=None) -> int:
             beri_label(buf.getvalue(), baris, f"Lembar gerak — sudut {sudut}", out / f"lembar_gerak_{sudut}_{h // BARIS + 1}.png")
 
     temuan += uji_kait(out, args.chrome)
+    uji_rig_opt_in(out, args.chrome)
 
     ring = ringkas(temuan)
     (out / "laporan.json").write_text(json.dumps({"acuan_tulang": acuan, "ringkasan": ring, "temuan": temuan},

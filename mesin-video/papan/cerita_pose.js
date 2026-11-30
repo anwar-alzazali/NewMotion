@@ -2,7 +2,7 @@
  * Daftar pose/gerak dipertahankan persis; modul hanya memindahkan kepemilikan kode.
  */
 (function () {
-  window.buatRendererPose = function ({ clamp, mix, halus, sentak, BADAN, warna, ik2, keT, rng, INK, bajuDetail }) {
+  window.buatRendererPose = function ({ clamp, mix, halus, sentak, BADAN, warna, ik2, keT, rng, INK, bajuDetail, rendererRig }) {
     const POSE = {
     berdiri: { turun: 0, badan: 0, kepala: 0, la: [8, 4], ra: [8, 4], lk: [0, 0], rk: [0, 0], pp: 1, pk: 1, pp_ka: 1, pp_ki: 1, pk_ka: 1, pk_ki: 1, geser: 0, toleh: 0, angguk: 0, guling: 0, depan: 0, lambai: 0 },
     duduk: { turun: 70, pp: 0.34, lk: [40, -6], rk: [40, -6], la: [14, -34], ra: [14, -34] },
@@ -184,7 +184,7 @@
         titik.push([H, K, F]);
         const dudukDepan = J.turun >= 50 && J.pp <= 0.6 && !J.guling && (!P || bawahP === "celana");
         kaki += `<polyline points="${H} ${K} ${F}" fill="none" stroke="${dudukDepan ? warna(wnK, "#000000", 0.12) : wnK}" stroke-width="${wKaki}" stroke-linecap="round" stroke-linejoin="round"/>`;
-        if (pakaiP) kaki += `<ellipse cx="${F[0] + sg * 4}" cy="${F[1] - 6}" rx="30" ry="14" fill="#2a2024"/>`;
+        if (pakaiP || o.rigOptIn) kaki += `<path d="M ${F[0] - 27} ${F[1] - 9} Q ${F[0] - 2} ${F[1] - 25} ${F[0] + 27} ${F[1] - 8} L ${F[0] + 34} ${F[1] + 5} Q ${F[0]} ${F[1] + 17} ${F[0] - 30} ${F[1] + 5} Z" fill="#2a2024" stroke="#17131a" stroke-width="3"/>`;
       });
     }
     if (!o.profilMotor && J.turun >= 50 && J.pp <= 0.6 && !J.guling && titik.length === 2 && (!P || bawahP === "celana")) {
@@ -203,8 +203,12 @@
     }
     // Torso samping: dada dan pinggul mengarah ke depan perjalanan.
     let bdn = o.profilMotor
-      ? `<path d="M -30 ${-396 + nafas} Q 22 ${-420 + nafas} 52 ${-382 + nafas} L 68 ${-270 + nafas} Q 56 ${-222 + nafas} 8 ${-206 + nafas} L -28 ${-244 + nafas} Z" fill="${BD}" stroke="${warna(BD, "#000000", 0.18)}" stroke-width="4"/>`
-      : `<rect x="${-70 - 30 * GM}" y="${-395 + nafas}" width="${140 + 60 * GM}" height="215" rx="${58 + 20 * GM}" fill="${BD}"/>`;
+      ? o.rigOptIn && o.rigRuasBadan === 2
+        ? `<path d="M -30 ${-396 + nafas} Q 22 ${-420 + nafas} 52 ${-382 + nafas} L 60 ${-300 + nafas} Q 18 ${-282 + nafas} -24 ${-300 + nafas} Z" fill="${BD}" stroke="${warna(BD, "#000000", 0.18)}" stroke-width="4"/><path d="M -24 ${-302 + nafas} Q 18 ${-284 + nafas} 60 ${-302 + nafas} L 68 ${-270 + nafas} Q 56 ${-222 + nafas} 8 ${-206 + nafas} L -28 ${-244 + nafas} Z" fill="${BD}" stroke="${warna(BD, "#000000", 0.18)}" stroke-width="4"/>`
+        : `<path d="M -30 ${-396 + nafas} Q 22 ${-420 + nafas} 52 ${-382 + nafas} L 68 ${-270 + nafas} Q 56 ${-222 + nafas} 8 ${-206 + nafas} L -28 ${-244 + nafas} Z" fill="${BD}" stroke="${warna(BD, "#000000", 0.18)}" stroke-width="4"/>`
+      : o.rigOptIn && o.rigRuasBadan === 2
+        ? `<path d="M ${-70 - 30 * GM} ${-395 + nafas} Q 0 ${-410 + nafas} ${70 + 30 * GM} ${-395 + nafas} L ${64 + 30 * GM} ${-292 + nafas} Q 0 ${-270 + nafas} ${-64 - 30 * GM} ${-292 + nafas} Z" fill="${BD}"/><path d="M ${-64 - 30 * GM} ${-294 + nafas} Q 0 ${-272 + nafas} ${64 + 30 * GM} ${-294 + nafas} L ${70 + 30 * GM} ${-180 + nafas} Q 0 ${-164 + nafas} ${-70 - 30 * GM} ${-180 + nafas} Z" fill="${BD}"/>`
+        : `<rect x="${-70 - 30 * GM}" y="${-395 + nafas}" width="${140 + 60 * GM}" height="215" rx="${58 + 20 * GM}" fill="${BD}"/>`;
     if (P && !o.profilMotor) bdn += bajuDetail(P, BD, nafas, GM, o.belakang);
     if (P && P.bisht) { // bisht: jubah luar terbuka berlis emas, dari bahu sampai betis
       const BS = P.bisht, lis = "#c9a24a", yb = hy0 + geserY + 150;
@@ -234,8 +238,11 @@
       }
       if (sg > 0 && o.tanganTarget) [E, H] = ik2(S, o.tanganTarget, 85, 80, false);
       const LB = P && P.bisht ? P.bisht : BD, lb = P && P.bisht ? 46 : 0, man = P && P.bisht ? `<line x1="${mix(E[0], H[0], 0.72)}" y1="${mix(E[1], H[1], 0.72)}" x2="${H[0]}" y2="${H[1]}" stroke="${BD}" stroke-width="28" stroke-linecap="round"/>` : ""; // (27 Nov) bisht: lengan di dalam lengan bisht yang lebar, ujung lengan jubah tampak di pergelangan
-      return { ats: `<line x1="${S[0]}" y1="${S[1]}" x2="${E[0]}" y2="${E[1]}" stroke="${LB}" stroke-width="${lb || 36}" stroke-linecap="round"/>`,
-               bwh: `<line x1="${E[0]}" y1="${E[1]}" x2="${H[0]}" y2="${H[1]}" stroke="${LB}" stroke-width="${lb ? lb - 2 : 34}" stroke-linecap="round"/>${man}<circle cx="${H[0]}" cy="${H[1]}" r="19" fill="${pakaiP ? KLB : BD}" stroke="${INK}" stroke-width="4"/>`, S, E, H };
+      const jalurUtuh = o.rigOptIn
+        ? rendererRig.jalurMelaluiSendi(S, E, H, lb || 36).replace("<path ", `<path stroke="${LB}" `)
+        : null;
+      return { ats: jalurUtuh || `<line x1="${S[0]}" y1="${S[1]}" x2="${E[0]}" y2="${E[1]}" stroke="${LB}" stroke-width="${lb || 36}" stroke-linecap="round"/>`,
+               bwh: (jalurUtuh ? "" : `<line x1="${E[0]}" y1="${E[1]}" x2="${H[0]}" y2="${H[1]}" stroke="${LB}" stroke-width="${lb ? lb - 2 : 34}" stroke-linecap="round"/>${man}`) + `<circle cx="${H[0]}" cy="${H[1]}" r="19" fill="${pakaiP ? KLB : BD}" stroke="${INK}" stroke-width="4"/>`, S, E, H };
     };
     const L = lengan(-1, J.la), Rk = lengan(1, J.ra);
     let barang = "";
@@ -287,10 +294,25 @@
       barang = `<g transform="translate(${Rk.H[0]} ${Rk.H[1]}) rotate(${sudut})"><path d="M 0 42 L 0 -86" stroke="#76502f" stroke-width="15" stroke-linecap="round"/><path d="M -32 -86 L 32 -86 L 26 -58 L -26 -58 Z" fill="#7d8790" stroke="#34333a" stroke-width="6" stroke-linejoin="round"/></g>`;
     }
     const T = `translate(0 ${J.turun + geserY}) rotate(${J.badan} 0 -200)`;
-    const g = o.profilMotor && J.depan <= 0.5
-      ? kaki + `<g transform="${T}">${L.ats}${L.bwh}${bdn}${Rk.ats}${Rk.bwh}${barang}</g>` // samping: lengan jauh di balik badan
-      : o.belakang ? kaki + `<g transform="${T}">${L.ats}${L.bwh}${Rk.ats}${Rk.bwh}${barang}${bdn}</g>` // (27 Nov) belakang: lengan di balik badan
+    const gLama = o.profilMotor && J.depan <= 0.5
+      ? kaki + `<g transform="${T}">${L.ats}${L.bwh}${bdn}${Rk.ats}${Rk.bwh}${barang}</g>`
+      : o.belakang ? kaki + `<g transform="${T}">${L.ats}${L.bwh}${Rk.ats}${Rk.bwh}${barang}${bdn}</g>`
       : kaki + `<g transform="${T}">${bdn}${L.ats}${Rk.ats}${J.depan > 0.5 ? "" : L.bwh + Rk.bwh + barang}</g>`;
+    const gRig = (() => {
+      const bagian = o.profilMotor && J.depan <= 0.5
+        ? [{ id: "kaki", lapisan: 0, isi: kaki }, { id: "lengan_kiri", lapisan: 1, isi: L.ats + L.bwh },
+           { id: "badan", lapisan: 2, isi: bdn }, { id: "lengan_kanan", lapisan: 3, isi: Rk.ats + Rk.bwh + barang }]
+        : o.belakang
+          ? [{ id: "kaki", lapisan: 0, isi: kaki }, { id: "lengan_kiri", lapisan: 1, isi: L.ats + L.bwh },
+             { id: "lengan_kanan", lapisan: 2, isi: Rk.ats + Rk.bwh + barang }, { id: "badan", lapisan: 3, isi: bdn }]
+          : [{ id: "kaki", lapisan: 0, isi: kaki }, { id: "badan", lapisan: 1, isi: bdn },
+             { id: "lengan_kiri", lapisan: 2, isi: L.ats + (J.depan > 0.5 ? "" : L.bwh) },
+             { id: "lengan_kanan", lapisan: 3, isi: Rk.ats + (J.depan > 0.5 ? "" : Rk.bwh + barang) }];
+      const indeks = new Map(rendererRig.urutkanLapisan(bagian).map((id, i) => [id, i]));
+      return bagian.slice().sort((a, b) => indeks.get(a.id) - indeks.get(b.id))
+        .map((bagian) => bagian.isi).join("");
+    })();
+    const g = o.rigOptIn ? `<g transform="${T}">${gRig}</g>` : gLama;
     const depan = J.depan > 0.5 && !o.belakang ? `<g transform="${T}">${L.bwh}${Rk.bwh}${barang}</g>` : "";
     // sendi (koordinat lokal, sebelum T untuk lengan) dipakai alat uji tokoh (mesin-video/papan/uji_tokoh.py)
     const sendi = { kaki: titik, lengan: [[L.S, L.E, L.H], [Rk.S, Rk.E, Rk.H]], turun: J.turun, badan: J.badan, geserY };

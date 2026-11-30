@@ -65,6 +65,7 @@ def test_html_memuat_panggung_setelah_semua_pemilik_dan_sebelum_bootstrap():
     urutan = (
         "cerita_latar.js",
         "cerita_benda.js",
+        "cerita_rig.js",
         "cerita_kait.js",
         "cerita_pose.js",
         "cerita_wajah.js",
@@ -75,6 +76,23 @@ def test_html_memuat_panggung_setelah_semua_pemilik_dan_sebelum_bootstrap():
     )
     posisi = [PEMBENTUK.index(nama) for nama in urutan]
     assert posisi == sorted(posisi)
+
+
+def test_runtime_rig_menjadi_sumber_ik_dan_lapisan_opt_in():
+    rig = (PAPAN / "cerita_rig.js").read_text(encoding="utf-8")
+    kait = (PAPAN / "cerita_kait.js").read_text(encoding="utf-8")
+    pose = (PAPAN / "cerita_pose.js").read_text(encoding="utf-8")
+    panggung = PANGGUNG
+    assert "window.buatRendererRig" in rig
+    assert "function selesaikanDuaRuas(" in rig
+    assert "function ik2(" in rig
+    assert "function jalurMelaluiSendi(" in rig
+    assert "const { ik2 } = rig;" in kait
+    assert "function ik2(" not in kait
+    assert "rendererRig.jalurMelaluiSendi(S, E, H" in pose
+    assert "rendererRig.urutkanLapisan(bagian)" in pose
+    assert "const rendererRig = window.buatRendererRig({ clamp });" in panggung
+    assert "rig: rendererRig" in panggung
 
 
 def test_pembaca_sumber_menggunakan_modul_panggung_baru():
