@@ -15,6 +15,9 @@ def proses(id_: str, mode: str, *, folder: Path = ANTREAN, tanya=None, quran=Non
     pembuat = _pembuat or buat_naskah
     kirim_pesan = _telegram or tg
     perbarui = _perbarui or perbarui_kartu
+    def tulis(folder_item, status_item, naskah_item, kirim):
+        _tulis(folder_item, status_item, naskah_item, kirim, _perbarui=perbarui)
+
     d = folder / id_
     st = json.loads((d / "status.json").read_text(encoding="utf-8"))
     if mode == "revisi" and not (d / "naskah.json").exists():
@@ -28,7 +31,7 @@ def proses(id_: str, mode: str, *, folder: Path = ANTREAN, tanya=None, quran=Non
     atur(st, "diterima", "jalan", "naskah sedang disusun AI" if mode != "tempel" else "naskah sedang dirapikan")
     for k in ("dalil", "tinjau"):
         atur(st, k, "belum")
-    _tulis(d, st, None, kirim_tg)
+    tulis(d, st, None, kirim_tg)
     try:
         metadata = kebijakan_naskah(st, lama)
         n, hasil_ai = pembuat(mode, masukan, lama, tanya=tanya)
@@ -42,7 +45,7 @@ def proses(id_: str, mode: str, *, folder: Path = ANTREAN, tanya=None, quran=Non
             galat = narasi_utuh(n, masukan)
     except Exception as e:  # noqa: BLE001 - pesan untuk pemilik
         atur(st, "diterima", "gagal", f"gagal menyusun naskah: {str(e)[:150]}")
-        _tulis(d, st, None, kirim_tg)
+        tulis(d, st, None, kirim_tg)
         return st
     st["judul"] = n.get("judul") or st.get("judul")
     token = hasil_ai.token_masuk + hasil_ai.token_keluar
@@ -64,11 +67,11 @@ def proses(id_: str, mode: str, *, folder: Path = ANTREAN, tanya=None, quran=Non
         st["uji_cerita_ringkas"] = ringkasan_uji_cerita(n["uji_cerita"])
     if galat:
         atur(st, "diterima", "gagal", "; ".join(galat)[:300])
-        _tulis(d, st, n, kirim_tg)
+        tulis(d, st, n, kirim_tg)
         return st
     atur(st, "diterima", "selesai", f"{len(n['beat'])} beat, {len(n.get('dalil', []))} dalil · {hasil_ai.model}")
     atur(st, "dalil", "jalan")
-    _tulis(d, st, n, kirim_tg)
+    tulis(d, st, n, kirim_tg)
     from newmotion.paket_genre.kisah_islami.dalil.verifikasi import verifikasi
     n, laporan = verifikasi(n, quran=quran)
     if mode == "revisi" and sebelum_revisi is not None:
@@ -187,15 +190,15 @@ def proses(id_: str, mode: str, *, folder: Path = ANTREAN, tanya=None, quran=Non
         atur(st, "dalil", "selesai", f"{len(lolos)}/{total}" if total else "tanpa dalil")
     atur(st, "tinjau", "jalan", "menunggu Anda membaca naskah")
     st["laporan_dalil"] = laporan
-    _tulis(d, st, n, kirim_tg)
+    tulis(d, st, n, kirim_tg)
     if kirim_tg:
         chat = st.get("chat") or os.environ.get("TELEGRAM_CHAT_ID", "").strip()
         for t in teks_tinjauan(n):
             kirim_pesan("sendMessage", {"chat_id": chat, "text": t})
         if st.get("pesan_kartu"):  # kartu dipindah ke bawah naskah supaya tombolnya dekat dengan yang dibaca
-            tg("deleteMessage", {"chat_id": chat, "message_id": st.pop("pesan_kartu")})
+            kirim_pesan("deleteMessage", {"chat_id": chat, "message_id": st.pop("pesan_kartu")})
         perbarui(st)
-        _tulis(d, st, n, False)
+        tulis(d, st, n, False)
     return st
 
 
