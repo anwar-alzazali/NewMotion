@@ -23,3 +23,24 @@ Tanggal: 30 November 2026
 - Tidak ada shim atau modul legacy yang dihapus.
 - Penghapusan tetap tertahan sampai inventaris pemanggil menyeluruh, uji kesetaraan/batas, dan persetujuan tertulis pemilik tersedia.
 - CI PR tahap ini belum diperiksa pada saat log dibuat.
+
+
+## Persetujuan tertulis pemilik — 30 November 2026
+
+Pemilik memberikan persetujuan tertulis untuk menghapus tiga shim berikut:
+
+- `newmotion/paket_genre/kisah_islami/penjaga_tokoh_legacy.py`
+- `mesin-video/papan/penjaga_tokoh_suci.py`
+- `mesin-video/papan/penjaga_dalil.py`
+
+### Syarat dan batas pelaksanaan yang disetujui
+
+1. Inventaris pemanggil dari audit Claude dicatat di sini: **nol pemanggil produksi** terhadap ketiga shim. Pemanggilan yang tersisa hanya untuk uji kompatibilitas shim dan metadata manifest; keduanya ditangani sesuai butir berikut.
+2. Enam kasus uji perilaku di `tests/test_adab_tokoh.py` (satu uji penolakan format lama dan lima kasus parametrik pengenalan kategori nur) diarahkan langsung ke `penjaga_tokoh.py`. Isi dan asersi perilaku tes tidak diubah.
+3. Tiga tes yang hanya memeriksa penerusan/identitas shim dihapus bersama shim terkait.
+4. Entri `modul_legacy` untuk `penjaga_dalil` dan `penjaga_tokoh_suci` dihapus; kontrak daftar pada `tests/test_genre.py` disesuaikan.
+5. Implementasi `newmotion/paket_genre/kisah_islami/penjaga_dalil.py` tidak disentuh. Aturan adab dan dalil tidak boleh dilemahkan.
+6. Pelaksanaan hanya satu putaran. Jika CI gagal, status tugas diubah menjadi `MACET` dan hasil dilaporkan; tidak dilakukan putaran perbaikan kedua tanpa instruksi baru.
+7. Status Tugas 25 hanya boleh diubah setelah CI hijau.
+
+Persetujuan ini merupakan otorisasi pemilik untuk penghapusan tiga shim yang disebutkan di atas, dengan seluruh batas dan syarat tersebut.
