@@ -64,7 +64,7 @@ def validasi_rig(rig: RigTokoh) -> tuple[str, ...]:
             masalah.append(f"{ruas.id}: panjang ruas harus positif dan finite")
         try:
             angka = (*ruas.pivot, ruas.sudut, ruas.batas_min, ruas.batas_maks)
-            geometri_finite = all(
+            geometri_finite = len(ruas.pivot) == 2 and all(
                 isinstance(nilai, (int, float))
                 and not isinstance(nilai, bool)
                 and math.isfinite(nilai)
