@@ -110,8 +110,6 @@
       const hasil = selesaikanDuaRuas(A, P, l1, l2, atas);
       return [hasil.siku, hasil.ujung];
     }
-    return { selesaikanDuaRuas, ik2 };
-
     // Jalur kubik melewati siku; garis singgung kedua sisi sejajar sehingga sambungan halus.
     function jalurMelaluiSendi(S, E, H, lebar = 36) {
       const unit = (a, b) => {
