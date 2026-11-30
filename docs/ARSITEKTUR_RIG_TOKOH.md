@@ -43,3 +43,16 @@ Mesh deformation/skinning tetap di luar cakupan. Evaluasi ulang hanya jika path/
 - University of California San Diego, Skeletons: hierarki transformasi lokal ke dunia: https://cseweb.ucsd.edu/classes/wi19/cse169-a/readings/2-Skeleton.html
 
 Referensi digunakan sebagai prinsip arsitektur dan rumus, bukan sebagai dependensi runtime atau kode yang disalin.
+
+
+## Adapter anatomi kanonis
+
+Adapter runtime `petakanBagian(rig)` memetakan hasil transformasi dunia ke label anatomi yang tetap. Nama bagian yang diterima:
+
+- Badan: `badan_atas`, `badan_bawah`.
+- Lengan kiri/kanan: `bahu_kiri`, `siku_kiri`, `pergelangan_tangan_kiri`; `bahu_kanan`, `siku_kanan`, `pergelangan_tangan_kanan`.
+- Kaki kiri/kanan: `pinggul_kiri`, `lutut_kiri`, `pergelangan_kaki_kiri`; `pinggul_kanan`, `lutut_kanan`, `pergelangan_kaki_kanan`.
+
+Setiap label hanya boleh muncul sekali dalam satu rig. Label yang tidak dikenal dan label ganda ditolak, bukan ditebak atau digabung. Adapter mengembalikan pangkal, ujung, sudut dunia, panjang, dan lapisan untuk tiap label. Kelengkapan rangka (misalnya semua titik bahu-siku-pergelangan) tetap harus divalidasi oleh profil rig/fixture sebelum geometri tersebut dipakai oleh pose renderer.
+
+Adapter ini adalah kontrak pemetaan saja. Ia belum mengganti koordinat tubuh di `cerita_pose.js`; pemakaian visual tetap opt-in dan belum dinyatakan selesai.
