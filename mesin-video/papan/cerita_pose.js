@@ -294,10 +294,25 @@
       barang = `<g transform="translate(${Rk.H[0]} ${Rk.H[1]}) rotate(${sudut})"><path d="M 0 42 L 0 -86" stroke="#76502f" stroke-width="15" stroke-linecap="round"/><path d="M -32 -86 L 32 -86 L 26 -58 L -26 -58 Z" fill="#7d8790" stroke="#34333a" stroke-width="6" stroke-linejoin="round"/></g>`;
     }
     const T = `translate(0 ${J.turun + geserY}) rotate(${J.badan} 0 -200)`;
-    const g = o.profilMotor && J.depan <= 0.5
-      ? kaki + `<g transform="${T}">${L.ats}${L.bwh}${bdn}${Rk.ats}${Rk.bwh}${barang}</g>` // samping: lengan jauh di balik badan
-      : o.belakang ? kaki + `<g transform="${T}">${L.ats}${L.bwh}${Rk.ats}${Rk.bwh}${barang}${bdn}</g>` // (27 Nov) belakang: lengan di balik badan
+    const gLama = o.profilMotor && J.depan <= 0.5
+      ? kaki + `<g transform="${T}">${L.ats}${L.bwh}${bdn}${Rk.ats}${Rk.bwh}${barang}</g>`
+      : o.belakang ? kaki + `<g transform="${T}">${L.ats}${L.bwh}${Rk.ats}${Rk.bwh}${barang}${bdn}</g>`
       : kaki + `<g transform="${T}">${bdn}${L.ats}${Rk.ats}${J.depan > 0.5 ? "" : L.bwh + Rk.bwh + barang}</g>`;
+    const gRig = (() => {
+      const bagian = o.profilMotor && J.depan <= 0.5
+        ? [{ id: "kaki", lapisan: 0, isi: kaki }, { id: "lengan_kiri", lapisan: 1, isi: L.ats + L.bwh },
+           { id: "badan", lapisan: 2, isi: bdn }, { id: "lengan_kanan", lapisan: 3, isi: Rk.ats + Rk.bwh + barang }]
+        : o.belakang
+          ? [{ id: "kaki", lapisan: 0, isi: kaki }, { id: "lengan_kiri", lapisan: 1, isi: L.ats + L.bwh },
+             { id: "lengan_kanan", lapisan: 2, isi: Rk.ats + Rk.bwh + barang }, { id: "badan", lapisan: 3, isi: bdn }]
+          : [{ id: "kaki", lapisan: 0, isi: kaki }, { id: "badan", lapisan: 1, isi: bdn },
+             { id: "lengan_kiri", lapisan: 2, isi: L.ats + (J.depan > 0.5 ? "" : L.bwh) },
+             { id: "lengan_kanan", lapisan: 3, isi: Rk.ats + (J.depan > 0.5 ? "" : Rk.bwh + barang) }];
+      const indeks = new Map(rendererRig.urutkanLapisan(bagian).map((id, i) => [id, i]));
+      return bagian.slice().sort((a, b) => indeks.get(a.id) - indeks.get(b.id))
+        .map((bagian) => bagian.isi).join("");
+    })();
+    const g = o.rigOptIn ? `<g transform="${T}">${gRig}</g>` : gLama;
     const depan = J.depan > 0.5 && !o.belakang ? `<g transform="${T}">${L.bwh}${Rk.bwh}${barang}</g>` : "";
     // sendi (koordinat lokal, sebelum T untuk lengan) dipakai alat uji tokoh (mesin-video/papan/uji_tokoh.py)
     const sendi = { kaki: titik, lengan: [[L.S, L.E, L.H], [Rk.S, Rk.E, Rk.H]], turun: J.turun, badan: J.badan, geserY };
