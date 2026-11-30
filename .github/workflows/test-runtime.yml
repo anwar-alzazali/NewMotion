@@ -115,7 +115,20 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
+          git worktree add --detach /tmp/newmotion-baseline b8e8aa5955ac430053b966b8a9375cf79bcc58b4
+          python /tmp/newmotion-baseline/mesin-video/papan/uji_tokoh.py -o /tmp/newmotion-baseline/hasil/uji_tokoh
           python mesin-video/papan/uji_tokoh.py -o hasil/uji_tokoh
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageChops
+          lama = Image.open("/tmp/newmotion-baseline/hasil/uji_tokoh/lembar_kait.png").convert("RGBA")
+          baru = Image.open("hasil/uji_tokoh/lembar_kait.png").convert("RGBA")
+          assert lama.size == baru.size, f"ukuran lembar_kait berbeda: {lama.size} != {baru.size}"
+          beda = ImageChops.difference(lama, baru)
+          piksel = sum(1 for p in beda.getdata() if p != (0, 0, 0, 0))
+          print(f"Perbandingan lembar_kait.png terhadap b8e8aa5: {piksel} piksel berbeda")
+          assert piksel == 0, f"jalur bawaan berubah: {piksel} piksel"
+          PY
           python mesin-video/papan/lembar_benda_baru.py || true
           python mesin-video/papan/lembar_konsep_abstrak.py
           python - <<'PY'

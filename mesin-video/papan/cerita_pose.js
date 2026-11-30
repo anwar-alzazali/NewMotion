@@ -130,6 +130,7 @@
         const putar = o.profilMotor ? 0 : 90;
         return `<path transform="translate(${F[0]} ${F[1]}) rotate(${putar})" d="M -27 -9 Q -2 -25 27 -8 L 34 5 Q 0 17 -30 5 Z" fill="#2a2024" stroke="#17131a" stroke-width="3"/>`;
       }
+      if (o.profilMotor && o.kait) return `<path d="M ${F[0] - 22} ${F[1] - 8} q 30 -12 62 4 l 10 14 q -36 10 -72 -2 Z" fill="#2a2024"/>`;
       return pakaiP ? `<ellipse cx="${F[0] + sisi * 4}" cy="${F[1] - 6}" rx="30" ry="14" fill="#2a2024"/>` : "";
     };
     const petaRig = o.rigOptIn && o.rigData ? rendererRig.petakanBagian(o.rigData) : null;

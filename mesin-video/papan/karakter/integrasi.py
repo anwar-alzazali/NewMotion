@@ -101,9 +101,6 @@ def _rig_dari_karakter(karakter):
     # Impor domain ditunda agar modul renderer lama tetap dapat dimuat mandiri.
     from dataclasses import asdict
         
-    akar_repo = Path(__file__).resolve().parents[3]
-    if str(akar_repo) not in sys.path:
-        sys.path.insert(0, str(akar_repo))
     from newmotion.domain.rig_tokoh import RigTokoh, RuasRig, wajib_valid
 
     opt_in = karakter.get("rig_opt_in", karakter.get("rigOptIn", False))

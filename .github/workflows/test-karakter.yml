@@ -58,8 +58,9 @@ jobs:
         uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - name: Pasang alat uji renderer
+      - name: Pasang paket NewMotion dan alat uji renderer
         run: |
+          python -m pip install -e '.[uji,render]'
           python -m pip install pytest playwright pillow
           python -m playwright install --with-deps chromium
       - name: Jalankan tes renderer karakter
