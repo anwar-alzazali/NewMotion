@@ -96,7 +96,7 @@ def test_genre_lain_tidak_menerapkan_penjaga_tokoh_kisah_islami(tmp_path):
 
 
 def test_penjaga_format_lama_menolak_siluet_sahabat_dan_pilar_malaikat():
-    from newmotion.paket_genre.kisah_islami.penjaga_tokoh_legacy import periksa_tokoh_suci
+    from newmotion.paket_genre.kisah_islami.penjaga_tokoh import periksa_tokoh_suci
 
     sahabat = {"cerita": {"shot": [{"boneka": [{"nama": "Abu Bakar", "gaya": "siluet"}]}]}}
     malaikat = {"isi": [{"jenis": "nur", "nama": "Malaikat Jibril"}]}
@@ -137,7 +137,7 @@ def test_penjaga_adab_format_lama_dipanggil_melalui_kait_paket():
     ],
 )
 def test_kategori_nur_mengenali_nama_tokoh_dengan_batas_kata(nama, kategori):
-    from newmotion.paket_genre.kisah_islami.penjaga_tokoh_legacy import _kategori_nur
+    from newmotion.paket_genre.kisah_islami.penjaga_tokoh import _kategori_nur
 
     assert _kategori_nur(nama) == kategori
 
@@ -303,25 +303,6 @@ def test_kerumunan_tidak_otomatis_dilarang_hanya_karena_nabi_disebut():
 
 
 
-def test_penjaga_format_lama_dimiliki_modul_penjaga_aktif():
-    from newmotion.paket_genre.kisah_islami import penjaga_tokoh
-    from newmotion.paket_genre.kisah_islami.penjaga_tokoh_legacy import periksa_tokoh_suci as kompatibilitas
-
-    sahabat = {"cerita": {"shot": [{"boneka": [{"nama": "Abu Bakar", "gaya": "siluet"}]}]}}
-    malaikat = {"isi": [{"jenis": "nur", "nama": "Malaikat Jibril"}]}
-    assert penjaga_tokoh.periksa_tokoh_suci(sahabat)
-    assert penjaga_tokoh.periksa_tokoh_suci(malaikat)
-    assert kompatibilitas is penjaga_tokoh.periksa_tokoh_suci
-
-
-def test_shim_renderer_meneruskan_penjaga_tokoh_aktif():
-    import sys
-    from pathlib import Path
-    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mesin-video"))
-    from papan.penjaga_tokoh_suci import periksa_tokoh_suci as lama
-    from newmotion.paket_genre.kisah_islami.penjaga_tokoh import periksa_tokoh_suci as aktif
-
-    assert lama is aktif
 
 def test_penjaga_format_lama_diperiksa_tanpa_mengimpor_shim(monkeypatch):
     from newmotion.paket_genre.kisah_islami import penjaga_tokoh
