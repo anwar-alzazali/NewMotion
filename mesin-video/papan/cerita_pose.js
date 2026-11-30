@@ -2,7 +2,7 @@
  * Daftar pose/gerak dipertahankan persis; modul hanya memindahkan kepemilikan kode.
  */
 (function () {
-  window.buatRendererPose = function ({ clamp, mix, halus, sentak, BADAN, warna, ik2, keT, rng, INK, bajuDetail }) {
+  window.buatRendererPose = function ({ clamp, mix, halus, sentak, BADAN, warna, ik2, keT, rng, INK, bajuDetail, rendererRig }) {
     const POSE = {
     berdiri: { turun: 0, badan: 0, kepala: 0, la: [8, 4], ra: [8, 4], lk: [0, 0], rk: [0, 0], pp: 1, pk: 1, pp_ka: 1, pp_ki: 1, pk_ka: 1, pk_ki: 1, geser: 0, toleh: 0, angguk: 0, guling: 0, depan: 0, lambai: 0 },
     duduk: { turun: 70, pp: 0.34, lk: [40, -6], rk: [40, -6], la: [14, -34], ra: [14, -34] },
@@ -239,7 +239,7 @@
       if (sg > 0 && o.tanganTarget) [E, H] = ik2(S, o.tanganTarget, 85, 80, false);
       const LB = P && P.bisht ? P.bisht : BD, lb = P && P.bisht ? 46 : 0, man = P && P.bisht ? `<line x1="${mix(E[0], H[0], 0.72)}" y1="${mix(E[1], H[1], 0.72)}" x2="${H[0]}" y2="${H[1]}" stroke="${BD}" stroke-width="28" stroke-linecap="round"/>` : ""; // (27 Nov) bisht: lengan di dalam lengan bisht yang lebar, ujung lengan jubah tampak di pergelangan
       const jalurUtuh = o.rigOptIn
-        ? `<path d="M ${S[0]} ${S[1]} Q ${(S[0] + E[0]) / 2} ${(S[1] + E[1]) / 2} ${E[0]} ${E[1]} Q ${(E[0] + H[0]) / 2} ${(E[1] + H[1]) / 2} ${H[0]} ${H[1]}" stroke="${LB}" stroke-width="${lb || 36}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+        ? rendererRig.jalurMelaluiSendi(S, E, H, lb || 36).replace("<path ", `<path stroke="${LB}" `)
         : null;
       return { ats: jalurUtuh || `<line x1="${S[0]}" y1="${S[1]}" x2="${E[0]}" y2="${E[1]}" stroke="${LB}" stroke-width="${lb || 36}" stroke-linecap="round"/>`,
                bwh: (jalurUtuh ? "" : `<line x1="${E[0]}" y1="${E[1]}" x2="${H[0]}" y2="${H[1]}" stroke="${LB}" stroke-width="${lb ? lb - 2 : 34}" stroke-linecap="round"/>${man}`) + `<circle cx="${H[0]}" cy="${H[1]}" r="19" fill="${pakaiP ? KLB : BD}" stroke="${INK}" stroke-width="4"/>`, S, E, H };
