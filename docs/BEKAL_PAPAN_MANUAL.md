@@ -160,6 +160,7 @@ Lembar kontak + video + hasil `periksa.py`. GAGAL = kerusakan teknis atau batas 
 - monitor: layar besar di dinding (7 Nov): {w, h, judul (layar diam), nama, teks, komentar (detik relatif benda), suka}; komentar muncul membesar + teks diketik [keadaan: h, judul, komentar, nama, suka, teks, ukuran, w]
 - motor: motor matic tampak samping; {warna, arah -1}. Titik kait: KAIT.motor (jok, setang, dek kaki) [keadaan: arah]
 - naungan_kelompok: awan peneduh + bayangan nyata untuk kelompok; luas 0-1, kuat 0-1 [keadaan: kuat*, luas*]
+- neuron: neuron multipolar; aktif 0-1 menyalakan impuls, kecepatan 0.2-2 mengatur laju rambat. Impuls bergerak kontinu mengikuti waktu render. [keadaan: aktif*, kecepatan*]
 - ngarai: dinding besi-tembaga Zulkarnain di celah dua gunung (QS 18:93-97). x,y = kaki dinding; lubang 0-1 (galian, inti terang = hampir tembus), jebol 0-1, kilap = detik dinding "utuh kembali" [keadaan: gaya, jebol*, kilap, lubang*, lx, ly]
 - nur: cahaya lembut setinggi orang menandai nabi (TIDAK digambar sosoknya): fokus, tidak silau, nama di bawah (nama_letak "atas" = di atas cahaya) [keadaan: nama, nama_letak, nama_s]
 - obat: botol obat + strip
