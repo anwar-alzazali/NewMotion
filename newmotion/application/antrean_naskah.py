@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 
 from newmotion.application import penulisan_naskah as _penulisan
-from newmotion.application.antrean_status import ANTREAN, atur, kartu, status_baru
+from newmotion.application.antrean_status import AKAR, ANTREAN, atur, kartu, status_baru
 from newmotion.application.antrean_telegram import perbarui_kartu, teks_tinjauan, tg, tombol_kartu
 from newmotion.application.revisi_naskah import simpan_contoh_disetujui, simpan_revisi
 from newmotion.application.validasi_naskah import (
