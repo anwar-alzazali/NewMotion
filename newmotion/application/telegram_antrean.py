@@ -4,7 +4,7 @@ import json
 import os
 import urllib.error
 import urllib.request
-from newmotion.application.status_antrean import kartu, TAHAP, IKON
+from newmotion.application.status_antrean import kartu
 
 # ---------------- Telegram ----------------
 def tg(metode: str, badan: dict) -> dict:
