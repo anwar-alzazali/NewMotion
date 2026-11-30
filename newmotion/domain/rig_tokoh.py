@@ -55,18 +55,34 @@ def validasi_rig(rig: RigTokoh) -> tuple[str, ...]:
             masalah.append(f"{ruas.id}: induk tidak ditemukan")
         if ruas.induk == ruas.id:
             masalah.append(f"{ruas.id}: tidak boleh menjadi induk sendiri")
-        if ruas.induk is not None and (
-            not math.isfinite(ruas.panjang) or ruas.panjang <= 0
+        if (
+            not isinstance(ruas.panjang, (int, float))
+            or isinstance(ruas.panjang, bool)
+            or not math.isfinite(ruas.panjang)
+            or ruas.panjang <= 0
         ):
             masalah.append(f"{ruas.id}: panjang ruas harus positif dan finite")
-        angka = (*ruas.pivot, ruas.sudut, ruas.batas_min, ruas.batas_maks)
-        if not all(math.isfinite(nilai) for nilai in angka):
+        try:
+            angka = (*ruas.pivot, ruas.sudut, ruas.batas_min, ruas.batas_maks)
+            geometri_finite = all(
+                isinstance(nilai, (int, float))
+                and not isinstance(nilai, bool)
+                and math.isfinite(nilai)
+                for nilai in angka
+            )
+        except (TypeError, ValueError):
+            geometri_finite = False
+        if not geometri_finite:
             masalah.append(f"{ruas.id}: nilai geometri harus finite")
         if ruas.batas_min > ruas.batas_maks:
             masalah.append(f"{ruas.id}: batas sendi terbalik")
         if not ruas.batas_min <= ruas.sudut <= ruas.batas_maks:
             masalah.append(f"{ruas.id}: sudut melampaui batas sendi")
-        if ruas.arah_tekuk not in (-1, 1):
+        if (
+            not isinstance(ruas.arah_tekuk, int)
+            or isinstance(ruas.arah_tekuk, bool)
+            or ruas.arah_tekuk not in (-1, 1)
+        ):
             masalah.append(f"{ruas.id}: arah_tekuk harus -1 atau 1")
         if not isinstance(ruas.lapisan, int) or isinstance(ruas.lapisan, bool):
             masalah.append(f"{ruas.id}: lapisan harus bilangan bulat")
