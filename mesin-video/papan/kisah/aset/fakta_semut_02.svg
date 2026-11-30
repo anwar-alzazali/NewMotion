@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102a2b"/><stop offset=".55" stop-color="#183d37"/><stop offset="1" stop-color="#081d25"/></linearGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#b8df7c" stop-opacity=".32"/><stop offset="1" stop-color="#b8df7c" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1080" height="1920" fill="url(#bg)"/>
+<circle cx="830" cy="700" r="520" fill="url(#glow)"/>
+<path d="M0 1500 Q260 1370 520 1510 T1080 1460 V1920 H0Z" fill="#0a2528" opacity=".75"/>
+<text x="540" y="205" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="52" font-weight="700" letter-spacing="7" fill="#a9d27d">FAKTA ALAM</text>
+<text x="540" y="330" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="76" font-weight="800" fill="#fff7df">DAUN BUKAN MENU UTAMA</text>
+<text x="540" y="420" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="34" font-weight="500" fill="#d5e2d7">Potongan daun menjadi bahan kebun jamur.</text>
+
+    <ellipse cx="540" cy="1110" rx="420" ry="330" fill="#234b3a" opacity=".65"/>
+    <g transform="translate(300 980) rotate(-18) scale(1.7)"><path d="M0 0 C90 -115 250 -120 300 -48 C248 70 90 104 0 0Z" fill="#75bd50" stroke="#244d38" stroke-width="10"/><path d="M8 0 Q150 -28 280 -52 M88 -18 L120 -70 M156 -33 L190 -84 M210 -43 L244 -78" fill="none" stroke="#d8ef9c" stroke-width="7" stroke-linecap="round"/></g>
+    
+<g transform="translate(680 1210) rotate(0) scale(1.35)" stroke="#101b2b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-22 7 L-53 72 M-7 10 L-3 83 M12 5 L52 70 M-26 -1 L-67 -42 M-5 -10 L-6 -62 M18 -4 L68 -43" fill="none" stroke="#18263a" stroke-width="12"/>
+  <path d="M-112 -3 Q-115 -48 -67 -55 Q-24 -60 -18 -15 Q-15 24 -63 34 Q-105 35 -112 -3Z" fill="#28384e"/>
+  <circle cx="-7" cy="0" r="13" fill="#18263a"/>
+  <ellipse cx="25" cy="-1" rx="27" ry="23" fill="#25364c"/>
+  <ellipse cx="78" cy="-8" rx="38" ry="33" fill="#30445b"/>
+  <circle cx="91" cy="-17" r="6" fill="#f5f3e8" stroke="none"/>
+  <circle cx="93" cy="-17" r="3" fill="#101b2b" stroke="none"/>
+  <path d="M65 -35 Q50 -78 84 -91 M89 -37 Q110 -79 137 -72" fill="none" stroke="#263a51" stroke-width="9"/>
+  <path d="M108 4 L126 10" fill="none" stroke="#101b2b" stroke-width="7"/>
+  
+</g>
+    <path d="M760 930 L835 870" stroke="#f5d47a" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="835" cy="870" r="14" fill="#f5d47a"/>
+    <text x="540" y="1510" text-anchor="middle" font-family="DejaVu Sans,Arial" font-size="46" font-weight="700" fill="#f5e9c9">DAUN DIPOTONG DAN DIBAWA PULANG</text>
+  
+<path d="M100 1780 H980" stroke="#87a98a" stroke-width="3" opacity=".5"/>
+<text x="540" y="1840" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" letter-spacing="3" fill="#b5c9b6">NEW MOTION • ILUSTRASI VEKTOR 2D</text>
+</svg>
