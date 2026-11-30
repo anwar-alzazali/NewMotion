@@ -19,7 +19,7 @@ PR #96 hanya menambahkan dokumen perencanaan; PR tersebut bukan pelaksanaan Tuga
 | 20 | Pisahkan wajah, lip-sync, dan pakaian dari `cerita.js` | DIKERJAKAN | #111 | 30 Nov 2026 | — |
 | 21 | Pisahkan renderer teks dari `cerita.js` | SELESAI | #112 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-0624-tugas-21.md` |
 | 22 | Pisahkan renderer efek dari `cerita.js` | SELESAI | #113 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-0638-tugas-22.md` |
-| 23 | Pisahkan perakitan panggung/adegan dari `cerita.js` | DIKERJAKAN | — | 30 Nov 2026 | — |
+| 23 | Pisahkan perakitan panggung/adegan dari `cerita.js` | SELESAI | #114 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-0703-tugas-23.md` |
 | 24 | Pisahkan tanggung jawab `antrean_naskah.py` | BELUM | — | — | — |
 | 25 | Hapus shim dan legacy penjaga setelah migrasi, uji, dan persetujuan pemilik | BELUM | — | — | — |
 
