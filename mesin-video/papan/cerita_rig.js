@@ -61,6 +61,38 @@
       return dunia;
     }
 
+    // Adapter semantik: mengubah ruas hasil hierarki menjadi titik anatomi kanonis.
+    // Nama bagian adalah kontrak, bukan alias bebas; setiap titik hanya boleh dimiliki satu ruas.
+    const BAGIAN_ANATOMI = new Set([
+      "badan_atas", "badan_bawah",
+      "bahu_kiri", "siku_kiri", "pergelangan_tangan_kiri",
+      "bahu_kanan", "siku_kanan", "pergelangan_tangan_kanan",
+      "pinggul_kiri", "lutut_kiri", "pergelangan_kaki_kiri",
+      "pinggul_kanan", "lutut_kanan", "pergelangan_kaki_kanan",
+    ]);
+
+    function petakanBagian(rig) {
+      const dunia = evaluasi(rig), peta = new Map();
+      rig.ruas.forEach((ruas) => {
+        const bagian = ruas.bagian;
+        if (!BAGIAN_ANATOMI.has(bagian)) {
+          throw new Error("Bagian anatomi tidak dikenal: " + String(bagian));
+        }
+        if (peta.has(bagian)) {
+          throw new Error("Bagian anatomi ganda: " + bagian);
+        }
+        const titik = dunia.get(ruas.id);
+        peta.set(bagian, {
+          pangkal: titik.posisi.slice(),
+          ujung: titik.ujung.slice(),
+          sudut: titik.sudut,
+          panjang: titik.panjang,
+          lapisan: titik.lapisan,
+        });
+      });
+      return peta;
+    }
+
     function urutkanLapisan(ruas) {
       return ruas.map((r, i) => ({ r, i }))
         .sort((a, b) => (a.r.lapisan || 0) - (b.r.lapisan || 0) || a.i - b.i)
@@ -132,6 +164,6 @@
       const c1=[E[0]-u0[0]*panjang,E[1]-u0[1]*panjang], c2=[E[0]+u1[0]*panjang,E[1]+u1[1]*panjang];
       return `<path d="M ${S[0]} ${S[1]} C ${S[0]+u0[0]*panjang} ${S[1]+u0[1]*panjang} ${c1[0]} ${c1[1]} ${E[0]} ${E[1]} C ${c2[0]} ${c2[1]} ${H[0]-u1[0]*panjang} ${H[1]-u1[1]*panjang} ${H[0]} ${H[1]}" stroke-width="${lebar}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
     }
-    return { validasi, evaluasi, urutkanLapisan, selesaikanDuaRuas, ik2, jalurMelaluiSendi, putar, tambah };
+    return { validasi, evaluasi, petakanBagian, urutkanLapisan, selesaikanDuaRuas, ik2, jalurMelaluiSendi, putar, tambah };
   };
 })();
