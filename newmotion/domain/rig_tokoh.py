@@ -114,36 +114,3 @@ def rig_diaktifkan(rig: RigTokoh | None, opt_in: bool = False) -> RigTokoh | Non
     wajib_valid(rig)
     return rig
 
-
-def transformasi_dunia(rig: RigTokoh) -> dict[str, tuple[float, float, float]]:
-    """Hitung pivot dunia (x, y, sudut) dari hierarki lokal."""
-    wajib_valid(rig)
-    ruas = {item.id: item for item in rig.ruas}
-    hasil: dict[str, tuple[float, float, float]] = {}
-
-    def hitung(nama: str) -> tuple[float, float, float]:
-        if nama in hasil:
-            return hasil[nama]
-        item = ruas[nama]
-        if item.induk is None:
-            nilai = (item.pivot[0], item.pivot[1], item.sudut)
-        else:
-            px, py, pa = hitung(item.induk)
-            rad = math.radians(pa)
-            x = item.pivot[0] * math.cos(rad) - item.pivot[1] * math.sin(rad)
-            y = item.pivot[0] * math.sin(rad) + item.pivot[1] * math.cos(rad)
-            nilai = (px + x, py + y, pa + item.sudut)
-        hasil[nama] = nilai
-        return nilai
-
-    for nama in ruas:
-        hitung(nama)
-    return hasil
-
-
-def urutan_lapisan(rig: RigTokoh) -> tuple[str, ...]:
-    """Urutkan ruas dari belakang ke depan; ID memecah seri secara stabil."""
-    wajib_valid(rig)
-    return tuple(
-        item.id for item in sorted(rig.ruas, key=lambda ruas: (ruas.lapisan, ruas.id))
-    )
