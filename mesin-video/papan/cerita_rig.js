@@ -49,7 +49,12 @@
         if (dunia.has(id)) return dunia.get(id);
         const r = daftar.get(id), lokal = r.pivot, induk = r.induk == null ? null : hitung(r.induk);
         const posisi = induk ? tambah(induk.posisi, putar(lokal, induk.sudut)) : lokal.slice();
-        const hasil = { posisi, sudut: (induk ? induk.sudut : 0) + (r.sudut || 0), panjang: r.panjang };
+        const sudut = (induk ? induk.sudut : 0) + (r.sudut || 0);
+        const ujung = tambah(posisi, putar([r.panjang, 0], sudut));
+        const hasil = {
+          posisi, ujung, sudut, panjang: r.panjang,
+          bagian: r.bagian || "umum", lapisan: r.lapisan || 0
+        };
         dunia.set(id, hasil); return hasil;
       }
       rig.ruas.forEach((r) => hitung(r.id));
