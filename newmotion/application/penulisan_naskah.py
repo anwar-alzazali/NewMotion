@@ -1,8 +1,6 @@
 """Pembuatan naskah melalui LLM bersama dan pemetaan naskah tempel."""
 from __future__ import annotations
 import json
-import re
-from pathlib import Path
 from newmotion.application.status_antrean import AKAR
 from newmotion.application.validasi_naskah import (
     _polos, _RUJUKAN, validasi, paragraf,
