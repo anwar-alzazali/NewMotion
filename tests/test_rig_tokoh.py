@@ -87,3 +87,10 @@ def test_validator_menolak_nilai_geometri_nonangka_tanpa_typeerror():
     rig = RigTokoh(ruas=(RuasRig("akar", None, 10, pivot=("x", 0)),))
     assert any("nilai geometri harus finite" in masalah
                for masalah in validasi_rig(rig))
+
+
+@pytest.mark.parametrize("pivot", [(0,), (0, 1, 2)])
+def test_validator_menolak_pivot_bukan_dua_koordinat(pivot):
+    rig = RigTokoh(ruas=(RuasRig("akar", None, 10, pivot=pivot),))
+    assert any("nilai geometri harus finite" in masalah
+               for masalah in validasi_rig(rig))
