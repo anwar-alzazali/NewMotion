@@ -57,6 +57,7 @@ def _buat_html_sudah_dijaga(spec, dasar="."):
         integrasikan_spec(spec)
         js += "\n" + open(os.path.join(HERE, "papan", "cerita_latar.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(HERE, "papan", "cerita_benda.js"), encoding="utf-8").read()
+        js += "\n" + open(os.path.join(HERE, "papan", "cerita_rig.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(HERE, "papan", "cerita_kait.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(HERE, "papan", "cerita_pose.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(HERE, "papan", "cerita_wajah.js"), encoding="utf-8").read()
