@@ -22,6 +22,7 @@ PR #96 hanya menambahkan dokumen perencanaan; PR tersebut bukan pelaksanaan Tuga
 | 24 | Pisahkan tanggung jawab `antrean_naskah.py` | SELESAI | #117 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-0815-tugas-24-penutupan.md` |
 | 25 | Hapus shim dan legacy penjaga setelah migrasi, uji, dan persetujuan pemilik | SELESAI | #118 (migrasi); #119 (lepas ketergantungan internal); #120 (hapus shim) | 30 Nov 2026 | `docs/log_kerja/2026-11-30-tugas-25-lepas-ketergantungan-shim-internal.md` |
 | 26A | Pemetaan kemampuan karakter (dokumen) | SELESAI | #121 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-1200-tugas-26.md` |
+| 26B | Frame acuan delta kait, pose/gerak, dan wajah | DIKERJAKAN | — | 30 Nov 2026 | `docs/log_kerja/2026-11-30-1015-tugas-26b.md` |
 
 ## Aturan pembaruan
 
