@@ -1,7 +1,6 @@
 """Normalisasi, kebijakan, dan validasi kontrak naskah antrean."""
 from __future__ import annotations
 
-import json
 import re
 import unicodedata
 
