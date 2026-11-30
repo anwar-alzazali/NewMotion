@@ -109,6 +109,24 @@ jobs:
           exit 1
       - name: Uji Python
         run: python -m pytest -q
+      - name: Uji kaki opt-in di luar transformasi badan miring
+        run: |
+          node - <<'JS'
+          const fs = require("fs");
+          const assert = require("assert");
+          const sumber = fs.readFileSync("mesin-video/papan/cerita_pose.js", "utf8");
+          assert.match(sumber, /return kaki \+ `<g transform="\$\{T\}">\$\{isiSelainKaki\}<\/g>`;/);
+          assert.match(sumber, /const g = o\.rigOptIn \? gRig : gLama;/);
+          const badan = 22;
+          const T = `translate(0 0) rotate(${badan} 0 -200)`;
+          const kaki = '<path id="kaki"/>';
+          const selainKaki = '<path id="badan"/>';
+          const hasil = kaki + `<g transform="${T}">${selainKaki}</g>`;
+          assert.ok(hasil.indexOf(kaki) < hasil.indexOf(`<g transform="${T}">`));
+          assert.ok(!hasil.slice(0, hasil.indexOf(`<g transform="${T}">`)).includes("transform="));
+          assert.match(hasil, /rotate\(22 0 -200\)/);
+          process.stdout.write("LULUS: kaki opt-in berada di luar transformasi badan 22 derajat.\\n");
+          JS
       - name: Uji bot
         run: cd bot && npm install --silent && node --test
       - name: Uji tokoh (lapis A harus 0 temuan) dan lembar bukti

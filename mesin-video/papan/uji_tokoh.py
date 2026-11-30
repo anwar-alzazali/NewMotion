@@ -114,7 +114,7 @@ def render(spek: dict, waktu: list[float], kerja: Path, nama: str, chrome: str |
     return hasil
 
 
-def beri_label(png: bytes, baris, judul: str, tujuan: Path) -> None:
+def beri_label(png: bytes, baris, judul: str, tujuan: Path, posisi_kolom: list[int] | None = None) -> None:
     from io import BytesIO
 
     from PIL import Image, ImageDraw, ImageFont
@@ -129,7 +129,7 @@ def beri_label(png: bytes, baris, judul: str, tujuan: Path) -> None:
     d.rectangle([0, 0, LEBAR, 110], fill="#101018")
     d.text((20, 12), judul, font=f, fill="#ffffff")
     for j, (lk, _) in enumerate(baris[0][1]):
-        x, _ = _sel(0, j)
+        x = posisi_kolom[j] if posisi_kolom is not None else _sel(0, j)[0]
         d.text((x - 100, 66), lk, font=fk, fill="#ffd27a")
     for i, (lb, _) in enumerate(baris):
         _, y = _sel(i, 0)
@@ -300,16 +300,18 @@ def uji_rig_opt_in(out: Path, chrome: str | None) -> None:
         ("profil kanan", {"profil": "kanan", "rig_opt_in": True, "rig_ruas_badan": 2}),
         ("profil kiri", {"profil": "kiri", "rig_opt_in": True, "rig_ruas_badan": 2}),
     ]
-    # Pose uji menampilkan badan dan lengan; pusatkan tokoh dan perbesar khusus
-    # lembar ini agar kepala sampai sepatu terbaca di setiap kolom.
+    # Badan sengaja miring 22 derajat; tiga tokoh diberi jarak yang cukup.
     pose_uji = {"badan": 22, "kepala": 8, "la": [15, 20], "ra": [88, 35], "depan": 1}
     baris = [("Rig opt-in — badan dan lengan", [(nama, {**kunci, "pose": pose_uji}) for nama, kunci in kolom])]
     spek = spek_lembar(baris, 2.0)
-    for boneka in spek["cerita"]["shot"][0]["boneka"]:
-        boneka["y"] = TINGGI // 2
+    posisi = [180, 540, 900]
+    for boneka, x in zip(spek["cerita"]["shot"][0]["boneka"], posisi):
+        boneka["x"] = x
+        boneka["y"] = 900
         boneka["s"] = 0.65
     [(png, _)] = render(spek, [1.0], out, "rig_opt_in", chrome)
-    beri_label(png, baris, "Bukti rig opt-in — depan / profil kanan / profil kiri", out / "lembar_rig_opt_in.png")
+    beri_label(png, baris, "Bukti rig opt-in — depan / profil kanan / profil kiri",
+               out / "lembar_rig_opt_in.png", posisi_kolom=posisi)
 
 
 

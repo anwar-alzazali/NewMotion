@@ -126,9 +126,10 @@
     const titik = [];
     const gambarSepatu = (F, sisi) => {
       if (o.rigOptIn === true) {
-        // Ujung sepatu mengarah ke depan; profil kiri dicerminkan oleh transformasi tokoh di panggung.
-        const putar = o.profilMotor ? 0 : 90;
-        return `<path transform="translate(${F[0]} ${F[1]}) rotate(${putar})" d="M -27 -9 Q -2 -25 27 -8 L 34 5 Q 0 17 -30 5 Z" fill="#2a2024" stroke="#17131a" stroke-width="3"/>`;
+        // Tampak depan: sepatu mendatar dan sedikit dinaikkan agar sol tepat di atas garis tanah.
+        // Profil tetap memakai orientasi dan posisi yang sudah ada.
+        const ySepatu = o.profilMotor ? F[1] : F[1] - 18;
+        return `<path transform="translate(${F[0]} ${ySepatu})" d="M -27 -9 Q -2 -25 27 -8 L 34 5 Q 0 17 -30 5 Z" fill="#2a2024" stroke="#17131a" stroke-width="3"/>`;
       }
       if (o.profilMotor && o.kait) return `<path d="M ${F[0] - 22} ${F[1] - 8} q 30 -12 62 4 l 10 14 q -36 10 -72 -2 Z" fill="#2a2024"/>`;
       return pakaiP ? `<ellipse cx="${F[0] + sisi * 4}" cy="${F[1] - 6}" rx="30" ry="14" fill="#2a2024"/>` : "";
@@ -325,10 +326,13 @@
              { id: "lengan_kiri", lapisan: 2, isi: L.ats + (J.depan > 0.5 ? "" : L.bwh) },
              { id: "lengan_kanan", lapisan: 3, isi: Rk.ats + (J.depan > 0.5 ? "" : Rk.bwh + barang) }];
       const indeks = new Map(rendererRig.urutkanLapisan(bagian).map((id, i) => [id, i]));
-      return bagian.slice().sort((a, b) => indeks.get(a.id) - indeks.get(b.id))
+      const isiSelainKaki = bagian.filter((bagian) => bagian.id !== "kaki")
+        .slice().sort((a, b) => indeks.get(a.id) - indeks.get(b.id))
         .map((bagian) => bagian.isi).join("");
+      // Kaki tetap pada koordinat dunia; hanya badan dan anggota selain kaki mengikuti T.
+      return kaki + `<g transform="${T}">${isiSelainKaki}</g>`;
     })();
-    const g = o.rigOptIn ? `<g transform="${T}">${gRig}</g>` : gLama;
+    const g = o.rigOptIn ? gRig : gLama;
     const depan = J.depan > 0.5 && !o.belakang ? `<g transform="${T}">${L.bwh}${Rk.bwh}${barang}</g>` : "";
     // sendi (koordinat lokal, sebelum T untuk lengan) dipakai alat uji tokoh (mesin-video/papan/uji_tokoh.py)
     const sendi = { kaki: titik, lengan: [[L.S, L.E, L.H], [Rk.S, Rk.E, Rk.H]], turun: J.turun, badan: J.badan, geserY };
