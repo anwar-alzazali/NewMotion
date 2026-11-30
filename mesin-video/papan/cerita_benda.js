@@ -1039,6 +1039,24 @@
         } else if (j === "cahaya") { // berkas cahaya turun dari atas
           g = `<defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8fbff" stop-opacity=".0"/><stop offset=".4" stop-color="#e8fbff" stop-opacity=".35"/><stop offset="1" stop-color="#bfefff" stop-opacity=".05"/></linearGradient></defs><path d="M -90 -1400 L 90 -1400 L 260 0 L -260 0 Z" fill="url(#cb)"/>`;
         }
+        } else if (j === "neuron") { // neuron multipolar; aktif 0-1 menyalakan impuls, kecepatan 0.2-2 mengatur laju rambat. Impuls bergerak kontinu mengikuti waktu render.
+          const aktif = v(o.aktif, t, d, 1), kecepatan = v(o.kecepatan, t, d, 0.8);
+          const fase = ((t * Math.max(0, kecepatan)) % 1 + 1) % 1;
+          const px = -20 + fase * 440, nyala = aktif > 0.001 ? aktif : 0;
+          const id = "nr" + Math.round(x) + "_" + Math.round(y);
+          g += '<defs><radialGradient id="' + id + '"><stop offset="0" stop-color="#fff7c7"/><stop offset=".32" stop-color="#ffc65c" stop-opacity=".95"/><stop offset="1" stop-color="#ff9a3d" stop-opacity="0"/></radialGradient><linearGradient id="' + id + 'a" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#75c7d8"/><stop offset=".55" stop-color="#8b9fe2"/><stop offset="1" stop-color="#d5a2e8"/></linearGradient></defs>';
+          g += '<g fill="none" stroke="#78b7c8" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"><path d="M -170 -24 Q -250 -130 -330 -170 M -250 -130 L -285 -235 M -250 -130 L -365 -95 M -170 -24 Q -265 45 -340 110 M -265 45 L -300 175 M -265 45 L -390 40 M -150 -75 Q -190 -180 -220 -230 M -190 -180 L -165 -285 M -190 -180 L -270 -210"/></g>';
+          g += '<path d="M -205 -35 C -225 -115 -170 -190 -82 -182 C 8 -174 38 -96 18 -18 C 2 52 -67 104 -142 65 C -187 42 -214 8 -205 -35 Z" fill="#efad69" stroke="' + INK + '" stroke-width="16"/>';
+          g += '<ellipse cx="-102" cy="-48" rx="48" ry="42" fill="#b66b8b" stroke="' + INK + '" stroke-width="9"/><circle cx="-112" cy="-58" r="12" fill="#f6d5a8"/>';
+          g += '<path d="M -28 -22 C 90 -58 190 22 410 -8" fill="none" stroke="' + INK + '" stroke-width="54" stroke-linecap="round"/><path d="M -28 -22 C 90 -58 190 22 410 -8" fill="none" stroke="url(#' + id + 'a)" stroke-width="38" stroke-linecap="round"/>';
+          for (let i = 0; i < 6; i++) { const q = 24 + i * 62, yy = -22 + Math.sin((q + 28) / 500 * Math.PI) * 24; g += '<path d="M ' + q + ' ' + (yy - 18) + ' l 9 35" stroke="#34445e" stroke-width="8" stroke-linecap="round"/>'; }
+          g += '<path d="M 408 -8 Q 462 -12 485 -70 M 408 -8 Q 466 2 500 38 M 460 -15 Q 500 -45 535 -48" fill="none" stroke="#b58acb" stroke-width="19" stroke-linecap="round"/><circle cx="485" cy="-70" r="22" fill="#d9a4d7" stroke="' + INK + '" stroke-width="8"/><circle cx="500" cy="38" r="22" fill="#d9a4d7" stroke="' + INK + '" stroke-width="8"/>';
+          if (nyala > 0) {
+            g += '<path d="M ' + (px - 82) + ' -22 Q ' + (px - 42) + ' -42 ' + (px - 8) + ' -22" fill="none" stroke="#ffe5a0" stroke-width="15" stroke-linecap="round" opacity="' + (0.22 * nyala) + '"/><circle cx="' + px.toFixed(2) + '" cy="-22" r="76" fill="url(#' + id + ')" opacity="' + (0.72 * nyala) + '"/><circle cx="' + px.toFixed(2) + '" cy="-22" r="25" fill="#fff3b0" stroke="#ff9d42" stroke-width="10" opacity="' + nyala + '"/>';
+            for (let i = 1; i <= 3; i++) { const trail = ((fase - i * 0.055 + 1) % 1), tx = -20 + trail * 440; g += '<circle cx="' + tx.toFixed(2) + '" cy="-22" r="' + (10 - i * 2) + '" fill="#ffd98a" opacity="' + (0.55 * nyala / i) + '"/>'; }
+          }
+          g += '<ellipse cx="-102" cy="-48" rx="' + (58 + 5 * Math.sin(t * 3) * nyala) + '" ry="' + (52 + 4 * Math.sin(t * 3) * nyala) + '" fill="none" stroke="#ffe2a0" stroke-width="5" opacity="' + (0.45 * nyala) + '"/>';
+
         return `<g data-j="${j}" opacity="${op}" transform="translate(${x} ${y}) rotate(${miring} 0 -62) scale(${sc})"${o.kabur ? ` filter="url(#kb${o.kabur === true ? 8 : o.kabur})"` : ""}>${g}</g>`;
       }
 
