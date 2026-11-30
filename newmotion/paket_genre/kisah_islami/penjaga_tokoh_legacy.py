@@ -13,11 +13,12 @@ from .penjaga_tokoh import (
     TokohSuciDigambarError,
     periksa_tokoh_suci,
     tingkat_suci,
+    _kategori_nur,
     wajib_lulus_tokoh_suci,
 )
 
 __all__ = [
     "ALLAH", "NABI_MALAIKAT", "SAHABAT", "NAMA_TINGKAT",
     "Pelanggaran", "TokohSuciDigambarError", "periksa_tokoh_suci",
-    "tingkat_suci", "wajib_lulus_tokoh_suci",
+    "tingkat_suci", "wajib_lulus_tokoh_suci", "_kategori_nur",
 ]
