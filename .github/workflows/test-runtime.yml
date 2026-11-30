@@ -121,13 +121,31 @@ jobs:
           python - <<'PY'
           from pathlib import Path
           from PIL import Image, ImageChops
-          lama = Image.open("/tmp/newmotion-baseline/hasil/uji_tokoh/lembar_kait.png").convert("RGBA")
-          baru = Image.open("hasil/uji_tokoh/lembar_kait.png").convert("RGBA")
-          assert lama.size == baru.size, f"ukuran lembar_kait berbeda: {lama.size} != {baru.size}"
-          beda = ImageChops.difference(lama, baru)
-          piksel = sum(1 for p in beda.getdata() if p != (0, 0, 0, 0))
-          print(f"Perbandingan lembar_kait.png terhadap b8e8aa5: {piksel} piksel berbeda")
-          assert piksel == 0, f"jalur bawaan berubah: {piksel} piksel"
+
+          dasar = Path("/tmp/newmotion-baseline/hasil/uji_tokoh")
+          cabang = Path("hasil/uji_tokoh")
+          baru = {p.name: p for p in cabang.glob("*.png") if not p.name.startswith("lembar_rig_opt_in")}
+          lama = {p.name: p for p in dasar.glob("*.png") if not p.name.startswith("lembar_rig_opt_in")}
+          assert lama.keys() == baru.keys(), (
+              "daftar lembar lama berbeda: "
+              f"hilang={sorted(lama.keys() - baru.keys())}, "
+              f"tambahan={sorted(baru.keys() - lama.keys())}"
+          )
+          gagal = []
+          for nama in sorted(lama):
+              a = Image.open(lama[nama]).convert("RGBA")
+              b = Image.open(baru[nama]).convert("RGBA")
+              if a.size != b.size:
+                  print(f"{nama}: ukuran berbeda {a.size} != {b.size}")
+                  gagal.append(nama)
+                  continue
+              beda = ImageChops.difference(a, b)
+              piksel = sum(1 for p in beda.getdata() if p != (0, 0, 0, 0))
+              print(f"{nama} terhadap b8e8aa5: {piksel} piksel berbeda")
+              if piksel:
+                  gagal.append(nama)
+          assert not gagal, "jalur bawaan berbeda pada lembar: " + ", ".join(gagal)
+          print(f"Kesetaraan jalur bawaan: {len(lama)} lembar lama, 0 piksel berbeda.")
           PY
           python mesin-video/papan/lembar_benda_baru.py || true
           python mesin-video/papan/lembar_konsep_abstrak.py
