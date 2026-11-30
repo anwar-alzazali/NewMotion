@@ -96,11 +96,57 @@ def _terapkan_tampilan(boneka, karakter):
         raise ValueError("karakter.arah tidak dikenal")
 
 
+def _rig_dari_karakter(karakter):
+    """Validasi dan serialisasikan rig hanya saat opt-in dinyatakan eksplisit."""
+    # Impor domain ditunda agar modul renderer lama tetap dapat dimuat mandiri.
+    from dataclasses import asdict
+        
+    from newmotion.domain.rig_tokoh import RigTokoh, RuasRig, wajib_valid
+
+    opt_in = karakter.get("rig_opt_in", karakter.get("rigOptIn", False))
+    if opt_in is not True:
+        return None
+
+    data = karakter.get("rig_data")
+    if data is None:
+        data = karakter.get("rigData")
+    if isinstance(data, RigTokoh):
+        rig = data
+    elif isinstance(data, dict):
+        daftar = data.get("ruas")
+        if not isinstance(daftar, (list, tuple)):
+            raise ValueError("karakter.rig_data.ruas harus berupa daftar")
+        try:
+            ruas = tuple(
+                item if isinstance(item, RuasRig) else RuasRig(**item)
+                for item in daftar
+            )
+            rig = RigTokoh(
+                ruas=ruas,
+                ruas_badan=data.get("ruas_badan", 1),
+                versi=data.get("versi", 1),
+            )
+        except (TypeError, ValueError) as galat:
+            raise ValueError(f"karakter.rig_data tidak sesuai kontrak: {galat}") from galat
+    else:
+        raise ValueError("karakter.rig_data wajib diisi saat rig_opt_in aktif")
+
+    wajib_valid(rig)
+    hasil = asdict(rig)
+    hasil["ruas"] = list(hasil["ruas"])
+    return hasil
+
+
 def integrasikan_tokoh(boneka, karakter, durasi, fps=None):
     """Serialisasikan deskripsi karakter; tidak membuat pose atau frame di Python."""
     if not isinstance(karakter, dict):
         raise ValueError("setiap karakter gabungan harus berupa objek")
     _terapkan_tampilan(boneka, karakter)
+    rig_data = _rig_dari_karakter(karakter)
+    if rig_data is not None:
+        boneka["rig_opt_in"] = True
+        boneka["rig_data"] = rig_data
+        boneka["rig_ruas_badan"] = rig_data["ruas_badan"]
     jadwal = jadwal_gerak(karakter.get("gerak", "berdiri"))
     nama_gerak = {nama for _, nama in jadwal}
     alat = karakter.get("alat")

@@ -194,7 +194,7 @@
     }
     const kunciAkhir = (x, t) => { let r = -9; if (Array.isArray(x) && Array.isArray(x[0])) x.forEach(([k], i) => { if (i > 0 && t >= k) r = k; }); return r; };
     const rendererWajah = window.buatRendererWajah({ clamp, mix, warna, rng, v, balik, INK, KULIT, esc });
-    rendererPose = window.buatRendererPose({ clamp, mix, halus, sentak: (...args) => sentak(...args), BADAN, warna, ik2, keT, rng, INK, bajuDetail: rendererWajah.bajuDetail });
+    rendererPose = window.buatRendererPose({ clamp, mix, halus, sentak: (...args) => sentak(...args), BADAN, warna, ik2, keT, rng, INK, bajuDetail: rendererWajah.bajuDetail, rendererRig });
     const { POSE, poseGerak, isiPose, paduPose, rangka } = rendererPose;
     function gambarBendaSerah(jenis, x, y, sk = 1) {
       let isi = "";
@@ -304,6 +304,9 @@
           && ["surat", "kendi", "gelas", "karung_kecil", "gulungan", "roti", "koin"].includes(RIG.pegang))
         RIG.ra = [40, 90];
       let RG = null; if (RIG) { RG = rangka(RIG, { P, BD, WC, KLB, belakang: BLK, nafas, ayun, bawahP, t: HD ? ta : t, gm: GM, aksi: RIG && RIG._aksi || b.aksi, id: b.npc != null ? b.npc : b.id, offset: b._gerak_offset, profilMotor: (b.profil === "kanan" || b.profil === true || b.profil === "kiri") && !!RIG,
+        rigOptIn: b.rig_opt_in === true || b.rigOptIn === true,
+        rigRuasBadan: b.rig_ruas_badan == null ? b.rigRuasBadan : b.rig_ruas_badan,
+        rigData: b.rig_data == null ? b.rigData : b.rig_data,
         kait: kaitL, tanganTarget: RIG.tanganTarget }); g = RG.g;
         if (window.__tanganBoneka) window.__tanganBoneka[b.id] = tanganDunia({ sendi: RG.sendi, x, y, s, tubuh, guling: RG.guling }, b);
       }

@@ -217,12 +217,13 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 - **Cara membatalkan:** hapus hanya fixture/tes delta.
 
 #### 26C — Rig
-- **Tujuan:** hierarki tulang/sendi, panjang ruas, pivot, batas tekuk/rotasi, arah tekuk, transformasi lokal/dunia pada arah pandang yang didukung.
-- **Berkas boleh disentuh:** modul domain rig, adapter renderer, skema/validator, tes kontrak, dokumentasi dan bukti; daftar final dikunci di PR tahap ini.
-- **Di luar lingkup:** desain ulang aset, perubahan semua pose/gerak, wajah.
+- **Tujuan:** kontrak rig opt-in yang memetakan hierarki tulang/sendi, panjang ruas, pivot, batas tekuk/rotasi, arah tekuk, dan transformasi lokal/dunia pada arah pandang yang didukung. Cakupan bentuk wajib: badan dapat melengkung atau memakai dua ruas; sambungan bahu dan pinggul menyatu rapi; satu jalur lengan tetap tersambung ketika menekuk; urutan depan-belakang anggota tubuh konsisten; ujung kaki dan sepatu memiliki sambungan serta orientasi yang terdefinisi.
+- **Berkas boleh disentuh:** modul domain rig, adapter renderer, skema/validator, tes kontrak, dokumentasi dan bukti; daftar final dikunci di PR tahap ini. Penjaga `newmotion/paket_genre/kisah_islami/penjaga_tokoh.py` dilarang disentuh.
+- **Di luar lingkup:** desain ulang aset, perubahan massal semua pose/gerak, wajah, dan **mesh deformation/skinning**. Mesh deformation/skinning tidak diimplementasikan pada 26C; hanya dicatat sebagai kebutuhan masa depan di pemetaan 26A beserta pemicu kapan pendekatan itu diperlukan.
 - **Dependensi:** 26B disetujui.
-- **Selesai bila:** validator menolak ID duplikat, parent hilang/siklus, ruas nonpositif, nilai non-finite, batas sendi terlanggar; pivot terukur; fixture arah pandang lolos; frame lama identik; bukti gambar disetujui.
-- **Cara membatalkan:** lepaskan adapter rig dan pulihkan jalur lama.
+- **Kompatibilitas:** semua perubahan bentuk harus opt-in melalui konfigurasi/metadata eksplisit. Jika opt-in tidak diberikan, jalur dan tampilan lama harus identik; jangan mengubah nilai bawaan atau memigrasikan aset lama secara massal.
+- **Selesai bila:** validator menolak ID duplikat, parent hilang/siklus, ruas nonpositif, nilai non-finite, dan batas sendi terlanggar; pivot, panjang ruas, dan batas tekuk terukur; fixture depan/profil kiri/profil kanan membuktikan badan satu/dua ruas, sambungan bahu/pinggul, lengan satu jalur yang menekuk, urutan lapisan, ujung kaki dan sepatu; mode opt-in aktif memperlihatkan perubahan yang dimaksud; mode bawaan dan seluruh frame lama identik; bukti gambar disetujui pemilik.
+- **Cara membatalkan:** lepaskan adapter rig dan pulihkan jalur lama; hapus hanya data/fixture rig baru tanpa mengubah katalog dan aset lama.
 
 #### 26D — Anchor universal dan IK
 - **Tujuan:** anchor lintas aset untuk dudukan, tepi depan, lantai/pijakan, pegangan, bidang dorong; resolver lokal/dunia; IK melaporkan target tak terjangkau.

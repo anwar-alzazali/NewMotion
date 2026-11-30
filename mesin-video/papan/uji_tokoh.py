@@ -114,7 +114,7 @@ def render(spek: dict, waktu: list[float], kerja: Path, nama: str, chrome: str |
     return hasil
 
 
-def beri_label(png: bytes, baris, judul: str, tujuan: Path) -> None:
+def beri_label(png: bytes, baris, judul: str, tujuan: Path, posisi_kolom: list[int] | None = None) -> None:
     from io import BytesIO
 
     from PIL import Image, ImageDraw, ImageFont
@@ -129,7 +129,7 @@ def beri_label(png: bytes, baris, judul: str, tujuan: Path) -> None:
     d.rectangle([0, 0, LEBAR, 110], fill="#101018")
     d.text((20, 12), judul, font=f, fill="#ffffff")
     for j, (lk, _) in enumerate(baris[0][1]):
-        x, _ = _sel(0, j)
+        x = posisi_kolom[j] if posisi_kolom is not None else _sel(0, j)[0]
         d.text((x - 100, 66), lk, font=fk, fill="#ffd27a")
     for i, (lb, _) in enumerate(baris):
         _, y = _sel(i, 0)
@@ -293,6 +293,28 @@ def ringkas(temuan: list[dict]) -> dict:
     return hasil
 
 
+def uji_rig_opt_in(out: Path, chrome: str | None) -> None:
+    """Bukti render rig opt-in dari depan dan dua profil; tidak mengganti lembar lama."""
+    kolom = [
+        ("depan", {"rig_opt_in": True, "rig_ruas_badan": 1}),
+        ("profil kanan", {"profil": "kanan", "rig_opt_in": True, "rig_ruas_badan": 2}),
+        ("profil kiri", {"profil": "kiri", "rig_opt_in": True, "rig_ruas_badan": 2}),
+    ]
+    # Badan sengaja miring 22 derajat; tiga tokoh diberi jarak yang cukup.
+    pose_uji = {"badan": 22, "kepala": 8, "la": [15, 20], "ra": [88, 35], "depan": 1}
+    baris = [("Rig opt-in — badan dan lengan", [(nama, {**kunci, "pose": pose_uji}) for nama, kunci in kolom])]
+    spek = spek_lembar(baris, 2.0)
+    posisi = [180, 540, 900]
+    for boneka, x in zip(spek["cerita"]["shot"][0]["boneka"], posisi):
+        boneka["x"] = x
+        boneka["y"] = 900
+        boneka["s"] = 0.65
+    [(png, _)] = render(spek, [1.0], out, "rig_opt_in", chrome)
+    beri_label(png, baris, "Bukti rig opt-in — depan / profil kanan / profil kiri",
+               out / "lembar_rig_opt_in.png", posisi_kolom=posisi)
+
+
+
 def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("-o", "--keluaran", default="hasil/uji_tokoh")
@@ -358,6 +380,7 @@ def main(argv=None) -> int:
             beri_label(buf.getvalue(), baris, f"Lembar gerak — sudut {sudut}", out / f"lembar_gerak_{sudut}_{h // BARIS + 1}.png")
 
     temuan += uji_kait(out, args.chrome)
+    uji_rig_opt_in(out, args.chrome)
 
     ring = ringkas(temuan)
     (out / "laporan.json").write_text(json.dumps({"acuan_tulang": acuan, "ringkasan": ring, "temuan": temuan},
