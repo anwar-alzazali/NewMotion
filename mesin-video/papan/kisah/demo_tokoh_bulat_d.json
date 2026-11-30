@@ -1,10 +1,9 @@
 {
-  "latar": "terang",
   "cerita": {
     "label": "Uji Tokoh Bulat",
     "shot": [
       {
-        "durasi": 4.0,
+        "durasi": 4,
         "langit": 0.25,
         "horizon": 1510,
         "boneka": [
@@ -22,7 +21,12 @@
               "warna": "#f4ecd8",
               "bisht": "#3c8b78"
             },
-            "wajah": [[0, "netral"]]
+            "wajah": [
+              [
+                0,
+                "netral"
+              ]
+            ]
           }
         ]
       }
