@@ -57,14 +57,16 @@ def _cabang(teks: str) -> set[str]:
 
 def test_inventaris_benda_mencakup_semua_jenis_dan_parameter_renderer():
     aktual = katalog()
-    assert aktual == KATALOG_BENDA_SEBELUM
+    assert {nama: info for nama, info in aktual.items() if nama != "neuron"} == KATALOG_BENDA_SEBELUM
+    assert aktual["neuron"]["parameter"] == ["aktif", "kecepatan"]
+    assert aktual["neuron"]["animasi"] == ["aktif", "kecepatan"]
     assert "function benda(o, t, d)" in SUMBER_BENDA
     assert "function benda(o, t, d)" not in SUMBER
     assert "function benda(o, t, d)" not in SUMBER_PANGGUNG
     tercatat = {item["nama"]: item for item in MANIFEST["kategori"]["benda"]}
 
     assert set(tercatat) == set(aktual)
-    assert len(aktual) == 142
+    assert len(aktual) == 143
     for nama, info in aktual.items():
         assert tercatat[nama]["parameter"] == sorted(info["parameter"])
         assert tercatat[nama]["parameter_animasi"] == sorted(info["animasi"])
@@ -582,5 +584,5 @@ def test_membuat_lembar_visual_semua_parameter_benda():
         kanvas.save(folder / f"frame-acuan-parameter-{halaman:02d}.png")
 
     assert len(hasil) >= len(kasus)
-    assert len(kasus) == 309
+    assert len(kasus) == 311
     assert not galat, "; ".join(galat[:10])
