@@ -14531,6 +14531,78 @@
         1080,
         1920
       ]
+    },
+    {
+      "id": "parameter_benda:neuron:aktif",
+      "kategori": "parameter_benda",
+      "kemampuan": "neuron",
+      "parameter": "aktif",
+      "nilai_uji": [
+        [
+          0,
+          0
+        ],
+        [
+          2.4,
+          1
+        ]
+      ],
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "parameter_benda:neuron:kecepatan",
+      "kategori": "parameter_benda",
+      "kemampuan": "neuron",
+      "parameter": "kecepatan",
+      "nilai_uji": [
+        [
+          0,
+          0
+        ],
+        [
+          2.4,
+          1
+        ]
+      ],
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ]
+    },
+    {
+      "id": "benda:neuron",
+      "kategori": "benda",
+      "kemampuan": "neuron",
+      "sumber_spek": "tests/test_frame_acuan.py",
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "parameter_diuji": [
+        "aktif",
+        "kecepatan"
+      ],
+      "parameter_animasi": [
+        "aktif",
+        "kecepatan"
+      ]
     }
   ]
 }
