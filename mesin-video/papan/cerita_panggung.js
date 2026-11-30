@@ -194,7 +194,7 @@
     }
     const kunciAkhir = (x, t) => { let r = -9; if (Array.isArray(x) && Array.isArray(x[0])) x.forEach(([k], i) => { if (i > 0 && t >= k) r = k; }); return r; };
     const rendererWajah = window.buatRendererWajah({ clamp, mix, warna, rng, v, balik, INK, KULIT, esc });
-    rendererPose = window.buatRendererPose({ clamp, mix, halus, sentak: (...args) => sentak(...args), BADAN, warna, ik2, keT, rng, INK, bajuDetail: rendererWajah.bajuDetail });
+    rendererPose = window.buatRendererPose({ clamp, mix, halus, sentak: (...args) => sentak(...args), BADAN, warna, ik2, keT, rng, INK, bajuDetail: rendererWajah.bajuDetail, rendererRig });
     const { POSE, poseGerak, isiPose, paduPose, rangka } = rendererPose;
     function gambarBendaSerah(jenis, x, y, sk = 1) {
       let isi = "";
