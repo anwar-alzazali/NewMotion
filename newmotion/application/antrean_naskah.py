@@ -17,6 +17,7 @@ from newmotion.application.status_antrean import _sekarang
 from newmotion.application.revisi_naskah import simpan_revisi, simpan_contoh_disetujui
 from newmotion.application.telegram_antrean import tg, tombol_kartu, perbarui_kartu, teks_tinjauan
 from newmotion.application import penulisan_naskah as _penulisan
+from newmotion.application.penulisan_naskah import validasi_uji_cerita, validasi_peta_tempel, ringkasan_uji_cerita, buat_naskah as _buat_naskah, paragraf
 from newmotion.application import alur_antrean_naskah as _alur
 
 _PATH_SKILL = _penulisan._PATH_SKILL
