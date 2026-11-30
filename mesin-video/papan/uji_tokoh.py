@@ -300,8 +300,10 @@ def uji_rig_opt_in(out: Path, chrome: str | None) -> None:
         ("profil kanan", {"profil": "kanan", "rig_opt_in": True, "rig_ruas_badan": 2}),
         ("profil kiri", {"profil": "kiri", "rig_opt_in": True, "rig_ruas_badan": 2}),
     ]
-    # Pose menolong memperlihatkan tekukan badan dan jangkauan lengan, bukan pose berdiri hampir netral.
-    baris = [("Rig opt-in — menolong", [(nama, {**kunci, "pose": "menolong"}) for nama, kunci in kolom])]
+    # Pose uji menekuk badan dan lengan tanpa menurunkan panggul; ini menjaga kaki/sepatu
+    # tetap berada di area bukti sehingga ketiga pandangan dapat dibandingkan utuh.
+    pose_uji = {"badan": 22, "kepala": 8, "la": [15, 20], "ra": [88, 35], "depan": 1}
+    baris = [("Rig opt-in — badan dan lengan", [(nama, {**kunci, "pose": pose_uji}) for nama, kunci in kolom])]
     spek = spek_lembar(baris, 2.0)
     [(png, _)] = render(spek, [1.0], out, "rig_opt_in", chrome)
     beri_label(png, baris, "Bukti rig opt-in — depan / profil kanan / profil kiri", out / "lembar_rig_opt_in.png")
