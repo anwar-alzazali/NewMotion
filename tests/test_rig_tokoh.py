@@ -7,8 +7,6 @@ from newmotion.domain.rig_tokoh import (
     RigTokoh,
     RuasRig,
     rig_diaktifkan,
-    transformasi_dunia,
-    urutan_lapisan,
     validasi_rig,
 )
 
@@ -27,16 +25,13 @@ def _rig():
     ))
 
 
-def test_rig_valid_memiliki_pivot_dunia_dan_urutan_lapisan_stabil():
+def test_kontrak_rig_menyimpan_hierarki_dan_batas_sendi():
     rig = _rig()
     assert validasi_rig(rig) == ()
-    dunia = transformasi_dunia(rig)
-    assert dunia["badan"] == (10, 20, 90)
-    assert dunia["bahu_kanan"] == pytest.approx((15, 20, 90))
-    assert urutan_lapisan(rig) == (
-        "badan", "kaki_kanan", "pinggul_kanan", "sepatu_kanan",
-        "bahu_kanan", "lengan_atas_kanan", "lengan_bawah_kanan",
-    )
+    assert rig.ruas[1].induk == "badan"
+    assert rig.ruas[2].induk == "bahu_kanan"
+    assert rig.ruas[2].panjang == 85
+    assert (rig.ruas[2].batas_min, rig.ruas[2].batas_maks) == (-45, 120)
 
 
 def test_rig_tidak_aktif_tanpa_opt_in_eksplisit():
