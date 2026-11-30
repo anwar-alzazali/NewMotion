@@ -14,7 +14,7 @@ from newmotion.application.revisi_naskah import simpan_contoh_disetujui, simpan_
 __all__ = [
     "AKAR", "ANTREAN", "atur", "kartu", "status_baru",
     "perbarui_kartu", "teks_tinjauan", "tg", "tombol_kartu",
-    "simpan_contoh_disetujui", "simpan_revisi", "_rapikan_dialog",
+    "simpan_contoh_disetujui", "simpan_revisi", "_rapikan_dialog", "_rapikan_suasana",
     "kebijakan_naskah", "narasi_utuh", "normalisasi", "ringkasan_uji_cerita",
     "validasi", "validasi_uji_cerita", "validasi_peta_tempel",
     "buat_naskah", "proses",
@@ -22,6 +22,7 @@ __all__ = [
 
 from newmotion.application.validasi_naskah import (
     _rapikan_dialog,
+    _rapikan_suasana,
     kebijakan_naskah,
     narasi_utuh,
     normalisasi,
