@@ -6,7 +6,6 @@ import os
 from pathlib import Path
 from newmotion.application.status_antrean import ANTREAN, atur, kebijakan_naskah
 from newmotion.application.validasi_naskah import normalisasi, validasi, narasi_utuh
-from newmotion.application.penulisan_naskah import validasi_uji_cerita
 from newmotion.application.penulisan_naskah import buat_naskah, ringkasan_uji_cerita, validasi_uji_cerita
 from newmotion.application.revisi_naskah import simpan_revisi
 from newmotion.application.telegram_antrean import tg, perbarui_kartu, teks_tinjauan
