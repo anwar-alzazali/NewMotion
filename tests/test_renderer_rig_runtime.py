@@ -171,3 +171,37 @@ process.stdout.write(JSON.stringify({
     assert data["siku"]["ujung"] == pytest.approx([40, 40])
     assert "Bagian anatomi ganda" in data["galatDuplikat"]
     assert "Bagian anatomi tidak dikenal" in data["galatAsing"]
+
+
+def test_titik_anggota_mewajibkan_tiga_ruas_dan_sambungan_kontinu():
+    node = shutil.which("node")
+    if node is None:
+        pytest.skip("Node.js tidak tersedia")
+    akar = Path(__file__).resolve().parents[1]
+    sumber = akar / "mesin-video" / "papan" / "cerita_rig.js"
+    program = r"""
+const fs = require("fs");
+global.window = {};
+const clamp = (v, min, max) => Math.max(min, Math.min(max, v));
+eval(fs.readFileSync(process.argv[1], "utf8"));
+const runtime = window.buatRendererRig({ clamp });
+const ruas = [
+  {id:"bahu",induk:null,panjang:30,pivot:[0,0],sudut:0,batas_min:-180,batas_maks:180,arah_tekuk:1,lapisan:1,bagian:"bahu_kiri"},
+  {id:"siku",induk:"bahu",panjang:20,pivot:[30,0],sudut:90,batas_min:-180,batas_maks:180,arah_tekuk:1,lapisan:2,bagian:"siku_kiri"},
+  {id:"pergelangan",induk:"siku",panjang:10,pivot:[20,0],sudut:0,batas_min:-180,batas_maks:180,arah_tekuk:1,lapisan:3,bagian:"pergelangan_tangan_kiri"}
+];
+const rig={versi:1,ruas_badan:1,ruas};
+const peta=runtime.petakanBagian(rig);
+const hasil=runtime.titikAnggota(peta,"lengan","kiri");
+const putus=runtime.petakanBagian({...rig,ruas:ruas.map((r,i)=>i===2?{...r,pivot:[21,0]}:r)});
+let galat="";
+try{runtime.titikAnggota(putus,"lengan","kiri");}catch(e){galat=e.message;}
+process.stdout.write(JSON.stringify({hasil,galat}));
+"""
+    hasil = subprocess.run([node, "-e", program, str(sumber)], check=True, capture_output=True, text=True)
+    data = json.loads(hasil.stdout)
+    assert data["hasil"]["pangkal"] == pytest.approx([0, 0])
+    assert data["hasil"]["sendi"] == pytest.approx([30, 0])
+    assert data["hasil"]["ujung"] == pytest.approx([30, 20])
+    assert data["hasil"]["arahUjung"] == pytest.approx([30, 30])
+    assert "sambungan ruas anatomi" in data["galat"]
