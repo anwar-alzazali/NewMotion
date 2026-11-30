@@ -1,0 +1,7 @@
+{
+  "nama": "neuron",
+  "parameter": "aktif",
+  "alasan": "Visualisasi penyimpanan ingatan memerlukan neuron yang mengirim impuls secara kontinu; katalog benda saat ini belum memiliki sel saraf atau rambatan impuls.",
+  "bukti_narasi": "Sambungan antarsel saraf berubah dan menguat ketika pengalaman dipelajari.",
+  "animasi": true
+}
