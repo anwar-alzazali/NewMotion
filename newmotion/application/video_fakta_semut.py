@@ -56,7 +56,7 @@ def render(sumber: Path, keluaran: Path) -> None:
         "alpha='if(lt(t,9.4),(t-9)/0.4,1)',"
         "drawbox=x=70:y=1585:w='940*t/15':h=8:color=0x9FE7B2:t=fill:enable='between(t,0,15)',"
         "drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf:"
-        "text='Footage: Gail Hampshire | CC BY 2.0':fontcolor=white@0.85:"
+        "text='Gail Hampshire - CC BY 2.0':fontcolor=white@0.85:"
         "fontsize=22:x=(w-text_w)/2:y=1810"
         "[keluaran]"
     )
