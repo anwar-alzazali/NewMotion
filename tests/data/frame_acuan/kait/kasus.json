@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "tujuan": "Kasus delta titik kait yang tidak menjadi kategori pada manifest 774 kasus Tugas 10.",
+  "sumber_harness": "mesin-video/papan/uji_tokoh.py::ADEGAN_KAIT",
+  "bukti_render": "hasil/uji_tokoh/lembar_kait.png",
+  "batas": "Mencatat kemampuan kait yang sudah ada; bukan klaim bahwa anchor sudah universal atau disetujui sebagai desain final.",
+  "kasus": [
+    {
+      "id": "kait:motor",
+      "label": "motor",
+      "benda": "motor",
+      "sudut": "samping",
+      "relasi": [
+        "pegang",
+        "pijak"
+      ],
+      "variasi": "arah normal"
+    },
+    {
+      "id": "kait:perahu-kecil",
+      "label": "perahu kecil",
+      "benda": "perahu_kecil",
+      "sudut": "samping",
+      "relasi": [
+        "duduk",
+        "pijak"
+      ],
+      "variasi": "penumpang"
+    },
+    {
+      "id": "kait:motor-arah-kiri",
+      "label": "motor arah kiri",
+      "benda": "motor",
+      "sudut": "samping",
+      "relasi": [
+        "pegang",
+        "pijak"
+      ],
+      "variasi": "arah benda -1"
+    },
+    {
+      "id": "kait:jok-mobil-depan-belakang",
+      "label": "mobil",
+      "benda": "ruang mobil + setir",
+      "sudut": "samping",
+      "relasi": [
+        "duduk",
+        "pijak",
+        "pegang"
+      ],
+      "variasi": "jok depan dan belakang; setir hanya untuk jok depan"
+    },
+    {
+      "id": "kait:kursi",
+      "label": "kursi",
+      "benda": "kursi",
+      "sudut": "depan",
+      "relasi": [
+        "duduk"
+      ],
+      "variasi": "kursi tunggal"
+    },
+    {
+      "id": "kait:sofa",
+      "label": "sofa",
+      "benda": "sofa",
+      "sudut": "depan",
+      "relasi": [
+        "duduk"
+      ],
+      "variasi": "sofa"
+    }
+  ]
+}
