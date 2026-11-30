@@ -44,3 +44,14 @@ Pemilik memberikan persetujuan tertulis untuk menghapus tiga shim berikut:
 7. Status Tugas 25 hanya boleh diubah setelah CI hijau.
 
 Persetujuan ini merupakan otorisasi pemilik untuk penghapusan tiga shim yang disebutkan di atas, dengan seluruh batas dan syarat tersebut.
+
+
+## Hasil akhir — 30 November 2026
+
+- PR #120 berhasil di-squash-merge ke `gpt/integrasi` setelah seluruh workflow CI pada head `3b3eed932effa9626741ab4f306511df994b684e` hijau.
+- Uji adab tokoh: lulus.
+- Uji verifikasi dalil: lulus.
+- Uji runtime NewMotion: lulus, termasuk sintaks Python/JavaScript, Ruff, uji Python, uji bot, uji tokoh lapis A, unggah bukti, dan CLI.
+- Ketiga shim yang disetujui telah dihapus. Implementasi kanonis penjaga dalil di paket genre tidak diubah.
+- Tugas 25 dinyatakan `SELESAI` setelah CI hijau.
+- Merge commit: `7063bad0622559c6e43ba648680683429bf55d06`.
