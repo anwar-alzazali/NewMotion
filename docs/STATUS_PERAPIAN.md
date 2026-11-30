@@ -7,7 +7,6 @@ PR #96 hanya menambahkan dokumen perencanaan; PR tersebut bukan pelaksanaan Tuga
 | Nomor | Tugas | Status | PR | Tanggal | Log |
 |---:|---|---|---|---|---|
 | 10 | Frame acuan menyeluruh semua kategori renderer | SELESAI | #97 | 29 Nov 2026 | `docs/log_kerja/2026-11-30-tugas-10-penutupan-audit.md` |
-| 11 | Fitur: pose dan titik kait untuk mendorong mobil | BELUM | — | — | — |
 | 12 | Satu katalog kanonis kemampuan karakter dengan kolom jenis | SELESAI | #99 | 29 Nov 2026 | `docs/log_kerja/2026-11-29-1340-tugas-12-katalog-kemampuan.md` |
 | 13 | Satu pintu render dengan gerbang adab dan dalil | SELESAI | #100 | 29 Nov 2026 | `docs/log_kerja/2026-11-29-2135-tugas-13-satu-pintu-render.md` |
 | 14 | Pisahkan tanggung jawab `papan_buat.py` | SELESAI | #101 | 29 Nov 2026 | `docs/log_kerja/2026-11-29-2145-tugas-14-pemisahan-papan-buat.md` |
@@ -22,6 +21,7 @@ PR #96 hanya menambahkan dokumen perencanaan; PR tersebut bukan pelaksanaan Tuga
 | 23 | Pisahkan perakitan panggung/adegan dari `cerita.js` | SELESAI | #114 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-0703-tugas-23.md` |
 | 24 | Pisahkan tanggung jawab `antrean_naskah.py` | SELESAI | #117 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-0815-tugas-24-penutupan.md` |
 | 25 | Hapus shim dan legacy penjaga setelah migrasi, uji, dan persetujuan pemilik | SELESAI | #118 (migrasi); #119 (lepas ketergantungan internal); #120 (hapus shim) | 30 Nov 2026 | `docs/log_kerja/2026-11-30-tugas-25-lepas-ketergantungan-shim-internal.md` |
+| 26A | Pemetaan kemampuan karakter (dokumen) | SELESAI | PR sesi ini | 30 Nov 2026 | `docs/log_kerja/2026-11-30-1200-tugas-26.md` |
 
 ## Aturan pembaruan
 
