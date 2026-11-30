@@ -2,7 +2,7 @@
 from __future__ import annotations
 import re
 import unicodedata
-from newmotion.application.status_antrean import (DASAR_SUASANA, SUASANA, KITAB)
+from newmotion.application.status_antrean import (DASAR_SUASANA, SUASANA, SUASANA_DUNIA, KITAB)
 
 _ARAB = re.compile(r"[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]")
 
