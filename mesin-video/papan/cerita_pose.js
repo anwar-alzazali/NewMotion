@@ -130,7 +130,8 @@
       // Kaki tampak samping menempel di pijakan benda: paha sepanjang dudukan, lutut menekuk (IK).
       const pj = o.kait.pijak || [[150, hy0 + 150], [162, hy0 + 150]];
       [[-1, pj[0]], [1, pj[1] || pj[0]]].forEach(([sg, F0]) => {
-        const H = [sg < 0 ? -6 : 10, hy0], [K, F] = ik2(H, F0, 104, 100, true);
+        let H = [sg < 0 ? -6 : 10, hy0];
+        let [K, F] = ik2(H, F0, 104, 100, true);
         if (petaRig) { const r = rendererRig.titikAnggota(petaRig, "kaki", sg < 0 ? "kiri" : "kanan"); H = r.pangkal; K = r.sendi; F = r.ujung; }
         titik.push([H, K, F]);
         kaki += `<polyline points="${H} ${K} ${F}" fill="none" stroke="${sg < 0 ? warna(wnK, "#000000", 0.24) : wnK}" stroke-width="${wKaki}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -155,10 +156,11 @@
           K = [H[0] + Math.sin(p1) * 100, H[1] + Math.cos(p1) * 100];
           F = [K[0] + Math.sin(tekuk) * 100, K[1] + Math.cos(tekuk) * 100];
         }
+        if (petaRig) { const r = rendererRig.titikAnggota(petaRig, "kaki", sg < 0 ? "kiri" : "kanan"); H = r.pangkal; K = r.sendi; F = r.ujung; }
         titik.push([H, K, F]);
       });
       // berdiri/jalan: kaki yang menapak tepat di tanah (langkah miring memendekkan jangkauan vertikal)
-      const tapak = J.turun < 50 && aksi !== "lompat" ? -Math.max(...titik.map(([, , F]) => F[1])) : 0;
+      const tapak = !petaRig && J.turun < 50 && aksi !== "lompat" ? -Math.max(...titik.map(([, , F]) => F[1])) : 0;
       if (tapak) { titik.forEach((tk) => tk.forEach((q) => { q[1] += tapak; })); geserY = tapak; }
       titik.forEach(([H, K, F], i) => { const sg = i ? 1 : -1;
         kaki += `<polyline points="${H} ${K} ${F}" fill="none" stroke="${sg < 0 ? warna(wnK, "#000000", 0.24) : wnK}" stroke-width="${wKaki}" stroke-linecap="round" stroke-linejoin="round"/>`;
@@ -174,7 +176,7 @@
         const s = sg < 0 ? J.lk : J.rk, sw = sg < 0 ? ayun : -ayun;
         const a1 = (sg * s[0] + sw) * R, a2 = (sg * s[1] + sw) * R;
         const pp = sg < 0 ? (J.pp_ki == null ? J.pp : J.pp_ki) : (J.pp_ka == null ? J.pp : J.pp_ka), pk = sg < 0 ? (J.pk_ki == null ? J.pk : J.pk_ki) : (J.pk_ka == null ? J.pk : J.pk_ka);
-        const H = [sg * 26, hy0];
+        let H = [sg * 26, hy0];
         let K, F;
         if (aksi === "menolong" || aksi === "gali") {
           // Kaki menapak di tanah; lutut menyerap perubahan tinggi pinggul.
@@ -183,6 +185,7 @@
           K = [H[0] + Math.sin(a1) * 100 * pp, H[1] + Math.cos(a1) * 100 * pp];
           F = [K[0] + Math.sin(a2) * 100 * pk, K[1] + Math.cos(a2) * 100 * pk];
         }
+        if (petaRig) { const r = rendererRig.titikAnggota(petaRig, "kaki", sg < 0 ? "kiri" : "kanan"); H = r.pangkal; K = r.sendi; F = r.ujung; }
         titik.push([H, K, F]);
         const dudukDepan = J.turun >= 50 && J.pp <= 0.6 && !J.guling && (!P || bawahP === "celana");
         kaki += `<polyline points="${H} ${K} ${F}" fill="none" stroke="${dudukDepan ? warna(wnK, "#000000", 0.12) : wnK}" stroke-width="${wKaki}" stroke-linecap="round" stroke-linejoin="round"/>`;
