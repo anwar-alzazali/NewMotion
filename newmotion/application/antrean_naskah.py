@@ -22,7 +22,7 @@ from newmotion.application.telegram_antrean import tg, tombol_kartu, perbarui_ka
 from newmotion.application import penulisan_naskah as _penulisan
 from newmotion.application import alur_antrean_naskah as _alur
 from newmotion.application.penulisan_naskah import (
-    validasi_uji_cerita, validasi_peta_tempel, ringkasan_uji_cerita, paragraf as paragraf_tempel,
+    validasi_uji_cerita, validasi_peta_tempel, ringkasan_uji_cerita,
 )
 
 _PATH_SKILL = _penulisan._PATH_SKILL
