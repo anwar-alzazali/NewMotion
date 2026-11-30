@@ -55,4 +55,8 @@ Adapter runtime `petakanBagian(rig)` memetakan hasil transformasi dunia ke label
 
 Setiap label hanya boleh muncul sekali dalam satu rig. Label yang tidak dikenal dan label ganda ditolak, bukan ditebak atau digabung. Adapter mengembalikan pangkal, ujung, sudut dunia, panjang, dan lapisan untuk tiap label. Kelengkapan rangka (misalnya semua titik bahu-siku-pergelangan) tetap harus divalidasi oleh profil rig/fixture sebelum geometri tersebut dipakai oleh pose renderer.
 
-Adapter ini adalah kontrak pemetaan saja. Ia belum mengganti koordinat tubuh di `cerita_pose.js`; pemakaian visual tetap opt-in dan belum dinyatakan selesai.
+Adapter titik anggota `titikAnggota(peta, jenis, sisi)` menyusun tiga titik (pangkal, sendi, ujung) dari tiga ruas berurutan. Sambungan ujung ruas pertama ke pangkal ruas kedua, dan ujung ruas kedua ke pangkal ruas ketiga, wajib berjarak paling jauh 0,01 satuan. Data yang tidak lengkap atau sambungan terputus ditolak.
+
+Pada `cerita_panggung.js`, data `boneka.rig_data` (atau `boneka.rigData`) diteruskan sebagai `rigData`. Hanya bila `rig_opt_in`/`rigOptIn` bernilai benar dan data rig disediakan, `cerita_pose.js` memakai titik rig untuk pangkal-bahu, siku, pergelangan tangan serta pangkal-pinggul, lutut, pergelangan kaki. Titik rig berada pada koordinat lokal tokoh sebelum transformasi badan `T`; data harus disiapkan sesuai arah pandang yang sedang dirender.
+
+Integrasi ini belum mengganti bentuk siluet badan dengan ruas badan, belum mengorientasikan bentuk sepatu menurut ruas kaki, dan belum membuktikan fixture depan/profil kiri/profil kanan. Jika `rigData` tidak diberikan, koordinat lama tetap menjadi sumber titik. Karena itu pemakaian rig belum dinyatakan selesai.
