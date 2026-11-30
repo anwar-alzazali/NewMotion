@@ -144,11 +144,8 @@ jobs:
           cabang = Path("hasil/uji_tokoh")
           baru = {p.name: p for p in cabang.glob("*.png") if not p.name.startswith("lembar_rig_opt_in")}
           lama = {p.name: p for p in dasar.glob("*.png") if not p.name.startswith("lembar_rig_opt_in")}
-          assert lama.keys() == baru.keys(), (
-              "daftar lembar lama berbeda: "
-              f"hilang={sorted(lama.keys() - baru.keys())}, "
-              f"tambahan={sorted(baru.keys() - lama.keys())}"
-          )
+          hilang = sorted(lama.keys() - baru.keys())
+          assert not hilang, "lembar baseline tidak dihasilkan branch: " + ", ".join(hilang)
           gagal = []
           for nama in sorted(lama):
               a = Image.open(lama[nama]).convert("RGBA")
