@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+<defs>
+ <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#102a2b"/><stop offset=".55" stop-color="#183d37"/><stop offset="1" stop-color="#081d25"/></linearGradient>
+ <radialGradient id="glow"><stop offset="0" stop-color="#b8df7c" stop-opacity=".32"/><stop offset="1" stop-color="#b8df7c" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="1080" height="1920" fill="url(#bg)"/>
+<circle cx="830" cy="700" r="520" fill="url(#glow)"/>
+<path d="M0 1500 Q260 1370 520 1510 T1080 1460 V1920 H0Z" fill="#0a2528" opacity=".75"/>
+<text x="540" y="205" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="52" font-weight="700" letter-spacing="7" fill="#a9d27d">FAKTA ALAM</text>
+<text x="540" y="330" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="76" font-weight="800" fill="#fff7df">DIBAWA KE BAWAH TANAH</text>
+<text x="540" y="420" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="34" font-weight="500" fill="#f1d8b5">Di ruang bawah tanah, kebun jamur tumbuh.</text>
+
+    <rect x="0" y="880" width="1080" height="660" fill="#5b4938"/>
+    <path d="M0 950 Q230 870 430 940 T1080 920" fill="none" stroke="#a77b50" stroke-width="20"/>
+    <path d="M100 1250 Q330 1080 530 1190 T990 1110" fill="none" stroke="#2d302a" stroke-width="110" stroke-linecap="round"/>
+    <g transform="translate(240 1110) rotate(-15) scale(0.9)"><path d="M0 0 C90 -115 250 -120 300 -48 C248 70 90 104 0 0Z" fill="#75bd50" stroke="#244d38" stroke-width="10"/><path d="M8 0 Q150 -28 280 -52 M88 -18 L120 -70 M156 -33 L190 -84 M210 -43 L244 -78" fill="none" stroke="#d8ef9c" stroke-width="7" stroke-linecap="round"/></g>
+    
+<g transform="translate(420 1210) rotate(-5) scale(0.72)" stroke="#101b2b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-22 7 L-53 72 M-7 10 L-3 83 M12 5 L52 70 M-26 -1 L-67 -42 M-5 -10 L-6 -62 M18 -4 L68 -43" fill="none" stroke="#18263a" stroke-width="12"/>
+  <path d="M-112 -3 Q-115 -48 -67 -55 Q-24 -60 -18 -15 Q-15 24 -63 34 Q-105 35 -112 -3Z" fill="#28384e"/>
+  <circle cx="-7" cy="0" r="13" fill="#18263a"/>
+  <ellipse cx="25" cy="-1" rx="27" ry="23" fill="#25364c"/>
+  <ellipse cx="78" cy="-8" rx="38" ry="33" fill="#30445b"/>
+  <circle cx="91" cy="-17" r="6" fill="#f5f3e8" stroke="none"/>
+  <circle cx="93" cy="-17" r="3" fill="#101b2b" stroke="none"/>
+  <path d="M65 -35 Q50 -78 84 -91 M89 -37 Q110 -79 137 -72" fill="none" stroke="#263a51" stroke-width="9"/>
+  <path d="M108 4 L126 10" fill="none" stroke="#101b2b" stroke-width="7"/>
+  <g transform="translate(142 -98) rotate(-18)"><path d="M0 0 C58 -86 154 -90 188 -34 C155 39 58 63 0 0Z" fill="#72b84d" stroke="#234d36" stroke-width="8"/><path d="M4 0 Q94 -18 174 -39 M65 -13 L85 -48 M100 -22 L126 -55" fill="none" stroke="#d0ed8e" stroke-width="6"/></g>
+</g>
+    
+<g transform="translate(700 1300) rotate(4) scale(0.68)" stroke="#101b2b" stroke-width="10" stroke-linecap="round" stroke-linejoin="round">
+  <path d="M-22 7 L-53 72 M-7 10 L-3 83 M12 5 L52 70 M-26 -1 L-67 -42 M-5 -10 L-6 -62 M18 -4 L68 -43" fill="none" stroke="#18263a" stroke-width="12"/>
+  <path d="M-112 -3 Q-115 -48 -67 -55 Q-24 -60 -18 -15 Q-15 24 -63 34 Q-105 35 -112 -3Z" fill="#28384e"/>
+  <circle cx="-7" cy="0" r="13" fill="#18263a"/>
+  <ellipse cx="25" cy="-1" rx="27" ry="23" fill="#25364c"/>
+  <ellipse cx="78" cy="-8" rx="38" ry="33" fill="#30445b"/>
+  <circle cx="91" cy="-17" r="6" fill="#f5f3e8" stroke="none"/>
+  <circle cx="93" cy="-17" r="3" fill="#101b2b" stroke="none"/>
+  <path d="M65 -35 Q50 -78 84 -91 M89 -37 Q110 -79 137 -72" fill="none" stroke="#263a51" stroke-width="9"/>
+  <path d="M108 4 L126 10" fill="none" stroke="#101b2b" stroke-width="7"/>
+  
+</g>
+    <g transform="translate(760 1130) scale(0.78)" stroke="#d8e5d4" stroke-width="8">
+ <path d="M-10 0 Q-25 -60 -5 -108 Q12 -128 28 -108 Q45 -60 30 0Z" fill="#f0eadb"/>
+ <path d="M-92 -78 Q-82 -170 5 -182 Q100 -180 110 -78 Q45 -52 -92 -78Z" fill="#e8eddb" stroke="#b9c9b4" stroke-width="10"/>
+ <path d="M-65 -78 Q0 -105 80 -78" fill="none" stroke="#a8bba6" stroke-width="6"/>
+ <circle cx="-25" cy="-125" r="8" fill="#fff" stroke="none"/><circle cx="30" cy="-145" r="7" fill="#fff" stroke="none"/>
+</g><g transform="translate(890 1170) scale(0.58)" stroke="#d8e5d4" stroke-width="8">
+ <path d="M-10 0 Q-25 -60 -5 -108 Q12 -128 28 -108 Q45 -60 30 0Z" fill="#f0eadb"/>
+ <path d="M-92 -78 Q-82 -170 5 -182 Q100 -180 110 -78 Q45 -52 -92 -78Z" fill="#e8eddb" stroke="#b9c9b4" stroke-width="10"/>
+ <path d="M-65 -78 Q0 -105 80 -78" fill="none" stroke="#a8bba6" stroke-width="6"/>
+ <circle cx="-25" cy="-125" r="8" fill="#fff" stroke="none"/><circle cx="30" cy="-145" r="7" fill="#fff" stroke="none"/>
+</g>
+    <text x="540" y="1615" text-anchor="middle" font-family="DejaVu Sans,Arial" font-size="46" font-weight="700" fill="#fff0d0">DAUN MENJADI MEDIA TUMBUH JAMUR</text>
+  
+<path d="M100 1780 H980" stroke="#87a98a" stroke-width="3" opacity=".5"/>
+<text x="540" y="1840" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="25" letter-spacing="3" fill="#b5c9b6">NEW MOTION • ILUSTRASI VEKTOR 2D</text>
+</svg>
