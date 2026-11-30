@@ -184,7 +184,7 @@
         titik.push([H, K, F]);
         const dudukDepan = J.turun >= 50 && J.pp <= 0.6 && !J.guling && (!P || bawahP === "celana");
         kaki += `<polyline points="${H} ${K} ${F}" fill="none" stroke="${dudukDepan ? warna(wnK, "#000000", 0.12) : wnK}" stroke-width="${wKaki}" stroke-linecap="round" stroke-linejoin="round"/>`;
-        if (pakaiP) kaki += `<ellipse cx="${F[0] + sg * 4}" cy="${F[1] - 6}" rx="30" ry="14" fill="#2a2024"/>`;
+        if (pakaiP || o.rigOptIn) kaki += `<path d="M ${F[0] - 27} ${F[1] - 9} Q ${F[0] - 2} ${F[1] - 25} ${F[0] + 27} ${F[1] - 8} L ${F[0] + 34} ${F[1] + 5} Q ${F[0]} ${F[1] + 17} ${F[0] - 30} ${F[1] + 5} Z" fill="#2a2024" stroke="#17131a" stroke-width="3"/>`;
       });
     }
     if (!o.profilMotor && J.turun >= 50 && J.pp <= 0.6 && !J.guling && titik.length === 2 && (!P || bawahP === "celana")) {
@@ -204,7 +204,9 @@
     // Torso samping: dada dan pinggul mengarah ke depan perjalanan.
     let bdn = o.profilMotor
       ? `<path d="M -30 ${-396 + nafas} Q 22 ${-420 + nafas} 52 ${-382 + nafas} L 68 ${-270 + nafas} Q 56 ${-222 + nafas} 8 ${-206 + nafas} L -28 ${-244 + nafas} Z" fill="${BD}" stroke="${warna(BD, "#000000", 0.18)}" stroke-width="4"/>`
-      : `<rect x="${-70 - 30 * GM}" y="${-395 + nafas}" width="${140 + 60 * GM}" height="215" rx="${58 + 20 * GM}" fill="${BD}"/>`;
+      : o.rigOptIn && o.rigRuasBadan === 2
+        ? `<path d="M ${-70 - 30 * GM} ${-395 + nafas} Q 0 ${-410 + nafas} ${70 + 30 * GM} ${-395 + nafas} L ${64 + 30 * GM} ${-292 + nafas} Q 0 ${-270 + nafas} ${-64 - 30 * GM} ${-292 + nafas} Z" fill="${BD}"/><path d="M ${-64 - 30 * GM} ${-294 + nafas} Q 0 ${-272 + nafas} ${64 + 30 * GM} ${-294 + nafas} L ${70 + 30 * GM} ${-180 + nafas} Q 0 ${-164 + nafas} ${-70 - 30 * GM} ${-180 + nafas} Z" fill="${BD}"/>`
+        : `<rect x="${-70 - 30 * GM}" y="${-395 + nafas}" width="${140 + 60 * GM}" height="215" rx="${58 + 20 * GM}" fill="${BD}"/>`;
     if (P && !o.profilMotor) bdn += bajuDetail(P, BD, nafas, GM, o.belakang);
     if (P && P.bisht) { // bisht: jubah luar terbuka berlis emas, dari bahu sampai betis
       const BS = P.bisht, lis = "#c9a24a", yb = hy0 + geserY + 150;
@@ -234,8 +236,11 @@
       }
       if (sg > 0 && o.tanganTarget) [E, H] = ik2(S, o.tanganTarget, 85, 80, false);
       const LB = P && P.bisht ? P.bisht : BD, lb = P && P.bisht ? 46 : 0, man = P && P.bisht ? `<line x1="${mix(E[0], H[0], 0.72)}" y1="${mix(E[1], H[1], 0.72)}" x2="${H[0]}" y2="${H[1]}" stroke="${BD}" stroke-width="28" stroke-linecap="round"/>` : ""; // (27 Nov) bisht: lengan di dalam lengan bisht yang lebar, ujung lengan jubah tampak di pergelangan
-      return { ats: `<line x1="${S[0]}" y1="${S[1]}" x2="${E[0]}" y2="${E[1]}" stroke="${LB}" stroke-width="${lb || 36}" stroke-linecap="round"/>`,
-               bwh: `<line x1="${E[0]}" y1="${E[1]}" x2="${H[0]}" y2="${H[1]}" stroke="${LB}" stroke-width="${lb ? lb - 2 : 34}" stroke-linecap="round"/>${man}<circle cx="${H[0]}" cy="${H[1]}" r="19" fill="${pakaiP ? KLB : BD}" stroke="${INK}" stroke-width="4"/>`, S, E, H };
+      const jalurUtuh = o.rigOptIn
+        ? `<path d="M ${S[0]} ${S[1]} Q ${E[0]} ${E[1]} ${H[0]} ${H[1]}" stroke="${LB}" stroke-width="${lb || 36}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`
+        : null;
+      return { ats: jalurUtuh || `<line x1="${S[0]}" y1="${S[1]}" x2="${E[0]}" y2="${E[1]}" stroke="${LB}" stroke-width="${lb || 36}" stroke-linecap="round"/>`,
+               bwh: (jalurUtuh ? "" : `<line x1="${E[0]}" y1="${E[1]}" x2="${H[0]}" y2="${H[1]}" stroke="${LB}" stroke-width="${lb ? lb - 2 : 34}" stroke-linecap="round"/>${man}`) + `<circle cx="${H[0]}" cy="${H[1]}" r="19" fill="${pakaiP ? KLB : BD}" stroke="${INK}" stroke-width="4"/>`, S, E, H };
     };
     const L = lengan(-1, J.la), Rk = lengan(1, J.ra);
     let barang = "";
