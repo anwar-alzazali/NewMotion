@@ -198,9 +198,7 @@ def periksa_adab_tokoh(rencana: Any) -> list[TemuanAdab]:
 
     peran_list = _daftar(rencana.get("peran"))
     if not peran_list:
-        # Format papan lama tetap dijaga oleh adapter paket, bukan oleh inti renderer.
-        from .penjaga_tokoh_legacy import periksa_tokoh_suci
-
+        # Format papan lama tetap dijaga oleh implementasi kanonis di modul ini.
         return (
             [
                 TemuanAdab("GAGAL", "TOKOH_SAKRAL_FORMAT_LAMA", str(item))
