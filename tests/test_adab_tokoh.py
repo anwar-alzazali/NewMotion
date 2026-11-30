@@ -322,3 +322,28 @@ def test_shim_renderer_meneruskan_penjaga_tokoh_aktif():
     from newmotion.paket_genre.kisah_islami.penjaga_tokoh import periksa_tokoh_suci as aktif
 
     assert lama is aktif
+
+def test_penjaga_format_lama_diperiksa_tanpa_mengimpor_shim(monkeypatch):
+    from newmotion.paket_genre.kisah_islami import penjaga_tokoh
+
+    asli = penjaga_tokoh.periksa_tokoh_suci
+    dipanggil = []
+
+    def rekam(rencana):
+        dipanggil.append(rencana)
+        return asli(rencana)
+
+    monkeypatch.setattr(penjaga_tokoh, "periksa_tokoh_suci", rekam)
+    rencana = {
+        "cerita": {
+            "shot": [
+                {"boneka": [{"nama": "Abu Bakar", "gaya": "siluet"}]}
+            ]
+        }
+    }
+
+    temuan = penjaga_tokoh.periksa_adab_tokoh(rencana)
+
+    assert dipanggil == [rencana]
+    assert temuan
+    assert all(item.kode == "TOKOH_SAKRAL_FORMAT_LAMA" for item in temuan)
