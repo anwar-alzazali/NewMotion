@@ -15,8 +15,7 @@ pemilik mengikuti `docs/ATURAN_KOMPONEN.md`. Jangan mengarang pekerjaan lain.
 ## Daftar tugas
 
 Setiap nomor adalah satu tugas dan satu PR. Tugas 15 selesai pada PR #103; catatan pelaksanaan dan hasil CI ada di `docs/log_kerja/2026-11-29-2240-tugas-15.md`. Rincian pemilik proses ada di
-`docs/TANGGUNG_JAWAB.md`. Tugas 11 adalah fitur tersendiri yang sengaja diletakkan tepat setelah
-penetapan frame acuan; bukan bagian dari perapian renderer.
+`docs/TANGGUNG_JAWAB.md`. Kebutuhan fitur dorong mobil dari riwayat Tugas 11 kini digabung ke kasus integrasi Tugas 26G; bukan lagi tugas atau PR terpisah.
 
 ### Tugas 10 — Frame acuan menyeluruh sebagai pembanding
 - **Tujuan:** menetapkan baseline visual lama yang disetujui dan mencakup seluruh keluarga kemampuan renderer.
