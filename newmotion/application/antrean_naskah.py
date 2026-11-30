@@ -53,6 +53,18 @@ from newmotion.application.validasi_naskah import (
     validasi_uji_cerita,
 )
 
+__all__ = [
+    "AKAR", "ANTREAN", "IKON", "TAHAP", "_sekarang", "atur", "kartu",
+    "status_baru", "tulis_berkas_antrean", "perbarui_kartu", "teks_tinjauan",
+    "tombol_kartu", "tg", "DASAR_SUASANA", "KITAB", "SUASANA",
+    "SUASANA_AKHIRAT", "SUASANA_DUNIA", "_ARAB", "_JENIS", "_RUJUKAN",
+    "_polos", "_rapikan_dialog", "_rapikan_suasana", "_sakral",
+    "kebijakan_naskah", "narasi_utuh", "normalisasi", "paragraf",
+    "ringkasan_uji_cerita", "validasi", "validasi_peta_tempel",
+    "validasi_uji_cerita", "_PATH_SKILL", "buat_naskah", "simpan_revisi",
+    "simpan_contoh_disetujui", "proses", "_tulis",
+]
+
 # Alias kompatibilitas; tetap dapat diinjeksi tes lama melalui modul entry point.
 _PATH_SKILL = _penulis_naskah._PATH_SKILL
 
