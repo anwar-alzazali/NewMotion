@@ -300,3 +300,25 @@ def test_kerumunan_tidak_otomatis_dilarang_hanya_karena_nabi_disebut():
         },
     }
     assert periksa_adab_tokoh(papan) == []
+
+
+
+def test_penjaga_format_lama_dimiliki_modul_penjaga_aktif():
+    from newmotion.paket_genre.kisah_islami import penjaga_tokoh
+    from newmotion.paket_genre.kisah_islami.penjaga_tokoh_legacy import periksa_tokoh_suci as kompatibilitas
+
+    sahabat = {"cerita": {"shot": [{"boneka": [{"nama": "Abu Bakar", "gaya": "siluet"}]}]}}
+    malaikat = {"isi": [{"jenis": "nur", "nama": "Malaikat Jibril"}]}
+    assert penjaga_tokoh.periksa_tokoh_suci(sahabat)
+    assert penjaga_tokoh.periksa_tokoh_suci(malaikat)
+    assert kompatibilitas is penjaga_tokoh.periksa_tokoh_suci
+
+
+def test_shim_renderer_meneruskan_penjaga_tokoh_aktif():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "mesin-video"))
+    from papan.penjaga_tokoh_suci import periksa_tokoh_suci as lama
+    from newmotion.paket_genre.kisah_islami.penjaga_tokoh import periksa_tokoh_suci as aktif
+
+    assert lama is aktif
