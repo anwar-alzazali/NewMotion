@@ -2,7 +2,6 @@
 from __future__ import annotations
 import datetime as _dt
 
-from pathlib import Path
 
 AKAR = __import__("pathlib").Path(__file__).resolve().parents[2]
 ANTREAN = AKAR / "antrean"
