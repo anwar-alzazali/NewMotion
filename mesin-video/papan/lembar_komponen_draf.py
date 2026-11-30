@@ -74,12 +74,51 @@ def main(argv=None) -> int:
             Image.open(seperempat).convert("RGB").resize((270, 480)).save(seperempat)
         browser.close()
     html.unlink(missing_ok=True)
+    video = None
+    if data.get("animasi"):
+        import subprocess
+        import tempfile
+
+        spek_gerak = {
+            "latar": "gelap", "musik": False, "stempel": False, "dekor": False,
+            "durasi": 8.0,
+            "cerita": {"shot": [{
+                "at": 0, "horizon": 1990, "palet": "pagi", "debu": 0, "langit": 0,
+                "kamera": {"z": 1, "x": 540, "y": 960},
+                "benda": [{"jenis": nama, "x": 540, "y": 1060, "s": 1,
+                           parameter: 1.0, "kecepatan": 0.8}],
+            }]},
+        }
+        html_gerak = AKAR / "hasil_komponen_gerak.html"
+        html_gerak.write_text(
+            buat_html(spek_gerak, str(AKAR / "mesin-video" / "papan"), sudah_dijaga=True),
+            encoding="utf-8",
+        )
+        with tempfile.TemporaryDirectory(prefix="newmotion-neuron-") as sementara:
+            folder = Path(sementara)
+            with sync_playwright() as p:
+                browser = p.chromium.launch()
+                halaman = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+                halaman.on("pageerror", lambda error: galat_js.append(str(error)))
+                halaman.goto("file://" + str(html_gerak.resolve()))
+                halaman.wait_for_timeout(300)
+                for nomor in range(120):
+                    halaman.evaluate("(t) => window.setT(t)", nomor / 15)
+                    halaman.screenshot(path=str(folder / f"bingkai-{nomor:04d}.png"))
+                browser.close()
+            video = keluaran / f"{nama}-gerak-8-detik.mp4"
+            subprocess.run([
+                "ffmpeg", "-y", "-loglevel", "error", "-framerate", "15",
+                "-i", str(folder / "bingkai-%04d.png"), "-c:v", "libx264",
+                "-pix_fmt", "yuv420p", "-movflags", "+faststart", str(video),
+            ], check=True)
+        html_gerak.unlink(missing_ok=True)
     laporan = {
         "nama": nama, "parameter": parameter, "nilai_diuji": [0.0, 1.0],
         "bbox_layar": [round(x, 2) for x in ukuran] if ukuran else None,
         "galat_javascript": galat_js,
         "status": "lulus_render" if not galat_js and ukuran else "gagal_render",
-        "catatan": "Bukti render saja; audit gaya, makna, dan adab tetap wajib oleh manusia.",
+        "video_animasi": str(video.relative_to(AKAR)) if video else None,\n        "catatan": "Bukti render saja; audit gaya, makna, dan adab tetap wajib oleh manusia.",
     }
     (keluaran / f"{nama}-laporan.json").write_text(
         json.dumps(laporan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
