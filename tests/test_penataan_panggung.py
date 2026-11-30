@@ -182,7 +182,9 @@ def test_pengendara_menghadap_samping_dan_memegang_setang():
     kait = (akar / "mesin-video/papan/cerita_kait.js").read_text()
     # Konfigurasi titik kait dan solver IK berada di modul baru; renderer tetap memakainya.
     assert 'motor: { sudut: "samping"' in kait
-    assert "function ik2(A, P, l1, l2, atas)" in kait
+    rig = (akar / "mesin-video/papan/cerita_rig.js").read_text(encoding="utf-8")
+    assert "function ik2(" not in kait
+    assert "function ik2(A, P, l1, l2, atas)" in rig
     assert "ik2(H, F0, 104, 100, true)" in pose
     assert 'M -30 ${-396 + nafas} Q 22 ${-420 + nafas}' in pose
     assert "Kaki tampak samping umum" in pose  # 27 Nov: kaki samping dipetakan dari pose, bukan titik tetap
