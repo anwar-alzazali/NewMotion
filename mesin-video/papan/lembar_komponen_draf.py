@@ -18,7 +18,7 @@ def main(argv=None) -> int:
         raise SystemExit("Pemakaian: python mesin-video/papan/lembar_komponen_draf.py hasil/komponen-draf/komponen_draf.json")
     data = json.loads(Path(args[0]).read_text(encoding="utf-8"))
     nama, parameter = data["nama"], data["parameter"]
-    from papan_buat import buat_html
+    from papan_buat import _buat_html_sudah_dijaga as buat_html
     from playwright.sync_api import sync_playwright
 
     keluaran = AKAR / "hasil" / "komponen-draf"
@@ -36,7 +36,7 @@ def main(argv=None) -> int:
     }
     html = AKAR / "hasil_komponen_draf.html"
     html.write_text(
-        buat_html(spek, str(AKAR / "mesin-video" / "papan"), sudah_dijaga=True),
+        buat_html(spek, str(AKAR / "mesin-video" / "papan")),
         encoding="utf-8",
     )
     galat_js: list[str] = []
@@ -91,7 +91,7 @@ def main(argv=None) -> int:
         }
         html_gerak = AKAR / "hasil_komponen_gerak.html"
         html_gerak.write_text(
-            buat_html(spek_gerak, str(AKAR / "mesin-video" / "papan"), sudah_dijaga=True),
+            buat_html(spek_gerak, str(AKAR / "mesin-video" / "papan")),
             encoding="utf-8",
         )
         with tempfile.TemporaryDirectory(prefix="newmotion-neuron-") as sementara:
