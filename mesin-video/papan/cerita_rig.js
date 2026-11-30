@@ -93,6 +93,31 @@
       return peta;
     }
 
+    function titikAnggota(peta, jenis, sisi) {
+      if (!(peta instanceof Map)) throw new Error("Peta anatomi rig tidak sah");
+      if (!["lengan", "kaki"].includes(jenis) || !["kiri", "kanan"].includes(sisi)) {
+        throw new Error("Jenis anggota rig tidak dikenal");
+      }
+      const awalan = jenis === "lengan" ? "" : "";
+      const nama = jenis === "lengan"
+        ? ["bahu_", "siku_", "pergelangan_tangan_"]
+        : ["pinggul_", "lutut_", "pergelangan_kaki_"];
+      const [atas, bawah, ujung] = nama.map((bagian) => peta.get(bagian + sisi));
+      if (!atas || !bawah || !ujung) {
+        throw new Error("Ruas anatomi " + jenis + " " + sisi + " belum lengkap");
+      }
+      const dekat = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1]) <= 0.01;
+      if (!dekat(atas.ujung, bawah.pangkal) || !dekat(bawah.ujung, ujung.pangkal)) {
+        throw new Error("Sambungan ruas anatomi " + jenis + " " + sisi + " terputus");
+      }
+      return {
+        pangkal: atas.pangkal.slice(),
+        sendi: atas.ujung.slice(),
+        ujung: ujung.pangkal.slice(),
+        arahUjung: ujung.ujung.slice(),
+      };
+    }
+
     function urutkanLapisan(ruas) {
       return ruas.map((r, i) => ({ r, i }))
         .sort((a, b) => (a.r.lapisan || 0) - (b.r.lapisan || 0) || a.i - b.i)
@@ -164,6 +189,6 @@
       const c1=[E[0]-u0[0]*panjang,E[1]-u0[1]*panjang], c2=[E[0]+u1[0]*panjang,E[1]+u1[1]*panjang];
       return `<path d="M ${S[0]} ${S[1]} C ${S[0]+u0[0]*panjang} ${S[1]+u0[1]*panjang} ${c1[0]} ${c1[1]} ${E[0]} ${E[1]} C ${c2[0]} ${c2[1]} ${H[0]-u1[0]*panjang} ${H[1]-u1[1]*panjang} ${H[0]} ${H[1]}" stroke-width="${lebar}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
     }
-    return { validasi, evaluasi, petakanBagian, urutkanLapisan, selesaikanDuaRuas, ik2, jalurMelaluiSendi, putar, tambah };
+    return { validasi, evaluasi, petakanBagian, titikAnggota, urutkanLapisan, selesaikanDuaRuas, ik2, jalurMelaluiSendi, putar, tambah };
   };
 })();
