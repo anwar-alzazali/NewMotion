@@ -1,0 +1,45 @@
+{
+  "judul": "Semut Sudah Bertani Jamur!",
+  "genre": "cerita_umum",
+  "konteks_konten": "umum",
+  "durasi": 60,
+  "transisi": "acak",
+  "adegan": [
+    {
+      "at": 0,
+      "latar_gambar": "aset/fakta_semut_01.svg",
+      "isi": [],
+      "transisi": "zoom"
+    },
+    {
+      "at": 8,
+      "latar_gambar": "aset/fakta_semut_02.svg",
+      "isi": [],
+      "transisi": "geser"
+    },
+    {
+      "at": 17,
+      "latar_gambar": "aset/fakta_semut_03.svg",
+      "isi": [],
+      "transisi": "naik"
+    },
+    {
+      "at": 27,
+      "latar_gambar": "aset/fakta_semut_04.svg",
+      "isi": [],
+      "transisi": "zoom"
+    },
+    {
+      "at": 39,
+      "latar_gambar": "aset/fakta_semut_05.svg",
+      "isi": [],
+      "transisi": "kanan"
+    },
+    {
+      "at": 49,
+      "latar_gambar": "aset/fakta_semut_06.svg",
+      "isi": [],
+      "transisi": "pudar"
+    }
+  ]
+}
