@@ -1,10 +1,6 @@
 """Serializer kontrak karakter Python ke renderer JavaScript tunggal."""
 from __future__ import annotations
 
-from dataclasses import asdict
-
-from newmotion.domain.rig_tokoh import RigTokoh, RuasRig, wajib_valid
-
 from .gerak import jadwal_gerak
 
 WAJAH_JS = {
@@ -102,6 +98,11 @@ def _terapkan_tampilan(boneka, karakter):
 
 def _rig_dari_karakter(karakter):
     """Validasi dan serialisasikan rig hanya saat opt-in dinyatakan eksplisit."""
+    # Impor domain ditunda: alat uji renderer mesin-video dapat berjalan tanpa root paket NewMotion pada sys.path.
+    from dataclasses import asdict
+
+    from newmotion.domain.rig_tokoh import RigTokoh, RuasRig, wajib_valid
+
     opt_in = karakter.get("rig_opt_in", karakter.get("rigOptIn", False))
     if opt_in is not True:
         return None
