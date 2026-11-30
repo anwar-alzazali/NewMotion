@@ -79,7 +79,7 @@ def kirim_telegram(video: Path) -> None:
     batas = "----NewMotionFootage"
     caption = (
         "Pratinjau bisu motion graphics — Semut petani jamur. "
-        "Footage: Gail Hampshire, Wikimedia Commons, CC BY 2.0. "
+        "Footage: Gail Hampshire, https://commons.wikimedia.org/wiki/File:Leafcutter_Ants_video.webm, CC BY 2.0. "
         "Diubah: format vertikal, latar buram, judul, keterangan bergerak. "
         "Belum memakai ElevenLabs."
     )
