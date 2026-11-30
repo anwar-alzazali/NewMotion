@@ -203,7 +203,9 @@
     }
     // Torso samping: dada dan pinggul mengarah ke depan perjalanan.
     let bdn = o.profilMotor
-      ? `<path d="M -30 ${-396 + nafas} Q 22 ${-420 + nafas} 52 ${-382 + nafas} L 68 ${-270 + nafas} Q 56 ${-222 + nafas} 8 ${-206 + nafas} L -28 ${-244 + nafas} Z" fill="${BD}" stroke="${warna(BD, "#000000", 0.18)}" stroke-width="4"/>`
+      ? o.rigOptIn && o.rigRuasBadan === 2
+        ? `<path d="M -30 ${-396 + nafas} Q 22 ${-420 + nafas} 52 ${-382 + nafas} L 60 ${-300 + nafas} Q 18 ${-282 + nafas} -24 ${-300 + nafas} Z" fill="${BD}" stroke="${warna(BD, "#000000", 0.18)}" stroke-width="4"/><path d="M -24 ${-302 + nafas} Q 18 ${-284 + nafas} 60 ${-302 + nafas} L 68 ${-270 + nafas} Q 56 ${-222 + nafas} 8 ${-206 + nafas} L -28 ${-244 + nafas} Z" fill="${BD}" stroke="${warna(BD, "#000000", 0.18)}" stroke-width="4"/>`
+        : `<path d="M -30 ${-396 + nafas} Q 22 ${-420 + nafas} 52 ${-382 + nafas} L 68 ${-270 + nafas} Q 56 ${-222 + nafas} 8 ${-206 + nafas} L -28 ${-244 + nafas} Z" fill="${BD}" stroke="${warna(BD, "#000000", 0.18)}" stroke-width="4"/>`
       : o.rigOptIn && o.rigRuasBadan === 2
         ? `<path d="M ${-70 - 30 * GM} ${-395 + nafas} Q 0 ${-410 + nafas} ${70 + 30 * GM} ${-395 + nafas} L ${64 + 30 * GM} ${-292 + nafas} Q 0 ${-270 + nafas} ${-64 - 30 * GM} ${-292 + nafas} Z" fill="${BD}"/><path d="M ${-64 - 30 * GM} ${-294 + nafas} Q 0 ${-272 + nafas} ${64 + 30 * GM} ${-294 + nafas} L ${70 + 30 * GM} ${-180 + nafas} Q 0 ${-164 + nafas} ${-70 - 30 * GM} ${-180 + nafas} Z" fill="${BD}"/>`
         : `<rect x="${-70 - 30 * GM}" y="${-395 + nafas}" width="${140 + 60 * GM}" height="215" rx="${58 + 20 * GM}" fill="${BD}"/>`;
