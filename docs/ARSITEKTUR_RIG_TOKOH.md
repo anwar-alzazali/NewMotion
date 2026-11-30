@@ -8,7 +8,8 @@ Menambah kemampuan rig untuk seluruh karakter/adegan melalui satu jalur renderer
 
 ## Pembagian tanggung jawab
 
-- `cerita_rig.js`: runtime bersama untuk validasi struktur node, evaluasi transformasi induk-anak, urutan lapisan, solver dua ruas, dan geometri jalur yang melewati sendi.
+- `cerita_rig.js`: satu-satunya pemilik algoritma runtime untuk evaluasi transformasi induk-anak, urutan lapisan, solver dua ruas, dan geometri jalur yang melewati sendi; juga memvalidasi data tepat sebelum runtime digunakan.
+- `newmotion/domain/rig_tokoh.py`: kontrak data/metadata rig dan validasi di batas Python. Modul ini tidak menghitung ulang transformasi dunia atau urutan lapisan; algoritma tersebut hanya dimiliki runtime JavaScript.
 - `cerita_kait.js`: adapter titik kait dan konversi target kontak; memakai solver `ik2` dari runtime rig, tidak memiliki salinan solver.
 - `cerita_pose.js`: evaluator pose/gerak yang sudah ada; memakai geometri jalur dan urutan lapisan dari runtime rig hanya pada mode opt-in.
 - `cerita_panggung.js`: menyusun dependensi dan menyuntikkan runtime rig ke adapter kait dan evaluator pose.
@@ -20,7 +21,7 @@ Setiap ruas mempunyai `id`, `induk`, `panjang`, `pivot`, `sudut`, batas sudut, d
 
 ## IK dan geometri
 
-Solver dua ruas menerima pangkal, target, panjang dua ruas, dan arah tekuk. Hasilnya memuat titik siku, ujung efektif, panjang, status keterjangkauan, residual, dan sudut. Fungsi kompatibilitas `ik2()` tetap mengembalikan pasangan titik yang digunakan pemanggil lama. Target yang tidak terjangkau dibatasi pada lingkaran jangkauan dan statusnya tidak dibuang oleh API solver baru.
+Solver dua ruas menerima pangkal, target, panjang dua ruas, arah tekuk, dan batas sudut opsional. Hasilnya memuat titik siku, ujung efektif, panjang, status keterjangkauan, residual, dan sudut. Batas sudut diterapkan sebelum titik siku/ujung dihitung ulang; koordinat geometri, panjang ruas, status keterjangkauan, dan residual karena itu tetap konsisten. Fungsi kompatibilitas `ik2()` tetap mengembalikan pasangan titik yang digunakan pemanggil lama. Target yang tidak terjangkau dibatasi pada lingkaran jangkauan dan statusnya tidak dibuang oleh API solver baru.
 
 Jalur lengan opt-in dibangun sebagai dua kurva kubik yang bertemu pada titik siku dengan garis singgung searah. Ini menghasilkan satu bentuk SVG tersambung tanpa mengubah jalur legacy.
 
