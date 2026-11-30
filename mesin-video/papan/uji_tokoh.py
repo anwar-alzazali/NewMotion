@@ -1,9 +1,9 @@
-"""Lembar uji tokoh: ukuran "bagus" untuk renderer boneka bersendi di cerita.js.
+"""Lembar uji tokoh: ukuran "bagus" untuk renderer boneka bersendi di cerita_panggung.js.
 
 Merender setiap pose/aksi dari beberapa sudut lewat jalur yang sama dengan video
-(papan_buat.buat_html + cerita.js di Chromium), lalu:
+(HTML dari papan_buat.buat_html yang memuat cerita_panggung.js, di Chromium), lalu:
 
-  Lapis A (otomatis, dari kait window.__catatBoneka di cerita.js)
+  Lapis A (otomatis, dari kait window.__catatBoneka di cerita_panggung.js)
     A1 panjang tulang tetap      paha, betis, lengan atas, lengan bawah tidak memanjang/memendek
     A2 kaki menapak              pose berdiri: telapak terendah di garis tanah (bukan melayang/tenggelam)
     A3 arah searah               kepala, badan, dan kaki menghadap sudut yang sama
@@ -33,7 +33,7 @@ AKAR = Path(__file__).resolve().parents[2]
 PAPAN = AKAR / "mesin-video" / "papan"
 sys.path.insert(0, str(AKAR / "mesin-video"))
 
-# Sudut yang wajib bisa digambar renderer. Nilai = kunci boneka yang dipakai cerita.js saat ini.
+# Sudut yang wajib bisa digambar renderer. Nilai = kunci boneka yang dipakai cerita_panggung.js saat ini.
 # "tiga_perempat" sementara memakai `arah` (hanya kepala menoleh) karena badan 3/4 belum ada;
 # "samping_kiri" = cermin tampak kanan (27 Nov).
 SUDUT = [
@@ -75,7 +75,7 @@ def _sel(i: int, j: int) -> tuple[int, int]:
 
 def spek_lembar(baris: list[tuple[str, list[tuple[str, dict]]]], durasi: float) -> dict:
     """Satu shot berisi kisi boneka: baris = (label, [(label_kolom, kunci_boneka)])."""
-    boneka, nomor = [], 0  # cerita.js menomori boneka 0.. sesuai urutan; label memakai urutan yang sama
+    boneka, nomor = [], 0  # cerita_panggung.js menomori boneka 0.. sesuai urutan; label memakai urutan yang sama
     for i, (_, kolom) in enumerate(baris):
         for j, (_, kunci) in enumerate(kolom):
             x, y = _sel(i, j)

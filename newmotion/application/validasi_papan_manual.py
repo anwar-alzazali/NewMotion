@@ -20,6 +20,7 @@ from pathlib import Path
 
 from newmotion.application.katalog_renderer import (
     CERITA_EFEK_JS,
+    CERITA_PANGGUNG_JS,
     CERITA_JS,
     UMUM,
     katalog,
@@ -43,6 +44,7 @@ def _kunci_shot() -> frozenset[str]:
         (
             CERITA_JS.read_text(encoding="utf-8"),
             CERITA_EFEK_JS.read_text(encoding="utf-8"),
+            CERITA_PANGGUNG_JS.read_text(encoding="utf-8"),
         )
     )
     return frozenset(re.findall(r"\bS\.([a-z_][a-z_0-9]*)", s)) | KUNCI_SHOT_MANUAL

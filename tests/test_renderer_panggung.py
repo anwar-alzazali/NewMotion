@@ -1,0 +1,100 @@
+"""Kontrak pemisahan orkestrasi adegan dari bootstrap cerita.js."""
+from pathlib import Path
+
+AKAR = Path(__file__).resolve().parents[1]
+PAPAN = AKAR / "mesin-video" / "papan"
+BOOTSTRAP = (PAPAN / "cerita.js").read_text(encoding="utf-8")
+PANGGUNG = (PAPAN / "cerita_panggung.js").read_text(encoding="utf-8")
+PEMBENTUK = (PAPAN / "pembentuk_html.py").read_text(encoding="utf-8")
+
+
+def test_cerita_js_hanya_bootstrap_dan_primitif_bersama():
+    assert len(BOOTSTRAP.splitlines()) < 40
+    assert "window.buatRendererPanggung({" in BOOTSTRAP
+    assert "function v(" in BOOTSTRAP
+    assert "const campur =" in BOOTSTRAP
+    for simbol in (
+        "const SH =",
+        "const rendererTeks =",
+        "const rendererEfek =",
+        "const benda = window.buatRendererBenda",
+        "function boneka(",
+        "function gambar(",
+        "function gambarBendaSerah(",
+        "lapis.innerHTML",
+        "window.setT =",
+    ):
+        assert simbol not in BOOTSTRAP
+
+
+def test_modul_panggung_memiliki_orkestrasi_dan_keluaran_svg():
+    for simbol in (
+        "window.buatRendererPanggung = function",
+        "function gambarBendaSerah(",
+        "function boneka(",
+        "function gambar(",
+        "serah_terima",
+        "lapis.innerHTML = `<svg",
+        "window.__catatBoneka",
+        "window.__catatSerahTerima",
+        "window.setT = (t) => { lama(t); gambar(t); }",
+        "window.setT(0)",
+    ):
+        assert simbol in PANGGUNG
+
+
+def test_renderer_disiapkan_di_panggung_dalam_urutan_ketergantungan():
+    urutan = (
+        "window.buatRendererLatar(",
+        "window.buatRendererTeks(",
+        "window.buatRendererEfek(",
+        "window.buatRendererBenda(",
+        "window.buatRendererKait(",
+        "window.buatRendererWajah(",
+        "window.buatRendererPose(",
+    )
+    posisi = [PANGGUNG.index(simbol) for simbol in urutan]
+    assert posisi == sorted(posisi)
+    assert (
+        PANGGUNG.index("const rendererWajah =")
+        < PANGGUNG.index("rendererPose = window.buatRendererPose")
+    )
+
+
+def test_html_memuat_panggung_setelah_semua_pemilik_dan_sebelum_bootstrap():
+    urutan = (
+        "cerita_latar.js",
+        "cerita_benda.js",
+        "cerita_kait.js",
+        "cerita_pose.js",
+        "cerita_wajah.js",
+        "cerita_teks.js",
+        "cerita_efek.js",
+        "cerita_panggung.js",
+        "cerita.js",
+    )
+    posisi = [PEMBENTUK.index(nama) for nama in urutan]
+    assert posisi == sorted(posisi)
+
+
+def test_pembaca_sumber_menggunakan_modul_panggung_baru():
+    katalog = (AKAR / "newmotion" / "domain" / "katalog_renderer.py").read_text(
+        encoding="utf-8"
+    )
+    kemampuan = (AKAR / "newmotion" / "domain" / "kemampuan_tokoh.py").read_text(
+        encoding="utf-8"
+    )
+    validasi = (AKAR / "newmotion" / "application" / "validasi_papan_manual.py").read_text(
+        encoding="utf-8"
+    )
+    katalog_karakter = (
+        AKAR / "mesin-video" / "papan" / "karakter" / "katalog.py"
+    ).read_text(encoding="utf-8")
+    katalog_aplikasi = (AKAR / "newmotion" / "application" / "katalog_renderer.py").read_text(
+        encoding="utf-8"
+    )
+    assert "CERITA_PANGGUNG_JS" in katalog
+    assert "CERITA_PANGGUNG_JS" in kemampuan
+    assert "CERITA_PANGGUNG_JS.read_text" in validasi
+    assert "CERITA_PANGGUNG_JS" in katalog_karakter
+    assert "CERITA_PANGGUNG_JS" in katalog_aplikasi

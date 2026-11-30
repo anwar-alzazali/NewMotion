@@ -1,7 +1,8 @@
 """Katalog kanonis kemampuan karakter yang benar-benar didukung renderer.
 
 Renderer JavaScript tetap menjadi pemilik implementasi pose dan gerak. Modul ini
-membaca daftar dari cerita_pose.js (atau cerita.js pada renderer lama), mengklasifikasikan berdasarkan tempat kemampuan
+membaca daftar dari cerita_pose.js (atau cerita_panggung.js pada renderer baru,
+cerita.js pada renderer lama), mengklasifikasikan berdasarkan tempat kemampuan
 dievaluasi, lalu menyediakan satu bentuk katalog untuk Python dan sutradara.
 Daftar Python lama hanya dipertahankan sebagai tampilan kompatibilitas.
 """
@@ -13,6 +14,7 @@ from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[3]
 CERITA_JS = AKAR / "mesin-video" / "papan" / "cerita.js"
+CERITA_PANGGUNG_JS = AKAR / "mesin-video" / "papan" / "cerita_panggung.js"
 
 # Keanggotaan lama dipertahankan sebagai metadata kompatibilitas, bukan penentu jenis.
 KELOMPOK_LAMA = {
@@ -72,7 +74,7 @@ def _baca(jalur: str) -> tuple[dict, ...]:
     return tuple(sorted(entri, key=lambda item: (item["nama"], item["jenis"])))
 
 
-def katalog_kemampuan(jalur: Path = CERITA_JS) -> tuple[dict, ...]:
+def katalog_kemampuan(jalur: Path = CERITA_PANGGUNG_JS) -> tuple[dict, ...]:
     """Satu katalog: satu baris per pasangan (nama, jenis)."""
     return _baca(str(Path(jalur).resolve()))
 
