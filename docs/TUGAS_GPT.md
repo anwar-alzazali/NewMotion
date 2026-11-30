@@ -27,21 +27,16 @@ penetapan frame acuan; bukan bagian dari perapian renderer.
 - **Selesai bila:** setiap kasus punya sumber/spek, waktu, resolusi, kategori dan identitas kemampuan; matriks cakupan membuktikan semua kategori di atas terwakili; pembandingan dapat diulang; baseline tidak ditimpa; pemilik menyetujui seluruh acuan.
 - **Cara membatalkan:** hapus hanya fixture/uji baru. Perubahan gambar menunggu pemeriksaan pemilik.
 
-### Tugas 11 — Fitur: pose dan titik kait untuk mendorong mobil
-- **Tujuan:** menambahkan pose/aksi mendorong mobil beserta titik kait tangan dan badan; fitur ini terpisah dari perapian dan ditempatkan langsung setelah Tugas 10.
-- **Berkas yang boleh disentuh:** `mesin-video/papan/karakter/gerak.py`, `mesin-video/papan/karakter/integrasi.py`, `mesin-video/papan/cerita.js`, `newmotion/domain/kemampuan_tokoh.py` (sumber kanonis; shim application tetap kompatibel), tes dan bukti fitur terkait.
-- **Di luar lingkup:** perapian modul lain, perubahan adegan lama, penggantian gerak lama, kebijakan adab, atau perubahan hasil video acuan.
-- **Bergantung pada:** Tugas 10; gunakan kait/pose yang sudah ada sebagai landasan, tanpa menunggu pemindahan modul.
-- **Selesai bila:** aksi terbaca jelas sebagai mendorong mobil; titik kait tangan/badan terukur dan konsisten sepanjang waktu; bukti frame memperlihatkan kontak yang benar; seluruh frame acuan lama tetap identik.
-- **Cara membatalkan:** hapus hanya kemampuan baru dan pulihkan kontrak sebelumnya.
+### Tugas 11 — Riwayat fitur dorong mobil (digabung ke 26G)
 
+Tugas 11 tidak lagi dikerjakan sebagai tugas/PR terpisah. Fitur dorong mobil menjadi kasus integrasi 26G bersama duduk di jok mobil, duduk di kursi/sofa, dan interaksi setir. Branch/PR historis hanya bahan referensi; tidak membuktikan fitur tersebut telah menjadi kemampuan umum kanonis.
 ### Tugas 12 — Satu katalog kanonis kemampuan karakter dengan kolom jenis
 - **Tujuan:** satukan daftar pose dan gerak dalam satu katalog kanonis; setiap entri wajib memiliki kolom `jenis` (minimal `pose` atau `gerak`), bukan dua sumber daftar yang berdiri sendiri.
 - **Bentuk kontrak:** satu koleksi entri dengan nama, kolom `jenis`, dukungan renderer, parameter, dan keterangan waktu. Kunci unik adalah pasangan `(nama, jenis)`, sehingga nama yang dipakai dalam lebih dari satu konteks boleh memiliki lebih dari satu baris. Pose statis tidak diperlakukan sebagai aksi berulang. Gerak berdurasi mendukung jadwal beberapa waktu `[[detik, nama], ...]`. Daftar Python lama boleh menjadi tampilan kompatibilitas yang diturunkan dari katalog, bukan sumber kebenaran kedua.
 - **Pemilik implementasi:** `mesin-video/papan/karakter/katalog.py` membentuk katalog langsung dari `const POSE` dan evaluator `poseGerak()` pada `mesin-video/papan/cerita.js`; `gerak.py` dan `newmotion/domain/kemampuan_tokoh.py` wajib memakai katalog yang sama. `GERAK_STATIS` dan `GERAK_BERULANG` hanya tampilan kompatibilitas turunan. Jenis ditentukan oleh evaluator renderer, bukan nama atau kelompok lama.
 - **Berkas yang boleh disentuh:** `mesin-video/papan/karakter/katalog.py` (katalog kanonis), `mesin-video/papan/karakter/gerak.py`, `mesin-video/papan/karakter/integrasi.py`, `newmotion/domain/kemampuan_tokoh.py` (kanonis; `newmotion/application/kemampuan_tokoh.py` hanya shim kompatibilitas), tes kontrak dan validator terkait.
 - **Di luar lingkup:** menambah/mengubah geometri pose/gerak (kecuali kompatibilitas yang diwajibkan), perubahan visual, serta pemisahan `cerita.js`.
-- **Bergantung pada:** Tugas 10. Tugas 11 (mendorong mobil) ditunda ke Tugas 26 setelah rangkaian perapian Tugas 12–25, sesuai keputusan pemilik pada PR #98.
+- **Bergantung pada:** Tugas 10. Fitur dorong mobil dari riwayat Tugas 11 digabung ke kasus integrasi Tugas 26G.
 - **Selesai bila:** satu katalog menjadi sumber tunggal; semua entri diklasifikasikan melalui kolom `jenis`; jadwal multiwaktu tervalidasi; sutradara, Python, dan JavaScript sepakat; spek lama tetap diterima atau dimigrasikan dengan adapter yang teruji.
 - **Catatan kompatibilitas `mundur`:** pada `mesin-video/papan/karakter/gerak.py:11`, `mundur` ada di `GERAK_STATIS`; pada `mesin-video/papan/cerita.js:1559`, ia juga merupakan entri `POSE`. `integrasi.py:104–117` mengubah `karakter.gerak` menjadi jadwal lalu mengirimkannya sebagai `boneka.pose`. Jadi spek lama `gerak: "mundur"` diterima, tetapi maknanya saat ini adalah pose badan condong ke belakang, bukan perpindahan posisi mundur. Renderer juga punya reaksi `b.reaksi` bernama `mundur` di `cerita.js:2048`, yang mengubah rotasi badan sesaat. Katalog harus mencatat makna yang tepat dan mempertahankan penerimaan spek lama; jangan diam-diam mengubahnya menjadi lokomosi. Bila kelak dibutuhkan gerak translasi mundur, itu nama/aksi terpisah dengan migrasi eksplisit. Ada tumpang tindih nama lain yang harus dimodelkan, bukan dihapus: `duduk` ada pada `GERAK_STATIS` dan `GERAK_BERULANG` (`gerak.py:11–15)); `menenangkan` ada pada daftar statis Python tetapi dievaluasi oleh `poseGerak` JavaScript (`cerita.js:1672–1674`). Karena itu katalog perlu mengizinkan pasangan nama/jenis yang berbeda dan memutuskan jenis berdasarkan perilaku renderer, bukan menyalin label kelompok Python secara membuta.
 - **Cara membatalkan:** pulihkan adapter/kontrak sebelumnya tanpa menghapus entri renderer.
@@ -198,6 +193,72 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 - **Selesai bila:** (1) seluruh aturan legacy dipindahkan dan ditinjau; (2) cakupan tes mencakup aturan lama dan kasus batas; (3) pencarian repo dan tes membuktikan tidak ada pemanggil yang tertinggal; (4) hasil penjaga aktif setara atau lebih ketat tanpa pelanggaran yang lolos; (5) pemilik menyetujui penghapusan secara tertulis. Tanpa satu syarat pun, tugas tetap belum selesai dan shim/legacy dipertahankan.
 - **Cara membatalkan:** pulihkan shim/legacy; jangan menonaktifkan atau mengurangi penjaga aktif.
 
+### Tugas 26 — Perluasan kemampuan karakter di renderer
+
+- **Tujuan:** kemampuan umum lintas adegan/benda: rig, anchor/titik kait, anchor universal, IK, pose, gerak, ekspresi, keringat, lip-sync, dan interaksi karakter–benda. Bukan tambalan koordinat per adegan.
+- **Prinsip:** satu kontrak ruang koordinat/transformasi; pivot, anchor, sendi, dan titik kontak dibedakan; metadata anchor milik aset; solver melaporkan keterjangkauan; pose/gerak memakai katalog kanonis Tugas 12.
+- **Batas umum:** kemampuan baru opt-in; video lama tidak berubah; penjaga/adab tidak dilemahkan; tanpa gambar AI; tanpa salin kode/aset/data gerak referensi; tanpa dependensi baru tanpa persetujuan pemilik. Perubahan visual wajib memiliki bukti gambar dan menunggu pemeriksaan/persetujuan pemilik. Penjaga aktif newmotion/paket_genre/kisah_islami/penjaga_tokoh.py tidak disentuh.
+- **Pembagian:** setiap tahap 26A–26G satu PR tersendiri ke gpt/integrasi, branch dari HEAD terbaru. 26A hanya dokumen dan berhenti untuk keputusan pemilik.
+- **Aturan semua tahap:** tujuan, berkas boleh disentuh, dependensi, kriteria selesai terukur, dan cara membatalkan wajib tertulis. Tes memakai fixture/HTTP/TTS palsu; tidak memanggil LLM, ElevenLabs, atau layanan berbayar. Jangan tambah workflow baru. Jalur lama tetap default.
+
+#### 26A — Pemetaan
+- **Tujuan:** petakan kemampuan NewMotion, kekurangan, inspirasi referensi, usul, prioritas dan risiko.
+- **Berkas boleh disentuh:** docs/TUGAS_GPT.md, docs/STATUS_PERAPIAN.md, docs/PEMETAAN_KEMAMPUAN_KARAKTER.md, satu log baru.
+- **Di luar lingkup:** kode, aset, fixture gambar, workflow, dependensi, perubahan visual.
+- **Dependensi:** Tugas 10–25; gunakan HEAD terbaru gpt/integrasi.
+- **Selesai bila:** matriks mencakup rig, anchor, IK/jangkauan, pose/gerak, ekspresi/keringat/lip-sync, interaksi benda, kompatibilitas/adab; lisensi referensi dicatat atau ditandai belum dibaca; lima prioritas/risiko dicatat; temuan wajah samping diberi status bukti jujur; kode tidak berubah.
+- **Cara membatalkan:** revert dokumen dan baris status 26A.
+
+#### 26B — Frame acuan delta
+- **Tujuan:** tambah hanya kasus kait, pose, gerak, dan wajah yang belum tercakup Tugas 10; baseline Tugas 10 tidak ditimpa.
+- **Berkas boleh disentuh:** tests/data/frame_acuan/kait/**, kasus delta pose/gerak/wajah yang terbukti belum tercakup, tes baru, indeks frame acuan, bukti gambar.
+- **Di luar lingkup:** renderer, katalog, aset produksi, baseline Tugas 10, perubahan tampilan.
+- **Dependensi:** keputusan pemilik 26A dan inventaris Tugas 10.
+- **Selesai bila:** tidak ada duplikasi; kasus deterministik; netral/lelah/marah diuji pada profil kiri/kanan dan laki-laki/perempuan; pemilik menyetujui gambar.
+- **Cara membatalkan:** hapus hanya fixture/tes delta.
+
+#### 26C — Rig
+- **Tujuan:** hierarki tulang/sendi, panjang ruas, pivot, batas tekuk/rotasi, arah tekuk, transformasi lokal/dunia pada arah pandang yang didukung.
+- **Berkas boleh disentuh:** modul domain rig, adapter renderer, skema/validator, tes kontrak, dokumentasi dan bukti; daftar final dikunci di PR tahap ini.
+- **Di luar lingkup:** desain ulang aset, perubahan semua pose/gerak, wajah.
+- **Dependensi:** 26B disetujui.
+- **Selesai bila:** validator menolak ID duplikat, parent hilang/siklus, ruas nonpositif, nilai non-finite, batas sendi terlanggar; pivot terukur; fixture arah pandang lolos; frame lama identik; bukti gambar disetujui.
+- **Cara membatalkan:** lepaskan adapter rig dan pulihkan jalur lama.
+
+#### 26D — Anchor universal dan IK
+- **Tujuan:** anchor lintas aset untuk dudukan, tepi depan, lantai/pijakan, pegangan, bidang dorong; resolver lokal/dunia; IK melaporkan target tak terjangkau.
+- **Berkas boleh disentuh:** modul domain anchor, adapter metadata aset/scene, solver IK, validator, tes anchor/IK, fixture terkait, dokumentasi dan bukti.
+- **Di luar lingkup:** angka khusus adegan/benda, memaksa anggota tubuh menembus/melayang, migrasi massal aset.
+- **Dependensi:** 26B dan 26C.
+- **Selesai bila:** anchor memiliki ID/posisi/orientasi/tag/kompatibilitas/aturan koneksi; transformasi gambar dan anchor sama; IK menjaga panjang/batas sendi; target di luar jangkauan memberi peringatan berisi jarak/ambang.
+- **Cara membatalkan:** matikan adapter universal dan kembali ke resolver lama.
+
+#### 26E — Pose dan gerak
+- **Tujuan:** evaluasi pose/gerak memakai satu katalog kanonis Tugas 12; transisi, waktu, arah pandang, dan target IK memakai rig/anchor.
+- **Berkas boleh disentuh:** mesin-video/papan/karakter/katalog.py, adapter/validator kemampuan, evaluator pose/gerak, tes katalog/transisi, dokumentasi dan bukti.
+- **Di luar lingkup:** katalog kedua, perubahan diam-diam makna entri lama, wajah.
+- **Dependensi:** 26C dan 26D.
+- **Selesai bila:** entri bertipe pose/gerak; jadwal tervalidasi; entri lama tetap ada; transisi mulus; spek lama diterima; frame Tugas 10 identik.
+- **Cara membatalkan:** pulihkan evaluator/adapter; jangan hapus entri lama.
+
+#### 26F — Ekspresi, keringat, lip-sync
+- **Tujuan:** ekspresi terbaca pada depan/samping kiri/kanan dan arah lain yang didukung, laki-laki/perempuan; campuran emosi terukur; keringat dan visem sinkron tanpa mengubah suara.
+- **Berkas boleh disentuh:** cerita_wajah.js atau modul wajah baru, adapter karakter, katalog ekspresi, tes wajah/lip-sync, fixture delta 26B, dokumentasi dan bukti.
+- **Di luar lingkup:** ubah audio/narasi, TTS, layanan berbayar, kebijakan adab.
+- **Dependensi:** 26B dan 26C; 26E bila ekspresi dijadwalkan dengan pose/gerak.
+- **Selesai bila:** netral/lelah/marah/sedih/takut dan campurannya terukur berbeda; gender dan arah pandang konsisten/santun; visem sesuai kebutuhan bahasa Indonesia; waktu sinkron; gambar disetujui pemilik.
+- **Cara membatalkan:** fitur baru opt-in; pulihkan jalur wajah lama tanpa mengubah audio.
+
+#### 26G — Kasus integrasi karakter–benda
+- **Tujuan:** uji duduk di jok mobil memegang setir, duduk di kursi/sofa, dan mendorong mobil saat diam lalu bergerak; tangan tetap menempel, kaki tidak meluncur, ekspresi ngeden terlihat.
+- **Berkas boleh disentuh:** fixture/JSON uji, adapter integrasi, data anchor kendaraan/kursi/sofa, tes lintasan, alat bukti render dan log. Renderer hanya melalui antarmuka yang disetujui 26C–26F.
+- **Di luar lingkup:** cabang khusus tiap adegan, merusak gerak lama, ganti aset tanpa izin, melemahkan penjaga.
+- **Dependensi:** 26B–26F dan persetujuan pemilik atas gambar acuan.
+- **Selesai bila:** jarak tangan–setir/bidang dorong dan telapak–pijakan dalam toleransi pada semua waktu; paha tidak menembus; lutut sesuai tepi jok; mobil bergerak tanpa tangan lepas/kaki meluncur; ekspresi ngeden terbaca; kursi/sofa memakai data anchor generik; pemilik menyetujui bukti gambar.
+- **Cara membatalkan:** nonaktifkan kemampuan baru per kasus; hapus adapter/data/fixture 26G; jalur lama tetap tersedia.
+
+#### Riwayat Tugas 11 — digabung ke 26G
+Fitur dorong mobil tidak lagi menjadi tugas/PR terpisah. Branch/PR historis hanya bahan audit, bukan bukti implementasi universal kanonis. Kebutuhan dorong mobil diuji ulang sebagai kasus 26G bersama duduk dan setir.
 ## Protokol setiap sesi (WAJIB)
 
 1. Baca dokumen ini sampai habis, lalu log terbaru di `docs/log_kerja/` menurut urutan nama. Jangan mengulang pekerjaan selesai atau membuka keputusan tanpa masalah tercatat.
