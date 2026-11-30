@@ -10,6 +10,8 @@
 
     function validasi(rig) {
       const galat = [], daftar = Array.isArray(rig && rig.ruas) ? rig.ruas : [];
+      if (!rig || rig.versi !== 1) galat.push("versi_tidak_didukung");
+      if (!rig || ![1, 2].includes(rig.ruas_badan)) galat.push("ruas_badan_tidak_sah");
       const ids = daftar.map((r) => r.id);
       if (ids.some((id) => typeof id !== "string" || !id.trim())) galat.push("id_tidak_sah");
       if (new Set(ids).size !== ids.length) galat.push("id_duplikat");
@@ -18,10 +20,15 @@
         if (r.induk != null && !dikenal.has(r.induk)) galat.push(r.id + ":induk_hilang");
         if (!(Number.isFinite(r.panjang) && r.panjang > 0)) galat.push(r.id + ":panjang_tidak_sah");
         if (!Array.isArray(r.pivot) || r.pivot.length !== 2 || !r.pivot.every(Number.isFinite)) galat.push(r.id + ":pivot_tidak_sah");
-        if (!Number.isFinite(r.sudut || 0) || !Number.isFinite(r.batas_min == null ? -180 : r.batas_min) ||
-            !Number.isFinite(r.batas_maks == null ? 180 : r.batas_maks)) galat.push(r.id + ":sudut_tidak_sah");
-        if ((r.sudut || 0) < (r.batas_min == null ? -180 : r.batas_min) ||
-            (r.sudut || 0) > (r.batas_maks == null ? 180 : r.batas_maks)) galat.push(r.id + ":batas_terlanggar");
+        const sudut = r.sudut == null ? 0 : r.sudut;
+        const batasMin = r.batas_min == null ? -180 : r.batas_min;
+        const batasMaks = r.batas_maks == null ? 180 : r.batas_maks;
+        if (![sudut, batasMin, batasMaks].every((nilai) => typeof nilai === "number" && Number.isFinite(nilai)) ||
+            batasMin > batasMaks) galat.push(r.id + ":sudut_tidak_sah");
+        if (typeof sudut === "number" && typeof batasMin === "number" && typeof batasMaks === "number" &&
+            (sudut < batasMin || sudut > batasMaks)) galat.push(r.id + ":batas_terlanggar");
+        if (!Number.isInteger(r.arah_tekuk) || ![-1, 1].includes(r.arah_tekuk)) galat.push(r.id + ":arah_tekuk_tidak_sah");
+        if (!Number.isInteger(r.lapisan)) galat.push(r.id + ":lapisan_tidak_sah");
       });
       const induk = new Map(daftar.map((r) => [r.id, r.induk]));
       ids.forEach((id) => {
