@@ -7,8 +7,10 @@ Penjaga ini hanya aktif melalui kait paket genre Kisah Islami.
 from __future__ import annotations
 
 from dataclasses import dataclass
+import os
 import re
-from typing import Any
+import unicodedata
+from typing import Any, Iterator
 
 NAMA_TAMPIL = {
     "nabi": "nur",
@@ -297,11 +299,6 @@ def wajib_lulus_adab_tokoh(rencana: Any) -> None:
 # Implementasi dipusatkan di modul penjaga aktif. Nama publik lama dipertahankan
 # agar pemanggil yang belum dimigrasikan tetap aman selama masa transisi.
 
-import os
-import re
-import unicodedata
-from dataclasses import dataclass
-from typing import Any, Iterator
 
 # Tingkat: 0 = Allah, 1 = nabi/rasul/malaikat, 2 = sahabat/keluarga nabi.
 ALLAH, NABI_MALAIKAT, SAHABAT = 0, 1, 2
