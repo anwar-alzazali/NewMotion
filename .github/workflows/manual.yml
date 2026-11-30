@@ -1,6 +1,9 @@
 name: Jalur manual — render papan JSON tanpa LLM
 
 on:
+  push:
+    branches:
+      - video/fakta-semut-petani-jamur
   workflow_dispatch:
     inputs:
       spek:
@@ -22,6 +25,7 @@ concurrency:
 
 jobs:
   render:
+    if: github.event_name == 'workflow_dispatch' || github.event.head_commit.message == 'Aktifkan pratinjau footage semut sekali'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -44,8 +48,8 @@ jobs:
         run: test -f data/hadis/bukhari.json.gz || python -m newmotion.paket_genre.kisah_islami.dalil.unduh_hadis
       - name: Render dan periksa
         env:
-          SPEK: ${{ inputs.spek }}
-          KIRIM: ${{ inputs.kirim }}
+          SPEK: ${{ inputs.spek || 'mesin-video/papan/kisah/fakta_semut_petani_jamur.json' }}
+          KIRIM: ${{ inputs.kirim || 'true' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
           ELEVENLABS_API_KEY: ${{ secrets.ELEVENLABS_API_KEY }}
