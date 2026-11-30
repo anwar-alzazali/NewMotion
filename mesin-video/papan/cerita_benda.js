@@ -1038,7 +1038,6 @@
           g += '<path d="M -340 -80 Q -360 -280 -180 -290 Q -80 -500 90 -350 Q 280 -390 340 -170 Q 420 -20 210 0 L -230 0 Q -390 -10 -340 -80 Z" fill="#46505b" stroke="'+INK+'" stroke-width="12"/><path d="M 30 -10 L -35 140 L 55 95 L 0 250 L 140 55 L 55 90 L 105 -10 Z" fill="#f4d36a" opacity="'+kilat+'"/>';
         } else if (j === "cahaya") { // berkas cahaya turun dari atas
           g = `<defs><linearGradient id="cb" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e8fbff" stop-opacity=".0"/><stop offset=".4" stop-color="#e8fbff" stop-opacity=".35"/><stop offset="1" stop-color="#bfefff" stop-opacity=".05"/></linearGradient></defs><path d="M -90 -1400 L 90 -1400 L 260 0 L -260 0 Z" fill="url(#cb)"/>`;
-        }
         } else if (j === "neuron") { // neuron multipolar; aktif 0-1 menyalakan impuls, kecepatan 0.2-2 mengatur laju rambat. Impuls bergerak kontinu mengikuti waktu render.
           const aktif = v(o.aktif, t, d, 1), kecepatan = v(o.kecepatan, t, d, 0.8);
           const fase = ((t * Math.max(0, kecepatan)) % 1 + 1) % 1;
@@ -1056,6 +1055,8 @@
             for (let i = 1; i <= 3; i++) { const trail = ((fase - i * 0.055 + 1) % 1), tx = -20 + trail * 440; g += '<circle cx="' + tx.toFixed(2) + '" cy="-22" r="' + (10 - i * 2) + '" fill="#ffd98a" opacity="' + (0.55 * nyala / i) + '"/>'; }
           }
           g += '<ellipse cx="-102" cy="-48" rx="' + (58 + 5 * Math.sin(t * 3) * nyala) + '" ry="' + (52 + 4 * Math.sin(t * 3) * nyala) + '" fill="none" stroke="#ffe2a0" stroke-width="5" opacity="' + (0.45 * nyala) + '"/>';
+
+        }
 
         return `<g data-j="${j}" opacity="${op}" transform="translate(${x} ${y}) rotate(${miring} 0 -62) scale(${sc})"${o.kabur ? ` filter="url(#kb${o.kabur === true ? 8 : o.kabur})"` : ""}>${g}</g>`;
       }
