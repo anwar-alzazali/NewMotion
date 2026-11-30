@@ -17,7 +17,7 @@ Menambah kemampuan rig untuk seluruh karakter/adegan melalui satu jalur renderer
 
 ## Kontrak transformasi
 
-Setiap ruas mempunyai `id`, `induk`, `panjang`, `pivot`, `sudut`, batas sudut, dan lapisan. Transformasi dunia dihitung dari akar menuju anak: pivot lokal diputar oleh sudut dunia induk, lalu ditranslasikan oleh posisi dunia induk. Sudut dunia merupakan penjumlahan sudut lokal pada rantai induk.
+Setiap ruas mempunyai `id`, `induk`, `panjang`, `pivot`, `sudut`, batas sudut, dan lapisan. Transformasi dunia dihitung dari akar menuju anak: pivot lokal anak diputar oleh sudut dunia induk, lalu ditranslasikan oleh posisi dunia induk. Sudut dunia merupakan penjumlahan sudut lokal pada rantai induk. Setiap evaluasi ruas menghasilkan pangkal dunia, ujung dunia (panjang ruas pada sumbu lokal +X yang diputar oleh sudut dunia), sudut dunia, panjang, bagian semantik, dan lapisan. Pivot anak yang harus tersambung ke ujung induk harus menyatakan posisi lokal ujung tersebut secara eksplisit.
 
 ## IK dan geometri
 
@@ -31,7 +31,7 @@ Urutan lapisan ditentukan sebagai data dan diurutkan stabil. Pada tahap awal, ur
 
 ## Batas implementasi saat ini
 
-Runtime rig sudah dihubungkan ke solver kait, geometri lengan, dan urutan lapisan opt-in. Hierarki transformasi sudah tersedia sebagai API runtime, tetapi belum seluruh bagian tubuh (badan, bahu, pinggul, kaki, sepatu) dimigrasikan menjadi node aktif. Migrasi itu harus dilakukan dengan fixture umum dan tanpa mengubah jalur default, bukan melalui aturan khusus adegan. Karena itu 26C belum boleh ditandai selesai.
+Runtime rig sudah dihubungkan ke solver kait, geometri lengan, dan urutan lapisan opt-in. Hierarki transformasi sudah tersedia sebagai API runtime dan kini menyediakan titik pangkal/ujung ruas beserta label bagian/lapisan untuk adapter geometri. Namun, belum seluruh bagian tubuh (badan, bahu, pinggul, kaki, sepatu) dimigrasikan menjadi node aktif. Migrasi itu harus dilakukan dengan fixture umum dan tanpa mengubah jalur default, bukan melalui aturan khusus adegan. Karena itu 26C belum boleh ditandai selesai.
 
 Mesh deformation/skinning tetap di luar cakupan. Evaluasi ulang hanya jika path/ruas + pivot + constraint terbukti tidak mampu menjaga kontur dan sambungan pada fixture wajib.
 
