@@ -1,6 +1,7 @@
 /* Renderer titik kait, transformasi titik, dan IK dua tulang. */
 (function () {
-  window.buatRendererKait = function ({ v, clamp, poseKini }) {
+  window.buatRendererKait = function ({ v, clamp, poseKini, rig }) {
+  const { ik2 } = rig;
   const KAIT = {
     motor: { sudut: "samping", duduk: [-36, -250], pegang: [[118, -334], [110, -330]], pijak: [[44, -108], [56, -108]], skala: 0.85 },
     perahu_kecil: { sudut: "samping", duduk: [0, -120], pijak: [[-60, -90], [60, -90]], skala: 0.82 }, // penumpang duduk; tidak ada pegangan tetap
@@ -24,14 +25,6 @@
     const ox = v(o.x, tl, d, 540), oy = v(o.y, tl, d, 1500), os = v(o.s, tl, d, 1), ar = o.arah === -1 ? -1 : 1;
     const W = (p) => [ox + ar * p[0] * os, oy + p[1] * os];
     return { sudut: K.sudut, arah: ar, skala: os * K.skala, duduk: W(K.duduk), pijak: K.pijak && K.pijak.map(W), pegang: K.pegang && K.pegang.map(W) };
-  }
-  // IK dua tulang: sendi tengah dari pangkal A ke sasaran P (panjang l1, l2); atas=true pilih sendi yang lebih tinggi (lutut duduk)
-  function ik2(A, P, l1, l2, atas) {
-    const dx = P[0] - A[0], dy = P[1] - A[1], D = Math.min(l1 + l2 - 0.5, Math.max(Math.abs(l1 - l2) + 0.5, Math.hypot(dx, dy)));
-    const b0 = Math.atan2(dy, dx), a = Math.acos(clamp((l1 * l1 + D * D - l2 * l2) / (2 * l1 * D), -1, 1));
-    const J1 = [A[0] + Math.cos(b0 + a) * l1, A[1] + Math.sin(b0 + a) * l1], J2 = [A[0] + Math.cos(b0 - a) * l1, A[1] + Math.sin(b0 - a) * l1];
-    const J = (J1[1] < J2[1]) === !!atas ? J1 : J2, E = [A[0] + Math.cos(b0) * D, A[1] + Math.sin(b0) * D];
-    return [J, E];
   }
   function keT(p, J) { // titik lokal boneka -> bingkai lengan (kebalikan T = translate(0 turun) rotate(badan 0 -200))
     const a = -(J.badan || 0) * Math.PI / 180, x0 = p[0], y0 = p[1] - J.turun + 200;
