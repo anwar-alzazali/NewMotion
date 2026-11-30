@@ -98,9 +98,14 @@ def _terapkan_tampilan(boneka, karakter):
 
 def _rig_dari_karakter(karakter):
     """Validasi dan serialisasikan rig hanya saat opt-in dinyatakan eksplisit."""
-    # Impor domain ditunda: alat uji renderer mesin-video dapat berjalan tanpa root paket NewMotion pada sys.path.
+    # Impor domain ditunda agar modul renderer lama tetap dapat dimuat mandiri.
     from dataclasses import asdict
+    import sys
+    from pathlib import Path
 
+    akar_repo = Path(__file__).resolve().parents[3]
+    if str(akar_repo) not in sys.path:
+        sys.path.insert(0, str(akar_repo))
     from newmotion.domain.rig_tokoh import RigTokoh, RuasRig, wajib_valid
 
     opt_in = karakter.get("rig_opt_in", karakter.get("rigOptIn", False))
@@ -132,7 +137,9 @@ def _rig_dari_karakter(karakter):
         raise ValueError("karakter.rig_data wajib diisi saat rig_opt_in aktif")
 
     wajib_valid(rig)
-    return asdict(rig)
+    hasil = asdict(rig)
+    hasil["ruas"] = list(hasil["ruas"])
+    return hasil
 
 
 def integrasikan_tokoh(boneka, karakter, durasi, fps=None):
