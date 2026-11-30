@@ -204,4 +204,4 @@ process.stdout.write(JSON.stringify({hasil,galat}));
     assert data["hasil"]["sendi"] == pytest.approx([30, 0])
     assert data["hasil"]["ujung"] == pytest.approx([30, 20])
     assert data["hasil"]["arahUjung"] == pytest.approx([30, 30])
-    assert "sambungan ruas anatomi" in data["galat"]
+    assert "Sambungan ruas anatomi" in data["galat"]
