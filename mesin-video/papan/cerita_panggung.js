@@ -304,6 +304,8 @@
           && ["surat", "kendi", "gelas", "karung_kecil", "gulungan", "roti", "koin"].includes(RIG.pegang))
         RIG.ra = [40, 90];
       let RG = null; if (RIG) { RG = rangka(RIG, { P, BD, WC, KLB, belakang: BLK, nafas, ayun, bawahP, t: HD ? ta : t, gm: GM, aksi: RIG && RIG._aksi || b.aksi, id: b.npc != null ? b.npc : b.id, offset: b._gerak_offset, profilMotor: (b.profil === "kanan" || b.profil === true || b.profil === "kiri") && !!RIG,
+        rigOptIn: b.rig_opt_in === true || b.rigOptIn === true,
+        rigRuasBadan: b.rig_ruas_badan == null ? b.rigRuasBadan : b.rig_ruas_badan,
         kait: kaitL, tanganTarget: RIG.tanganTarget }); g = RG.g;
         if (window.__tanganBoneka) window.__tanganBoneka[b.id] = tanganDunia({ sendi: RG.sendi, x, y, s, tubuh, guling: RG.guling }, b);
       }
