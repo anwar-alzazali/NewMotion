@@ -124,6 +124,14 @@
     const { P, BD, WC, KLB, nafas, ayun, bawahP, t, aksi, id, offset } = o, GM = o.gm || 0, R = Math.PI / 180, hy0 = -200 + J.turun;
     const pakaiP = !!P, wKaki = !P ? 44 : bawahP === "celana" ? 46 : bawahP === "gamis" ? 72 : 64, wnK = !P ? BADAN : bawahP === "gamis" ? BD : WC;
     const titik = [];
+    const gambarSepatu = (F, sisi) => {
+      if (o.rigOptIn === true) {
+        // Ujung sepatu mengarah ke depan; profil kiri dicerminkan oleh transformasi tokoh di panggung.
+        const putar = o.profilMotor ? 0 : 90;
+        return `<path transform="translate(${F[0]} ${F[1]}) rotate(${putar})" d="M -27 -9 Q -2 -25 27 -8 L 34 5 Q 0 17 -30 5 Z" fill="#2a2024" stroke="#17131a" stroke-width="3"/>`;
+      }
+      return pakaiP ? `<ellipse cx="${F[0] + sisi * 4}" cy="${F[1] - 6}" rx="30" ry="14" fill="#2a2024"/>` : "";
+    };
     const petaRig = o.rigOptIn && o.rigData ? rendererRig.petakanBagian(o.rigData) : null;
     let kaki = "", geserY = 0; // geserY: badan ikut turun/naik bila kaki samping digeser ke tanah
     if (o.profilMotor && o.kait) {
@@ -135,7 +143,7 @@
         if (petaRig) { const r = rendererRig.titikAnggota(petaRig, "kaki", sg < 0 ? "kiri" : "kanan"); H = r.pangkal; K = r.sendi; F = r.ujung; }
         titik.push([H, K, F]);
         kaki += `<polyline points="${H} ${K} ${F}" fill="none" stroke="${sg < 0 ? warna(wnK, "#000000", 0.24) : wnK}" stroke-width="${wKaki}" stroke-linecap="round" stroke-linejoin="round"/>`;
-        kaki += `<path d="M ${F[0] - 22} ${F[1] - 8} q 30 -12 62 4 l 10 14 q -36 10 -72 -2 Z" fill="#2a2024"/>`;
+        kaki += gambarSepatu(F, sg);
       });
     } else if (o.profilMotor) {
       // (27 Nov) Kaki tampak samping umum. Pose ditulis untuk tampak depan; dipetakan ke bidang samping:
@@ -189,7 +197,7 @@
         titik.push([H, K, F]);
         const dudukDepan = J.turun >= 50 && J.pp <= 0.6 && !J.guling && (!P || bawahP === "celana");
         kaki += `<polyline points="${H} ${K} ${F}" fill="none" stroke="${dudukDepan ? warna(wnK, "#000000", 0.12) : wnK}" stroke-width="${wKaki}" stroke-linecap="round" stroke-linejoin="round"/>`;
-        if (pakaiP || o.rigOptIn) kaki += `<path d="M ${F[0] - 27} ${F[1] - 9} Q ${F[0] - 2} ${F[1] - 25} ${F[0] + 27} ${F[1] - 8} L ${F[0] + 34} ${F[1] + 5} Q ${F[0]} ${F[1] + 17} ${F[0] - 30} ${F[1] + 5} Z" fill="#2a2024" stroke="#17131a" stroke-width="3"/>`;
+        kaki += gambarSepatu(F, sg);
       });
     }
     if (!o.profilMotor && J.turun >= 50 && J.pp <= 0.6 && !J.guling && titik.length === 2 && (!P || bawahP === "celana")) {
