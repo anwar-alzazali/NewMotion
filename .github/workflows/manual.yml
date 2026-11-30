@@ -57,7 +57,16 @@ jobs:
           mkdir -p hasil
           tambahan=()
           [[ "$KIRIM" == "true" ]] && tambahan+=(--kirim)
-          python -m newmotion.application.jalur_manual "$SPEK" -o hasil/video.mp4 "${tambahan[@]}"
+          if [[ "$SPEK" == "mesin-video/papan/kisah/fakta_semut_petani_jamur.json" ]]; then
+            # Jalankan gerbang dan render dasar tanpa mengirim versi ilustrasi lama.
+            python -m newmotion.application.jalur_manual "$SPEK" -o hasil/video_dasar.mp4
+            # Ganti keluaran dengan footage nyata + motion graphics; Telegram menerima versi final ini.
+            opsi=()
+            [[ "$KIRIM" == "true" ]] && opsi+=(--kirim)
+            python -m newmotion.application.video_fakta_semut --output hasil/video.mp4 "${opsi[@]}"
+          else
+            python -m newmotion.application.jalur_manual "$SPEK" -o hasil/video.mp4 "${tambahan[@]}"
+          fi
       - name: Simpan narasi buatan (supaya kredit ElevenLabs tidak terpakai lagi)
         if: always()
         env:
