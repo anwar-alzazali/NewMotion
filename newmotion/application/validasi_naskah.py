@@ -20,6 +20,8 @@ DASAR_SUASANA = {
     "kubur": r"kubur|barzakh|liang lahat",
 }
 KITAB = ["bukhari", "muslim", "abudawud", "tirmidhi", "nasai", "ibnmajah"]
+_JENIS = {"quran": "quran", "qs": "quran", "ayat": "quran", "al-quran": "quran", "alquran": "quran", "al quran": "quran",
+          "hadis": "hadis", "hadits": "hadis", "hadith": "hadis", "hr": "hadis"}
 _ARAB = re.compile(r"[؀-ۿݐ-ݿࢠ-ࣿﭐ-﷿ﹰ-﻿]")
 
 def kebijakan_naskah(status: dict, naskah: dict | None = None) -> dict:
