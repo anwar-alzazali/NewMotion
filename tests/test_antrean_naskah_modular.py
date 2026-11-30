@@ -53,8 +53,15 @@ def test_wrapper_penulisan_meneruskan_lokasi_skill_yang_dapat_diubah(monkeypatch
     jalur = tmp_path / "naskah.md"
     jalur.write_text("Skill uji", encoding="utf-8")
     monkeypatch.setattr(A, "_PATH_SKILL", jalur)
-    assert P._PATH_SKILL != A._PATH_SKILL
-    assert A._PATH_SKILL.read_text(encoding="utf-8") == "Skill uji"
+    panggilan = {}
+
+    def palsu(*args, **kwargs):
+        panggilan.update(kwargs)
+        return {"judul": "Uji"}, None
+
+    monkeypatch.setattr(P, "buat_naskah", palsu)
+    A.buat_naskah("ide", "ide uji")
+    assert panggilan["path_skill"] == jalur
 
 
 def test_revisi_menyimpan_arsip_berurutan_dan_pelajaran(monkeypatch, tmp_path):
