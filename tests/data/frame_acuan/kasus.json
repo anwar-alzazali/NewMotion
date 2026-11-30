@@ -13583,6 +13583,81 @@
       ],
       "sumber_spek": "tests/test_frame_acuan.py",
       "manifest": "tests/data/frame_acuan/manifest.json"
+    },
+    {
+      "id": "parameter_benda:neuron:aktif",
+      "kategori": "parameter_benda",
+      "kemampuan": "neuron",
+      "parameter": "aktif",
+      "nilai_uji": [
+        [
+          0,
+          0
+        ],
+        [
+          2.4,
+          1
+        ]
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json",
+      "sumber_spek": "tests/test_frame_acuan.py"
+    },
+    {
+      "id": "parameter_benda:neuron:kecepatan",
+      "kategori": "parameter_benda",
+      "kemampuan": "neuron",
+      "parameter": "kecepatan",
+      "nilai_uji": [
+        [
+          0,
+          0
+        ],
+        [
+          2.4,
+          1
+        ]
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json",
+      "sumber_spek": "tests/test_frame_acuan.py"
+    },
+    {
+      "id": "benda:neuron",
+      "kategori": "benda",
+      "kemampuan": "neuron",
+      "parameter_diuji": [
+        "aktif",
+        "kecepatan"
+      ],
+      "parameter_animasi": [
+        "aktif",
+        "kecepatan"
+      ],
+      "waktu_detik": [
+        0.6,
+        2.8
+      ],
+      "resolusi": [
+        1080,
+        1920
+      ],
+      "manifest": "tests/data/frame_acuan/manifest.json",
+      "sumber_spek": "tests/test_frame_acuan.py"
     }
   ]
 }
