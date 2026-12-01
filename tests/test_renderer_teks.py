@@ -2,11 +2,11 @@
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[1]
-PAPAN = AKAR / "mesin-video" / "papan"
+PAPAN = AKAR / "newmotion" / "renderer" / "runtime"
 SUMBER = (PAPAN / "cerita.js").read_text(encoding="utf-8")
 PANGGUNG = (AKAR / "newmotion" / "renderer" / "komposisi" / "cerita_panggung.js").read_text(encoding="utf-8")
 TEKS = (AKAR / "newmotion" / "renderer" / "teks" / "cerita_teks.js").read_text(encoding="utf-8")
-PEMBENTUK = (PAPAN / "pembentuk_html.py").read_text(encoding="utf-8")
+PEMBENTUK = (AKAR / "newmotion" / "pipeline" / "html" / "pembentuk.py").read_text(encoding="utf-8")
 
 
 def test_semua_renderer_teks_dimiliki_modul_teks():
