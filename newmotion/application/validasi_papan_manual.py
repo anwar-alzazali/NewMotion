@@ -30,7 +30,7 @@ from newmotion.application.katalog_renderer import (
 from newmotion.application.kemampuan_tokoh import HADAP, kemampuan
 
 AKAR = Path(__file__).resolve().parents[2]
-DASAR_KISAH = AKAR / "mesin-video" / "papan" / "kisah"
+DASAR_KISAH = AKAR / "newmotion" / "data" / "kisah"
 ARAB = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]")
 FONT = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
 LEBAR_AMAN = 1060  # px dari 1080 (termasuk garis tepi teks 16 px): sisa ±10 px di tiap sisi
