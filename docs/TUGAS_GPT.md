@@ -197,7 +197,7 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 
 - **Tujuan:** kemampuan umum lintas adegan/benda: rig, anchor/titik kait, anchor universal, IK, pose, gerak, ekspresi, keringat, lip-sync, dan interaksi karakter–benda. Bukan tambalan koordinat per adegan.
 - **Prinsip:** satu kontrak ruang koordinat/transformasi; pivot, anchor, sendi, dan titik kontak dibedakan; metadata anchor milik aset; solver melaporkan keterjangkauan; pose/gerak memakai katalog kanonis Tugas 12.
-- **Batas umum:** kemampuan baru opt-in; video lama tidak berubah; penjaga/adab tidak dilemahkan; tanpa gambar AI; tanpa salin kode/aset/data gerak referensi; tanpa dependensi baru tanpa persetujuan pemilik. Perubahan visual wajib memiliki bukti gambar dan menunggu pemeriksaan/persetujuan pemilik. Penjaga aktif newmotion/paket_genre/kisah_islami/penjaga_tokoh.py tidak disentuh.
+- **Batas umum:** kemampuan baru opt-in; video lama tidak berubah; penjaga/adab tidak dilemahkan; tanpa gambar AI; tanpa salin kode/aset/data gerak referensi; tanpa dependensi baru tanpa persetujuan pemilik. Perubahan visual wajib memiliki bukti render yang dapat diuji. Merge tidak menunggu persetujuan visual rutin; CI/tes harus lulus dan bukti tidak boleh menunjukkan kerusakan besar, pelanggaran adab, atau regresi. Penyempurnaan estetika minor dilakukan pada pratinjau video produksi. Penjaga aktif newmotion/paket_genre/kisah_islami/penjaga_tokoh.py tidak disentuh.
 - **Pembagian:** setiap tahap 26A–26G satu PR tersendiri ke gpt/integrasi, branch dari HEAD terbaru. 26A hanya dokumen dan berhenti untuk keputusan pemilik.
 - **Aturan semua tahap:** tujuan, berkas boleh disentuh, dependensi, kriteria selesai terukur, dan cara membatalkan wajib tertulis. Tes memakai fixture/HTTP/TTS palsu; tidak memanggil LLM, ElevenLabs, atau layanan berbayar. Jangan tambah workflow baru. Jalur lama tetap default.
 
@@ -269,7 +269,7 @@ Fitur dorong mobil tidak lagi menjadi tugas/PR terpisah. Branch/PR historis hany
 - **Di luar lingkup:** perubahan visual bawaan; perubahan kontrak JSON; pemindahan renderer lain seperti `cerita_latar.js`; perubahan sutradara LLM atau pengarah `cerita_umum`; perubahan/pelemahan penjaga adab atau dalil; impor lokal untuk menyamarkan siklus.
 - **Batas:** `rompi` hanya tampil bila diberi warna dan `kepala_lebar` default 1; `cerita_benda.js` harus identik byte demi byte setelah rename; skrip lembar tokoh hanya alat bantu render.
 - **Selesai bila:** seluruh tes sebelum/sesudah dicatat; `node --check` kedua JS lulus; bekal manual sama persis dengan keluaran `jalur_manual --bekal`; seluruh frame acuan identik tanpa menimpa baseline; lembar anak berpeci berhasil dirender dan dilampirkan; seluruh workflow CI pada HEAD hijau.
-- **Persetujuan:** perubahan renderer wajah/objek dan hasil render menunggu persetujuan pemilik; PR tidak boleh digabung sendiri.
+- **Validasi historis:** saat PR #127 dikerjakan, bukti visual memang diperiksa dan disetujui pemilik sebelum merge. Itu keputusan untuk PR tersebut, bukan gerbang umum tugas berikutnya; protokol terbaru pada bagian sesi menetapkan merge berdasarkan kesiapan teknis.
 - **Cara membatalkan:** revert perubahan opt-in wajah, revert katalog UI, dan revert rename renderer objek secara terpisah; rename objek aman dibatalkan karena isi file tidak berubah.
 - **Pelaksanaan:** PR #127 telah merged ke `gpt/integrasi` pada 1 Desember 2026 (merge commit `deea86d4428125c076e41f409a38326a24fe0489`). CI dan persetujuan visual diverifikasi sebelum merge; lihat log kerja dan status PR GitHub.
 
