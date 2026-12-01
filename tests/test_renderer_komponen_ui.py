@@ -230,7 +230,7 @@ def test_gaya_komponen_ui_identik_dengan_baseline_visual():
     except ImportError:
         pytest.skip("Pillow atau Playwright tidak tersedia")
 
-    dasar = "5ad0d4b51237821f674ff928844fed4106786bd2"
+    dasar = "05b52d127f6f9f9c2fd5e68984713e9c0157749e"
     hasil = subprocess.run(
         ["git", "show", f"{dasar}:mesin-video/papan/papan.css"],
         cwd=AKAR, capture_output=True, text=True, check=True,
