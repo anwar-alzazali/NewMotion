@@ -140,7 +140,7 @@ def test_cli_menerima_lokasi_keluaran_setelah_spesifikasi():
     from newmotion.cli import buat_parser
 
     args = buat_parser().parse_args([
-        "render", "mesin-video/papan/kisah/yajuj2_visual3_gabungan.json",
+        "render", "newmotion/data/kisah/yajuj2_visual3_gabungan.json",
         "-o", "yajuj2-visual3-gabungan.mp4",
     ])
     assert args.perintah == "render"
