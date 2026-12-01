@@ -6,7 +6,7 @@ PAPAN = AKAR / "mesin-video" / "papan"
 SUMBER = (PAPAN / "cerita.js").read_text(encoding="utf-8")
 PANGGUNG = (PAPAN / "cerita_panggung.js").read_text(encoding="utf-8")
 EFEK = (PAPAN / "cerita_efek.js").read_text(encoding="utf-8")
-LATAR = (PAPAN / "cerita_latar.js").read_text(encoding="utf-8")
+LATAR = (AKAR / "newmotion" / "renderer" / "latar" / "cerita_latar.js").read_text(encoding="utf-8")
 PEMBENTUK = (PAPAN / "pembentuk_html.py").read_text(encoding="utf-8")
 
 
