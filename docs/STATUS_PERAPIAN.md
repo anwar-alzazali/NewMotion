@@ -39,7 +39,7 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 | MR-07B | Migrasi pemrosesan audio `audio.py` ke `newmotion/pipeline/audio/` dengan shim kompatibilitas | SELESAI | #140 (merged) | 1 Des 2026 | `docs/log_kerja/2026-12-01-penutupan-mr07b-audio.md` |
 | MR-07C | Migrasi pemrosesan subtitle `subtitle.py` ke `newmotion/pipeline/mp4/` dengan shim kompatibilitas | SELESAI | #142 (merged) | 1 Des 2026 | `docs/log_kerja/2026-12-01-penutupan-mr07c-subtitle.md` |
 | MR-07D | Migrasi orkestrasi `papan_buat.py` ke `newmotion/pipeline/` | SELESAI | #144 (merged) | 1 Des 2026 | `docs/log_kerja/2026-12-01-penutupan-mr07d.md` |
-| MR-07E | Lepas seluruh ketergantungan runtime NewMotion pada `mesin-video`, hapus shim lintas-repo, dan buktikan MP4 mandiri | DIKERJAKAN | — | 1 Des 2026 | — |
+| MR-07E | Lepas seluruh ketergantungan runtime NewMotion pada `mesin-video`, hapus shim lintas-repo, dan buktikan MP4 mandiri | SELESAI | #145 (merged) | 2 Des 2026 | `docs/log_kerja/2026-12-02-penutupan-mr07e.md` |
 
 ## Catatan rekonsiliasi PR (1 Desember 2026)
 
@@ -56,6 +56,9 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 - PR #140 **merged** ke `gpt/integrasi` pada commit `3222eaf069907e8776d69a48f6d8ea8c2994a248`; MR-07B SELESAI. Workflow runtime dan tes aturan penggambaran tokoh pada HEAD `1fc4996fca3bcb44482fa43e0e3698012698fea6` seluruhnya sukses.
 - PR #142 **merged** ke `gpt/integrasi` pada commit `4321bfb7d3e74c12fa813e873ba92b802a8fb9c0`; MR-07C SELESAI. Workflow runtime dan tes aturan penggambaran tokoh pada HEAD `37986b59f39b18a0e7c3aa20675190c32c9dbd37` seluruhnya sukses.
 - Papan ini mencatat status tugas, bukan daftar seluruh PR terbuka. Status PR harus dibaca dari GitHub.
+
+
+- PR #145 **merged** ke `gpt/integrasi` pada 2 Desember 2026, merge commit `231869408dbeae8b804d58ff8c5fcbaec950b390`; seluruh enam pemeriksaan pada HEAD `a080a75617f4e41ac6d13c1014cde15d22745975` sukses, termasuk produksi MP4 mandiri 1080×1920/30 fps dengan audio AAC selama 61,4 detik. Artefak CI `bukti-uji-46702726441` menyimpan MP4 dan bukti render. MR-07E SELESAI.
 
 ## Aturan pembaruan
 
