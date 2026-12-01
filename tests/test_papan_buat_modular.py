@@ -84,3 +84,13 @@ def test_modul_pipeline_tidak_menyebut_repo_mesin_video():
         assert "mesin-video" not in sumber
         assert "from papan" not in sumber
         assert "import papan" not in sumber
+
+
+def test_shim_lintas_repo_tidak_tersisa():
+    for jalur in (
+        "mesin-video/papan_buat.py",
+        "mesin-video/papan/audio.py",
+        "mesin-video/papan/render.py",
+        "mesin-video/papan/subtitle.py",
+    ):
+        assert not (AKAR / jalur).exists(), jalur
