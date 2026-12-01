@@ -138,10 +138,10 @@ SUPPORTED_JENIS = frozenset({
     "tanda", "tebing", "telaga", "tiang_listrik", "timbangan", "toko", "tv",
     "uang", "unta", "warung", "zaqqum",
 })
-CERITA_JS = ROOT / "mesin-video" / "papan" / "cerita.js"
-CERITA_POSE_JS = ROOT / "mesin-video" / "papan" / "cerita_pose.js"
+CERITA_JS = ROOT / "newmotion" / "renderer" / "runtime" / "cerita.js"
+CERITA_POSE_JS = ROOT / "newmotion" / "renderer" / "tokoh" / "cerita_pose.js"
 CERITA_BENDA_JS = ROOT / "newmotion" / "renderer" / "objek" / "cerita_benda.js"
-CERITA_LATAR_JS = ROOT / "mesin-video" / "papan" / "cerita_latar.js"
+CERITA_LATAR_JS = ROOT / "newmotion" / "renderer" / "latar" / "cerita_latar.js"
 
 
 def _jenis_dari_cerita_js() -> dict[str, frozenset]:
