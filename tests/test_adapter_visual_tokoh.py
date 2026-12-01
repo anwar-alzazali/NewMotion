@@ -161,7 +161,7 @@ def test_adapter_renderer_dijalankan_setelah_gerbang_adab():
     from pathlib import Path
 
     sumber = (
-        Path(__file__).parents[1] / "mesin-video" / "papan_buat.py"
+        Path(__file__).parents[1] / "newmotion" / "pipeline" / "produksi.py"
     ).read_text(encoding="utf-8")
     awal_buat_html = sumber.index("def buat_html(")
     akhir_buat_html = sumber.index("\ndef main(", awal_buat_html)
