@@ -19,7 +19,7 @@ DIREKTORI = AKAR / "tests" / "data" / "frame_acuan"
 MANIFEST = json.loads((DIREKTORI / "manifest.json").read_text(encoding="utf-8"))
 KASUS = json.loads((DIREKTORI / "kasus.json").read_text(encoding="utf-8"))["kasus"]
 SUMBER = (AKAR / "mesin-video" / "papan" / "cerita.js").read_text(encoding="utf-8")
-SUMBER_PANGGUNG = (AKAR / "mesin-video" / "papan" / "cerita_panggung.js").read_text(
+SUMBER_PANGGUNG = (AKAR / "newmotion" / "renderer" / "komposisi" / "cerita_panggung.js").read_text(
     encoding="utf-8"
 )
 SUMBER_POSE = (AKAR / "newmotion" / "renderer" / "tokoh" / "cerita_pose.js").read_text(encoding="utf-8")
@@ -120,7 +120,7 @@ def test_inventaris_teks_efek_dan_transisi_menunjuk_ke_implementasi():
         if nama in {"debu", "panas", "kerumunan"}:
             assert f"function {nama}(" in SUMBER_LATAR
         elif nama.startswith("kamera."):
-            assert "function kamera(S, tl, d)" in SUMBER_EFEK
+            assert "function kamera(S, tl, d)" in SUMBER_KAMERA
             assert f"S.kamera.{nama.split('.', 1)[1]}" in SUMBER_EFEK
         else:
             assert f"function {nama}(" in SUMBER_EFEK
