@@ -69,7 +69,7 @@ def test_html_memuat_modul_kait_sebelum_pengatur_cerita():
     urutan = [
         'JALUR_LATAR, "cerita_latar.js"',
         'JALUR_OBJEK, "cerita_benda.js"',
-        '"papan", "cerita_rig.js"',
+        'JALUR_TOKOH, "cerita_rig.js"',
         '"papan", "cerita_kait.js"',
         '"papan", "cerita_panggung.js"',
         '"papan", "cerita.js"',
