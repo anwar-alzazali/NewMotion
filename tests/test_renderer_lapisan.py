@@ -29,7 +29,6 @@ def test_html_memuat_benda_dari_lapisan_renderer():
     assert Path(pembentuk_html.JALUR_OBJEK, "cerita_benda.js").is_file()
 
 
-
 def test_renderer_latar_berada_di_lapisan_renderer():
     assert CERITA_LATAR_JS.is_file()
     assert CERITA_LATAR_JS.relative_to(AKAR).as_posix() == "newmotion/renderer/latar/cerita_latar.js"
