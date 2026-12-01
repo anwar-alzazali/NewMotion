@@ -58,7 +58,7 @@ jobs:
           node --check newmotion/renderer/komponen_ui/lanjutan.js
           node --check newmotion/renderer/komponen_ui/informasi.js
           node --check newmotion/renderer/komponen_ui/visualisasi.js
-          node --check mesin-video/papan/cerita.js
+          node --check newmotion/renderer/runtime/cerita.js
           node --check bot/worker.js
       - name: Ruff pada berkas Python yang berubah (hanya galat baru yang menggagalkan)
         shell: bash
@@ -94,7 +94,7 @@ jobs:
           sys.exit(1 if gagal else 0)
           PY
       - name: Ukur ulang benda (ukuran_benda.json selalu sesuai renderer)
-        run: python mesin-video/papan/ukur_benda.py
+        run: python -m newmotion.domain.ukur_benda
       - name: Perbarui bekal papan manual (katalog terbaru untuk sesi chat penulis JSON)
         if: github.event_name == 'push'
         run: python -m newmotion.application.jalur_manual --bekal > docs/BEKAL_PAPAN_MANUAL.md
@@ -142,7 +142,7 @@ jobs:
         run: |
           set -euo pipefail
           git worktree add --detach /tmp/newmotion-baseline b8e8aa5955ac430053b966b8a9375cf79bcc58b4
-          python /tmp/newmotion-baseline/mesin-video/papan/uji_tokoh.py -o /tmp/newmotion-baseline/hasil/uji_tokoh
+          python /tmp/newmotion-baseline/newmotion/renderer/tokoh/uji_tokoh.py -o /tmp/newmotion-baseline/hasil/uji_tokoh
           python newmotion/renderer/tokoh/uji_tokoh.py -o hasil/uji_tokoh
           python - <<'PY'
           from pathlib import Path
@@ -170,8 +170,8 @@ jobs:
           assert not gagal, "jalur bawaan berbeda pada lembar: " + ", ".join(gagal)
           print(f"Kesetaraan jalur bawaan: {len(lama)} lembar lama, 0 piksel berbeda.")
           PY
-          python mesin-video/papan/lembar_benda_baru.py || true
-          python mesin-video/papan/lembar_konsep_abstrak.py
+          python -m newmotion.renderer.objek.lembar_benda_baru || true
+          python -m newmotion.renderer.objek.lembar_konsep_abstrak
           python - <<'PY'
           import json, os
           from collections import Counter
@@ -185,7 +185,7 @@ jobs:
       - name: Render lembar tokoh anak berpeci (alat bantu, bukan jalur produksi)
         run: |
           mkdir -p hasil
-          python mesin-video/papan/lembar_tokoh_anak_berpeci.py hasil/lembar_tokoh_anak_berpeci.png
+          python -m newmotion.renderer.tokoh.lembar_tokoh_anak_berpeci hasil/lembar_tokoh_anak_berpeci.png
       - name: Lampirkan lembar tokoh pada branch PR
         if: github.event_name == 'push'
         shell: bash
@@ -201,7 +201,7 @@ jobs:
           git push -q origin "HEAD:$GITHUB_REF_NAME"
       - name: Bukti render komponen-draf (hanya PR berlabel cabang komponen-draf)
         if: startsWith(github.head_ref, 'komponen-draf-') || startsWith(github.ref_name, 'komponen-draf-')
-        run: python mesin-video/papan/lembar_komponen_draf.py hasil/komponen-draf/komponen_draf.json
+        run: python -m newmotion.renderer.komponen_ui.lembar_komponen_draf hasil/komponen-draf/komponen_draf.json
       - name: Unggah bukti visual
         if: always()
         uses: actions/upload-artifact@v4
