@@ -106,7 +106,7 @@ def test_layanan_job_mengorkestrasi_render_berhasil(tmp_path, monkeypatch):
         def render(self, *args):
             return SimpleNamespace(kode_keluar=0, stdout="selesai", stderr="")
 
-    monkeypatch.setattr(modul_job, "AdapterPapanLama", AdapterPalsu)
+    monkeypatch.setattr(modul_job, "AdapterPipelineNewMotion", AdapterPalsu)
     konfigurasi = SimpleNamespace(akar_proyek=tmp_path, batas_waktu_subproses=10)
     job, hasil = LayananJalankanJob(konfigurasi).jalankan_render(
         spesifikasi, tmp_path / "hasil.mp4"
@@ -126,7 +126,7 @@ def test_layanan_job_mencatat_kegagalan_renderer(tmp_path, monkeypatch):
         def render(self, *args):
             return SimpleNamespace(kode_keluar=3, stdout="", stderr="render gagal")
 
-    monkeypatch.setattr(modul_job, "AdapterPapanLama", AdapterPalsu)
+    monkeypatch.setattr(modul_job, "AdapterPipelineNewMotion", AdapterPalsu)
     konfigurasi = SimpleNamespace(akar_proyek=tmp_path, batas_waktu_subproses=10)
     job, _ = LayananJalankanJob(konfigurasi).jalankan_render(
         spesifikasi, tmp_path / "hasil.mp4"
@@ -216,7 +216,7 @@ def test_pengarah_naskah_dipanggil_sebelum_renderer_dan_menghasilkan_papan(tmp_p
             assert len(papan["cerita"]["shot"]) == 1
             return SimpleNamespace(kode_keluar=0, stdout="papan dirender", stderr="")
 
-    monkeypatch.setattr(modul_job, "AdapterPapanLama", AdapterPalsu)
+    monkeypatch.setattr(modul_job, "AdapterPipelineNewMotion", AdapterPalsu)
     konfigurasi = SimpleNamespace(akar_proyek=tmp_path, batas_waktu_subproses=10)
     job, hasil = LayananJalankanJob(konfigurasi).jalankan_render(
         naskah, tmp_path / "hasil.mp4", naskah=True
