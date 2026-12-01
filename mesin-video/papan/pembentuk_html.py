@@ -17,6 +17,7 @@ JALUR_KOMPOSISI = os.path.join(os.path.dirname(HERE), "newmotion", "renderer", "
 JALUR_KAMERA = os.path.join(os.path.dirname(HERE), "newmotion", "renderer", "kamera")
 JALUR_EFEK = os.path.join(os.path.dirname(HERE), "newmotion", "renderer", "efek")
 JALUR_TEKS = os.path.join(os.path.dirname(HERE), "newmotion", "renderer", "teks")
+JALUR_KOMPONEN_UI = os.path.join(os.path.dirname(HERE), "newmotion", "renderer", "komponen_ui")
 
 def sematkan_gambar(spec, dasar):
     """Nilai "src" (komponen gambar) dan "latar_gambar" (adegan) berupa jalur berkas -> data URI, supaya HTML mandiri."""
@@ -56,7 +57,11 @@ def sematkan_gambar(spec, dasar):
 def _buat_html_sudah_dijaga(spec, dasar="."):
     """Bangun HTML setelah pemanggil memastikan gerbang wajib sudah lulus."""
     css = open(os.path.join(HERE, "papan", "papan.css"), encoding="utf-8").read()
-    js = open(os.path.join(HERE, "papan", "papan.js"), encoding="utf-8").read()
+    js = (
+        open(os.path.join(JALUR_KOMPONEN_UI, "dasar.js"), encoding="utf-8").read()
+        + "\n"
+        + open(os.path.join(HERE, "papan", "papan.js"), encoding="utf-8").read()
+    )
     if spec.get("cerita"):
         # Gerbang adab di atas harus selesai sebelum roster visual masuk renderer.
         from newmotion.adapter_visual_tokoh import terapkan_rencana_visual_tokoh
