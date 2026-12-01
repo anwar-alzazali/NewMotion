@@ -259,6 +259,18 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 
 #### Riwayat Tugas 11 — digabung ke 26G
 Fitur dorong mobil tidak lagi menjadi tugas/PR terpisah. Branch/PR historis hanya bahan audit, bukan bukti implementasi universal kanonis. Kebutuhan dorong mobil diuji ulang sebagai kasus 26G bersama duduk dan setir.
+
+
+### Tugas 27 — Paket opt-in wajah dan migrasi renderer objek
+- **Tujuan:** menerapkan paket perubahan Claude secara berurutan: (1) opsi pakaian `rompi` dan proporsi `kepala_lebar` yang opt-in di renderer wajah; (2) katalog komponen UI `K.*` yang dibaca dari `papan.js` dan masuk ke bekal manual; (3) pemindahan murni `cerita_benda.js` ke `newmotion/renderer/objek/` beserta seluruh rujukan; (4) alat bantu lembar tokoh anak berpeci yang tidak masuk jalur produksi.
+- **Berkas boleh disentuh:** `mesin-video/papan/cerita_wajah.js`, `newmotion/domain/katalog_renderer.py`, shim `newmotion/application/katalog_renderer.py`, `newmotion/application/jalur_manual.py`, `docs/BEKAL_PAPAN_MANUAL.md`, `mesin-video/papan/cerita_benda.js` (rename murni), `newmotion/renderer/objek/`, `mesin-video/papan/pembentuk_html.py`, `newmotion/application/penerbit_komponen.py`, `newmotion/paket_genre/kisah_islami/pengarah_naskah.py`, `pyproject.toml`, workflow dan tes yang langsung merujuk renderer benda, `docs/PETA_MIGRASI_RENDERER.md`, serta skrip `mesin-video/papan/lembar_tokoh_anak_berpeci.py`.
+- **Urutan:** patch rompi/wajah → patch katalog UI (pertahankan perbaikan katalog yang sudah ada di PR #127; jangan menimpa perbaikan parameter lengkap dan `grafik.sorot`) → patch pindah renderer objek → skrip lembar tokoh.
+- **Di luar lingkup:** perubahan visual bawaan; perubahan kontrak JSON; pemindahan renderer lain seperti `cerita_latar.js`; perubahan sutradara LLM atau pengarah `cerita_umum`; perubahan/pelemahan penjaga adab atau dalil; impor lokal untuk menyamarkan siklus.
+- **Batas:** `rompi` hanya tampil bila diberi warna dan `kepala_lebar` default 1; `cerita_benda.js` harus identik byte demi byte setelah rename; skrip lembar tokoh hanya alat bantu render.
+- **Selesai bila:** seluruh tes sebelum/sesudah dicatat; `node --check` kedua JS lulus; bekal manual sama persis dengan keluaran `jalur_manual --bekal`; seluruh frame acuan identik tanpa menimpa baseline; lembar anak berpeci berhasil dirender dan dilampirkan; seluruh workflow CI pada HEAD hijau.
+- **Persetujuan:** perubahan renderer wajah/objek dan hasil render menunggu persetujuan pemilik; PR tidak boleh digabung sendiri.
+- **Cara membatalkan:** revert perubahan opt-in wajah, revert katalog UI, dan revert rename renderer objek secara terpisah; rename objek aman dibatalkan karena isi file tidak berubah.
+
 ## Protokol setiap sesi (WAJIB)
 
 1. Baca dokumen ini sampai habis, lalu log terbaru di `docs/log_kerja/` menurut urutan nama. Jangan mengulang pekerjaan selesai atau membuka keputusan tanpa masalah tercatat.

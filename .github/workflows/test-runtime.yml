@@ -45,7 +45,7 @@ jobs:
         run: |
           python -m compileall -q newmotion tests
           node --check mesin-video/papan/cerita_latar.js
-          node --check mesin-video/papan/cerita_benda.js
+          node --check newmotion/renderer/objek/cerita_benda.js
           node --check mesin-video/papan/cerita_kait.js
           node --check mesin-video/papan/cerita_pose.js
           node --check mesin-video/papan/cerita_wajah.js
@@ -107,8 +107,10 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: Pastikan bekal manual identik dengan hasil generator
+        run: python -m newmotion.application.jalur_manual --bekal | diff -u docs/BEKAL_PAPAN_MANUAL.md -
       - name: Uji Python
-        run: python -m pytest -q
+        run: python -m pytest -q tests
       - name: Uji kaki opt-in di luar transformasi badan miring
         run: |
           node - <<'JS'
@@ -174,6 +176,23 @@ jobs:
               f.write(f"### Uji tokoh lapis A\n{ringkas}\n")
           assert not r["temuan"], f"uji tokoh lapis A: {ringkas}"
           PY
+      - name: Render lembar tokoh anak berpeci (alat bantu, bukan jalur produksi)
+        run: |
+          mkdir -p hasil
+          python mesin-video/papan/lembar_tokoh_anak_berpeci.py hasil/lembar_tokoh_anak_berpeci.png
+      - name: Lampirkan lembar tokoh pada branch PR
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p docs/log_kerja/bukti
+          cp hasil/lembar_tokoh_anak_berpeci.png docs/log_kerja/bukti/lembar_tokoh_anak_berpeci.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add docs/log_kerja/bukti/lembar_tokoh_anak_berpeci.png
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Lampirkan bukti lembar tokoh anak berpeci"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"
       - name: Bukti render komponen-draf (hanya PR berlabel cabang komponen-draf)
         if: startsWith(github.head_ref, 'komponen-draf-') || startsWith(github.ref_name, 'komponen-draf-')
         run: python mesin-video/papan/lembar_komponen_draf.py hasil/komponen-draf/komponen_draf.json
@@ -184,6 +203,7 @@ jobs:
           name: bukti-uji-${{ github.run_id }}
           path: |
             hasil/uji_tokoh/*.png
+            hasil/lembar_tokoh_anak_berpeci.png
             hasil/uji_tokoh/laporan.json
             hasil/pustaka-benda-baru.png
             hasil/konsep-abstrak.png

@@ -213,6 +213,61 @@ Lembar kontak + video + hasil `periksa.py`. GAGAL = kerusakan teknis atau batas 
 - warung: warung kelontong: etalase, kanopi garis, toples, papan nama {nama} [keadaan: kanopi, nama, w]
 - zaqqum: (16 Nov) pohon zaqqum: batang hitam berpilin, dahan berduri, buah bara menyala (QS 44:43-46). tumbuh 0-1, nyala 0-1 [keadaan: nyala*, tumbuh*]
 
+## Komponen UI papan (tipe di spesifikasi papan; berlaku untuk semua genre)
+- alur: diagram alur [parameter: arah, jeda, mulai, paket, simpul]
+- angka: - [parameter: akhiran, awalan, desimal, dur, label, nilai]
+- bandingkan: sebelum / sesudah [parameter: jeda, kanan, kiri, mulai]
+- baris: - (boleh berisi anak)
+- berkas: ikon berkas (xlsx/pdf/doc/img/zip/ppt/mp4) [parameter: item, jeda, mulai]
+- centang: daftar centang / bernomor [parameter: item, jeda, mulai]
+- chat: chat [parameter: pesan]
+- daftar: - [parameter: item, jeda, mulai, nomor]
+- donat: donat persen [parameter: dur, label, mulai, nilai, satuan, teks, warna]
+- email: email (tulis / baca) [parameter: dari, isi, judul, kec, kepada, ketik, kirim, mulai, subjek]
+- gambar: - [parameter: alt, bingkai, bulat, isi, lebar, logo, masuk, src, tinggi]
+- garis_waktu: garis waktu [parameter: jeda, mulai, titik]
+- gelombang: gelombang suara (pesan suara / narasi AI) [parameter: batang, lama, mulai, teks]
+- grafik: grafik [parameter: awalan, desimal, dur, jenis, judul, label, maks, mulai, nilai, satuan, sorot]
+- hitung: hitung mundur [parameter: dari, lama, nilai, satuan, teks]
+- ikon: - [parameter: ikon, teks]
+- jam: - [parameter: jam, teks]
+- jendela: - [parameter: judul, url] (boleh berisi anak)
+- kalender: kalender bulan [parameter: bulan, hari, mulai, nama_hari, tandai]
+- kanvas: kanvas alur otomasi gaya simpul (umum, tanpa merek) [parameter: jeda, lebar_kanvas, mulai, sambung, simpul, tinggi]
+- kartu: komponen dasar [parameter: judul, no, paku, polos] (boleh berisi anak)
+- kode: - [parameter: baris, kec, sorot]
+- kolom: - (boleh berisi anak)
+- kuis: kuis pilihan ganda (hitung mundur lalu jawaban benar menyala) [parameter: benar, jawab, opsi, pilih, tanya]
+- layarhp: layar HP berisi ikon: kepadatan berubah (sebelum/sesudah ubah DPI / lebar terkecil) [parameter: bunyi, jumlah, kolom_akhir, kolom_awal, label, label2, lebar, masuk, ubah]
+- lembar: lembar kerja tiruan (spreadsheet generik) [parameter: baris, judul, kolom, langkah, lebar_kolom, pilih]
+- lencana: - [parameter: item, jeda, warna]
+- login: formulir / login (tiruan generik) [parameter: bidang, galat, hasil, jeda, judul, ketuk, mulai, tombol]
+- menu: menu/tombol aplikasi yang diklik kursor berurutan [parameter: arah, item, jeda]
+- meter: meter / spidometer [parameter: dari, dur, kanan, kiri, label, mulai, nilai, satuan, teks_nilai]
+- notifikasi: - [parameter: gaya, ikon, judul, sub, teks]
+- pencarian: kolom pencarian + hasil [parameter: cari, hasil, kec, kueri, mulai, placeholder, sorot, sorot_at]
+- pengaturan: baris pengaturan dengan sakelar [parameter: item, judul]
+- pil: - [parameter: ikon, masuk, teks, warna]
+- ponsel: bingkai ponsel & jendela [parameter: lebar] (boleh berisi anak)
+- produk: kartu produk + harga coret / promo [parameter: coret, harga, label, lama, mendatar, nama, satuan, src, sub]
+- progress: - [parameter: dur, label, nilai]
+- prompt: kartu prompt siap salin: [isian] disorot, tombol Salin ditekan [parameter: judul, kec, mulai, salin, sorot_at, teks]
+- rute: peta rute skematis (titik + garis bergerak + ikon kendaraan) [parameter: ikon, lama, lebar_peta, mulai, tinggi, titik]
+- seleksi: layar meredup + kotak seleksi ditarik (tangkap layar sebagian) [parameter: kotak, mulai] (boleh berisi anak)
+- sensor: - [parameter: sensor, teks]
+- sorot: - [parameter: sub, teks, warna]
+- spasi: - [parameter: tinggi]
+- stempel: - [parameter: rot, teks, warna]
+- stopwatch: stopwatch: waktu berjalan cepat sampai target (bandingkan manual vs AI) [parameter: baris, dur, mulai]
+- tabel: tabel [parameter: baris, jeda, kolom, mulai, sorot]
+- tanda: penanda tulisan tangan di sekitar komponen: lingkar | garis | panah | coret [parameter: jenis, lama, mulai, tebal, teks, warna] (boleh berisi anak)
+- tanya_ai: tanya AI: ketik prompt, kirim, AI berpikir, jawaban mengalir per kata [parameter: ikon, jawab, jawab_at, kec, kec_jawab, ketik_at, kirim, nama, placeholder, tanya]
+- teks: - [parameter: kec, ketik, mulai, teks, tengah, ukuran, warna]
+- tempel: - [parameter: sub, teks, warna]
+- terminal: terminal agen AI: banner ASCII, perintah diketik, panggilan alat, jawaban mengalir [parameter: banner, baris, huruf, judul]
+- tombol: tombol keyboard [parameter: tekan, teks, tombol]
+- ulasan: ulasan pelanggan (pakai hanya ulasan asli) [parameter: bintang, nama, sumber, teks]
+
 ## Kemampuan tokoh (shot.boneka[])
 - pose diam: angkat_bahu, berdiri, berkacak, buka2, condong, doa, dua_naik, duduk, duduk_hp, duduk_samping, duduk_tutup_wajah, garuk_kepala, jelaskan, jelaskan_kiri, kaget, kepal, lambai, lemas, mengendarai_motor, menolong, mundur, pegang_gulungan, pegang_hp, pegang_karung_kecil, pegang_kendi, pegang_keranjang, pegang_koin, pegang_lentera, pegang_roti, pegang_surat, pegang_tasbih, pegang_tongkat, peluk_lutut, pinggang1, rebahan, rebahan_hp, silang, stop, stop2, tangan_dada, telepon, tepuk, tepuk_dahi, tunjuk, tunjuk_atas, tunjuk_bawah, tunjuk_kiri, tutup_wajah
 - aksi berulang: angkat, bangkit, berdoa, dagu, gali, jalan, joget, kepala, lari, lompat, melambai, menenangkan, menengadah, mengangguk, menggeleng, palu, pinggang, tergelincir, tertawa, tutup, tutup_telinga, ulurkan

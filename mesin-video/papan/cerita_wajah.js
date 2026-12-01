@@ -97,6 +97,7 @@
     if (blk) { // (27 Nov) tampak belakang: tanpa kerah, kancing, celah dada, atau kalung; hanya garis punggung tipis
       s += `<path d="M -30 ${-404 + n} Q 0 ${-398 + n} 30 ${-404 + n}" fill="none" stroke="${G(0.3)}" stroke-width="5"/>`;
       if (P.handuk) s += `<path d="M -56 ${-398 + n} Q 0 ${-376 + n} 56 ${-398 + n}" stroke="${P.handuk}" stroke-width="24" fill="none" stroke-linecap="round"/>`;
+      if (P.rompi) s += `<path d="M -66 ${-392 + n} L 66 ${-392 + n} Q 76 ${-300 + n} 62 ${-196 + n} L -62 ${-196 + n} Q -76 ${-300 + n} -66 ${-392 + n} Z" fill="${P.rompi}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`; // rompi opt-in (tampak belakang: satu panel)
       return s;
     }
     if (j === "kaus") s += `<path d="M -26 ${-393 + n} Q 0 ${-360 + n} 26 ${-393 + n}" fill="none" stroke="${G(0.3)}" stroke-width="6"/>`;
@@ -123,6 +124,10 @@
       s += `<rect x="-27" y="${-404 + n}" width="54" height="20" rx="7" fill="${BD}" stroke="${G(0.35)}" stroke-width="4"/><line x1="0" y1="${-384 + n}" x2="0" y2="${(j === "gamis" ? -240 : -260) + n}" stroke="${G(0.25)}" stroke-width="4"/>`;
       for (let i = 0; i < 4; i++) s += `<circle cx="0" cy="${-370 + i * 30 + n}" r="5" fill="${G(0.45)}"/>`;
       if (P.motif === "bordir") for (let i = 0; i < 4; i++) s += `<path d="M -16 ${-372 + i * 30 + n} q 6 -8 12 0 M 4 ${-372 + i * 30 + n} q 6 -8 12 0" stroke="${P.bordir || "#c9a24a"}" stroke-width="3" fill="none"/>`;
+    }
+    if (P.rompi) { // rompi opt-in (pakaian.rompi = warna): dua panel di kiri-kanan dada, celah tengah tetap terbuka memperlihatkan baju dalam
+      const R = (m) => `<path d="M ${m * 68} ${-392 + n} L ${m * 26} ${-392 + n} L ${m * 26} ${-196 + n} L ${m * 62} ${-196 + n} Q ${m * 74} ${-300 + n} ${m * 68} ${-392 + n} Z" fill="${P.rompi}" stroke="${INK}" stroke-width="5" stroke-linejoin="round"/>`;
+      s += R(-1) + R(1);
     }
     if (P.kalung === "usekh") { // kalung lebar raja Mesir kuno: pita setengah lingkaran berlapis emas-biru-merah di bahu dan dada
       [["#e2b13c", 0], ["#1f3f8a", 15], ["#e2b13c", 28], ["#b8402e", 41], ["#e2b13c", 52]].forEach(([c, r]) => { s += `<path d="M ${-34 - r} ${-404 + n} Q 0 ${-370 + n + r * 1.4} ${34 + r} ${-404 + n}" fill="none" stroke="${c}" stroke-width="13" stroke-linecap="round"/>`; });
@@ -174,7 +179,7 @@
     let k = b.profil === "kanan" || b.profil === true || b.profil === "kiri"
       ? `<path d="M -4 ${-414 + nafas} L 34 ${-414 + nafas} L 42 ${-374 + nafas} L 2 ${-370 + nafas} Z" fill="${P ? KLB : BADAN}"/>`
       : `<rect x="-22" y="${-410 + nafas}" width="44" height="40" fill="${P ? KLB : BADAN}"/>`;
-    k += `<g transform="translate(${hx} ${hy}) rotate(${arah * 6 + tunduk * 8}) scale(${1.28 * KB * (1 + (H ? H.pop : 0))})">`;
+    k += `<g transform="translate(${hx} ${hy}) rotate(${arah * 6 + tunduk * 8}) scale(${1.28 * KB * (1 + (H ? H.pop : 0)) * (b.kepala_lebar || 1)} ${1.28 * KB * (1 + (H ? H.pop : 0))})">`; // kepala_lebar (opt-in, bawaan 1) = wajah lebih gembul
     const gaya = b.gaya || "umum", ANW = gaya !== "siluet", KL = gaya === "anwar" ? "#dca779" : KULIT, belakang = v(b.belakang, t, d, false);
     const cewek = b.rambut === "kerudung" || b.wanita === true || /^(wanita|perempuan)$/.test(b.jenis_kelamin || ""); // (27 Nov) wajah perempuan
     if (gaya === "siluet") {

@@ -68,7 +68,7 @@ def test_html_memuat_modul_kait_sebelum_pengatur_cerita():
     pembentuk = (AKAR / "mesin-video" / "papan" / "pembentuk_html.py").read_text(encoding="utf-8")
     urutan = [
         '"papan", "cerita_latar.js"',
-        '"papan", "cerita_benda.js"',
+        'JALUR_OBJEK, "cerita_benda.js"',
         '"papan", "cerita_rig.js"',
         '"papan", "cerita_kait.js"',
         '"papan", "cerita_panggung.js"',
