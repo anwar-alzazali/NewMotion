@@ -1,0 +1,51 @@
+# Log kerja — Tugas 28: rekonsiliasi dokumen terhadap keadaan repo
+Tanggal: 1 Desember 2026
+Repo: `anwar-alzazali/NewMotion`
+Branch: `tugas-28-rekonsiliasi-dokumen` → `gpt/integrasi`
+PR: [#128](https://github.com/anwar-alzazali/NewMotion/pull/128)
+Basis PR: `gpt/integrasi` pada merge commit PR #127 `deea86d4428125c076e41f409a38326a24fe0489`
+
+## Sumber fakta yang diperiksa
+
+- GitHub PR #127: `merged=true`, merged 1 Desember 2026, merge commit `deea86d4428125c076e41f409a38326a24fe0489`.
+- GitHub PR #123 dan #124: keduanya merged ke `gpt/integrasi`. Deskripsi PR #123 masih berisi teks historis “Draf/Belum siap digabung”; itu bukan status PR saat ini.
+- GitHub PR #117: merged dan merupakan pelaksanaan kanonis Tugas 24.
+- GitHub PR #115 dan #116: masih open walaupun pekerjaan Tugas 24 telah diselesaikan melalui #117; keduanya dicatat sebagai PR lama yang tumpang tindih, bukan pekerjaan aktif.
+- GitHub PR #126: masih open dan DRAF; menunggu pemeriksaan visual pemilik.
+- Perbandingan `main...gpt/integrasi` pada saat pemeriksaan: diverged, `gpt/integrasi` 63 commit ahead dan 4 commit behind. Angka ini adalah snapshot pemeriksaan, bukan status permanen.
+
+## Ketidaksesuaian yang ditemukan dan diperbaiki
+
+1. `README.md` masih menggambarkan `cerita.js` sebagai renderer tunggal dan struktur application/domain sebelum pemisahan. Struktur cabang integrasi diperbarui; diberi peringatan bahwa ini bukan jaminan isi `main`.
+2. `docs/ROADMAP.md` masih memakai urutan tugas lama, termasuk Tugas 11 sebagai pekerjaan terpisah dan klaim “di main”. Roadmap diperbarui untuk status Tugas 26A–27, dependensi 26D–26G, prototipe #126, serta keadaan cabang.
+3. `docs/TANGGUNG_JAWAB.md` masih menyatakan antrean naskah monolitik dan fallback `penjaga_tokoh_legacy.py`. Kepemilikan modul antrean diperbarui sesuai hasil Tugas 24; penjaga aktif diperjelas setelah penghapusan legacy Tugas 25; pemindahan renderer benda PR #127 dicatat.
+4. `docs/PETA_MIGRASI_RENDERER.md` diperbarui untuk membedakan pemecahan internal `cerita.js` (Tugas 16–23) dari migrasi fisik modul; tahap renderer benda ditandai selesai melalui #127.
+5. `docs/STATUS_PERAPIAN.md` diperbarui: PR #123/#124/#127 dinyatakan merged; tahap 26D–26G ditampilkan sebagai BELUM; PR lama #115/#116, PR kanonis #117, dan draft #126 dijelaskan agar tidak disalahartikan sebagai tugas aktif.
+6. `docs/TUGAS_GPT.md` diperbarui tanggal dan konteks cabang, ditambah Tugas 28, bukti penyelesaian #127, dan protokol sinkronisasi dokumentasi.
+
+## Aturan pencegahan ketidaksesuaian yang ditambahkan
+
+- Status PR harus bersumber dari metadata GitHub, bukan teks deskripsi PR atau log lama.
+- Hasil CI harus dikaitkan dengan SHA HEAD yang diuji.
+- Lokasi modul harus diperiksa pada pohon berkas dan rujukan aktual.
+- Status tugas, status PR, dan persetujuan visual adalah tiga hal terpisah.
+- Log lama tidak ditimpa; perubahan keadaan setelahnya dicatat dalam log baru.
+- Setiap klaim “sudah di main” harus didahului pemeriksaan cabang `main`, bukan disimpulkan dari merge ke `gpt/integrasi`.
+- Perubahan lintas dokumen dilakukan melalui satu PR dokumentasi tersendiri.
+
+## Batas pekerjaan
+
+- Tidak mengubah kode, aset, hasil render, status PR lain, maupun cabang `main`.
+- PR #115 dan #116 tidak ditutup dalam tugas dokumentasi ini; penutupan administratif perlu tindakan terpisah.
+- PR #126 tetap DRAF dan tidak disentuh.
+- Tidak mengklaim seluruh `gpt/integrasi` sudah ada di `main`.
+
+## Validasi
+
+- Pemeriksaan metadata GitHub dan file aktif dilakukan pada cabang `gpt/integrasi`.
+- Perubahan dokumentasi ditinjau ulang terhadap struktur modul dan status PR yang disebutkan.
+- CI PR #128 pada HEAD akhir dan pemeriksaan tautan/Markdown: **menunggu hasil**. Jangan menyatakan tugas selesai sebelum hasil tersebut diperiksa.
+
+## Keputusan
+
+Tugas 28 tetap **DIKERJAKAN** sampai HEAD PR #128 tervalidasi. Setelah validasi, perbarui baris Tugas 28 di papan status; jangan mengubah log ini, buat catatan lanjutan bila perlu.
