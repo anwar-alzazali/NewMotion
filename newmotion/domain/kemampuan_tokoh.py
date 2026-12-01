@@ -17,7 +17,7 @@ SUKU = ("umum", "arab")
 def _baca(jalur: str) -> dict:
     sumber = Path(jalur)
     s = sumber.read_text(encoding="utf-8")
-    katalog = katalog_kemampuan(sumber)
+    katalog = katalog_kemampuan()
     pose = [item["nama"] for item in katalog if item["jenis"] == "pose"]
     aksi = [item["nama"] for item in katalog if item["jenis"] == "gerak"]
 
