@@ -1,11 +1,11 @@
 """Jalur manual: papan JSON tulisan tangan (seperti Mahsyar 1) langsung dirender, tanpa LLM.
 
-    python -m newmotion.application.jalur_manual mesin-video/papan/kisah/mahsyar1.json [-o video.mp4] [--kirim]
+    python -m newmotion.application.jalur_manual newmotion/data/kisah/mahsyar1.json [-o video.mp4] [--kirim]
 
 Tidak ada naskah, sutradara, atau TTS yang dibuat ulang. Yang tetap dijalankan:
-- gerbang adab renderer (`jaga_spek` di papan_buat.py: nabi/malaikat/Allah tidak digambar);
+- gerbang adab renderer (`jaga_spek` di pipeline NewMotion: nabi/malaikat/Allah tidak digambar);
 - render papan_buat.py, memakai suara/waktu yang dirujuk JSON (bila ada);
-- periksa.py (GAGAL teknis menghentikan kiriman; PERIKSA hanya dilaporkan);
+- pemeriksaan teknis (GAGAL teknis menghentikan kiriman; PERIKSA hanya dilaporkan);
 - kirim video + lembar kontak ke Telegram bila diminta.
 
 Jalur relatif di JSON (mis. "../../aset/suara/braam.mp3") dibaca dari folder papan kisah,
@@ -25,9 +25,9 @@ from pathlib import Path
 from newmotion.application.gerbang_render import render_papan
 
 AKAR = Path(__file__).resolve().parents[2]
-MV = AKAR / "mesin-video"
-DASAR_KISAH = MV / "papan" / "kisah"
-POLA_SPEK = re.compile(r"(mesin-video/papan/[A-Za-z0-9_/-]+|antrean/[a-z0-9_-]{1,60}/papan_manual)\.json")
+NEW_MOTION = AKAR / "newmotion"
+DASAR_KISAH = NEW_MOTION / "data" / "kisah"
+POLA_SPEK = re.compile(r"(newmotion/data/kisah/[A-Za-z0-9_/-]+|antrean/[a-z0-9_-]{1,60}/papan_manual)\.json")
 
 
 def jalur_spek(teks: str) -> Path:
@@ -55,8 +55,8 @@ def baca_spek(p: Path) -> dict:
 
 def folder_audio(p: Path) -> Path:
     """Tempat narasi buatan jalur manual (di-commit supaya kredit ElevenLabs tidak terpakai dua kali)."""
-    if p.is_relative_to(MV):
-        return MV / "audio_manual" / f"{p.stem}_auto"
+    if p.is_relative_to(NEW_MOTION):
+        return NEW_MOTION / "audio_manual" / f"{p.stem}_auto"
     return p.parent / "audio"
 
 
@@ -66,7 +66,7 @@ def siapkan(p: Path, *, tts_fn=None) -> tuple[Path, bool]:
     Bila shot berisi "narasi" dan papan belum merujuk berkas suara, narasi ElevenLabs dibuat dulu
     dan waktu shot diisi mengikuti rekaman."""
     spek = baca_spek(p)
-    dasar = p.parent if p.is_relative_to(MV) else DASAR_KISAH
+    dasar = p.parent if p.is_relative_to(NEW_MOTION) else DASAR_KISAH
     if butuh_narasi(spek):
         from newmotion.application.validasi_papan_manual import laporan, periksa
 
