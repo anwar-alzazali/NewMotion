@@ -80,7 +80,7 @@ def katalog_kemampuan(jalur: Path = CERITA_POSE_JS -> tuple[dict, ...]:
     return _baca(str(Path(jalur).resolve()))
 
 
-def kelompok_kompatibilitas(jalur: Path = CERITA_JS) -> dict[str, frozenset[str]]:
+def kelompok_kompatibilitas(jalur: Path = CERITA_POSE_JS) -> dict[str, frozenset[str]]:
     """Tampilan turunan untuk pemakai yang masih membaca daftar Python lama."""
     hasil = {nama: set() for nama in KELOMPOK_LAMA}
     for item in katalog_kemampuan(jalur):
