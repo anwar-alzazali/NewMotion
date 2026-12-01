@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# ruff: noqa: E401, E701, E702, E731
+# ruff: noqa: E401, E701, E702, E731, E741
 """Pemeriksaan wajib sebelum kirim (ATURAN WAJIB di CLAUDE.md). Berlaku untuk semua mesin (NewMotion, cerita, sinema, 3D).
 Pakai: python -m newmotion.application.periksa video.mp4 --html halaman.html [--kata kata.json] [--spek spek.json] [-o folder]
 Keluar kode 1 hanya untuk GAGAL teknis yang wajib diperbaiki; pedoman kreatif dilaporkan sebagai PERIKSA. Menulis lembar kontak (lembar.jpg, awal.jpg, kecil.jpg) untuk DILIHAT sesi: tumpukan teks,
