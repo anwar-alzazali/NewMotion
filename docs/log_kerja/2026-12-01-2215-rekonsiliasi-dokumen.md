@@ -44,8 +44,10 @@ Basis PR: `gpt/integrasi` pada merge commit PR #127 `deea86d4428125c076e41f409a3
 
 - Pemeriksaan metadata GitHub dan file aktif dilakukan pada cabang `gpt/integrasi`.
 - Perubahan dokumentasi ditinjau ulang terhadap struktur modul dan status PR yang disebutkan.
-- CI PR #128 pada HEAD akhir dan pemeriksaan tautan/Markdown: **menunggu hasil**. Jangan menyatakan tugas selesai sebelum hasil tersebut diperiksa.
+- - Pemeriksaan PR #128 pada HEAD `a9e08476219920c3c963933b5e395fc45384a02f`: GitHub melaporkan `mergeable=true`, `mergeable_state=clean`.
+- Check-runs: **0**; commit status: **pending tanpa status individual**. Tidak ada workflow yang berjalan untuk perubahan dokumentasi saja. Ini bukan klaim CI hijau.
+- Pemeriksaan manual: tujuh berkas berubah, tidak ada perubahan kode/aset; status PR, SHA merge #127, #123/#124/#117, #115/#116/#126, struktur modul, dan tautan internal yang disebutkan dicocokkan dengan GitHub.
 
 ## Keputusan
 
-Tugas 28 tetap **DIKERJAKAN** sampai HEAD PR #128 tervalidasi. Setelah validasi, perbarui baris Tugas 28 di papan status; jangan mengubah log ini, buat catatan lanjutan bila perlu.
+Tugas 28 dinyatakan **SELESAI secara dokumentasi**. Baris papan status diperbarui menjadi SELESAI dan menunjuk PR #128. Tidak ada klaim CI hijau karena tidak ada check-run pada perubahan dokumentasi ini. PR #128 menargetkan `gpt/integrasi`; tidak ada perubahan pada `main`.
