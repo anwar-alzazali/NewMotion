@@ -29,7 +29,7 @@ Urutan kemampuan karakter yang belum selesai:
 3. **26F — Ekspresi, keringat, lip-sync:** ekspresi lintas sudut dan sinkronisasi visem.
 4. **26G — Integrasi karakter–benda:** duduk di jok/kursi/sofa, interaksi setir, dan mendorong mobil. Fitur dorong mobil dari riwayat Tugas 11 telah digabung ke cakupan 26G, bukan pekerjaan terpisah.
 
-Setiap tahap 26D–26G harus mengikuti dependensi, lingkup, kriteria selesai, dan persetujuan visual yang ditetapkan di `docs/TUGAS_GPT.md`. Jangan memulai tahap berikutnya dengan menganggap hasil visual tahap sebelumnya sudah disetujui bila belum ada bukti persetujuan.
+Setiap tahap 26D–26G harus mengikuti dependensi, lingkup, dan kriteria selesai di `docs/TUGAS_GPT.md`. Merge ditentukan oleh CI, kontrak, uji perilaku, dan bukti render tanpa kerusakan besar; persetujuan visual rutin pemilik tidak menjadi gerbang merge. Penyempurnaan estetika dilakukan saat pratinjau video produksi.
 
 ## Prototipe terpisah
 
@@ -39,7 +39,7 @@ PR #126, **Draf komponen neuron dengan impuls bergerak**, tetap merupakan protot
 
 - PR #117 adalah PR kanonis yang menyelesaikan Tugas 24. PR #115 dan #116 masih tercatat terbuka walaupun pekerjaan tersebut sudah digabung melalui #117; jangan melanjutkan keduanya sebagai jalur implementasi. Penutupan administratif perlu dilakukan terpisah.
 - PR #127 sudah merged ke `gpt/integrasi`, bukan otomatis ke `main`.
-- Pada pemeriksaan 1 Desember 2026, perbandingan `main...gpt/integrasi` menunjukkan 63 commit di depan dan 4 commit di belakang. Karena cabang divergen, jangan menyatakan keduanya sinkron atau menggabungkan ke `main` tanpa rekonsiliasi khusus.
+- Pada pemeriksaan 1 Desember 2026, `gpt/integrasi` 63 commit di depan dan 4 commit di belakang `main`. Empat commit di `main` hanya menambah lalu menghapus tes; pohon berkas `main` kembali identik dengan pohon pada merge-base (`d9179b5f7486f15ac1881b79f065da28d8d76920`), sehingga tidak ada perubahan isi yang perlu disalin ke integrasi. Riwayat commit tetap divergen; jangan menggabungkan 63 commit ke `main` sampai rangkaian produksi diuji dan siap dirilis.
 
 ## Studio Alur dan pengembangan fitur
 
