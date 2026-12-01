@@ -36,3 +36,20 @@ def test_kontrak_fungsi_render_tidak_berubah():
     assert str(inspect.signature(periksa_html)) == (
         "(html, durasi_paksa=None, pratinjau=None, awalan_output=None)"
     )
+
+def test_shim_dapat_diimpor_dari_cli_lama_tanpa_paket_terpasang(tmp_path):
+    import subprocess
+
+    perintah = (
+        "import sys; "
+        f"sys.path.insert(0, {str(MESIN_VIDEO)!r}); "
+        "from papan.render import render_cepat, periksa_html; "
+        "assert callable(render_cepat) and callable(periksa_html)"
+    )
+    hasil = subprocess.run(
+        [sys.executable, "-S", "-c", perintah],
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+    )
+    assert hasil.returncode == 0, hasil.stderr
