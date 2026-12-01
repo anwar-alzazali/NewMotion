@@ -13,7 +13,7 @@ def test_batas_sendi_mengubah_geometri_dan_residual_ik():
     if node is None:
         pytest.skip("Node.js tidak tersedia")
     akar = Path(__file__).resolve().parents[1]
-    sumber = akar / "mesin-video" / "papan" / "cerita_rig.js"
+    sumber = akar / "newmotion" / "renderer" / "tokoh" / "cerita_rig.js"
     program = r"""
 const fs = require("fs");
 global.window = {};
@@ -47,7 +47,7 @@ def test_validator_rig_javascript_menolak_data_nonkanonis():
     if node is None:
         pytest.skip("Node.js tidak tersedia")
     akar = Path(__file__).resolve().parents[1]
-    sumber = akar / "mesin-video" / "papan" / "cerita_rig.js"
+    sumber = akar / "newmotion" / "renderer" / "tokoh" / "cerita_rig.js"
     program = r"""
 const fs = require("fs");
 global.window = {};
@@ -94,7 +94,7 @@ def test_evaluasi_rig_menghasilkan_pangkal_ujung_dan_transformasi_hierarki():
     if node is None:
         pytest.skip("Node.js tidak tersedia")
     akar = Path(__file__).resolve().parents[1]
-    sumber = akar / "mesin-video" / "papan" / "cerita_rig.js"
+    sumber = akar / "newmotion" / "renderer" / "tokoh" / "cerita_rig.js"
     program = r"""
 const fs = require("fs");
 global.window = {};
@@ -131,7 +131,7 @@ def test_adapter_bagian_anatomi_memetakan_titik_dunia_dan_menolak_duplikasi():
     if node is None:
         pytest.skip("Node.js tidak tersedia")
     akar = Path(__file__).resolve().parents[1]
-    sumber = akar / "mesin-video" / "papan" / "cerita_rig.js"
+    sumber = akar / "newmotion" / "renderer" / "tokoh" / "cerita_rig.js"
     program = r"""
 const fs = require("fs");
 global.window = {};
@@ -178,7 +178,7 @@ def test_titik_anggota_mewajibkan_tiga_ruas_dan_sambungan_kontinu():
     if node is None:
         pytest.skip("Node.js tidak tersedia")
     akar = Path(__file__).resolve().parents[1]
-    sumber = akar / "mesin-video" / "papan" / "cerita_rig.js"
+    sumber = akar / "newmotion" / "renderer" / "tokoh" / "cerita_rig.js"
     program = r"""
 const fs = require("fs");
 global.window = {};
