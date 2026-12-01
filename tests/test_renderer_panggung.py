@@ -79,9 +79,9 @@ def test_html_memuat_panggung_setelah_semua_pemilik_dan_sebelum_bootstrap():
 
 
 def test_runtime_rig_menjadi_sumber_ik_dan_lapisan_opt_in():
-    rig = (PAPAN / "cerita_rig.js").read_text(encoding="utf-8")
+    rig = (AKAR / "newmotion" / "renderer" / "tokoh" / "cerita_rig.js").read_text(encoding="utf-8")
     kait = (PAPAN / "cerita_kait.js").read_text(encoding="utf-8")
-    pose = (PAPAN / "cerita_pose.js").read_text(encoding="utf-8")
+    pose = (AKAR / "newmotion" / "renderer" / "tokoh" / "cerita_pose.js").read_text(encoding="utf-8")
     panggung = PANGGUNG
     assert "window.buatRendererRig" in rig
     assert "function selesaikanDuaRuas(" in rig
@@ -106,7 +106,7 @@ def test_pembaca_sumber_menggunakan_modul_panggung_baru():
         encoding="utf-8"
     )
     katalog_karakter = (
-        AKAR / "mesin-video" / "papan" / "karakter" / "katalog.py"
+        AKAR / "newmotion" / "renderer" / "tokoh" / "karakter" / "katalog.py"
     ).read_text(encoding="utf-8")
     katalog_aplikasi = (AKAR / "newmotion" / "application" / "katalog_renderer.py").read_text(
         encoding="utf-8"
