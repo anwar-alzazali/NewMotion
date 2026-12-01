@@ -191,7 +191,7 @@ def jalankan(p: Path, video: Path, *, tts_fn=None) -> dict:
     r = render_papan(papan, video, html=html, capture_output=True, check=False)
     if r.returncode != 0 or not video.is_file():
         return {"lulus": False, "tahap": "render", "laporan": (r.stderr or r.stdout)[-1500:], "periksa": str(kerja)}
-    perintah = [sys.executable, str(MV / "periksa.py"), str(video), "--html", str(html), "--spek", str(papan), "-o", str(kerja)]
+    perintah = [sys.executable, str(NEW_MOTION / "periksa.py"), str(video), "--html", str(html), "--spek", str(papan), "-o", str(kerja)]
     if not ada_narasi:
         perintah.append("--tanpa-audio")
     c = subprocess.run(perintah, cwd=AKAR, env=_env(), capture_output=True, text=True, check=False)
