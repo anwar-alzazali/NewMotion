@@ -271,6 +271,7 @@ Fitur dorong mobil tidak lagi menjadi tugas/PR terpisah. Branch/PR historis hany
 - **Selesai bila:** seluruh tes sebelum/sesudah dicatat; `node --check` kedua JS lulus; bekal manual sama persis dengan keluaran `jalur_manual --bekal`; seluruh frame acuan identik tanpa menimpa baseline; lembar anak berpeci berhasil dirender dan dilampirkan; seluruh workflow CI pada HEAD hijau.
 - **Persetujuan:** perubahan renderer wajah/objek dan hasil render menunggu persetujuan pemilik; PR tidak boleh digabung sendiri.
 - **Cara membatalkan:** revert perubahan opt-in wajah, revert katalog UI, dan revert rename renderer objek secara terpisah; rename objek aman dibatalkan karena isi file tidak berubah.
+- **Pelaksanaan:** PR #127 telah merged ke `gpt/integrasi` pada 1 Desember 2026 (merge commit `deea86d4428125c076e41f409a38326a24fe0489`). CI dan persetujuan visual diverifikasi sebelum merge; lihat log kerja dan status PR GitHub.
 
 ### Tugas 28 — Rekonsiliasi dokumen terhadap keadaan repo
 - **Tujuan:** menyelaraskan dokumen aktif dengan struktur kode, status tugas, PR, commit, dan hasil CI yang benar-benar ada di GitHub.
