@@ -76,28 +76,28 @@ def teks_katalog(jalur: Path = CERITA_BENDA_JS) -> str:
 
 
 # ---- Komponen UI papan (K.<tipe> di papan.js): dapat dipakai semua genre ----
-_POLA_KOMPONEN = re.compile(r"^  K\\.([a-z_0-9]+) *= *\\(s\\) *=>", re.M)
-_POLA_JUDUL = re.compile(r"^\\s*// -{3,} (.+?) -{3,}\\s*$")
+_POLA_KOMPONEN = re.compile(r"^  K\.([a-z_0-9]+) *= *\(s\) *=>", re.M)
+_POLA_JUDUL = re.compile(r"^\s*// -{3,} (.+?) -{3,}\s*$")
 
 
 @lru_cache(maxsize=4)
 def _baca_komponen(jalur: str) -> dict[str, dict]:
     teks = Path(jalur).read_text(encoding="utf-8")
     cocok = list(_POLA_KOMPONEN.finditer(teks))
-    baris_awal = teks.split("\\n")
+    baris_awal = teks.split("\n")
     hasil: dict[str, dict] = {}
     for i, m in enumerate(cocok):
         akhir = cocok[i + 1].start() if i + 1 < len(cocok) else len(teks)
         badan = teks[m.end():akhir]
         # Judul bagian ("// ---------- tabel ----------") tepat sebelum definisi, bila ada.
-        no = teks.count("\\n", 0, m.start())
+        no = teks.count("\n", 0, m.start())
         ket = ""
         for k in range(no - 1, max(no - 4, -1), -1):
             j = _POLA_JUDUL.match(baris_awal[k])
             if j:
                 ket = j.group(1).strip()
                 break
-        param = sorted(set(re.findall(r"\\bs\\.([a-z_][a-z_0-9]*)", badan)) - {"tipe", "at", "anak"})
+        param = sorted(set(re.findall(r"\bs\.([a-z_][a-z_0-9]*)", badan)) - {"tipe", "at", "anak"})
         hasil[m.group(1)] = {"keterangan": ket[:220], "parameter": param, "punya_anak": "s.anak" in badan}
     return hasil
 
@@ -114,4 +114,4 @@ def teks_katalog_komponen(jalur: Path = PAPAN_JS) -> str:
         param = f" [parameter: {', '.join(d['parameter'])}]" if d["parameter"] else ""
         anak = " (boleh berisi anak)" if d["punya_anak"] else ""
         baris.append(f"- {nama}: {d['keterangan'] or '-'}{param}{anak}")
-    return "\\n".join(baris)
+    return "\n".join(baris)
