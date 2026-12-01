@@ -188,6 +188,7 @@ jobs:
             hasil/pustaka-benda-baru.png
             hasil/konsep-abstrak.png
             hasil/komponen-draf/*.png
+            hasil/komponen-draf/*.mp4
             hasil/komponen-draf/*-laporan.json
           if-no-files-found: ignore
           retention-days: 14
