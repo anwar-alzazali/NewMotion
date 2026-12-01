@@ -13,7 +13,7 @@ AKAR = Path(__file__).resolve().parents[1]
 
 
 def test_modul_runtime_tidak_mengimpor_atau_membaca_mesin_video():
-    pola_impor_lama = re.compile(r"^\\s*(?:from|import)\\s+papan\\b", re.M)
+    pola_impor_lama = re.compile(r"^\s*(?:from|import)\s+papan\\b", re.M)
     for ekstensi in ("*.py", "*.js", "*.css"):
         for berkas in (AKAR / "newmotion").rglob(ekstensi):
             sumber = berkas.read_text(encoding="utf-8")
