@@ -161,7 +161,7 @@ jobs:
           tujuan = akar / "hasil" / "uji-mandiri" / "firaun1.mp4"
           shutil.copy2(keluaran, tujuan)
           (tujuan.parent / "metadata.json").write_text(
-              json.dumps(data, ensure_ascii=False, indent=2) + "\\n", encoding="utf-8"
+              json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
           )
           print("LOLOS: MP4 1080x1920 dengan trek audio dibuat dari salinan newmotion/ tanpa mesin-video.")
           PY
