@@ -43,5 +43,5 @@ Dokumen ini melacak **pemindahan fisik modul**, bukan pemecahan internal JavaScr
   `deea86d4428125c076e41f409a38326a24fe0489`. Blob renderer benda sebelum/sesudah pemindahan identik.
 - PR #130 merged ke `gpt/integrasi` pada 1 Desember 2026, merge commit
   `0532c1abcff364a068767581b1ef64242b5e62e0`. Blob `cerita_latar.js` sebelum/sesudah pemindahan identik.
-- PR #131 memenuhi kontrak migrasi: blob tiga modul JavaScript identik, katalog dan urutan muat terjaga, CI sukses, Lapis A 0 temuan, dan lembar render pembanding 0 piksel berbeda.
+- PR #131 merged ke `gpt/integrasi` pada 1 Desember 2026, merge commit `702ad295619c0dd765c0e0fc08ffac20b7501058`. Blob tiga modul JavaScript identik, katalog dan urutan muat terjaga, CI sukses, Lapis A 0 temuan, dan lembar render pembanding 0 piksel berbeda.
 - Status pada tabel diperbarui hanya setelah PR tahap terkait merged dan pemeriksaan kontrak/CI pada HEAD hasil merge selesai. PR terbuka atau branch yang sekadar memuat file tujuan belum berarti tahap selesai.
