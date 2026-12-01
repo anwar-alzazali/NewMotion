@@ -21,7 +21,7 @@ Dokumen ini melacak **pemindahan fisik modul**, bukan pemecahan internal JavaScr
 | # | File sekarang | Tujuan | Status |
 |---|---|---|---|
 | 1 | `cerita_benda.js` | `newmotion/renderer/objek/` | **SELESAI — PR #127 merged** |
-| 2 | `cerita_latar.js` | `newmotion/renderer/latar/` | BELUM |
+| 2 | `cerita_latar.js` | `newmotion/renderer/latar/` | **SELESAI — PR #130 merged** |
 | 3 | `cerita_wajah.js`, `cerita_pose.js`, `cerita_rig.js`, `karakter/` | `newmotion/renderer/tokoh/` | BELUM; paling banyak rujukan |
 | 4 | `cerita_panggung.js`, `cerita_kait.js` | `newmotion/renderer/komposisi/` dan `newmotion/renderer/kamera/` | BELUM; pisahkan kamera dari panggung |
 | 5 | `cerita_efek.js`, `cerita_teks.js` | `newmotion/renderer/efek/`, `newmotion/renderer/teks/` | BELUM |
@@ -41,4 +41,6 @@ Dokumen ini melacak **pemindahan fisik modul**, bukan pemecahan internal JavaScr
   `newmotion/renderer/objek/__init__.py` (`CERITA_BENDA_JS`).
 - PR #127 dipastikan merged ke `gpt/integrasi` pada 1 Desember 2026, merge commit
   `deea86d4428125c076e41f409a38326a24fe0489`. Blob renderer benda sebelum/sesudah pemindahan identik.
+- PR #130 merged ke `gpt/integrasi` pada 1 Desember 2026, merge commit
+  `0532c1abcff364a068767581b1ef64242b5e62e0`. Blob `cerita_latar.js` sebelum/sesudah pemindahan identik.
 - Status pada tabel harus diperbarui hanya setelah PR tahap terkait merged dan pemeriksaan kontrak/CI pada HEAD hasil merge selesai. PR terbuka atau branch yang sekadar memuat file tujuan belum berarti tahap selesai.
