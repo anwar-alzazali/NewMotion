@@ -27,7 +27,7 @@ Dokumen ini melacak **pemindahan fisik modul**, bukan pemecahan internal JavaScr
 | 4 | `cerita_panggung.js`, `cerita_kait.js`, fungsi `kamera()` dari `cerita_efek.js` | `newmotion/renderer/komposisi/` dan `newmotion/renderer/kamera/` | **SELESAI — PR #132 merged** |
 | 5 | `cerita_efek.js`, `cerita_teks.js` | `newmotion/renderer/efek/`, `newmotion/renderer/teks/` | **SELESAI — PR #134 merged** |
 | 6 | `papan.js`, `papan.css` (komponen `K.*`) | `newmotion/renderer/komponen_ui/` | **SELESAI — 06A–06E, PR #136 merged** |
-| 7 | `render.py`, `audio.py`, `subtitle.py`, `papan_buat.py`, dan seluruh dependensi runtime terkait | `newmotion/pipeline/`, `newmotion/renderer/`, serta aset produksi NewMotion | **BERJALAN — 07A–07D selesai; 07E memutus seluruh ketergantungan `mesin-video` dan menghapus shim lintas-repo** |
+| 7 | `render.py`, `audio.py`, `subtitle.py`, `papan_buat.py`, dan seluruh dependensi runtime terkait | `newmotion/pipeline/`, `newmotion/renderer/`, serta aset produksi NewMotion | **SELESAI — MR-07A–07E, PR #138, #140, #142, #144, #145 merged** |
 
 ## Di luar renderer
 
@@ -53,5 +53,7 @@ Dokumen ini melacak **pemindahan fisik modul**, bukan pemecahan internal JavaScr
 - PR #142 **merged** ke `gpt/integrasi` pada 1 Desember 2026, merge commit `4321bfb7d3e74c12fa813e873ba92b802a8fb9c0`. Implementasi `frasa()` dan `pasang_waktu()` berada di `newmotion/pipeline/mp4/subtitle.py`; `mesin-video/papan/subtitle.py` menjadi shim dengan identitas fungsi dan signature tetap. Runtime dan adab pada HEAD `37986b59f39b18a0e7c3aa20675190c32c9dbd37` sukses.
 - PR #144 **merged** ke `gpt/integrasi` pada commit `98289c16ae5f179ea142f9efecbebf6b5fd84418`; orkestrasi kini berada di `newmotion/pipeline/produksi.py`. Runtime #46686358903, karakter #46686359001, dan adab #46686358838 pada HEAD `5f06ebb153c7231c05d2621c5e291cd39ac822c0` sukses.
 - MR-07D memindahkan orkestrasi, tetapi belum memutus ketergantungan: `produksi.py` masih mengimpor paket `papan` dari `mesin-video/`; audio masih memakai `papan_suara.py`/`papan_musik.py`; pembentuk HTML masih membaca `papan.js`, `papan.css`, `cerita.js`, font, dan ikon dari lokasi lama.
-- MR-07E adalah penutup migrasi: seluruh dependensi runtime dipindah ke NewMotion, shim lintas-repo dihapus, dan produksi MP4 dibuktikan berjalan dalam lingkungan tanpa direktori `mesin-video/`. Tahap 7 belum selesai sampai semua kriteria MR-07E terpenuhi.
+- MR-07E menutup migrasi pada PR #145, merged ke `gpt/integrasi` pada 2 Desember 2026 (merge commit `231869408dbeae8b804d58ff8c5fcbaec950b390`). Enam pemeriksaan CI pada HEAD `a080a75617f4e41ac6d13c1014cde15d22745975` lulus. Tes batas memastikan sumber runtime NewMotion tidak mengimpor/membaca `mesin-video`, enam shim lintas-repo sudah tidak ada, dan produksi menghasilkan MP4 dalam lingkungan yang hanya berisi paket `newmotion/`.
+- Bukti MP4 berada pada artefak CI `bukti-uji-46702726441`: H.264 1080×1920, 30 fps, audio AAC 44,1 kHz mono, durasi 61,4 detik. Uji baseline karakter pada CI membuktikan seluruh lembar bawaan identik (0 piksel berbeda) dan Lapis A 0 temuan.
+- Tahap 7 selesai; `mesin-video/` tetap boleh ada sebagai arsip, fixture baseline, dan alat historis, tetapi bukan sumber atau dependensi runtime NewMotion.
 - Status pada tabel diperbarui hanya setelah PR tahap terkait merged dan pemeriksaan kontrak/CI pada HEAD hasil merge selesai. PR terbuka atau branch yang sekadar memuat file tujuan belum berarti tahap selesai.
