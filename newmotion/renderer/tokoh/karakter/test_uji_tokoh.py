@@ -1,5 +1,4 @@
 """Uji logika lapis A alat uji tokoh tanpa browser (data catatan sintetis)."""
-import sys
 from pathlib import Path
 
 from newmotion.renderer.tokoh import uji_tokoh as U
