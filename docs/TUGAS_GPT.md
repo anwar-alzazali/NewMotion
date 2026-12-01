@@ -137,7 +137,8 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 - **Selesai bila:** kontrak kait/IK terpisah; ketiga pembaca sumber tetap bekerja; katalog sebelum/sesudah identik; seluruh titik kait lama lulus uji; frame karakter/objek berkait identik.
 - **Cara membatalkan:** kembalikan fungsi kait/IK; jangan hapus entri lama.
 
-### Tugas 19 — Pisahkan pose dan gerak- **Tujuan:** pisahkan tabel pose, evaluator gerak, dan perhitungan rangka.
+### Tugas 19 — Pisahkan pose dan gerak
+- **Tujuan:** pisahkan tabel pose, evaluator gerak, dan perhitungan rangka.
 - **Berkas yang boleh disentuh:** `cerita.js`, modul baru `cerita_pose.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/domain/katalog_renderer.py`, `newmotion/domain/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes dan workflow terkait), tes pose/gerak dan bukti.
 - **Di luar lingkup:** menambah nama gerak, mengubah daftar kanonis, wajah, lip-sync, pakaian, teks, efek, fitur mendorong mobil.
 - **Bergantung pada:** Tugas 18.
@@ -276,7 +277,8 @@ Fitur dorong mobil tidak lagi menjadi tugas/PR terpisah. Branch/PR historis hany
 - **Tujuan:** menyelaraskan dokumen aktif dengan struktur kode, status tugas, PR, commit, dan hasil CI yang benar-benar ada di GitHub.
 - **Berkas boleh disentuh:** `README.md`, `docs/ROADMAP.md`, `docs/TANGGUNG_JAWAB.md`, `docs/PETA_MIGRASI_RENDERER.md`, `docs/STATUS_PERAPIAN.md`, `docs/TUGAS_GPT.md`, dan satu log baru.
 - **Di luar lingkup:** perubahan kode, perubahan status PR di GitHub, penggabungan ke `main`, perubahan visual/aset, dan mengubah atau menghapus log historis.
-- **Selesai bila:** setiap klaim keadaan kini punya sumber yang bisa diperiksa; riwayat diberi label historis; status tugas dibedakan dari status PR dan persetujuan visual; struktur modul sesuai repo; aturan pencegahan selisih dokumentasi tertulis; tautan dan SHA PR/commit terverifikasi.- **Cara membatalkan:** revert hanya perubahan dokumentasi pada PR ini; jangan mengubah kode atau riwayat PR.
+- **Selesai bila:** setiap klaim keadaan kini punya sumber yang bisa diperiksa; riwayat diberi label historis; status tugas dibedakan dari status PR dan persetujuan visual; struktur modul sesuai repo; aturan pencegahan selisih dokumentasi tertulis; tautan dan SHA PR/commit terverifikasi.
+- **Cara membatalkan:** revert hanya perubahan dokumentasi pada PR ini; jangan mengubah kode atau riwayat PR.
 
 
 ## Rangkaian rencana — Gaya visual 2,5D (Tugas 29–35, dengan penghubung terpisah 30B)
@@ -381,7 +383,9 @@ Fitur dorong mobil tidak lagi menjadi tugas/PR terpisah. Branch/PR historis hany
 - **Persetujuan:** setelah PR dan bukti prototipe tersedia, hentikan rangkaian. Penggabungan PR dan keputusan apakah prototipe layak diteruskan menunggu persetujuan eksplisit pemilik. Tidak ada Tugas 36 dalam rencana ini.
 - **Cara membatalkan:** matikan opt-in dan hapus hanya folder prototipe; jalur SVG, JSON lama, video lama, dan frame acuan lama tetap utuh.
 
-**Keputusan pemilik atas pertanyaan integrasi (1 Desember 2026):** perubahan satu titik penghubung diizinkan dengan syarat dan ruang lingkup Tugas 30B di atas. Pertanyaan tersebut dianggap terjawab; tidak ada pertanyaan terbuka untuk rangkaian ini. ### MR-07E — Lepas seluruh ketergantungan runtime pada `mesin-video`
+**Keputusan pemilik atas pertanyaan integrasi (1 Desember 2026):** perubahan satu titik penghubung diizinkan dengan syarat dan ruang lingkup Tugas 30B di atas. Pertanyaan tersebut dianggap terjawab; tidak ada pertanyaan terbuka untuk rangkaian ini.
+
+### MR-07E — Lepas seluruh ketergantungan runtime pada `mesin-video`
 
 - **Tujuan:** menjadikan NewMotion mandiri. Seluruh jalur produksi harus dapat menerima spek, memvalidasi adab/dalil, membangun HTML, merender frame, mengolah audio/subtitle, dan menghasilkan MP4 tanpa mengimpor, membaca, memuat, atau menjalankan kode/aset dari direktori `mesin-video/`.
 - **Keputusan pemilik:** shim lintas-repo tidak dipertahankan. Pengguna hanya pemilik repo ini; kompatibilitas untuk pengguna eksternal bukan alasan untuk menyimpan shim. Hapus shim setelah semua pemanggil dipindahkan dan pengganti NewMotion terbukti.
