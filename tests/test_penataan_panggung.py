@@ -171,8 +171,8 @@ def test_pengendara_menghadap_samping_dan_memegang_setang():
     akar = Path(__file__).resolve().parents[1]
     cerita = __import__("json").loads((akar / "tests/data/adegan_uji_visual.json").read_text())["cerita"]
     sumber = (akar / "mesin-video/papan/cerita_panggung.js").read_text()
-    pose = (akar / "mesin-video/papan/cerita_pose.js").read_text()
-    wajah = (akar / "mesin-video/papan/cerita_wajah.js").read_text()
+    pose = (akar / "newmotion/renderer/tokoh/cerita_pose.js").read_text()
+    wajah = (akar / "newmotion/renderer/tokoh/cerita_wajah.js").read_text()
     for indeks in (0, 1, 2):
         pengendara = next(b for b in cerita["shot"][indeks]["boneka"] if b["id"] == 1)
         assert pengendara["profil"] == "kanan"
@@ -182,7 +182,7 @@ def test_pengendara_menghadap_samping_dan_memegang_setang():
     kait = (akar / "mesin-video/papan/cerita_kait.js").read_text()
     # Konfigurasi titik kait dan solver IK berada di modul baru; renderer tetap memakainya.
     assert 'motor: { sudut: "samping"' in kait
-    rig = (akar / "mesin-video/papan/cerita_rig.js").read_text(encoding="utf-8")
+    rig = (akar / "newmotion/renderer/tokoh/cerita_rig.js").read_text(encoding="utf-8")
     assert "function ik2(" not in kait
     assert "function ik2(A, P, l1, l2, atas)" in rig
     assert "ik2(H, F0, 104, 100, true)" in pose
