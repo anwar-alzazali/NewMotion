@@ -78,7 +78,7 @@ def test_integrasi_spec_mengirim_semua_aksi_uji_ke_renderer_tunggal():
     import json
     from pathlib import Path
 
-    akar = Path(__file__).resolve().parents[3]
+    akar = Path(__file__).resolve().parents[4]
     spec = json.loads((akar / "tests/data/adegan_uji_visual.json").read_text(encoding="utf-8"))
     integrasikan_spec(spec)
 
