@@ -9,7 +9,7 @@ from pathlib import Path
 from newmotion.application.kebutuhan_renderer import tandai_draf
 
 AKAR = Path(__file__).resolve().parents[2]
-CERITA_BENDA_JS = AKAR / "mesin-video" / "papan" / "cerita_benda.js"
+CERITA_BENDA_JS = AKAR / "newmotion" / "renderer" / "objek" / "cerita_benda.js"
 
 
 def jalankan(perintah: list[str], *, cwd: Path = AKAR) -> str:
@@ -54,7 +54,7 @@ def terbitkan(data: dict, *, akar: Path = AKAR) -> str:
     )
     tandai_draf(data, jalur=akar / "newmotion" / "application" / "data" / "kebutuhan_renderer.json")
     jalankan([
-        "git", "add", "mesin-video/papan/cerita_benda.js",
+        "git", "add", "newmotion/renderer/objek/cerita_benda.js",
         "hasil/komponen-draf/komponen_draf.json",
         "newmotion/application/data/kebutuhan_renderer.json",
     ], cwd=akar)
