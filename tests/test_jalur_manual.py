@@ -6,14 +6,14 @@ from newmotion.application import jalur_manual as J
 
 
 def test_jalur_spek_hanya_tempat_papan():
-    assert J.jalur_spek("mesin-video/papan/kisah/mahsyar1.json").is_file()
-    for buruk in ["../etc/passwd.json", "/tmp/x.json", "mesin-video/papan/../../x.json", "bot/worker.json"]:
+    assert J.jalur_spek("newmotion/data/kisah/mahsyar1.json").is_file()
+    for buruk in ["../etc/passwd.json", "/tmp/x.json", "newmotion/data/kisah/../../x.json", "bot/worker.json"]:
         with pytest.raises((ValueError, FileNotFoundError)):
             J.jalur_spek(buruk)
 
 
 def test_mahsyar1_disiapkan_dengan_narasi():
-    p, ada = J.siapkan(J.jalur_spek("mesin-video/papan/kisah/mahsyar1.json"))
+    p, ada = J.siapkan(J.jalur_spek("newmotion/data/kisah/mahsyar1.json"))
     assert ada and p.name == "mahsyar1.json"
 
 
