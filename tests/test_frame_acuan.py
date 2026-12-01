@@ -30,6 +30,9 @@ SUMBER_TEKS = (AKAR / "mesin-video" / "papan" / "cerita_teks.js").read_text(enco
 SUMBER_EFEK = (AKAR / "mesin-video" / "papan" / "cerita_efek.js").read_text(
     encoding="utf-8"
 )
+SUMBER_KAMERA = (AKAR / "newmotion" / "renderer" / "kamera" / "cerita_kamera.js").read_text(
+    encoding="utf-8"
+)
 
 
 def _blok(mulai: str, akhir: str) -> str:
