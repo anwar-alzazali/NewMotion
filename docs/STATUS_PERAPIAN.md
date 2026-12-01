@@ -30,11 +30,12 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 | 26G | Integrasi karakter–benda (duduk, setir, dorong mobil) | BELUM | — | — | — |
 | 27 | Paket opt-in wajah dan migrasi renderer objek | SELESAI | #127 (merged) | 1 Des 2026 | `docs/log_kerja/2026-12-01-0100-tugas-27.md` |
 | 28 | Rekonsiliasi dokumen terhadap keadaan repo | SELESAI | #128 | 1 Des 2026 | `docs/log_kerja/2026-12-01-2215-rekonsiliasi-dokumen.md` |
-| MR-02 | Migrasi fisik renderer latar ke `newmotion/renderer/latar/` | DIKERJAKAN | — | 1 Des 2026 | `docs/log_kerja/2026-12-01-2300-migrasi-renderer-02-latar.md` |
+| MR-02 | Migrasi fisik renderer latar ke `newmotion/renderer/latar/` | SELESAI | #130 | 1 Des 2026 | `docs/log_kerja/2026-12-01-2300-migrasi-renderer-02-latar.md` |
 
 ## Catatan rekonsiliasi PR (1 Desember 2026)
 
 - PR #127 **merged** ke `gpt/integrasi` pada commit `deea86d4428125c076e41f409a38326a24fe0489`; status Tugas 27 SELESAI.
+- PR #130 **merged** ke `gpt/integrasi` pada commit `0532c1abcff364a068767581b1ef64242b5e62e0`; MR-02 SELESAI. CI runtime pada HEAD `92b2e04` lulus; blob renderer latar identik sebelum/sesudah pemindahan.
 - PR #123 dan #124 **merged** ke `gpt/integrasi`; label DRAF pada deskripsi PR #123 adalah teks deskripsi lama, bukan status GitHub saat ini.
 - PR #117 adalah pelaksanaan kanonis Tugas 24 dan sudah merged. PR #115 dan #116 ditutup pada 1 Desember 2026 sebagai duplikat.
 - PR #126 masih open sebagai DRAF dan menunggu bukti MP4 pada HEAD terbaru; tidak memerlukan persetujuan visual rutin pemilik.
