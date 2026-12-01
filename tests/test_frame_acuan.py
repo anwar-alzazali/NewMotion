@@ -13,7 +13,7 @@ sys.path.insert(0, str(AKAR / "mesin-video"))
 sys.path.insert(0, str(AKAR / "mesin-video" / "papan"))
 
 from newmotion.application.katalog_renderer import katalog  # noqa: E402
-from karakter.gerak import GERAK_BERULANG, GERAK_STATIS  # noqa: E402
+from newmotion.renderer.tokoh.karakter.gerak import GERAK_BERULANG, GERAK_STATIS  # noqa: E402
 from lembar_semua_benda import main as buat_lembar_benda  # noqa: E402
 DIREKTORI = AKAR / "tests" / "data" / "frame_acuan"
 MANIFEST = json.loads((DIREKTORI / "manifest.json").read_text(encoding="utf-8"))
