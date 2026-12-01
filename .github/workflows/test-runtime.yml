@@ -45,7 +45,7 @@ jobs:
         run: |
           python -m compileall -q newmotion tests
           node --check mesin-video/papan/cerita_latar.js
-          node --check mesin-video/papan/cerita_benda.js
+          node --check newmotion/renderer/objek/cerita_benda.js
           node --check mesin-video/papan/cerita_kait.js
           node --check mesin-video/papan/cerita_pose.js
           node --check mesin-video/papan/cerita_wajah.js
