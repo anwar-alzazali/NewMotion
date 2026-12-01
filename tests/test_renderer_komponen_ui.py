@@ -1,6 +1,5 @@
 """Kontrak migrasi komponen dasar papan ke paket renderer."""
 import shutil
-import subprocess
 from pathlib import Path
 
 from newmotion.domain.katalog_renderer import (
@@ -13,8 +12,9 @@ from newmotion.domain.katalog_renderer import (
 )
 
 AKAR = Path(__file__).resolve().parents[1]
-PAPAN_JS = AKAR / "mesin-video" / "papan" / "papan.js"
-PEMBENTUK = AKAR / "mesin-video" / "papan" / "pembentuk_html.py"
+PAPAN_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "papan.js"
+PEMBENTUK = AKAR / "newmotion" / "pipeline" / "html" / "pembentuk.py"
+CSS_BASELINE = AKAR / "tests" / "data" / "renderer_baseline" / "papan.css"
 
 JENIS_DASAR = {
     "kartu", "kolom", "baris", "spasi", "tempel", "stempel", "teks",
@@ -208,7 +208,7 @@ def test_pembentuk_memuat_modul_sebelum_mesin_papan():
     gaya = KOMPONEN_UI_CSS.read_text(encoding="utf-8")
     for selector in (".kartu{", ".produk{", ".menu-w{", ".donat{", ".lhp{", ".gambar.logo{"):
         assert selector in gaya
-    css_lama = (AKAR / "mesin-video" / "papan" / "papan.css").read_text(encoding="utf-8")
+    css_lama = CSS_BASELINE.read_text(encoding="utf-8")
     for selector in ("body{--fg:", "body.gelap,body.biru{--fg:", "\nem{"):
         assert selector not in gaya
         assert selector in css_lama
@@ -230,12 +230,8 @@ def test_gaya_komponen_ui_identik_dengan_baseline_visual():
     except ImportError:
         pytest.skip("Pillow atau Playwright tidak tersedia")
 
-    dasar = "05b52d127f6f9f9c2fd5e68984713e9c0157749e"
-    hasil = subprocess.run(
-        ["git", "show", f"{dasar}:mesin-video/papan/papan.css"],
-        cwd=AKAR, capture_output=True, text=True, check=True,
-    ).stdout
-    css_papan = (AKAR / "mesin-video" / "papan" / "papan.css").read_text(encoding="utf-8")
+    hasil = CSS_BASELINE.read_text(encoding="utf-8")
+    css_papan = (AKAR / "newmotion" / "renderer" / "komponen_ui" / "papan.css").read_text(encoding="utf-8")
     css_ui = KOMPONEN_UI_CSS.read_text(encoding="utf-8")
     assert "/*__KOMPONEN_UI__*/" in css_papan
     css_baru = css_papan.replace("/*__KOMPONEN_UI__*/", css_ui)
