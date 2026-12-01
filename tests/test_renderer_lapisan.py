@@ -37,8 +37,8 @@ def test_renderer_tidak_mengimpor_paket_genre():
 
 def test_html_memuat_benda_dari_lapisan_renderer():
     import sys
-    sys.path.insert(0, str(AKAR / "mesin-video"))
-    from papan import pembentuk_html
+    
+    from newmotion.pipeline.html import pembentuk as pembentuk_html
     sumber = Path(pembentuk_html.__file__).read_text(encoding="utf-8")
     assert "JALUR_OBJEK" in sumber
     assert Path(pembentuk_html.JALUR_OBJEK, "cerita_benda.js").is_file()
