@@ -190,7 +190,7 @@ jobs:
         run: |
           set -euo pipefail
           git worktree add --detach /tmp/newmotion-baseline b8e8aa5955ac430053b966b8a9375cf79bcc58b4
-          python /tmp/newmotion-baseline/newmotion/renderer/tokoh/uji_tokoh.py -o /tmp/newmotion-baseline/hasil/uji_tokoh
+          python /tmp/newmotion-baseline/mesin-video/papan/uji_tokoh.py -o /tmp/newmotion-baseline/hasil/uji_tokoh
           python newmotion/renderer/tokoh/uji_tokoh.py -o hasil/uji_tokoh
           python - <<'PY'
           from pathlib import Path
