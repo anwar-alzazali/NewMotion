@@ -13,7 +13,7 @@ sys.path.insert(0, str(AKAR / "mesin-video"))
 sys.path.insert(0, str(AKAR / "mesin-video" / "papan"))
 
 from newmotion.application.katalog_renderer import katalog  # noqa: E402
-from karakter.gerak import GERAK_BERULANG, GERAK_STATIS  # noqa: E402
+from newmotion.renderer.tokoh.karakter.gerak import GERAK_BERULANG, GERAK_STATIS  # noqa: E402
 from lembar_semua_benda import main as buat_lembar_benda  # noqa: E402
 DIREKTORI = AKAR / "tests" / "data" / "frame_acuan"
 MANIFEST = json.loads((DIREKTORI / "manifest.json").read_text(encoding="utf-8"))
@@ -22,7 +22,7 @@ SUMBER = (AKAR / "mesin-video" / "papan" / "cerita.js").read_text(encoding="utf-
 SUMBER_PANGGUNG = (AKAR / "mesin-video" / "papan" / "cerita_panggung.js").read_text(
     encoding="utf-8"
 )
-SUMBER_POSE = (AKAR / "mesin-video" / "papan" / "cerita_pose.js").read_text(encoding="utf-8")
+SUMBER_POSE = (AKAR / "newmotion" / "renderer" / "tokoh" / "cerita_pose.js").read_text(encoding="utf-8")
 SUMBER_BENDA = (AKAR / "newmotion" / "renderer" / "objek" / "cerita_benda.js").read_text(encoding="utf-8")
 KATALOG_BENDA_SEBELUM = json.loads((AKAR / "tests" / "data" / "katalog_benda_sebelum_tugas_17.json").read_text(encoding="utf-8"))
 SUMBER_LATAR = (AKAR / "newmotion" / "renderer" / "latar" / "cerita_latar.js").read_text(encoding="utf-8")

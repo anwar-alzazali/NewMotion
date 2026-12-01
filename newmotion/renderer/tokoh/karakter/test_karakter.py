@@ -1,8 +1,8 @@
 """Uji kontrak semantik karakter Python -> renderer JavaScript."""
 import pytest
 
-from karakter.gerak import GERAK_BERULANG, GERAK_STATIS, SEMUA, jadwal_gerak
-from karakter.integrasi import integrasikan_spec, integrasikan_tokoh
+from newmotion.renderer.tokoh.karakter.gerak import GERAK_BERULANG, GERAK_STATIS, SEMUA, jadwal_gerak
+from newmotion.renderer.tokoh.karakter.integrasi import integrasikan_spec, integrasikan_tokoh
 
 
 def test_kamus_aksi_hanya_menyediakan_nama_semantik():
@@ -78,7 +78,7 @@ def test_integrasi_spec_mengirim_semua_aksi_uji_ke_renderer_tunggal():
     import json
     from pathlib import Path
 
-    akar = Path(__file__).resolve().parents[3]
+    akar = Path(__file__).resolve().parents[4]
     spec = json.loads((akar / "tests/data/adegan_uji_visual.json").read_text(encoding="utf-8"))
     integrasikan_spec(spec)
 
@@ -96,7 +96,7 @@ def test_integrasi_spec_mengirim_semua_aksi_uji_ke_renderer_tunggal():
 
 
 def test_katalog_kanonis_mencakup_semua_kemampuan_renderer():
-    from karakter.katalog import katalog_kemampuan
+    from newmotion.renderer.tokoh.karakter.katalog import katalog_kemampuan
 
     katalog = katalog_kemampuan()
     pasangan = {(item["nama"], item["jenis"]) for item in katalog}
@@ -115,7 +115,7 @@ def test_katalog_kanonis_mencakup_semua_kemampuan_renderer():
 
 
 def test_katalog_menetapkan_jenis_menurut_evaluator_renderer():
-    from karakter.katalog import katalog_kemampuan
+    from newmotion.renderer.tokoh.karakter.katalog import katalog_kemampuan
 
     pasangan = {(item["nama"], item["jenis"]) for item in katalog_kemampuan()}
     assert ("mundur", "pose") in pasangan

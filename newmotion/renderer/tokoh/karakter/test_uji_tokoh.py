@@ -1,9 +1,7 @@
 """Uji logika lapis A alat uji tokoh tanpa browser (data catatan sintetis)."""
-import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import uji_tokoh as U  # noqa: E402
+from newmotion.renderer.tokoh import uji_tokoh as U
 
 ACUAN = {"paha": 100.0, "betis": 100.0, "lengan_atas": 85.0, "lengan_bawah": 80.0}
 
@@ -18,7 +16,7 @@ def _catat(**lain):
 
 
 def test_daftar_pose_dibaca_dari_modul_pose():
-    pose = U.daftar_pose((U.PAPAN / "cerita_pose.js").read_text(encoding="utf-8"))
+    pose = U.daftar_pose((U.JALUR_TOKOH / "cerita_pose.js").read_text(encoding="utf-8"))
     assert "berdiri" in pose and "duduk" in pose and len(pose) == len(set(pose))
 
 

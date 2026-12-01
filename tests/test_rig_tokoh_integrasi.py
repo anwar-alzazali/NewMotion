@@ -2,7 +2,7 @@
 
 import pytest
 
-from papan.karakter.integrasi import integrasikan_tokoh
+from newmotion.renderer.tokoh.karakter.integrasi import integrasikan_tokoh
 
 
 def _rig():

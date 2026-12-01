@@ -12,9 +12,10 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-AKAR = Path(__file__).resolve().parents[3]
+AKAR = Path(__file__).resolve().parents[4]
 CERITA_JS = AKAR / "mesin-video" / "papan" / "cerita.js"
 CERITA_PANGGUNG_JS = AKAR / "mesin-video" / "papan" / "cerita_panggung.js"
+CERITA_POSE_JS = AKAR / "newmotion" / "renderer" / "tokoh" / "cerita_pose.js"
 
 # Keanggotaan lama dipertahankan sebagai metadata kompatibilitas, bukan penentu jenis.
 KELOMPOK_LAMA = {
@@ -53,6 +54,10 @@ def _baca(jalur: str) -> tuple[dict, ...]:
     sumber = Path(jalur)
     teks = sumber.read_text(encoding="utf-8")
     modul_pose = sumber.with_name("cerita_pose.js")
+    if not modul_pose.is_file():
+        # Berkas bootstrap/panggung lama tetap dapat menjadi argumen kompatibilitas;
+        # definisi pose dan gerak kini dimiliki paket renderer tokoh.
+        modul_pose = Path(__file__).resolve().parents[1] / "cerita_pose.js"
     teks_pose = modul_pose.read_text(encoding="utf-8") if modul_pose.is_file() else None
     pose, gerak = _daftar_renderer(teks, teks_pose)
     entri = []
@@ -74,12 +79,12 @@ def _baca(jalur: str) -> tuple[dict, ...]:
     return tuple(sorted(entri, key=lambda item: (item["nama"], item["jenis"])))
 
 
-def katalog_kemampuan(jalur: Path = CERITA_PANGGUNG_JS) -> tuple[dict, ...]:
+def katalog_kemampuan(jalur: Path = CERITA_POSE_JS) -> tuple[dict, ...]:
     """Satu katalog: satu baris per pasangan (nama, jenis)."""
     return _baca(str(Path(jalur).resolve()))
 
 
-def kelompok_kompatibilitas(jalur: Path = CERITA_JS) -> dict[str, frozenset[str]]:
+def kelompok_kompatibilitas(jalur: Path = CERITA_POSE_JS) -> dict[str, frozenset[str]]:
     """Tampilan turunan untuk pemakai yang masih membaca daftar Python lama."""
     hasil = {nama: set() for nama in KELOMPOK_LAMA}
     for item in katalog_kemampuan(jalur):

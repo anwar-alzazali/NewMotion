@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -17,8 +16,7 @@ KASUS_WAJAH = json.loads(
     (DIREKTORI_ACUAN / "wajah" / "kasus.json").read_text(encoding="utf-8")
 )
 
-sys.path.insert(0, str(AKAR / "mesin-video" / "papan"))
-import uji_tokoh as U  # noqa: E402
+from newmotion.renderer.tokoh import uji_tokoh as U  # noqa: E402
 
 
 def test_indeks_kait_delta_sejalan_dengan_harness_render():

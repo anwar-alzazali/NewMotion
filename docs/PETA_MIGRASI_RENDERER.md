@@ -22,7 +22,7 @@ Dokumen ini melacak **pemindahan fisik modul**, bukan pemecahan internal JavaScr
 |---|---|---|---|
 | 1 | `cerita_benda.js` | `newmotion/renderer/objek/` | **SELESAI — PR #127 merged** |
 | 2 | `cerita_latar.js` | `newmotion/renderer/latar/` | **SELESAI — PR #130 merged** |
-| 3 | `cerita_wajah.js`, `cerita_pose.js`, `cerita_rig.js`, `karakter/` | `newmotion/renderer/tokoh/` | BELUM; paling banyak rujukan |
+| 3 | `cerita_wajah.js`, `cerita_pose.js`, `cerita_rig.js`, `karakter/` | `newmotion/renderer/tokoh/` | **SELESAI — PR #131 merged** |
 | 4 | `cerita_panggung.js`, `cerita_kait.js` | `newmotion/renderer/komposisi/` dan `newmotion/renderer/kamera/` | BELUM; pisahkan kamera dari panggung |
 | 5 | `cerita_efek.js`, `cerita_teks.js` | `newmotion/renderer/efek/`, `newmotion/renderer/teks/` | BELUM |
 | 6 | `papan.js`, `papan.css` (komponen `K.*`) | `newmotion/renderer/komponen_ui/` | BELUM; satu blok IIFE, pecah per kelompok dan oper `K`/fungsi bantu sebagai parameter |
@@ -43,4 +43,5 @@ Dokumen ini melacak **pemindahan fisik modul**, bukan pemecahan internal JavaScr
   `deea86d4428125c076e41f409a38326a24fe0489`. Blob renderer benda sebelum/sesudah pemindahan identik.
 - PR #130 merged ke `gpt/integrasi` pada 1 Desember 2026, merge commit
   `0532c1abcff364a068767581b1ef64242b5e62e0`. Blob `cerita_latar.js` sebelum/sesudah pemindahan identik.
-- Status pada tabel harus diperbarui hanya setelah PR tahap terkait merged dan pemeriksaan kontrak/CI pada HEAD hasil merge selesai. PR terbuka atau branch yang sekadar memuat file tujuan belum berarti tahap selesai.
+- PR #131 memenuhi kontrak migrasi: blob tiga modul JavaScript identik, katalog dan urutan muat terjaga, CI sukses, Lapis A 0 temuan, dan lembar render pembanding 0 piksel berbeda.
+- Status pada tabel diperbarui hanya setelah PR tahap terkait merged dan pemeriksaan kontrak/CI pada HEAD hasil merge selesai. PR terbuka atau branch yang sekadar memuat file tujuan belum berarti tahap selesai.
