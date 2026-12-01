@@ -131,12 +131,8 @@ jobs:
           akar = Path.cwd()
           sementara = Path(tempfile.mkdtemp(prefix="newmotion-mandiri-"))
           shutil.copytree(akar / "newmotion", sementara / "newmotion")
-          spec = json.loads((akar / "tests" / "data" / "adegan_uji_visual.json").read_text(encoding="utf-8"))
-          spec["rekaman"] = [{"berkas": "../../aset/suara/whoosh.mp3", "at": 0, "vol": 0.4}]
-          spec["volume_efek"] = 0.5
-          berkas_spec = sementara / "newmotion" / "data" / "kisah" / "uji_mandiri.json"
-          berkas_spec.write_text(json.dumps(spec, ensure_ascii=False, indent=2), encoding="utf-8")
-          keluaran = sementara / "hasil" / "uji_mandiri.mp4"
+          berkas_spec = sementara / "newmotion" / "data" / "kisah" / "firaun1.json"
+          keluaran = sementara / "hasil" / "firaun1.mp4"
           keluaran.parent.mkdir(parents=True, exist_ok=True)
           env = os.environ.copy()
           env["PYTHONPATH"] = str(sementara)
@@ -174,7 +170,7 @@ jobs:
               raise SystemExit("MP4 mandiri tidak memiliki trek audio.")
           if float(data["format"]["duration"]) <= 0 or int(data["format"]["size"]) <= 0:
               raise SystemExit("MP4 mandiri kosong atau durasinya tidak valid.")
-          tujuan = akar / "hasil" / "uji-mandiri" / "uji_mandiri.mp4"
+          tujuan = akar / "hasil" / "uji-mandiri" / "firaun1.mp4"
           shutil.copy2(keluaran, tujuan)
           (tujuan.parent / "metadata.json").write_text(
               json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
