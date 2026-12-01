@@ -4,7 +4,7 @@
 
 Tidak ada naskah, sutradara, atau TTS yang dibuat ulang. Yang tetap dijalankan:
 - gerbang adab renderer (`jaga_spek` di pipeline NewMotion: nabi/malaikat/Allah tidak digambar);
-- render papan_buat.py, memakai suara/waktu yang dirujuk JSON (bila ada);
+- jalankan pipeline produksi NewMotion, memakai suara/waktu yang dirujuk JSON (bila ada);
 - pemeriksaan teknis (GAGAL teknis menghentikan kiriman; PERIKSA hanya dilaporkan);
 - kirim video + lembar kontak ke Telegram bila diminta.
 
@@ -165,7 +165,7 @@ def buat_narasi_spek(spek: dict, folder: Path, *, tts_fn=None) -> dict:
             terakhir = akhir[i]
         else:
             mulai, terakhir = terakhir, terakhir + float(sh["durasi"])
-        if not isinstance(sh.get("at"), str):  # "@kata" tetap diselesaikan oleh papan_buat
+        if not isinstance(sh.get("at"), str):  # "@kata" diselesaikan oleh pipeline NewMotion
             sh["at"] = round(mulai, 2)
         if sh.get("narasi"):
             sh["_narasi"] = sh["narasi"]  # penjaga adab membaca narasi shot (mis. figuran berwajah di shot yang menyebut nabi)
@@ -263,7 +263,7 @@ def main() -> None:
     import argparse
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("spek", nargs="?", help="jalur papan di repo, mis. mesin-video/papan/kisah/mahsyar1.json")
+    ap.add_argument("spek", nargs="?", help="jalur papan NewMotion, mis. newmotion/data/kisah/mahsyar1.json")
     ap.add_argument("--bekal", action="store_true", help="cetak format + katalog terbaru untuk sesi chat penulis JSON")
     ap.add_argument("-o", help="berkas MP4 keluaran")
     ap.add_argument("--kirim", action="store_true", help="kirim hasil ke Telegram")
