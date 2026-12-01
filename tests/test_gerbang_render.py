@@ -2,7 +2,6 @@
 from __future__ import annotations
 
 import ast
-import importlib.util
 import subprocess
 from pathlib import Path
 
@@ -70,11 +69,9 @@ def test_semua_jalur_application_memakai_gateway_yang_sama(jalur, fungsi):
 
 
 def _muat_papan_buat():
-    jalur = AKAR / "mesin-video" / "papan_buat.py"
-    spek = importlib.util.spec_from_file_location("papan_buat_uji_gerbang", jalur)
-    modul = importlib.util.module_from_spec(spek)
-    spek.loader.exec_module(modul)
-    return modul
+    from newmotion.pipeline import produksi
+
+    return produksi
 
 
 def test_api_publik_buat_html_selalu_menjalankan_gerbang(monkeypatch):
