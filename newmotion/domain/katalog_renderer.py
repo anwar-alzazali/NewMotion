@@ -14,7 +14,8 @@ from pathlib import Path
 AKAR = Path(__file__).resolve().parents[2]
 CERITA_JS = AKAR / "mesin-video" / "papan" / "cerita.js"
 CERITA_EFEK_JS = AKAR / "mesin-video" / "papan" / "cerita_efek.js"
-CERITA_PANGGUNG_JS = AKAR / "mesin-video" / "papan" / "cerita_panggung.js"
+CERITA_PANGGUNG_JS = AKAR / "newmotion" / "renderer" / "komposisi" / "cerita_panggung.js"
+CERITA_KAMERA_JS = AKAR / "newmotion" / "renderer" / "kamera" / "cerita_kamera.js"
 CERITA_BENDA_JS = AKAR / "newmotion" / "renderer" / "objek" / "cerita_benda.js"
 PAPAN_JS = AKAR / "mesin-video" / "papan" / "papan.js"
 
