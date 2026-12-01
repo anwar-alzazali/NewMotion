@@ -5,6 +5,7 @@ Repo: `anwar-alzazali/NewMotion`
 Basis: `gpt/integrasi`
 Branch: `migrasi-renderer-03-tokoh` → `gpt/integrasi`
 PR: [#131](https://github.com/anwar-alzazali/NewMotion/pull/131)
+Merge commit: `702ad295619c0dd765c0e0fc08ffac20b7501058`
 
 ## Tujuan
 Pindahkan kelompok renderer tokoh dari `mesin-video/papan/` ke `newmotion/renderer/tokoh/` tanpa mengubah algoritme, geometri, palet, seed, waktu, kontrak JSON, urutan lapisan, maupun hasil render.
@@ -46,7 +47,7 @@ Pada commit `e195973fe11225800cad43e7d9b7047c68df2b7c`:
 - Artefak bukti: `bukti-uji-46621459130`.
 
 ## Keputusan
-Kriteria migrasi MR-03 terpenuhi. PR #131 dinyatakan siap digabung ke `gpt/integrasi`. Tidak ada perubahan geometri, pose/gerak, rig, wajah, palet, seed, waktu, kontrak JSON, atau hasil render bawaan.
+PR #131 berhasil digabung ke `gpt/integrasi` dengan squash pada merge commit `702ad295619c0dd765c0e0fc08ffac20b7501058`. Kriteria migrasi MR-03 terpenuhi. Tidak ada perubahan geometri, pose/gerak, rig, wajah, palet, seed, waktu, kontrak JSON, atau hasil render bawaan.
 
 ## Batas lanjutan
 Tidak memulai migrasi tahap 4 atau pekerjaan 26D–26G dalam PR ini.
