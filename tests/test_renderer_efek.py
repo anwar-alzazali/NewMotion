@@ -5,7 +5,7 @@ AKAR = Path(__file__).resolve().parents[1]
 PAPAN = AKAR / "mesin-video" / "papan"
 SUMBER = (PAPAN / "cerita.js").read_text(encoding="utf-8")
 PANGGUNG = (AKAR / "newmotion" / "renderer" / "komposisi" / "cerita_panggung.js").read_text(encoding="utf-8")
-EFEK = (PAPAN / "cerita_efek.js").read_text(encoding="utf-8")
+EFEK = (AKAR / "newmotion" / "renderer" / "efek" / "cerita_efek.js").read_text(encoding="utf-8")
 KAMERA = (AKAR / "newmotion" / "renderer" / "kamera" / "cerita_kamera.js").read_text(encoding="utf-8")
 LATAR = (AKAR / "newmotion" / "renderer" / "latar" / "cerita_latar.js").read_text(encoding="utf-8")
 PEMBENTUK = (PAPAN / "pembentuk_html.py").read_text(encoding="utf-8")
@@ -47,6 +47,7 @@ def test_renderer_efek_dimuat_dan_disiapkan_sebelum_renderer_benda():
         < PEMBENTUK.index("cerita_panggung.js")
         < PEMBENTUK.index("cerita.js")
     )
+    assert not (PAPAN / "cerita_efek.js").exists()
     assert PANGGUNG.index("const rendererEfek = window.buatRendererEfek") < PANGGUNG.index(
         "const benda = window.buatRendererBenda"
     )

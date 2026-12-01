@@ -26,8 +26,8 @@ SUMBER_POSE = (AKAR / "newmotion" / "renderer" / "tokoh" / "cerita_pose.js").rea
 SUMBER_BENDA = (AKAR / "newmotion" / "renderer" / "objek" / "cerita_benda.js").read_text(encoding="utf-8")
 KATALOG_BENDA_SEBELUM = json.loads((AKAR / "tests" / "data" / "katalog_benda_sebelum_tugas_17.json").read_text(encoding="utf-8"))
 SUMBER_LATAR = (AKAR / "newmotion" / "renderer" / "latar" / "cerita_latar.js").read_text(encoding="utf-8")
-SUMBER_TEKS = (AKAR / "mesin-video" / "papan" / "cerita_teks.js").read_text(encoding="utf-8")
-SUMBER_EFEK = (AKAR / "mesin-video" / "papan" / "cerita_efek.js").read_text(
+SUMBER_TEKS = (AKAR / "newmotion" / "renderer" / "teks" / "cerita_teks.js").read_text(encoding="utf-8")
+SUMBER_EFEK = (AKAR / "newmotion" / "renderer" / "efek" / "cerita_efek.js").read_text(
     encoding="utf-8"
 )
 SUMBER_KAMERA = (AKAR / "newmotion" / "renderer" / "kamera" / "cerita_kamera.js").read_text(

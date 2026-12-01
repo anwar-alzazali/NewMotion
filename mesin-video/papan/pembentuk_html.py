@@ -9,12 +9,14 @@ from papan.jalur import cari
 from papan.lip_sync import data_tokoh
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# Renderer latar dan benda dimiliki newmotion/renderer/ (dipindah bertahap dari mesin-video/papan).
+# Kelompok renderer yang telah dimigrasikan dimiliki paket newmotion/renderer/.
 JALUR_LATAR = os.path.join(os.path.dirname(HERE), "newmotion", "renderer", "latar")
 JALUR_OBJEK = os.path.join(os.path.dirname(HERE), "newmotion", "renderer", "objek")
 JALUR_TOKOH = os.path.join(os.path.dirname(HERE), "newmotion", "renderer", "tokoh")
 JALUR_KOMPOSISI = os.path.join(os.path.dirname(HERE), "newmotion", "renderer", "komposisi")
 JALUR_KAMERA = os.path.join(os.path.dirname(HERE), "newmotion", "renderer", "kamera")
+JALUR_EFEK = os.path.join(os.path.dirname(HERE), "newmotion", "renderer", "efek")
+JALUR_TEKS = os.path.join(os.path.dirname(HERE), "newmotion", "renderer", "teks")
 
 def sematkan_gambar(spec, dasar):
     """Nilai "src" (komponen gambar) dan "latar_gambar" (adegan) berupa jalur berkas -> data URI, supaya HTML mandiri."""
@@ -67,8 +69,8 @@ def _buat_html_sudah_dijaga(spec, dasar="."):
         js += "\n" + open(os.path.join(JALUR_KOMPOSISI, "cerita_kait.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(JALUR_TOKOH, "cerita_pose.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(JALUR_TOKOH, "cerita_wajah.js"), encoding="utf-8").read()
-        js += "\n" + open(os.path.join(HERE, "papan", "cerita_teks.js"), encoding="utf-8").read()
-        js += "\n" + open(os.path.join(HERE, "papan", "cerita_efek.js"), encoding="utf-8").read()
+        js += "\n" + open(os.path.join(JALUR_TEKS, "cerita_teks.js"), encoding="utf-8").read()
+        js += "\n" + open(os.path.join(JALUR_EFEK, "cerita_efek.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(JALUR_KAMERA, "cerita_kamera.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(JALUR_KOMPOSISI, "cerita_panggung.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(HERE, "papan", "cerita.js"), encoding="utf-8").read()
