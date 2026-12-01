@@ -36,18 +36,38 @@ Allah tidak digambar. Nabi, rasul, dan malaikat berupa cahaya + nama; sahabat be
 Bacaan Arab tidak disuarakan AI (tulisan Arab + latin + arti di layar). Hanya dalil sahih/hasan dengan sumber
 tampil di layar. Label AI aktif saat unggah; tanpa watermark. Rinciannya di `docs/TUGAS_GPT.md` dan panduan gaya.
 
-## Struktur kode
+## Struktur kode (cabang `gpt/integrasi`)
 
 ```
-bot/                     Worker Telegram (deploy otomatis dari main)
-mesin-video/             renderer (papan/cerita.js), papan_buat.py, periksa.py, aset, papan kisah referensi
+bot/                         Worker Telegram
+mesin-video/
+  papan_buat.py              entry point/orchestrator render lama
+  papan/
+    pembentuk_html.py        perakit HTML dan urutan muat renderer
+    cerita.js                penggabung/entry point kompatibilitas
+    cerita_latar.js          latar dan ruang
+    cerita_pose.js           pose dan gerak
+    cerita_rig.js            rig dan solver IK
+    cerita_wajah.js          wajah, ekspresi, pakaian, lip-sync
+    cerita_kait.js           kait/adapter komposisi
+    cerita_panggung.js       perakitan panggung
+    cerita_teks.js           teks
+    cerita_efek.js           efek
+    karakter/                katalog dan adapter karakter
 newmotion/
-  infrastructure/llm.py  pemanggil LLM bersama (model per tahap: config/model.toml)
-  application/           antrean naskah, pratinjau, produksi final, jalur manual, statistik, katalog, tata letak
-  paket_genre/kisah_islami/  skill LLM, sutradara, penjaga adab, verifikasi dalil, narasi
-antrean/<id>/            status, naskah, rencana, papan, audio, statistik tiap video
-.github/workflows/       semua manual atau dipicu bot (naskah, visual, final, manual, uji)
+  application/               use case, orkestrasi, fasad dan adapter
+  domain/                     kontrak, katalog, validator dan algoritme generik
+  paket_genre/kisah_islami/   sutradara, aturan genre, penjaga adab, dalil, narasi
+  renderer/objek/             renderer benda yang sudah dipindahkan
+  infrastructure/             integrasi LLM, layanan, dan adapter infrastruktur
+antrean/<id>/                  status, naskah, rencana, papan, audio, statistik tiap video
+.github/workflows/             CI dan alur yang dipicu manual/bot
 ```
+
+Catatan: daftar ini menggambarkan cabang `gpt/integrasi`, bukan jaminan isi `main`.
+Migrasi renderer masih bertahap; hanya `cerita_benda.js` yang sudah dipindahkan ke
+`newmotion/renderer/objek/`. Status kelompok berikutnya ada di
+[`docs/PETA_MIGRASI_RENDERER.md`](docs/PETA_MIGRASI_RENDERER.md).
 
 ## Menjalankan lokal
 
