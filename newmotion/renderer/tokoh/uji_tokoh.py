@@ -31,7 +31,7 @@ from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[3]
 PAPAN = AKAR / "mesin-video" / "papan"
-TOKOH = AKAR / "newmotion" / "renderer" / "tokoh"
+JALUR_TOKOH = AKAR / "newmotion" / "renderer" / "tokoh"
 sys.path.insert(0, str(AKAR / "mesin-video"))
 
 # Sudut yang wajib bisa digambar renderer. Nilai = kunci boneka yang dipakai cerita_panggung.js saat ini.
@@ -325,7 +325,7 @@ def main(argv=None) -> int:
     out = Path(args.keluaran)
     out.mkdir(parents=True, exist_ok=True)
 
-    pose_semua = daftar_pose((TOKOH / "cerita_pose.js").read_text(encoding="utf-8"))
+    pose_semua = daftar_pose((JALUR_TOKOH / "cerita_pose.js").read_text(encoding="utf-8"))
     temuan: list[dict] = []
     acuan: dict[str, float] = {}
 
