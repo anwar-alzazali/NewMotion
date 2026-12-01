@@ -1,11 +1,9 @@
 """Kontrak integrasi katalog karakter ke kemampuan sutradara."""
 from __future__ import annotations
 
-import sys
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(AKAR / "mesin-video" / "papan"))
 
 from newmotion.renderer.tokoh.karakter.katalog import (  # noqa: E402
     CERITA_JS,
@@ -39,7 +37,7 @@ def test_katalog_kait_dibaca_dari_modul_pemilik():
 
 
 def test_renderer_kait_ik_dan_transformasi_dimiliki_modul_terpisah():
-    papan = AKAR / "mesin-video" / "papan"
+    papan = AKAR / "newmotion" / "renderer" / "runtime"
     cerita = (papan / "cerita.js").read_text(encoding="utf-8")
     panggung = (AKAR / "newmotion" / "renderer" / "komposisi" / "cerita_panggung.js").read_text(encoding="utf-8")
     kait = (AKAR / "newmotion" / "renderer" / "komposisi" / "cerita_kait.js").read_text(encoding="utf-8")
@@ -65,7 +63,7 @@ def test_renderer_kait_ik_dan_transformasi_dimiliki_modul_terpisah():
 
 
 def test_html_memuat_modul_kait_sebelum_pengatur_cerita():
-    pembentuk = (AKAR / "mesin-video" / "papan" / "pembentuk_html.py").read_text(encoding="utf-8")
+    pembentuk = (AKAR / "newmotion" / "pipeline" / "html" / "pembentuk.py").read_text(encoding="utf-8")
     urutan = [
         'JALUR_LATAR, "cerita_latar.js"',
         'JALUR_OBJEK, "cerita_benda.js"',
