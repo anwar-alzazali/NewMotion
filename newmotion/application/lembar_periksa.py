@@ -14,7 +14,6 @@ from collections.abc import Mapping
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[2]
-PAPAN_BUAT = AKAR / "mesin-video" / "papan_buat.py"
 KOLOM, BARIS, LEBAR, TINGGI, LABEL = 4, 2, 360, 640, 44
 
 
@@ -31,7 +30,7 @@ def waktu_frame(spek: Mapping) -> list[tuple[int, float]]:
 
 
 def buat_lembar(spek: Mapping, folder: str | Path) -> list[Path]:
-    """Render frame lewat papan_buat --pratinjau lalu susun lembar JPEG. Mengembalikan jalur lembar."""
+    """Render frame lewat pipeline NewMotion --pratinjau lalu susun lembar JPEG. Mengembalikan jalur lembar."""
     from PIL import Image, ImageDraw, ImageFont
 
     folder = Path(folder)
@@ -40,7 +39,7 @@ def buat_lembar(spek: Mapping, folder: str | Path) -> list[Path]:
     jalur_spek.write_text(json.dumps(spek, ensure_ascii=False), encoding="utf-8")
     daftar = waktu_frame(spek)
     awalan = folder / "fr"
-    subprocess.run([sys.executable, str(PAPAN_BUAT), str(jalur_spek), "-o", str(awalan),
+    subprocess.run([sys.executable, "-m", "newmotion.pipeline.produksi", str(jalur_spek), "-o", str(awalan),
                     "--pratinjau", ",".join(str(t) for _, t in daftar)], check=True, capture_output=True)
     try:
         huruf = ImageFont.truetype("DejaVuSans-Bold.ttf", 30)

@@ -2,14 +2,14 @@
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[1]
-PAPAN = AKAR / "mesin-video" / "papan"
+PAPAN = AKAR / "newmotion" / "renderer" / "runtime"
 BOOTSTRAP = (PAPAN / "cerita.js").read_text(encoding="utf-8")
 KOMPOSISI = AKAR / "newmotion" / "renderer" / "komposisi"
 KAMERA = AKAR / "newmotion" / "renderer" / "kamera"
 PANGGUNG = (KOMPOSISI / "cerita_panggung.js").read_text(encoding="utf-8")
 KAIT = (KOMPOSISI / "cerita_kait.js").read_text(encoding="utf-8")
 SUMBER_KAMERA = (KAMERA / "cerita_kamera.js").read_text(encoding="utf-8")
-PEMBENTUK = (PAPAN / "pembentuk_html.py").read_text(encoding="utf-8")
+PEMBENTUK = (AKAR / "newmotion" / "pipeline" / "html" / "pembentuk.py").read_text(encoding="utf-8")
 
 
 def test_cerita_js_hanya_bootstrap_dan_primitif_bersama():

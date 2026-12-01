@@ -9,7 +9,7 @@ from newmotion.application.katalog_renderer import katalog
 
 
 AKAR = Path(__file__).resolve().parents[1]
-JALUR = AKAR / "mesin-video" / "papan" / "lembar_semua_benda.py"
+JALUR = AKAR / "newmotion" / "renderer" / "objek" / "lembar_semua_benda.py"
 SPESIFIKASI = importlib.util.spec_from_file_location("lembar_semua_benda", JALUR)
 assert SPESIFIKASI and SPESIFIKASI.loader
 LEMBAR = importlib.util.module_from_spec(SPESIFIKASI)
@@ -55,7 +55,7 @@ def test_data_ukuran_dimiliki_domain_dan_semua_pemakai_sejalur():
     from newmotion.domain import tata_letak
 
     assert tata_letak.DATA == data
-    pengukur = (AKAR / "mesin-video" / "papan" / "ukur_benda.py").read_text(encoding="utf-8")
+    pengukur = (AKAR / "newmotion" / "domain" / "ukur_benda.py").read_text(encoding="utf-8")
     assert 'KELUARAN = AKAR / "newmotion" / "domain" / "data" / "ukuran_benda.json"' in pengukur
     for nama in ("test-runtime.yml", "uji-renderer.yml"):
         alur = (AKAR / ".github" / "workflows" / nama).read_text(encoding="utf-8")

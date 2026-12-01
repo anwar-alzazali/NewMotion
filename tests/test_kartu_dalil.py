@@ -77,7 +77,7 @@ def test_sutradara_tahu_beat_berdalil_dan_kartu_dibatasi():
 
 
 def test_font_arab_tersedia():
-    assert (Path(__file__).resolve().parents[1] / "mesin-video/papan/font/amiri-quran-arabic-400-normal.woff2").is_file()
+    assert (Path(__file__).resolve().parents[1] / "newmotion/aset/font/amiri-quran-arabic-400-normal.woff2").is_file()
 
 
 def test_rencana_tersimpan_dipakai_ulang_hanya_bila_narasi_sama(tmp_path):

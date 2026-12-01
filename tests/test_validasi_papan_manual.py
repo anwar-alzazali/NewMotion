@@ -19,7 +19,7 @@ def _galat(spek):
 
 
 def test_papan_firaun1_bersih():
-    spek = json.loads((AKAR / "mesin-video/papan/kisah/firaun1.json").read_text(encoding="utf-8"))
+    spek = json.loads((AKAR / "newmotion/data/kisah/firaun1.json").read_text(encoding="utf-8"))
     assert _galat(spek) == []
 
 
@@ -67,7 +67,7 @@ def test_benda_khusus_mahsyar_dan_efek_tidak_ada():
 
 
 def test_ditolak_sebelum_tts(tmp_path, monkeypatch):
-    p = AKAR / "mesin-video/papan/kisah/_uji_validasi.json"
+    p = AKAR / "newmotion/data/kisah/_uji_validasi.json"
     p.write_text(json.dumps(_papan({"narasi": "Pagi.", "surya": {"x": 540}})), encoding="utf-8")
     dipanggil = []
     try:

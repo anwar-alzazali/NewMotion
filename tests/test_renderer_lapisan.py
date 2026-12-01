@@ -2,6 +2,7 @@
 import re
 from pathlib import Path
 
+from newmotion.pipeline.html import pembentuk as pembentuk_html
 from newmotion.renderer.latar import CERITA_LATAR_JS
 from newmotion.renderer.objek import CERITA_BENDA_JS
 from newmotion.renderer.tokoh import CERITA_POSE_JS, CERITA_RIG_JS, CERITA_WAJAH_JS
@@ -29,6 +30,7 @@ def test_renderer_tokoh_berada_di_lapisan_renderer():
     assert not (AKAR / "mesin-video" / "papan" / "cerita_wajah.js").exists()
     assert not (AKAR / "mesin-video" / "papan" / "cerita_rig.js").exists()
 
+
 def test_renderer_tidak_mengimpor_paket_genre():
     pola = re.compile(r"^\s*(from|import)\s+newmotion\.paket_genre", re.M)
     for berkas in (AKAR / "newmotion" / "renderer").rglob("*.py"):
@@ -36,9 +38,6 @@ def test_renderer_tidak_mengimpor_paket_genre():
 
 
 def test_html_memuat_benda_dari_lapisan_renderer():
-    import sys
-    sys.path.insert(0, str(AKAR / "mesin-video"))
-    from papan import pembentuk_html
     sumber = Path(pembentuk_html.__file__).read_text(encoding="utf-8")
     assert "JALUR_OBJEK" in sumber
     assert Path(pembentuk_html.JALUR_OBJEK, "cerita_benda.js").is_file()
@@ -51,13 +50,10 @@ def test_renderer_latar_berada_di_lapisan_renderer():
 
 
 def test_html_memuat_latar_dari_lapisan_renderer_tanpa_mengubah_urutan():
-    import sys
-    sys.path.insert(0, str(AKAR / "mesin-video"))
-    from papan import pembentuk_html
     sumber = Path(pembentuk_html.__file__).read_text(encoding="utf-8")
     assert "JALUR_LATAR" in sumber
     assert Path(pembentuk_html.JALUR_LATAR, "cerita_latar.js").is_file()
-    assert sumber.index("JALUR_LATAR, \"cerita_latar.js\"") < sumber.index("JALUR_OBJEK, \"cerita_benda.js\"")
+    assert sumber.index('JALUR_LATAR, "cerita_latar.js"') < sumber.index('JALUR_OBJEK, "cerita_benda.js"')
 
 
 def test_renderer_komposisi_berada_di_paket_baru():
@@ -75,9 +71,6 @@ def test_renderer_kamera_berada_di_paket_baru():
 
 
 def test_html_memuat_kait_dan_kamera_sebelum_panggung():
-    import sys
-    sys.path.insert(0, str(AKAR / "mesin-video"))
-    from papan import pembentuk_html
     sumber = Path(pembentuk_html.__file__).read_text(encoding="utf-8")
     urutan = [
         'JALUR_TOKOH, "cerita_rig.js"',
@@ -85,7 +78,7 @@ def test_html_memuat_kait_dan_kamera_sebelum_panggung():
         'JALUR_TOKOH, "cerita_pose.js"',
         'JALUR_KAMERA, "cerita_kamera.js"',
         'JALUR_KOMPOSISI, "cerita_panggung.js"',
-        '"papan", "cerita.js"',
+        'JALUR_RUNTIME, "cerita.js"',
     ]
     posisi = [sumber.index(item) for item in urutan]
     assert posisi == sorted(posisi)
@@ -104,9 +97,6 @@ def test_renderer_teks_berada_di_paket_baru():
 
 
 def test_html_memuat_teks_efek_kamera_dan_panggung_dalam_urutan_asal():
-    import sys
-    sys.path.insert(0, str(AKAR / "mesin-video"))
-    from papan import pembentuk_html
     sumber = Path(pembentuk_html.__file__).read_text(encoding="utf-8")
     urutan = [
         'JALUR_TEKS, "cerita_teks.js"',

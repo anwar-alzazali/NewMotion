@@ -2,13 +2,13 @@
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[1]
-PAPAN = AKAR / "mesin-video" / "papan"
+PAPAN = AKAR / "newmotion" / "renderer" / "runtime"
 SUMBER = (PAPAN / "cerita.js").read_text(encoding="utf-8")
 PANGGUNG = (AKAR / "newmotion" / "renderer" / "komposisi" / "cerita_panggung.js").read_text(encoding="utf-8")
 EFEK = (AKAR / "newmotion" / "renderer" / "efek" / "cerita_efek.js").read_text(encoding="utf-8")
 KAMERA = (AKAR / "newmotion" / "renderer" / "kamera" / "cerita_kamera.js").read_text(encoding="utf-8")
 LATAR = (AKAR / "newmotion" / "renderer" / "latar" / "cerita_latar.js").read_text(encoding="utf-8")
-PEMBENTUK = (PAPAN / "pembentuk_html.py").read_text(encoding="utf-8")
+PEMBENTUK = (AKAR / "newmotion" / "pipeline" / "html" / "pembentuk.py").read_text(encoding="utf-8")
 
 
 def test_semua_renderer_efek_umum_dimiliki_modul_efek():

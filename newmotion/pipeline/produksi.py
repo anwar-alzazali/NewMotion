@@ -5,22 +5,18 @@ from __future__ import annotations
 import argparse
 import json
 import os
-from pathlib import Path
-import sys
 
-AKAR = Path(__file__).resolve().parents[2]
-MESIN_VIDEO = AKAR / "mesin-video"
-if str(MESIN_VIDEO) not in sys.path:
-    sys.path.insert(0, str(MESIN_VIDEO))
-
-from papan.audio import campur_rekaman, durasi_audio, efek_kartu_dalil  # noqa: E402
-from papan.pembentuk_html import _buat_html_sudah_dijaga as _bangun_html  # noqa: E402
-from papan.pembentuk_html import sematkan_gambar  # noqa: E402
-from papan.jalur import cari  # noqa: E402
-from papan.lip_sync import data_tokoh, data_tokoh_tempel  # noqa: E402
-from papan.render import periksa_html, render_cepat  # noqa: E402
-from papan.subtitle import frasa, pasang_waktu  # noqa: E402
-from papan.validasi import SpekDitolak, jaga_spek  # noqa: E402
+from newmotion.pipeline.audio.audio import (
+    campur_rekaman, durasi_audio, efek_kartu_dalil, render_audio_final,
+)
+from newmotion.pipeline.audio.lip_sync import data_tokoh, data_tokoh_tempel
+from newmotion.pipeline.berkas import cari
+from newmotion.pipeline.frame.render import periksa_html, render_cepat
+from newmotion.pipeline.html.pembentuk import (
+    _buat_html_sudah_dijaga as _bangun_html, sematkan_gambar,
+)
+from newmotion.pipeline.mp4.subtitle import frasa, pasang_waktu
+from newmotion.pipeline.validasi import SpekDitolak, jaga_spek
 
 __all__ = [
     "cari", "data_tokoh", "data_tokoh_tempel", "frasa", "pasang_waktu",
@@ -66,8 +62,6 @@ def main():
     if pratinjau_selesai:
         return
     if a.o:
-        from papan.audio import render_audio_final
-
         render_audio_final(spec, sfx, dur, suara, dasar, a.o, a.tanpa_suara, html)
         print("selesai", a.o, dur, "dtk;", len(sfx), "efek suara")
     else:

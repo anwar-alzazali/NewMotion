@@ -6,7 +6,7 @@ on:
     paths:
       - 'newmotion/renderer/tokoh/karakter/**'
       - 'newmotion/renderer/tokoh/**'
-      - 'mesin-video/papan/cerita.js'
+      - 'newmotion/renderer/runtime/cerita.js'
       - 'newmotion/renderer/komposisi/**'
       - 'newmotion/renderer/kamera/**'
       - 'newmotion/renderer/tokoh/cerita_wajah.js'
@@ -14,15 +14,15 @@ on:
       - 'newmotion/renderer/efek/**'
       - 'newmotion/renderer/komponen_ui/**'
       - 'tests/test_renderer_komponen_ui.py'
-      - 'mesin-video/papan/papan.js'
-      - 'mesin-video/papan/pembentuk_html.py'
+      - 'newmotion/renderer/komponen_ui/papan.js'
+      - 'newmotion/pipeline/html/pembentuk.py'
       - 'tests/test_renderer_panggung.py'
       - 'tests/test_renderer_efek.py'
       - 'newmotion/renderer/tokoh/cerita_pose.js'
       - 'newmotion/renderer/tokoh/uji_tokoh.py'
-      - 'mesin-video/papan/uji_interaksi.py'
-      - 'mesin-video/papan_buat.py'
-      - 'mesin-video/papan/kisah/yajuj2_visual3.json'
+      - 'newmotion/renderer/tokoh/uji_interaksi.py'
+      - 'newmotion/pipeline/produksi.py'
+      - 'newmotion/data/kisah/yajuj2_visual3.json'
       - 'tests/test_penataan_panggung.py'
       - 'tests/data/adegan_uji_visual.json'
       - '.github/workflows/test-karakter.yml'
@@ -33,12 +33,12 @@ on:
     paths:
       - 'newmotion/renderer/tokoh/karakter/**'
       - 'newmotion/renderer/tokoh/**'
-      - 'mesin-video/papan/cerita.js'
+      - 'newmotion/renderer/runtime/cerita.js'
       - 'newmotion/renderer/komposisi/**'
       - 'newmotion/renderer/kamera/**'
       - 'newmotion/renderer/tokoh/cerita_wajah.js'
-      - 'mesin-video/papan/uji_interaksi.py'
-      - 'mesin-video/papan_buat.py'
+      - 'newmotion/renderer/tokoh/uji_interaksi.py'
+      - 'newmotion/pipeline/produksi.py'
       - 'tests/test_penataan_panggung.py'
       - 'tests/data/adegan_uji_visual.json'
       - '.github/workflows/test-karakter.yml'
@@ -66,9 +66,9 @@ jobs:
           node --check newmotion/renderer/komponen_ui/lanjutan.js
           node --check newmotion/renderer/komponen_ui/informasi.js
           node --check newmotion/renderer/komponen_ui/visualisasi.js
-          node --check mesin-video/papan/cerita.js
+          node --check newmotion/renderer/runtime/cerita.js
       - name: Validasi JSON Visual 3
-        run: python -m json.tool mesin-video/papan/kisah/yajuj2_visual3.json > /dev/null
+        run: python -m json.tool newmotion/data/kisah/yajuj2_visual3.json > /dev/null
       - name: Siapkan Python
         uses: actions/setup-python@v5
         with:
@@ -92,7 +92,7 @@ jobs:
       - name: Jalankan tes penataan panggung dan adegan motor
         run: python -m pytest tests/test_penataan_panggung.py -v
       - name: Uji jarak tangan dan lintasan serah-terima benda
-        run: python mesin-video/papan/uji_interaksi.py -o hasil/uji_interaksi
+        run: python newmotion/renderer/tokoh/uji_interaksi.py -o hasil/uji_interaksi
       - name: Simpan bukti visual interaksi
         if: always()
         uses: actions/upload-artifact@v4

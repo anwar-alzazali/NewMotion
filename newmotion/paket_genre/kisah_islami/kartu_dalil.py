@@ -6,7 +6,7 @@ Aturan yang dibawa:
   di teks layar, bukan kartu yang menutupi adegan.
 - Ukuran kartu dihitung (tiruan tata letak `kartu_dalil` di cerita.js), lalu diskalakan agar muat di zona aman
   y 170..1300; Arab langsung tampil (kartu tidak pernah kosong), terjemahan menyusul.
-- Lebar huruf Arab dikalibrasi untuk font Amiri Quran yang ditanam di papan_buat.py.
+- Lebar huruf Arab dikalibrasi untuk font Amiri Quran yang ditanam di pembentuk HTML NewMotion.
 """
 from __future__ import annotations
 

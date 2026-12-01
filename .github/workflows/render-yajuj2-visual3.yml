@@ -31,7 +31,7 @@ jobs:
       - name: Render karakter dan dinding baru dengan TTS asli
         run: |
           mkdir -p hasil
-          python mesin-video/papan_buat.py mesin-video/papan/kisah/yajuj2_visual3.json -o hasil/yajuj2-visual3.mp4
+          python -m newmotion.pipeline.produksi newmotion/data/kisah/yajuj2_visual3.json -o hasil/yajuj2-visual3.mp4
 
       - name: Verifikasi narasi dan metadata
         if: always()

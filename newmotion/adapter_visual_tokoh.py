@@ -1,4 +1,4 @@
-"""Adapter rencana visual tokoh ke kontrak boneka renderer mesin-video.
+"""Adapter rencana visual tokoh ke kontrak boneka renderer NewMotion.
 
 Modul ini hanya menerjemahkan instruksi eksplisit dari paket genre. Ia tidak
 menebak posisi, profil karakter, pose, kendaraan, atau sasaran cerita.
@@ -225,7 +225,7 @@ def terapkan_rencana_visual_tokoh(spec):
                 raise GalatAdapterVisualTokoh(f"karakter tokoh {aktor_id!r} harus berupa objek")
             karakter = deepcopy(dict(karakter))
 
-            # integrasi mesin-video membangun pose dari karakter.gerak dan
+            # integrasi renderer NewMotion membangun pose dari karakter.gerak dan
             # mengganti boneka.pose; karena itu jadwal pose diteruskan lewat
             # kontrak karakter, bukan ditaruh pada field renderer sebelum integrasi.
             if "pose" in arahan:

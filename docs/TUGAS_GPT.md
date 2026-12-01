@@ -137,8 +137,7 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 - **Selesai bila:** kontrak kait/IK terpisah; ketiga pembaca sumber tetap bekerja; katalog sebelum/sesudah identik; seluruh titik kait lama lulus uji; frame karakter/objek berkait identik.
 - **Cara membatalkan:** kembalikan fungsi kait/IK; jangan hapus entri lama.
 
-### Tugas 19 — Pisahkan pose dan gerak
-- **Tujuan:** pisahkan tabel pose, evaluator gerak, dan perhitungan rangka.
+### Tugas 19 — Pisahkan pose dan gerak- **Tujuan:** pisahkan tabel pose, evaluator gerak, dan perhitungan rangka.
 - **Berkas yang boleh disentuh:** `cerita.js`, modul baru `cerita_pose.js`, penggabung skrip/HTML, `mesin-video/papan_buat.py`, `newmotion/domain/katalog_renderer.py`, `newmotion/domain/kemampuan_tokoh.py`, seluruh daftar pendukung bersama Tugas 16–23 (termasuk `validasi_papan_manual.py`, pengarah naskah genre, `uji_tokoh.py`, `penerbit_komponen.py`, tes dan workflow terkait), tes pose/gerak dan bukti.
 - **Di luar lingkup:** menambah nama gerak, mengubah daftar kanonis, wajah, lip-sync, pakaian, teks, efek, fitur mendorong mobil.
 - **Bergantung pada:** Tugas 18.
@@ -277,8 +276,7 @@ Fitur dorong mobil tidak lagi menjadi tugas/PR terpisah. Branch/PR historis hany
 - **Tujuan:** menyelaraskan dokumen aktif dengan struktur kode, status tugas, PR, commit, dan hasil CI yang benar-benar ada di GitHub.
 - **Berkas boleh disentuh:** `README.md`, `docs/ROADMAP.md`, `docs/TANGGUNG_JAWAB.md`, `docs/PETA_MIGRASI_RENDERER.md`, `docs/STATUS_PERAPIAN.md`, `docs/TUGAS_GPT.md`, dan satu log baru.
 - **Di luar lingkup:** perubahan kode, perubahan status PR di GitHub, penggabungan ke `main`, perubahan visual/aset, dan mengubah atau menghapus log historis.
-- **Selesai bila:** setiap klaim keadaan kini punya sumber yang bisa diperiksa; riwayat diberi label historis; status tugas dibedakan dari status PR dan persetujuan visual; struktur modul sesuai repo; aturan pencegahan selisih dokumentasi tertulis; tautan dan SHA PR/commit terverifikasi.
-- **Cara membatalkan:** revert hanya perubahan dokumentasi pada PR ini; jangan mengubah kode atau riwayat PR.
+- **Selesai bila:** setiap klaim keadaan kini punya sumber yang bisa diperiksa; riwayat diberi label historis; status tugas dibedakan dari status PR dan persetujuan visual; struktur modul sesuai repo; aturan pencegahan selisih dokumentasi tertulis; tautan dan SHA PR/commit terverifikasi.- **Cara membatalkan:** revert hanya perubahan dokumentasi pada PR ini; jangan mengubah kode atau riwayat PR.
 
 
 ## Rangkaian rencana — Gaya visual 2,5D (Tugas 29–35, dengan penghubung terpisah 30B)
@@ -383,7 +381,30 @@ Fitur dorong mobil tidak lagi menjadi tugas/PR terpisah. Branch/PR historis hany
 - **Persetujuan:** setelah PR dan bukti prototipe tersedia, hentikan rangkaian. Penggabungan PR dan keputusan apakah prototipe layak diteruskan menunggu persetujuan eksplisit pemilik. Tidak ada Tugas 36 dalam rencana ini.
 - **Cara membatalkan:** matikan opt-in dan hapus hanya folder prototipe; jalur SVG, JSON lama, video lama, dan frame acuan lama tetap utuh.
 
-**Keputusan pemilik atas pertanyaan integrasi (1 Desember 2026):** perubahan satu titik penghubung diizinkan dengan syarat dan ruang lingkup Tugas 30B di atas. Pertanyaan tersebut dianggap terjawab; tidak ada pertanyaan terbuka untuk rangkaian ini. ## Protokol setiap sesi (WAJIB)
+**Keputusan pemilik atas pertanyaan integrasi (1 Desember 2026):** perubahan satu titik penghubung diizinkan dengan syarat dan ruang lingkup Tugas 30B di atas. Pertanyaan tersebut dianggap terjawab; tidak ada pertanyaan terbuka untuk rangkaian ini.
+
+### MR-07E — Lepas seluruh ketergantungan runtime pada `mesin-video`
+
+- **Tujuan:** menjadikan NewMotion mandiri. Seluruh jalur produksi harus dapat menerima spek, memvalidasi adab/dalil, membangun HTML, merender frame, mengolah audio/subtitle, dan menghasilkan MP4 tanpa mengimpor, membaca, memuat, atau menjalankan kode/aset dari direktori `mesin-video/`.
+- **Keputusan pemilik:** shim lintas-repo tidak dipertahankan. Pengguna hanya pemilik repo ini; kompatibilitas untuk pengguna eksternal bukan alasan untuk menyimpan shim. Hapus shim setelah semua pemanggil dipindahkan dan pengganti NewMotion terbukti.
+- **Temuan awal pada merge MR-07D:** `newmotion/pipeline/produksi.py` masih menambahkan `mesin-video/` ke `sys.path` dan mengimpor `papan.audio`, `papan.pembentuk_html`, `papan.jalur`, `papan.lip_sync`, `papan.render`, `papan.subtitle`, serta `papan.validasi`. `newmotion/pipeline/audio/audio.py` masih mengimpor `papan.jalur`, `papan_suara`, dan `papan_musik`. Pembentuk HTML masih membaca `papan.js`, `papan.css`, `cerita.js`, ikon, dan font dari `mesin-video/`. Semua ini harus diputus; jangan menyatakan mandiri sebelum terbukti.
+- **Cakupan wajib:**
+  1. Inventaris semua ketergantungan runtime dari `newmotion/` ke `mesin-video/`: impor langsung/tidak langsung, `sys.path`, path absolut/relatif, pembacaan teks/JSON/JS/CSS/font/ikon/audio, subprocess, CLI, dan pemuatan aset.
+  2. Pindahkan atau implementasikan di paket NewMotion seluruh modul produksi yang masih diperlukan (termasuk pembentuk HTML, validasi/gerbang, pemeriksa video, jalur aset, lip-sync, pemrosesan suara, dan API narasi) tanpa menyalin duplikat yang tidak perlu. Renderer inti `papan.js`, `papan.css`, dan `cerita.js` serta font/ikon/aset produksi yang benar-benar dipakai harus dimiliki/dimuat dari lokasi NewMotion.
+  3. Alihkan seluruh impor dan path runtime ke modul/aset kanonis di `newmotion/`. Urutan skrip, lapisan, nilai bawaan, perilaku renderer, kontrak JSON, CLI, waktu, parameter FFmpeg, audio, dan gerbang adab/dalil harus tetap.
+  4. Pindahkan kebutuhan audio yang masih berada di skrip akar lama (misalnya pembuat efek suara/musik) ke modul NewMotion dan arahkan produksi ke sana. Jangan memanggil layanan LLM/TTS berbayar.
+  5. Perbarui semua pemanggil produksi, adapter, tes, dan workflow yang masih mengasumsikan implementasi berada di `mesin-video/`. Tes boleh menyimpan fixture historis untuk pembandingan, tetapi fixture itu tidak boleh menjadi masukan runtime NewMotion.
+  6. Hapus shim lintas-repo yang meneruskan dari `mesin-video/` ke NewMotion, termasuk shim orkestrasi dan shim pipeline yang dibuat MR-07A–07D. Hapus hanya setelah pencarian membuktikan tidak ada pemanggil aktif yang masih menggunakannya. Jangan mengganti shim dengan shim baru.
+  7. Tambahkan tes batas yang gagal jika modul produksi NewMotion mengimpor paket/skrip lama, menambahkan `mesin-video/` ke `sys.path`, atau membaca aset dari direktori itu. Buktikan jalur produksi berjalan ketika direktori `mesin-video/` tidak tersedia pada lingkungan runtime terisolasi.
+  8. Jalankan satu produksi MP4 ujung-ke-ujung dari spek/fixture Kisah Islami yang telah ada; simpan bukti MP4 dan laporan durasi, resolusi, fps, keberadaan trek audio, sinkronisasi, serta log gerbang adab/dalil.
+- **Berkas yang boleh disentuh:** modul di `newmotion/`; aset/font/ikon/JavaScript/CSS produksi yang dipindahkan ke `newmotion/`; shim lama di `mesin-video/` yang terbukti hanya kompatibilitas; pemanggil produksi dan tes/workflow terkait; `pyproject.toml`; `docs/STATUS_PERAPIAN.md`, `docs/PETA_MIGRASI_RENDERER.md`, `docs/TANGGUNG_JAWAB.md`, dan satu log baru. Daftar akhir file dikunci setelah inventaris awal pada PR.
+- **Di luar lingkup:** perubahan desain visual, geometri, isi naskah/dalil, kebijakan penjaga, kontrak JSON, fitur karakter baru, perubahan genre, dan penghapusan seluruh direktori/alat historis `mesin-video/` yang bukan ketergantungan runtime NewMotion.
+- **Bergantung pada:** MR-07A–07D merged ke `gpt/integrasi`; MR-07D sudah merged pada commit `98289c16ae5f179ea142f9efecbebf6b5fd84418`.
+- **Selesai bila:** (a) tidak ada impor atau referensi runtime NewMotion ke `mesin-video/`; (b) tidak ada shim lintas-repo tersisa; (c) tes isolasi membuktikan produksi berjalan tanpa direktori lama; (d) tes runtime, karakter, dan adab pada HEAD terbaru lulus; (e) frame acuan dan hasil HTML/visual tetap sesuai baseline; (f) satu MP4 nyata berhasil dibuat dan diverifikasi dengan bukti artefak; (g) pencarian akhir seluruh repo mengklasifikasikan setiap sisa teks `mesin-video` sebagai dokumentasi historis/fixture pembanding/alat legacy yang tidak dipanggil runtime. Jika satu syarat gagal, MR-07E belum selesai.
+- **Cara membatalkan:** pulihkan pemindahan modul/aset dan shim yang dihapus dari riwayat Git; jangan mengubah penjaga adab/dalil atau menghapus bukti baseline.
+- **Hasil akhir yang dimaksud:** `newmotion/` adalah satu-satunya pemilik runtime produksi. Direktori `mesin-video/` boleh tetap tersimpan sebagai arsip/alat historis, tetapi NewMotion tidak membutuhkan keberadaannya.
+
+## Protokol setiap sesi (WAJIB)
 
 1. Baca dokumen ini sampai habis, lalu log terbaru di `docs/log_kerja/` menurut urutan nama. Jangan mengulang pekerjaan selesai atau membuka keputusan tanpa masalah tercatat.
 2. Cabang dasar `gpt/integrasi`. Satu tugas = satu branch `tugas-<nomor>-<ringkas>` dari cabang terbaru = satu PR ke `gpt/integrasi`; bukan ke `main`.
@@ -395,18 +416,3 @@ Fitur dorong mobil tidak lagi menjadi tugas/PR terpisah. Branch/PR historis hany
 8. **Dokumentasi mengikuti bukti:** status PR diambil dari GitHub (open/closed/merged), hasil CI dari run pada HEAD yang sama, dan lokasi modul dari pohon berkas/rujukan kode. Jangan menyalin status lama dari deskripsi PR atau log.
 9. **Pisahkan status tugas, status PR, dan validasi produksi.** Status tugas ada di papan, status PR ada di GitHub, sedangkan kualitas visual dipastikan melalui bukti render saat pengembangan dan pratinjau video saat produksi. Tidak ada tahap persetujuan visual rutin dari pemilik sebelum merge. Setelah video dipratinjau, ketidaksesuaian dicatat, ditelusuri ke sumbernya (naskah, storyboard, data aset, renderer, gerak/kamera, audio, atau timeline), lalu diperbaiki pada lapisan yang benar. PR merged tidak boleh tetap diberi label DRAF.
 10. **Setelah merge/penutupan:** buat log tindak lanjut baru bila log lama menyebut PR masih terbuka/CI berjalan. Jangan mengedit atau menghapus log historis. Perbarui papan status dan dokumen aktif pada PR dokumentasi tersendiri bila ada perubahan lintas tugas.
-11. **Klaim cabang:** selalu sebut cabang acuan (`gpt/integrasi` atau `main`). Jangan menulis “sudah di main” hanya karena PR merged ke `gpt/integrasi`. Periksa selisih cabang sebelum menyatakan keduanya sinkron.
-12. **Target pengembangan adalah video yang bekerja ujung-ke-ujung.** Prioritaskan alur naskah → storyboard → aset/komponen → render frame → gerak → audio → timeline → MP4. Tes komponen saja tidak cukup untuk klaim video berhasil; minimal satu uji render video atau bukti MP4 harus tersedia untuk fitur animasi yang bergantung pada waktu.
-
-## Batas wajib (semua tugas)
-
-- Adab: Allah tidak digambar. Nabi/rasul = cahaya `nur`, malaikat = cahaya, sahabat = bertubuh berwajah cahaya. Manusia biasa melalui boneka/figuran. Penjaga `newmotion/paket_genre/kisah_islami/penjaga_tokoh.py` tidak boleh dilemahkan.
-- Uji tidak boleh memanggil LLM/ElevenLabs/layanan berbayar sungguhan; gunakan HTTP dan TTS palsu. Jangan hapus `tests/conftest.py`.
-- Jangan menambah workflow baru untuk rangkaian tugas ini.
-- Perapian tidak boleh mengubah hasil video lama; kemampuan baru harus opt-in dan bawaan lama tetap (`tests/test_referensi_kisah.py`).
-- Tanpa gambar AI di renderer Kisah Islami; visual tetap vektor.
-- Jangan menulis rahasia/token atau menghapus fitur tanpa alasan tertulis di PR.
-
-## Peta sistem
-
-Peta pemilik proses: `docs/TANGGUNG_JAWAB.md`. Papan status tunggal: `docs/STATUS_PERAPIAN.md`.

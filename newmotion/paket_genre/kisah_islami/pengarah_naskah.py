@@ -3,7 +3,7 @@ rencana mesin kecerdasan video (lihat ARAH BESAR di CLAUDE.md).
 
 Input: naskah JSON hasil penulis/tulis.py ({"judul","adegan":[{nama,teks,kunci}],
 "dalil_dipakai":[{surah,ayat,di_adegan}], ...}).
-Output: spesifikasi "papan" siap dirender lewat papan_buat.py, gaya "langit terbuka"
+Output: spesifikasi "papan" siap dirender lewat pipeline NewMotion, gaya "langit terbuka"
 (seperti seri Mahsyar/Dabbatul-Ard-style -- lihat papan/kisah/mahsyar_uji.json), yaitu
 {"cerita": {"shot": [...]}}.
 
@@ -107,7 +107,7 @@ def _ukuran_teks_aman(baris: list[str], maksimum: int = 86, minimum: int = 44) -
     return max(minimum, min(maksimum, muat))
 
 
-# Daftar jenis `benda` yang NYATA ada di papan/cerita.js -- diverifikasi LANGSUNG dari kode
+# Daftar jenis `benda` yang NYATA ada di renderer/runtime/cerita.js -- diverifikasi LANGSUNG dari kode
 # (grep `j === "..."`) 19 Nov 2026, bukan disalin dari dokumen manapun (ditemukan satu
 # cabang lama `feat/short-term-production-intelligence` punya katalog serupa tapi sudah
 # basi & memuat satu entri yang tidak pernah nyata diimplementasikan di cerita.js --
@@ -138,10 +138,10 @@ SUPPORTED_JENIS = frozenset({
     "tanda", "tebing", "telaga", "tiang_listrik", "timbangan", "toko", "tv",
     "uang", "unta", "warung", "zaqqum",
 })
-CERITA_JS = ROOT / "mesin-video" / "papan" / "cerita.js"
-CERITA_POSE_JS = ROOT / "mesin-video" / "papan" / "cerita_pose.js"
+CERITA_JS = ROOT / "newmotion" / "renderer" / "runtime" / "cerita.js"
+CERITA_POSE_JS = ROOT / "newmotion" / "renderer" / "tokoh" / "cerita_pose.js"
 CERITA_BENDA_JS = ROOT / "newmotion" / "renderer" / "objek" / "cerita_benda.js"
-CERITA_LATAR_JS = ROOT / "mesin-video" / "papan" / "cerita_latar.js"
+CERITA_LATAR_JS = ROOT / "newmotion" / "renderer" / "latar" / "cerita_latar.js"
 
 
 def _jenis_dari_cerita_js() -> dict[str, frozenset]:
@@ -898,7 +898,7 @@ def arahkan(naskah: dict, waktu_adegan: list[float] | None = None,
     # Bentuk gunung & tekstur tanah bervariasi per video (benih = judul), tetap sama dalam satu video.
     spek["cerita"]["variasi"] = str(naskah.get("judul") or "kisah")
     if waktu_adegan is None and jadwal:
-        # Tanpa narasi rekaman, papan.js tidak menghitung cerita.shot saat menebak durasi
+        # Tanpa narasi rekaman, renderer/komponen_ui/papan.js tidak menghitung cerita.shot saat menebak durasi
         # (hasilnya hanya ~4 dtk = shot pertama). Durasi perkiraan ditulis eksplisit agar
         # pratinjau tanpa TTS memuat semua shot. Dengan audio, durasi tetap mengikuti suara.
         mulai_akhir, durasi_akhir = jadwal[-1]

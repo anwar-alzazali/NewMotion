@@ -1,0 +1,353 @@
+/* Papan: perpustakaan komponen animasi 9:16 (1080x1920) yang digerakkan data (SPEC).
+   Kontrak kartu.py: fungsi global setT(t) menggambar kondisi pada detik t.
+   Juga mengumpulkan peristiwa suara di window.__sfx = [[detik, jenis, volume], ...] (dicampur oleh papan_buat.py).
+   Spesifikasi: lihat papan/contoh/*.json dan bagian "Papan" di CLAUDE.md. */
+(function () {
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const ease = (x) => 1 - Math.pow(1 - clamp(x), 3);
+  const back = (x) => { x = clamp(x); const c = 1.7; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const fm = (s) => esc(s == null ? "" : s).replace(/\*(.+?)\*/g, "<em>$1</em>");
+  const el = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
+  const rupiah = (n, d = 0) => Number(n).toLocaleString("id-ID", { minimumFractionDigits: d, maximumFractionDigits: d });
+  const rng = (seed) => () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+  let T = 0, DUR = 10;
+  const kedip = () => (Math.sin(T * 10) > 0 ? 1 : 0);
+  const ketikHTML = (teks, n, kursor) =>
+    esc(teks.slice(0, n)) + (kursor ? `<span class="kursor" style="display:inline-block;width:0;overflow:visible;opacity:${kedip()}">▍</span>` : "") +
+    `<span style="visibility:hidden">${esc(teks.slice(n))}</span>`;
+  const jumlahKetik = (t, len, kec) => Math.floor(clamp(t / (len / kec)) * len);
+  const ticks = (t0, dur, step, v) => { const a = []; for (let x = 0; x < dur && a.length < 70; x += step) a.push([t0 + x, "tick", v]); return a; };
+
+  const K = {}; // registri komponen: K.tipe = (spec) => ({el, upd(t), sfx[], kids[], masuk, rot})
+
+  function anak(list, induk) {
+    const arr = (list || []).map((s) => bangun(s));
+    arr.forEach((n) => induk.appendChild(n.el));
+    return arr;
+  }
+  const updAnak = (arr, t) => arr.forEach((n) => perbarui(n, t));
+
+  const IDLE = { kartu: 1, tempel: 1, ponsel: 1, jendela: 1, login: 1, tabel: 1, grafik: 1, bandingkan: 1 };
+  let nomorN = 0;
+
+  function bangun(s) {
+    const f = K[s.tipe];
+    if (!f) throw new Error("tipe komponen tidak dikenal: " + s.tipe);
+    const c = f(s);
+    const w = el("div", "k");
+    w.style.display = "flex"; w.style.justifyContent = "center"; w.style.width = "100%";
+    if (s.lebar) { w.style.width = s.lebar + "px"; }
+    if (s.hias) w.dataset.hias = "1"; // teks hiasan (tiruan layar dsb.), dikecualikan periksa.py dari ukuran minimum; selalu dilaporkan
+    w.appendChild(c.el);
+    nomorN++;
+    return {
+      el: w, at: s.at || 0, masuk: s.masuk || c.masuk || "naik", rot: s.rot != null ? s.rot : (c.rot || 0), upd: c.upd, s,
+      sfx: c.sfx || [], kids: c.kids || [], efek: s.efek || [], idle: s.idle != null ? s.idle : !!IDLE[s.tipe], ph: nomorN * 1.7,
+    };
+  }
+
+  function perbarui(n, t) {
+    const tl = t - n.at, w = n.el;
+    if (tl < 0) { w.style.opacity = 0; w.style.visibility = "hidden"; return; }
+    w.style.visibility = "visible";
+    const p = back(tl / 0.55), o = clamp(tl / 0.22), r = n.rot;
+    let tf = "";
+    switch (n.masuk) {
+      case "jatuh": tf = `translateY(${(1 - p) * -90}px) rotate(${r * (0.3 + 0.7 * p) + (1 - p) * 4}deg) scale(${0.9 + 0.1 * p})`; break;
+      case "geser": tf = `translateX(${(1 - p) * -190}px) rotate(${r}deg)`; break;
+      case "geserkanan": tf = `translateX(${(1 - p) * 190}px) rotate(${r}deg)`; break;
+      case "zoom": tf = `scale(${0.5 + 0.5 * p}) rotate(${r + (1 - p) * -6}deg)`; break;
+      case "ketuk": tf = `scale(${1.6 - 0.6 * p}) rotate(${r}deg)`; break;
+      case "muncul": tf = `rotate(${r}deg)`; break;
+      default: tf = `translateY(${(1 - p) * 60}px) rotate(${r}deg) scale(${0.96 + 0.04 * p})`; // naik
+    }
+    // gerak hidup: mengambang halus setelah mendarat
+    if (n.idle && tl > 0.7) {
+      const a = Math.min(1, (tl - 0.7) / 0.5);
+      tf += ` translateY(${Math.sin(T * 1.7 + n.ph) * 4 * a}px) rotate(${Math.sin(T * 1.1 + n.ph) * 0.32 * a}deg)`;
+    }
+    // efek per komponen
+    let filter = "";
+    for (const e of n.efek) {
+      if (e.jenis === "denyut") {
+        const a = e.dari || 0, b = e.sampai != null ? e.sampai : a + 2;
+        const k = tl >= a && tl <= b ? clamp(Math.min((tl - a) / 0.2, (b - tl) / 0.2)) : 0;
+        if (k > 0) { tf += ` scale(${1 + 0.035 * k * (0.5 + 0.5 * Math.sin((tl - a) * 8))})`; filter += ` drop-shadow(0 0 ${24 * k}px rgba(255,122,47,.95))`; }
+      } else if (e.jenis === "getar") {
+        const d = tl - (e.at || 0);
+        if (d >= 0 && d < 0.5) tf += ` translateX(${Math.sin(d * 70) * 14 * (1 - d / 0.5)}px)`;
+      }
+    }
+    w.style.opacity = o; w.style.transform = tf; w.style.filter = filter;
+    if (n.upd) n.upd(tl);
+  }
+
+  // Komponen dasar didaftarkan dari paket renderer/komponen_ui.
+  window.daftarKomponenDasar({
+    K, clamp, ease, back, esc, fm, el, rng, ticks,
+    ketikHTML, jumlahKetik, anak, updAnak,
+  });
+  const HURUF = {A:["  #  "," # # ","#####","#   #","#   #"],B:["#### ","#   #","#### ","#   #","#### "],C:[" ####","#    ","#    ","#    "," ####"],D:["#### ","#   #","#   #","#   #","#### "],E:["#####","#    ","#### ","#    ","#####"],F:["#####","#    ","#### ","#    ","#    "],G:[" ####","#    ","# ###","#   #"," ####"],H:["#   #","#   #","#####","#   #","#   #"],I:["#####","  #  ","  #  ","  #  ","#####"],J:["  ###","   # ","   # ","#  # "," ##  "],K:["#   #","#  # ","###  ","#  # ","#   #"],L:["#    ","#    ","#    ","#    ","#####"],M:["#   #","## ##","# # #","#   #","#   #"],N:["#   #","##  #","# # #","#  ##","#   #"],O:[" ### ","#   #","#   #","#   #"," ### "],P:["#### ","#   #","#### ","#    ","#    "],Q:[" ### ","#   #","# # #","#  # "," ## #"],R:["#### ","#   #","#### ","#  # ","#   #"],S:[" ####","#    "," ### ","    #","#### "],T:["#####","  #  ","  #  ","  #  ","  #  "],U:["#   #","#   #","#   #","#   #"," ### "],V:["#   #","#   #","#   #"," # # ","  #  "],W:["#   #","#   #","# # #","## ##","#   #"],X:["#   #"," # # ","  #  "," # # ","#   #"],Y:["#   #"," # # ","  #  ","  #  ","  #  "],Z:["#####","   # ","  #  "," #   ","#####"]," ":["   ","   ","   ","   ","   "]};
+  // Komponen UI lanjutan didaftarkan dari paket renderer/komponen_ui.
+  window.daftarKomponenLanjutan({
+    K, clamp, ease, back, esc, fm, el, rng, ticks,
+    ketikHTML, jumlahKetik, anak, updAnak, rupiah, kedip, HURUF,
+  });
+
+  // Komponen UI informasi didaftarkan dari paket renderer/komponen_ui.
+  window.daftarKomponenInformasi({
+    K, el, fm, back, clamp, ease, ticks, esc, jumlahKetik, kedip,
+    anak, updAnak, rupiah,
+  });
+
+  // Komponen UI visualisasi didaftarkan dari paket renderer/komponen_ui.
+  window.daftarKomponenVisualisasi({
+    K, clamp, ease, back, esc, fm, el, rng, ticks,
+    ketikHTML, jumlahKetik, kedip,
+  });
+
+  // ---------- perakitan halaman ----------
+  const SPEC = window.SPEC || {};
+  document.body.className = SPEC.latar || "gabus";
+  document.body.innerHTML = '<div id="latar"><svg><filter id="n"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="3" seed="4"/><feColorMatrix values="0 0 0 0 .35  0 0 0 0 .22  0 0 0 0 .1  0 0 0 .9 0"/></filter><rect width="100%" height="100%" filter="url(#n)"/></svg></div><div id="dekor"></div><div id="papan"><div id="atas"></div><div id="isi"><div id="isi-dalam"></div></div><div id="bawah"></div><div id="fx"></div></div><div id="kilat"></div>';
+
+  // latar hidup: bokeh + serpih kertas yang melayang pelan
+  const dekor = document.getElementById("dekor"), R = rng(11), dk = [];
+  const warnaBokeh = { gabus: "255,235,200", gelap: "120,180,255", kertas: "255,160,90", biru: "180,230,255" }[SPEC.latar || "gabus"] || "255,255,255";
+  for (let i = 0; i < (SPEC.dekor === false ? 0 : 9); i++) {
+    const d = el("i"), r = 50 + R() * 110; d.style.cssText = `width:${r}px;height:${r}px;left:${R() * 1000 - 40}px;top:${R() * 1800}px;background:rgba(${warnaBokeh},${0.05 + R() * 0.07});filter:blur(${6 + R() * 10}px)`;
+    dekor.appendChild(d); dk.push({ d, a: 20 + R() * 40, w: 0.25 + R() * 0.35, ph: R() * 6, rot: 0 });
+  }
+  if ((SPEC.latar || "gabus") === "gabus") {
+    const cs = ["#ffe27a", "#ffb4a8", "#bfeab0", "#b8e3f5"];
+    [[-30, 1500, -12], [930, 1560, 9], [-40, 1180, 7], [960, 1380, -8], [900, 40, 10]].forEach(([x, y, r], i) => {
+      const d = el("i", "serpih"); d.style.cssText = `width:${110 + R() * 60}px;height:${110 + R() * 60}px;left:${x}px;top:${y}px;background:${cs[i % 4]};opacity:.75`;
+      dekor.appendChild(d); dk.push({ d, a: 10 + R() * 12, w: 0.3 + R() * 0.2, ph: R() * 6, rot: r, serpih: true });
+    });
+  }
+
+  const ROT = [-1.2, 0.9, -0.7, 1.1];
+  const jedaOto = SPEC.jeda || 1.5;
+  let cur = 0.8;
+  const siap = (list) => (list || []).map((s, i) => {
+    const o = Object.assign({}, s);
+    if (o.at == null) { o.at = cur; cur += (o.sela != null ? o.sela : jedaOto); } else { cur = Math.max(cur, o.at + jedaOto); }
+    if (o.rot == null && (o.tipe === "kartu" || o.tipe === "tempel")) o.rot = ROT[i % ROT.length];
+    return o;
+  });
+
+  const itemsAtas = [];
+  if (SPEC.judul) {
+    const j = typeof SPEC.judul === "string" ? { teks: SPEC.judul } : SPEC.judul;
+    const n = bangun(Object.assign({ tipe: "tempel", at: 0.1, rot: -2.2, masuk: "jatuh" }, j));
+    n.el.style.position = "absolute"; n.el.style.left = "60px"; n.el.style.top = "110px"; n.el.style.width = "auto";
+    document.getElementById("atas").appendChild(n.el); itemsAtas.push(n);
+  }
+  if (SPEC.stempel !== null && SPEC.stempel !== false) {
+    const n = bangun({ tipe: "stempel", teks: typeof SPEC.stempel === "string" ? SPEC.stempel : "ILUSTRASI", at: 0.5, rot: -8, masuk: "ketuk" });
+    n.el.style.position = "absolute"; n.el.style.right = "50px"; n.el.style.top = SPEC.peta ? "135px" : "190px"; n.el.style.width = "auto";
+    document.getElementById("atas").appendChild(n.el); itemsAtas.push(n);
+  }
+  const isi = siap(SPEC.isi).map(bangun);
+  isi.forEach((n) => document.getElementById("isi-dalam").appendChild(n.el));
+  const bawah = siap(SPEC.bawah).map(bangun);
+  bawah.forEach((n) => document.getElementById("bawah").appendChild(n.el));
+
+  // muat: kecilkan bila lebih tinggi dari area (330..1340), perbesar sedikit bila pendek
+  const dalam = document.getElementById("isi-dalam"), tinggi = dalam.offsetHeight;
+  if (tinggi) dalam.style.transform = `scale(${tinggi > 1010 ? 1010 / tinggi : Math.min(1.08, 1010 / tinggi)})`;
+
+  // ---------- ADEGAN: layar berganti; komponen di dalam adegan memakai waktu relatif awal adegan ----------
+  const latarAdg = el("div"); latarAdg.id = "latar-adegan"; document.getElementById("latar").after(latarAdg);
+  const ADG = (SPEC.adegan || []).map((a, i, arr) => {
+    cur = 0.3;
+    let bg = null;
+    if (a.latar_gambar) {
+      bg = el("div", "bg-adegan"); const im = el("img"); im.src = a.latar_gambar; bg.appendChild(im);
+      if (a.redup) { const r = el("div", "redup"); r.style.background = `rgba(8,24,32,${a.redup})`; bg.appendChild(r); }
+      bg.style.opacity = 0; latarAdg.appendChild(bg);
+    }
+    const box = el("div", "adegan"), d = el("div", "adegan-dalam"); box.appendChild(d);
+    document.getElementById("isi").appendChild(box);
+    const items = siap(a.isi).map(bangun); items.forEach((n) => d.appendChild(n.el));
+    const h = d.offsetHeight, mk = a.maks || 1.4;
+    const lebar = (e) => Math.max(e.getBoundingClientRect().width, e.scrollWidth, ...Array.from(e.querySelectorAll(".alur,.baris,table")).map((x) => x.scrollWidth));
+    const lb = Math.max(1, ...items.map((n) => lebar(n.el.firstChild)));
+    d.style.transform = `scale(${Math.min(mk, 1010 / h, 960 / lb)})`;
+    box.style.display = "none"; box.style.visibility = "visible";
+    const VAR = ["geser", "zoom", "naik", "flip", "kanan", "pudar"];
+    return { at: a.at || 0, akhir: i + 1 < arr.length ? arr[i + 1].at : 1e9, items, box, bg, transisi: a.transisi || (SPEC.transisi === "acak" ? VAR[i % VAR.length] : SPEC.transisi) };
+  });
+  function perbaruiAdegan(A, t) {
+    const tl = t - A.at, ke = t - A.akhir;
+    if (A.bg) {
+      const vis = tl >= -0.01 && ke < 0.5;
+      A.bg.style.opacity = vis ? Math.min(clamp(tl / 0.5 + (A.at === 0 ? 1 : 0)), 1 - clamp(ke / 0.5)) : 0;
+      A.bg.firstChild.style.transform = `scale(${1.04 + 0.06 * clamp(tl / Math.max(1, A.akhir - A.at))})`;
+    }
+    if (tl < 0 || ke > 0.4) { A.box.style.display = "none"; return; }
+    A.box.style.display = "flex";
+    const p = ke > 0 ? ease(ke / 0.35) : 0, tr = A.transisi || "geser";
+    let tf = `translateX(${-160 * p}px) scale(${1 - 0.06 * p})`;
+    if (tr === "zoom") tf = `scale(${1 + 0.35 * p})`;
+    else if (tr === "naik") tf = `translateY(${-220 * p}px)`;
+    else if (tr === "flip") tf = `perspective(1600px) rotateY(${-85 * p}deg)`;
+    else if (tr === "pudar") tf = "none";
+    else if (tr === "kanan") tf = `translateX(${160 * p}px) scale(${1 - 0.06 * p})`;
+    A.box.style.opacity = 1 - p; A.box.style.transform = tf;
+    A.items.forEach((n) => perbarui(n, tl));
+  }
+
+  // ---------- PETA ISI: tab bernomor yang menyala bergantian ----------
+  let PETA = null;
+  if (SPEC.peta) {
+    const P = SPEC.peta, w = el("div", "peta" + ((P.item || []).length > 4 ? " banyak" : ""));
+    const tabs = (P.item || []).map((x, i) => w.appendChild(el("div", "tab", `<b>${i + 1}</b><span>${P.sembunyi ? "? ? ?" : fm(x)}</span>`)));
+    document.getElementById("atas").appendChild(w);
+    PETA = { w, tabs, at: P.at || 0, aktif: (P.aktif || []).slice().sort((a, b) => a[0] - b[0]) };
+  }
+  function perbaruiPeta(t) {
+    if (!PETA) return;
+    const tl = t - PETA.at;
+    PETA.w.style.opacity = clamp(tl / 0.25); PETA.w.style.transform = `translateY(${(1 - back(tl / 0.5)) * -60}px)`;
+    let a = null, a0 = 0; PETA.aktif.forEach(([s, k]) => { if (t >= s) { a = k; a0 = s; } });
+    const buka = new Set(); PETA.aktif.forEach(([s, k]) => { if (t >= s) { if (k === -1) PETA.tabs.forEach((_, j) => buka.add(j)); else buka.add(k); } });
+    PETA.tabs.forEach((x, i) => {
+      if (SPEC.peta.sembunyi) { const sp = x.querySelector("span"), isi = buka.has(i) ? fm(SPEC.peta.item[i]) : "? ? ?"; if (sp.innerHTML !== isi) sp.innerHTML = isi; }
+      const on = a === i || a === -1, d0 = (t - PETA.at) - i * 0.15;
+      x.classList.toggle("on", on);
+      const pop = on ? 1 + 0.12 * Math.max(0, 1 - (t - a0) / 0.35) : 1;
+      x.style.transform = `scale(${(0.6 + 0.4 * back(d0 / 0.4)) * pop})`; x.style.opacity = clamp(d0 / 0.2);
+    });
+  }
+
+  // ---------- SUBTITLE kata per kata ----------
+  const SUB = (SPEC.subtitle || []).map((x) => (Array.isArray(x) ? { t0: x[0], t1: x[1], teks: x[2] } : x)).sort((a, b) => a.t0 - b.t0);
+  let subEl = null;
+  if (SUB.length) {
+    subEl = el("div", "sub" + (SPEC.sub_kotak ? " sub-kotak" : "")); document.getElementById("papan").appendChild(subEl);
+    SUB.forEach((f) => {
+      f.kata = String(f.teks).split(/\s+/).filter(Boolean);
+      const bobot = f.kata.map((k) => 1 + k.replace(/[^\p{L}\p{N}]/gu, "").length), tot = bobot.reduce((a, b) => a + b, 0);
+      let acc = 0; f.mulai = bobot.map((b) => { const v = f.t0 + (acc / tot) * (f.t1 - f.t0); acc += b; return v; });
+    });
+  }
+  let subAktif = -1;
+  function perbaruiSub(t) {
+    if (!subEl) return;
+    let k = -1; SUB.forEach((f, i) => { if (t >= f.t0 - 0.05) k = i; });
+    if (k >= 0) { const f = SUB[k], nx = SUB[k + 1]; if (t > f.t1 + 0.6 && (!nx || t < nx.t0 - 0.05)) k = -1; }
+    if (k !== subAktif) {
+      subAktif = k;
+      subEl.innerHTML = k < 0 ? "" : SUB[k].kata.map((w) => `<span>${esc(w)}</span>`).join(" ");
+    }
+    subEl.style.opacity = k < 0 ? 0 : 1;
+    if (k < 0) return;
+    const f = SUB[k], sp = subEl.children;
+    let cur = -1; f.mulai.forEach((m, i) => { if (t >= m) cur = i; });
+    for (let i = 0; i < sp.length; i++) sp[i].className = i < cur ? "lalu" : i === cur ? "kini" : "nanti";
+    subEl.style.transform = `translateX(-50%) scale(${1 + 0.03 * Math.max(0, 1 - (t - f.t0) / 0.2)})`;
+  }
+
+  // ---------- TOKOH bulat di pojok, mulut mengikuti suara (data dari papan_buat.py) ----------
+  let TK = null;
+  if (window.TOKOH) {
+    const o = window.TOKOH, w = el("div", "tokoh"), im = el("img");
+    w.appendChild(im); document.getElementById("papan").appendChild(w);
+    TK = { w, im, o, last: -1 };
+    if (o.ukuran) { w.style.width = w.style.height = o.ukuran + "px"; }
+    if (o.x != null) w.style.left = o.x + "px";
+    if (o.y != null) w.style.top = o.y + "px";
+    if (o.tempel) {  // mulut digambar di atas satu gambar
+      const p = o.tempel, m = el("div", "mulut-t");
+      m.style.left = p.x * 100 + "%"; m.style.top = p.y * 100 + "%"; m.style.width = p.w * 100 + "%"; m.style.setProperty("--kulit", p.kulit); m.style.setProperty("--bibir", p.bibir);
+      m.innerHTML = '<svg viewBox="-50 -30 100 60"><ellipse class="tutup-kulit" cx="0" cy="0" rx="46" ry="22"/><path class="m0" d="M -26 2 Q 0 10 26 2"/><ellipse class="m1" cx="0" cy="3" rx="11" ry="12"/><g class="m2"><path d="M -28 -4 Q 0 -8 28 -4 Q 22 26 0 26 Q -22 26 -28 -4 Z"/><ellipse cx="0" cy="17" rx="13" ry="7" class="lidah"/></g></svg>';
+      w.appendChild(m); TK.mt = m; im.src = o.img[0];
+    }
+  }
+  function perbaruiTokoh(t) {
+    if (!TK) return;
+    const f = Math.max(0, Math.floor(t * (TK.o.fps || 30))), m = TK.o.mulut[f] || 0;
+    if (TK.mt) { if (m !== TK.last) { TK.mt.className = "mulut-t s" + m; TK.last = m; } }
+    else {
+      const kd = TK.o.img.length > 3 && (t % 3.7) > 3.55 && m === 0 ? 3 : m;
+      if (kd !== TK.last) { TK.im.src = TK.o.img[kd]; TK.last = kd; }
+    }
+    const a = TK.o.amp ? TK.o.amp[f] || 0 : 0, p = back((t - (TK.o.at || 0.2)) / 0.5);
+    TK.w.style.opacity = clamp((t - (TK.o.at || 0.2)) / 0.2);
+    TK.w.style.transform = `translateY(${Math.sin(t * 2.1) * 4 - a * 6}px) rotate(${Math.sin(t * 1.3) * 1.2}deg) scale(${(0.5 + 0.5 * p) * (1 + 0.025 * a)})`;
+  }
+
+  // ---------- kumpulkan suara & ledakan efek ----------
+  const MASUK_SFX = { jatuh: [[0.0, "whoosh", 0.22], [0.3, "thud", 0.5]], geser: [[0, "whoosh", 0.25]], geserkanan: [[0, "whoosh", 0.25]], naik: [[0, "swish", 0.14]], zoom: [[0.12, "pop", 0.45]], ketuk: [[0.18, "pop", 0.5]], muncul: [] };
+  const SFX = [], LEDAK = [];
+  function kumpul(n, off) {
+    const base = off + n.at;
+    if (n.s.bunyi !== false) (MASUK_SFX[n.masuk] || []).forEach(([t, j, v]) => SFX.push([base + t, j, v]));
+    n.sfx.forEach(([t, j, v]) => SFX.push([base + t, j, v]));
+    n.efek.forEach((e) => {
+      if (e.jenis === "konfeti" || e.jenis === "kilau") { LEDAK.push({ t: base + (e.at || 0.3), node: n.el, jenis: e.jenis, ada: false, d: [] }); SFX.push([base + (e.at || 0.3), e.jenis === "konfeti" ? "konfeti" : "kilau", 0.55]); }
+      if (e.jenis === "getar") SFX.push([base + (e.at || 0), "buzz", 0.4]);
+    });
+    n.kids.forEach((k) => kumpul(k, base));
+  }
+  const semua = isi.concat(bawah);
+  itemsAtas.concat(semua).forEach((n) => kumpul(n, 0));
+  ADG.forEach((A, i) => { if (i) SFX.push([A.at - 0.05, "whoosh", 0.3]); A.items.forEach((n) => kumpul(n, A.at)); });
+  if (PETA) { SFX.push([PETA.at, "swish", 0.3]); PETA.aktif.forEach(([s]) => SFX.push([s, "pop", 0.45])); }
+  (SPEC.efek_suara || []).forEach(([t, j, v]) => SFX.push([t, j, v == null ? 0.5 : v]));  // efek bebas: [[detik|"@kata", jenis, volume]]
+  window.__sfx = SFX.sort((a, b) => a[0] - b[0]);
+
+  window.__durasi = SPEC.durasi || Math.round((Math.max(0, ...semua.map((n) => n.at), ...ADG.map((A) => A.at + 1), ...SUB.map((f) => f.t1), ...SFX.map((x) => x[0])) + (SPEC.ekor || 3.2)) * 10) / 10;
+  DUR = window.__durasi;
+
+  // ledakan konfeti / kilau (partikel dihitung dari waktu, tanpa keadaan)
+  const fx = document.getElementById("fx");
+  function ledakan(L, t) {
+    const d = t - L.t;
+    if (d < 0 || d > 1.8) { L.d.forEach((x) => (x.style.opacity = 0)); return; }
+    if (!L.ada) {
+      L.ada = true;
+      const r = el("div"), b = L.node.getBoundingClientRect(), rr = rng(Math.round(L.t * 100) + 7);
+      L.cx = b.left + b.width / 2; L.cy = b.top + b.height / 2;
+      const n = L.jenis === "konfeti" ? 34 : 16, warna = ["#ff7a2f", "#22c3e6", "#ffe27a", "#2ea36a", "#ff6b9a", "#ffffff"];
+      for (let i = 0; i < n; i++) {
+        const p = el("i"), s = L.jenis === "konfeti" ? 12 + rr() * 12 : 14 + rr() * 16;
+        if (L.jenis === "konfeti") p.style.cssText = `width:${s}px;height:${s * 0.5}px;background:${warna[i % 6]};border-radius:2px`;
+        else { p.textContent = "✦"; p.style.cssText = `font-size:${s * 1.6}px;color:${warna[(i % 3) + 1]};text-shadow:0 0 12px rgba(255,255,255,.8);line-height:1`; }
+        const ang = (L.jenis === "konfeti" ? -Math.PI / 2 + (rr() - 0.5) * 2.6 : rr() * Math.PI * 2), v = 380 + rr() * 520;
+        p._q = { vx: Math.cos(ang) * v, vy: Math.sin(ang) * v, rot: rr() * 360, vr: (rr() - 0.5) * 900, g: L.jenis === "konfeti" ? 1500 : 200 };
+        fx.appendChild(p); L.d.push(p);
+      }
+    }
+    L.d.forEach((p) => {
+      const q = p._q, x = L.cx + q.vx * d, y = L.cy + q.vy * d + 0.5 * q.g * d * d;
+      p.style.opacity = clamp(1 - (d - 0.9) / 0.9); p.style.transform = `translate(${x}px,${y}px) rotate(${q.rot + q.vr * d}deg) scale(${L.jenis === "kilau" ? 1 - d / 2 : 1})`;
+    });
+  }
+
+  // watermark nama kreator (tetap sepanjang video): SPEC.watermark = "Alzazali" | {teks, opasitas, x, y, posisi} | [beberapa]
+  (Array.isArray(SPEC.watermark) ? SPEC.watermark : SPEC.watermark ? [SPEC.watermark] : []).forEach((W0) => {
+    const W = typeof W0 === "string" ? { teks: W0 } : W0;
+    const w = el("div", null, esc(W.teks));
+    if ((W.posisi || "tengah") === "tengah")  // besar di tengah layar, sangat tipis (anti-potong)
+      w.style.cssText = `position:absolute;left:0;right:0;top:${W.y || 900}px;text-align:center;z-index:50;font:800 ${W.ukuran || 120}px "DejaVu Sans",Arial,sans-serif;color:#fff;opacity:${W.opasitas || 0.15};letter-spacing:.06em;pointer-events:none`;
+    else
+      w.style.cssText = `position:absolute;left:${W.x || 44}px;top:${W.y || 124}px;z-index:50;font:800 34px "DejaVu Sans",Arial,sans-serif;color:#fff;opacity:${W.opasitas || 0.55};letter-spacing:.04em;text-shadow:0 2px 6px rgba(0,0,0,.55);pointer-events:none`;
+    document.body.appendChild(w);
+  });
+  window.setT = (t) => {
+    T = t;
+    itemsAtas.forEach((n) => perbarui(n, t)); semua.forEach((n) => perbarui(n, t));
+    ADG.forEach((A) => perbaruiAdegan(A, t)); perbaruiPeta(t); perbaruiSub(t); perbaruiTokoh(t);
+    // kamera: zoom pelan + melayang
+    const u = clamp(t / DUR);
+    document.getElementById("papan").style.transform = `translate(${Math.sin(t * 0.55) * 7}px,${Math.cos(t * 0.42) * 6 - u * 10}px) scale(${1 + 0.04 * u}) rotate(${Math.sin(t * 0.3) * 0.18}deg)`;
+    dk.forEach((o) => { o.d.style.transform = `translate(${Math.sin(t * o.w + o.ph) * o.a}px,${Math.cos(t * o.w * 0.8 + o.ph) * o.a}px) rotate(${o.rot + Math.sin(t * 0.4 + o.ph) * 3}deg)`; });
+    LEDAK.forEach((L) => ledakan(L, t));
+    let kl = 0; LEDAK.forEach((L) => { if (L.jenis === "konfeti") kl = Math.max(kl, 0.28 * clamp(1 - (t - L.t) / 0.22) * (t >= L.t ? 1 : 0)); });
+    document.getElementById("kilat").style.opacity = kl;
+  };
+  window.setT(0);
+})();

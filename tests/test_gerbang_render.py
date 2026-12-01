@@ -32,9 +32,8 @@ def test_pemanggilan_renderer_dipusatkan_di_satu_gateway(monkeypatch, tmp_path):
 
     perintah = panggilan["perintah"]
     assert perintah[0] == gerbang_render.sys.executable
-    assert Path(perintah[1]) == gerbang_render.RENDERER
-    assert perintah[2:4] == [str(papan), "--html"]
-    assert str(html) in perintah
+    assert perintah[1:4] == ["-m", "newmotion.pipeline.produksi", str(papan)]
+    assert perintah[4:6] == ["--html", str(html)]
     assert "--tanpa-suara" in perintah
     assert perintah[-2:] == ["-o", str(video)]
     assert panggilan["kwargs"]["cwd"] == gerbang_render.AKAR

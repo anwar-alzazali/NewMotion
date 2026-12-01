@@ -26,23 +26,23 @@ jobs:
 
       - name: Periksa naskah dan aset referensi Mahsyar 1
         run: |
-          test -s mesin-video/naskah/mahsyar1.txt
+          test -s newmotion/data/kisah/mahsyar1.txt
           python - <<'PY'
           import json
           from pathlib import Path
-          p = Path("mesin-video/papan/kisah/mahsyar1.json")
+          p = Path("newmotion/data/kisah/mahsyar1.json")
           spec = json.loads(p.read_text(encoding="utf-8"))
           assert spec.get("cerita", {}).get("shot"), "Shot Mahsyar 1 kosong"
-          assert (Path("mesin-video/audio_manual/mahsyar1_ozhy/narasi.mp3")).stat().st_size > 0
+          assert (Path("newmotion/audio_manual/mahsyar1_ozhy/narasi.mp3")).stat().st_size > 0
           print(f"Input siap: {len(spec['cerita']['shot'])} shot")
-          print(f"Naskah: {Path('mesin-video/naskah/mahsyar1.txt').read_text(encoding='utf-8').splitlines()[0]}")
+          print(f"Naskah: {Path('newmotion/data/kisah/mahsyar1.txt').read_text(encoding='utf-8').splitlines()[0]}")
           PY
 
       - name: Render naskah Mahsyar 1 dengan renderer NewMotion
         run: |
           mkdir -p hasil-uji-mahsyar1
           set -o pipefail
-          python mesin-video/papan_buat.py mesin-video/papan/kisah/mahsyar1.json -o hasil-uji-mahsyar1/mahsyar1-newmotion.mp4 2>&1 | tee hasil-uji-mahsyar1/render.log
+          python -m newmotion.pipeline.produksi newmotion/data/kisah/mahsyar1.json -o hasil-uji-mahsyar1/mahsyar1-newmotion.mp4 2>&1 | tee hasil-uji-mahsyar1/render.log
           test -s hasil-uji-mahsyar1/mahsyar1-newmotion.mp4
 
       - name: Verifikasi video dan ambil frame
