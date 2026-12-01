@@ -117,7 +117,7 @@ jobs:
           node - <<'JS'
           const fs = require("fs");
           const assert = require("assert");
-          const sumber = fs.readFileSync("mesin-video/papan/cerita_pose.js", "utf8");
+          const sumber = fs.readFileSync("newmotion/renderer/tokoh/cerita_pose.js", "utf8");
           assert.match(sumber, /return kaki \+ `<g transform="\$\{T\}">\$\{isiSelainKaki\}<\/g>`;/);
           assert.match(sumber, /const g = o\.rigOptIn \? gRig : gLama;/);
           const badan = 22;
