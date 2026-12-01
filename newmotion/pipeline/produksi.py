@@ -13,14 +13,14 @@ MESIN_VIDEO = AKAR / "mesin-video"
 if str(MESIN_VIDEO) not in sys.path:
     sys.path.insert(0, str(MESIN_VIDEO))
 
-from papan.audio import campur_rekaman, durasi_audio, efek_kartu_dalil
-from papan.pembentuk_html import _buat_html_sudah_dijaga as _bangun_html
-from papan.pembentuk_html import sematkan_gambar
-from papan.jalur import cari
-from papan.lip_sync import data_tokoh, data_tokoh_tempel
-from papan.render import periksa_html, render_cepat
-from papan.subtitle import frasa, pasang_waktu
-from papan.validasi import SpekDitolak, jaga_spek
+from papan.audio import campur_rekaman, durasi_audio, efek_kartu_dalil  # noqa: E402
+from papan.pembentuk_html import _buat_html_sudah_dijaga as _bangun_html  # noqa: E402
+from papan.pembentuk_html import sematkan_gambar  # noqa: E402
+from papan.jalur import cari  # noqa: E402
+from papan.lip_sync import data_tokoh, data_tokoh_tempel  # noqa: E402
+from papan.render import periksa_html, render_cepat  # noqa: E402
+from papan.subtitle import frasa, pasang_waktu  # noqa: E402
+from papan.validasi import SpekDitolak, jaga_spek  # noqa: E402
 
 __all__ = [
     "cari", "data_tokoh", "data_tokoh_tempel", "frasa", "pasang_waktu",
