@@ -1,12 +1,13 @@
 # Tugas untuk sesi AI pengerja (ChatGPT/Codex) — NewMotion
 
-Pemilik: Anwar Alzazali. Bahasa kerja: Indonesia. Pengaudit: Claude. Diperbarui 29 Nov 2026.
+Pemilik: Anwar Alzazali. Bahasa kerja: Indonesia. Pengaudit: Claude. Diperbarui 1 Des 2026.
 
 ## Status
 
-Tugas 1–9 selesai dan sudah di main (spesifikasi di `docs/arsip/tugas_gpt_selesai.md`, jejak di
-`docs/log_kerja/`). Rangkaian perapian berikutnya direncanakan di PR dokumentasi #96. Papan status tunggal:
-`docs/STATUS_PERAPIAN.md`.
+Tugas 1–9 adalah riwayat tahap awal. Rangkaian perapian arsitektur dikerjakan bertahap pada
+`gpt/integrasi`; jangan menyimpulkan perubahan di cabang itu sudah ada di `main`. Papan status tunggal:
+`docs/STATUS_PERAPIAN.md`. Status PR dan commit harus diverifikasi langsung di GitHub; log kerja adalah
+riwayat keputusan, bukan pengganti status GitHub.
 
 Pekerjaan Studio Alur tetap mengikuti `docs/TUGAS_ANTARMUKA.md`: UI-1 dan UI-2 boleh; UI-3 dst.
 menunggu izin pemilik/Claude di `docs/log_kerja/*izin-ui-3*.md`. Permintaan komponen dari naskah
@@ -271,6 +272,13 @@ Fitur dorong mobil tidak lagi menjadi tugas/PR terpisah. Branch/PR historis hany
 - **Persetujuan:** perubahan renderer wajah/objek dan hasil render menunggu persetujuan pemilik; PR tidak boleh digabung sendiri.
 - **Cara membatalkan:** revert perubahan opt-in wajah, revert katalog UI, dan revert rename renderer objek secara terpisah; rename objek aman dibatalkan karena isi file tidak berubah.
 
+### Tugas 28 — Rekonsiliasi dokumen terhadap keadaan repo
+- **Tujuan:** menyelaraskan dokumen aktif dengan struktur kode, status tugas, PR, commit, dan hasil CI yang benar-benar ada di GitHub.
+- **Berkas boleh disentuh:** `README.md`, `docs/ROADMAP.md`, `docs/TANGGUNG_JAWAB.md`, `docs/PETA_MIGRASI_RENDERER.md`, `docs/STATUS_PERAPIAN.md`, `docs/TUGAS_GPT.md`, dan satu log baru.
+- **Di luar lingkup:** perubahan kode, perubahan status PR di GitHub, penggabungan ke `main`, perubahan visual/aset, dan mengubah atau menghapus log historis.
+- **Selesai bila:** setiap klaim keadaan kini punya sumber yang bisa diperiksa; riwayat diberi label historis; status tugas dibedakan dari status PR dan persetujuan visual; struktur modul sesuai repo; aturan pencegahan selisih dokumentasi tertulis; tautan dan SHA PR/commit terverifikasi.
+- **Cara membatalkan:** revert hanya perubahan dokumentasi pada PR ini; jangan mengubah kode atau riwayat PR.
+
 ## Protokol setiap sesi (WAJIB)
 
 1. Baca dokumen ini sampai habis, lalu log terbaru di `docs/log_kerja/` menurut urutan nama. Jangan mengulang pekerjaan selesai atau membuka keputusan tanpa masalah tercatat.
@@ -280,6 +288,10 @@ Fitur dorong mobil tidak lagi menjadi tugas/PR terpisah. Branch/PR historis hany
 5. Tugas kode diuji lewat CI `test-runtime.yml` dan tes terkait. Jangan mengarang hasil uji atau menambah workflow baru.
 6. CI hijau dapat di-merge sendiri ke `gpt/integrasi`, kecuali PR mengubah gambar/aset/hasil render: tunggu pemeriksaan dan persetujuan pemilik. PR `komponen-draf` juga menunggu pemilik.
 7. Satu masalah gagal dua kali dengan cara berbeda: catat `MACET:` di log. Jangan audit diri berulang; satu putaran periksa + CI cukup.
+8. **Dokumentasi mengikuti bukti:** status PR diambil dari GitHub (open/closed/merged), hasil CI dari run pada HEAD yang sama, dan lokasi modul dari pohon berkas/rujukan kode. Jangan menyalin status lama dari deskripsi PR atau log.
+9. **Pisahkan tiga status:** status tugas (papan status), status PR (GitHub), dan persetujuan visual/aset (keputusan pemilik). Tugas dapat selesai secara teknis sementara PR menunggu persetujuan; PR yang merged tidak boleh tetap diberi label DRAF.
+10. **Setelah merge/penutupan:** buat log tindak lanjut baru bila log lama menyebut PR masih terbuka/CI berjalan. Jangan mengedit atau menghapus log historis. Perbarui papan status dan dokumen aktif pada PR dokumentasi tersendiri bila ada perubahan lintas tugas.
+11. **Klaim cabang:** selalu sebut cabang acuan (`gpt/integrasi` atau `main`). Jangan menulis “sudah di main” hanya karena PR merged ke `gpt/integrasi`. Periksa selisih cabang sebelum menyatakan keduanya sinkron.
 
 ## Batas wajib (semua tugas)
 
