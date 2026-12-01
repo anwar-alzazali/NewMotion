@@ -180,6 +180,19 @@ jobs:
         run: |
           mkdir -p hasil
           python mesin-video/papan/lembar_tokoh_anak_berpeci.py hasil/lembar_tokoh_anak_berpeci.png
+      - name: Lampirkan lembar tokoh pada branch PR
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p docs/log_kerja/bukti
+          cp hasil/lembar_tokoh_anak_berpeci.png docs/log_kerja/bukti/lembar_tokoh_anak_berpeci.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add docs/log_kerja/bukti/lembar_tokoh_anak_berpeci.png
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Lampirkan bukti lembar tokoh anak berpeci"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"
       - name: Bukti render komponen-draf (hanya PR berlabel cabang komponen-draf)
         if: startsWith(github.head_ref, 'komponen-draf-') || startsWith(github.ref_name, 'komponen-draf-')
         run: python mesin-video/papan/lembar_komponen_draf.py hasil/komponen-draf/komponen_draf.json
