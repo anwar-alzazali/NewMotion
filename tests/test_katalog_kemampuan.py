@@ -7,7 +7,7 @@ from pathlib import Path
 AKAR = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(AKAR / "mesin-video" / "papan"))
 
-from karakter.katalog import (  # noqa: E402
+from newmotion.renderer.tokoh.karakter.katalog import (  # noqa: E402
     CERITA_JS,
     CERITA_PANGGUNG_JS,
     katalog_kemampuan,
@@ -57,7 +57,7 @@ def test_renderer_kait_ik_dan_transformasi_dimiliki_modul_terpisah():
     assert "const KAIT = {" in kait
     assert "const KAIT = {" not in cerita
     assert "const KAIT = {" not in panggung
-    rig = (papan / "cerita_rig.js").read_text(encoding="utf-8")
+    rig = (AKAR / "newmotion" / "renderer" / "tokoh" / "cerita_rig.js").read_text(encoding="utf-8")
     assert "function ik2(" not in kait
     assert "function ik2(A, P, l1, l2, atas)" in rig
     assert "const { ik2 } = rig;" in kait
