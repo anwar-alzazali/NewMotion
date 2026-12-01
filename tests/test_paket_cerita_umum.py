@@ -95,13 +95,13 @@ def test_paket_cerita_umum_lolos_integrasi_html_tanpa_render():
     from pathlib import Path
 
     akar = Path(__file__).parents[1]
-    jalur_mesin = str(akar / "mesin-video")
+    jalur_mesin = str(akar)
     if jalur_mesin not in sys.path:
         sys.path.insert(0, jalur_mesin)
-    import papan_buat
+    from newmotion.pipeline import produksi as papan_buat
 
     spek, _, _ = arahkan_naskah(_naskah())
-    html = papan_buat.buat_html(spek, dasar=str(akar))
+    html = papan_buat.buat_html(spek, dasar=str(akar / 'newmotion' / 'data' / 'kisah'))
 
     assert 'motor-beat-001' in html
     assert 'mengendarai_motor' in html
