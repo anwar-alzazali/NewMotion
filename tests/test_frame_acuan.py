@@ -124,7 +124,7 @@ def test_inventaris_teks_efek_dan_transisi_menunjuk_ke_implementasi():
             assert f"function {nama}(" in SUMBER_LATAR
         elif nama.startswith("kamera."):
             assert "function kamera(S, tl, d)" in SUMBER_KAMERA
-            assert f"S.kamera.{nama.split('.', 1)[1]}" in SUMBER_EFEK
+            assert f"S.kamera.{nama.split('.', 1)[1]}" in SUMBER_KAMERA
         else:
             assert f"function {nama}(" in SUMBER_EFEK
     assert set(MANIFEST["kategori"]["transisi"]) == {"kartu_dalil.jatuh", "kartu_dalil.geser", "kartu_dalil.geserkanan", "kartu_dalil.zoom", "tokoh_masuk.kiri", "tokoh_masuk.kanan", "tokoh_masuk.pop", "tokoh_masuk.bawah", "adegan_glitch.shot", "adegan_glitch.global", "adegan_glitch.timestamp", "potong.kilat", "serah_terima"}
