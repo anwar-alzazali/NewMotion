@@ -1,5 +1,6 @@
 """Kontrak migrasi komponen dasar papan ke paket renderer."""
 import shutil
+import subprocess
 from pathlib import Path
 
 from newmotion.domain.katalog_renderer import (
