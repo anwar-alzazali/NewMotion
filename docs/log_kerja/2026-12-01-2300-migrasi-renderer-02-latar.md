@@ -31,8 +31,12 @@ renderer benda, karakter, kamera, efek, audio, atau penjaga adab/dalil. Workflow
 4. Render frame acuan latar/ruang tetap identik dengan bukti baseline yang ada.
 
 ## Hasil
-Perubahan diajukan melalui PR; hasil CI dan render dicatat setelah tersedia. Tidak mengklaim
-tes atau kesamaan piksel sebelum workflow pada HEAD PR selesai.
+- PR #130 merged ke `gpt/integrasi` pada commit `0532c1abcff364a068767581b1ef64242b5e62e0`.
+- HEAD PR `92b2e04878a9255c45fbfc8e3cda8afb7918642f`: workflow runtime run `46607966352` sukses; seluruh langkah job selesai, termasuk pytest, uji tokoh lapis A (0 temuan), render lembar bukti, dan CLI.
+- Blob sumber lama `mesin-video/papan/cerita_latar.js` dan blob tujuan `newmotion/renderer/latar/cerita_latar.js` sama-sama `f573df6ade1dfe1cf4d57b8a4e5eb5a787ccfccc`.
+- Artefak `bukti-uji-46607966352` memuat `frame-acuan-latar-ruang.png` yang merender semua variasi latar/tanah/ruang dari HTML pada jalur baru. Karena blob JS identik dan tes jalur/urutan muat lulus, migrasi ini tidak mengubah implementasi gambar.
+- Tidak mengklaim pembandingan piksel lintas dua implementasi: yang dipindahkan adalah blob identik, bukan modifikasi algoritme.
+- Papan status dan peta migrasi diperbarui setelah merge; MR-02 ditandai SELESAI.
 
 ## Batas lanjutan
 Tidak memulai migrasi tahap 3 atau pekerjaan 26D–26G/2,5D dalam PR ini.
