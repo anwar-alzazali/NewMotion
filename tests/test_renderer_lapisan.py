@@ -52,8 +52,7 @@ def test_renderer_latar_berada_di_lapisan_renderer():
 
 def test_html_memuat_latar_dari_lapisan_renderer_tanpa_mengubah_urutan():
     import sys
-    sys.path.insert(0, str(AKAR / "mesin-video"))
-    from papan import pembentuk_html
+        from newmotion.pipeline.html import pembentuk as pembentuk_html
     sumber = Path(pembentuk_html.__file__).read_text(encoding="utf-8")
     assert "JALUR_LATAR" in sumber
     assert Path(pembentuk_html.JALUR_LATAR, "cerita_latar.js").is_file()
@@ -76,8 +75,7 @@ def test_renderer_kamera_berada_di_paket_baru():
 
 def test_html_memuat_kait_dan_kamera_sebelum_panggung():
     import sys
-    sys.path.insert(0, str(AKAR / "mesin-video"))
-    from papan import pembentuk_html
+        from newmotion.pipeline.html import pembentuk as pembentuk_html
     sumber = Path(pembentuk_html.__file__).read_text(encoding="utf-8")
     urutan = [
         'JALUR_TOKOH, "cerita_rig.js"',
@@ -105,8 +103,7 @@ def test_renderer_teks_berada_di_paket_baru():
 
 def test_html_memuat_teks_efek_kamera_dan_panggung_dalam_urutan_asal():
     import sys
-    sys.path.insert(0, str(AKAR / "mesin-video"))
-    from papan import pembentuk_html
+        from newmotion.pipeline.html import pembentuk as pembentuk_html
     sumber = Path(pembentuk_html.__file__).read_text(encoding="utf-8")
     urutan = [
         'JALUR_TEKS, "cerita_teks.js"',
