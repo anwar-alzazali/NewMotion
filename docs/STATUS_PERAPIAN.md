@@ -35,6 +35,7 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 | MR-04 | Migrasi renderer komposisi panggung dan kamera | SELESAI | #132 | 1 Des 2026 | `docs/log_kerja/2026-12-01-migrasi-renderer-04-komposisi-kamera.md` |
 | MR-05 | Migrasi renderer efek dan teks | SELESAI | #134 | 1 Des 2026 | `docs/log_kerja/2026-12-01-migrasi-renderer-05-efek-teks.md` |
 | MR-06 | Migrasi seluruh komponen UI dan gaya | SELESAI | #136 (merged) | 1 Des 2026 | `docs/log_kerja/2026-12-01-penutupan-mr06.md` |
+| MR-07A | Migrasi renderer frame `render.py` ke `newmotion/pipeline/frame/` dengan shim kompatibilitas | DIKERJAKAN | — | 1 Des 2026 | — |
 
 ## Catatan rekonsiliasi PR (1 Desember 2026)
 
