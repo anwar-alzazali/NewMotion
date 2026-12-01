@@ -248,12 +248,13 @@ def kirim(nama: str, video: Path, hasil: dict, id_antrean: str | None = None) ->
 
 def bekal() -> str:
     """Dokumen format + katalog renderer, tokoh, dan suara terbaru (selalu sesuai kode saat ini)."""
-    from newmotion.application.katalog_renderer import teks_katalog
+    from newmotion.application.katalog_renderer import teks_katalog, teks_katalog_komponen
     from newmotion.application.katalog_suara import teks_katalog_suara
     from newmotion.application.kemampuan_tokoh import teks_kemampuan_tokoh
 
     return "\n\n".join([(AKAR / "docs" / "FORMAT_PAPAN_MANUAL.md").read_text(encoding="utf-8"),
                         "## Katalog benda (shot.benda[].jenis)\n" + teks_katalog(),
+                        "## Komponen UI papan (tipe di spesifikasi papan; berlaku untuk semua genre)\n" + teks_katalog_komponen(),
                         "## Kemampuan tokoh (shot.boneka[])\n" + teks_kemampuan_tokoh(),
                         "## Katalog efek suara (rekaman[].berkas = ../../aset/suara/<nama>.mp3)\n" + teks_katalog_suara()])
 

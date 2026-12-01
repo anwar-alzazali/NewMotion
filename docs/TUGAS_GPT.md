@@ -259,6 +259,16 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 
 #### Riwayat Tugas 11 — digabung ke 26G
 Fitur dorong mobil tidak lagi menjadi tugas/PR terpisah. Branch/PR historis hanya bahan audit, bukan bukti implementasi universal kanonis. Kebutuhan dorong mobil diuji ulang sebagai kasus 26G bersama duduk dan setir.
+
+
+### Tugas 27 — Katalog komponen UI papan untuk jalur manual
+- **Tujuan:** bekali penulis JSON dengan katalog seluruh tipe komponen UI yang benar-benar terdaftar di `mesin-video/papan/papan.js`, termasuk parameter yang dibaca renderer dan dukungan komponen anak.
+- **Berkas boleh disentuh:** `newmotion/domain/katalog_renderer.py`, shim ekspor `newmotion/application/katalog_renderer.py`, `newmotion/application/jalur_manual.py`, `docs/BEKAL_PAPAN_MANUAL.md`, tes katalog, papan status, dan satu log baru.
+- **Di luar lingkup:** mengubah implementasi/visual komponen di `papan.js`, mengubah kontrak JSON, renderer karakter/benda, aturan genre, atau penjaga adab.
+- **Dependensi:** cabang `gpt/integrasi` terkini.
+- **Selesai bila:** nama komponen dikumpulkan langsung dari definisi `K.*`; seluruh parameter yang dibaca setiap komponen dan dukungan `anak` disediakan tanpa daftar manual kedua; `bekal()` dan dokumen hasil generasi memuat katalog; tes kontrak dan workflow `test-runtime.yml` lulus.
+- **Cara membatalkan:** lepaskan katalog UI dari bekal manual dan hapus parser/tes khusus UI tanpa mengubah renderer.
+
 ## Protokol setiap sesi (WAJIB)
 
 1. Baca dokumen ini sampai habis, lalu log terbaru di `docs/log_kerja/` menurut urutan nama. Jangan mengulang pekerjaan selesai atau membuka keputusan tanpa masalah tercatat.
