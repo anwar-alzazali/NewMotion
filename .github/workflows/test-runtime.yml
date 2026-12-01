@@ -110,7 +110,7 @@ jobs:
       - name: Pastikan bekal manual identik dengan hasil generator
         run: python -m newmotion.application.jalur_manual --bekal | diff -u docs/BEKAL_PAPAN_MANUAL.md -
       - name: Uji Python
-        run: python -m pytest -q
+        run: python -m pytest -q tests
       - name: Uji kaki opt-in di luar transformasi badan miring
         run: |
           node - <<'JS'
