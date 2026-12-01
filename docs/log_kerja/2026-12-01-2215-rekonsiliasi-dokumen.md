@@ -51,3 +51,8 @@ Basis PR: `gpt/integrasi` pada merge commit PR #127 `deea86d4428125c076e41f409a3
 ## Keputusan
 
 Tugas 28 dinyatakan **SELESAI secara dokumentasi**. Baris papan status diperbarui menjadi SELESAI dan menunjuk PR #128. Tidak ada klaim CI hijau karena tidak ada check-run pada perubahan dokumentasi ini. PR #128 menargetkan `gpt/integrasi`; tidak ada perubahan pada `main`.
+
+
+## Pembaruan keputusan pemilik (1 Desember 2026)
+
+Pemilik menetapkan bahwa persetujuan visual rutin bukan gerbang merge. Protokol diubah: CI/tes/kontrak lulus dan bukti render tanpa kerusakan besar berarti PR boleh langsung digabung. Penyesuaian estetika minor ditangani pada pratinjau video produksi. Ketidaksesuaian pratinjau ditelusuri ke lapisan sumbernya dan diperbaiki di sana. Target keberhasilan adalah video MP4 ujung-ke-ujung, bukan sekadar komponen atau gambar statis.
