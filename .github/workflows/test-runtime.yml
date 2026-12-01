@@ -140,6 +140,17 @@ jobs:
           keluaran.parent.mkdir(parents=True, exist_ok=True)
           env = os.environ.copy()
           env["PYTHONPATH"] = str(sementara)
+          # Dataset hadis tidak disimpan di git; siapkan sumber yang benar-benar
+          # dipakai fixture sebelum menjalankan gerbang dalil dalam lingkungan terisolasi.
+          subprocess.run(
+              [
+                  sys.executable, "-m",
+                  "newmotion.paket_genre.kisah_islami.dalil.unduh_hadis",
+                  "--kitab", "tirmidhi",
+                  "--keluar", str(sementara / "data" / "hadis"),
+              ],
+              cwd=sementara, env=env, check=True, timeout=600,
+          )
           perintah = [
               sys.executable, "-m", "newmotion.pipeline.produksi",
               str(berkas_spec),
