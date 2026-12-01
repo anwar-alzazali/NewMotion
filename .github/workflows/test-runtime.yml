@@ -147,6 +147,23 @@ jobs:
               ],
               cwd=sementara, env=env, check=True, timeout=600,
           )
+          # Fixture papan menyimpan penanda @kata, bukan hasil alignment.
+          # Buat alignment deterministik khusus smoke test agar semua penanda
+          # adegan dan rekaman diproses melalui jalur produksi yang sebenarnya.
+          import re
+          spec = json.loads(berkas_spec.read_text(encoding="utf-8"))
+          kata = []
+          waktu = 0.0
+          for shot in spec.get("cerita", {}).get("shot", []):
+              for teks in re.findall(r"\\w+(?:['’]\\w+)?", shot.get("narasi", "")):
+                  kata.append({"teks": teks, "t0": round(waktu, 2), "t1": round(waktu + 0.24, 2)})
+                  waktu += 0.32
+          if not kata:
+              raise SystemExit("Fixture produksi tidak memiliki narasi untuk alignment uji.")
+          berkas_waktu = berkas_spec.with_name("firaun1.uji.waktu.json")
+          berkas_waktu.write_text(json.dumps({"kata": kata}, ensure_ascii=False), encoding="utf-8")
+          spec["waktu"] = berkas_waktu.name
+          berkas_spec.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
           perintah = [
               sys.executable, "-m", "newmotion.pipeline.produksi",
               str(berkas_spec),
