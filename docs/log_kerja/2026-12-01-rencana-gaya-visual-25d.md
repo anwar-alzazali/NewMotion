@@ -35,3 +35,10 @@ Menambahkan rencana bertahap gaya visual 2,5D tingkat 2 ke `docs/TUGAS_GPT.md`, 
 
 ## Gerbang berikutnya
 Tidak ada implementasi sebelum prasyarat rangkaian terpenuhi. Tugas 29 memerlukan hasil satu perintah di komputer pemilik dan CI. Tugas 30 menunggu persetujuan atas hasil kelayakan. Tugas 30B menunggu persetujuan Tugas 30. Setelah Tugas 35, pekerjaan berhenti untuk penilaian pemilik.
+
+## Tambahan pemilik — pengukuran paralel Tugas 29
+- Pemilik meminta pengukuran tambahan dengan 2, 4, dan 8 proses, di luar lima ulangan satu proses.
+- Setiap konfigurasi paralel membagi 150 frame secara merata, menyambungkan potongan sesuai urutan frame, mengukur waktu total, dan melaporkan speedup terhadap median satu proses.
+- Hasil video paralel wajib dibandingkan byte demi byte dengan hasil satu proses; kesamaan visual/durasi saja tidak cukup.
+- Pengukuran dilakukan pada Chromium headless dengan backend perangkat lunak tanpa GPU perangkat keras dan tanpa layanan eksternal. Pengujian GPU atau layanan eksternal ditunda menjadi keputusan pemilik setelah angka tersedia.
+- Perubahan ini hanya memperjelas spesifikasi dokumentasi Tugas 29 pada PR #129; tidak ada implementasi/harness yang dimulai.
