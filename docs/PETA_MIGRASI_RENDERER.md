@@ -3,31 +3,42 @@
 Tujuan: renderer menjadi lapisan milik paket `newmotion`, bebas genre, dengan satu kontrak:
 **spesifikasi JSON masuk, frame keluar.** Genre, bot, dan LLM hanya menghasilkan spesifikasi.
 
+Dokumen ini melacak **pemindahan fisik modul**, bukan pemecahan internal JavaScript. Pemecahan
+`cerita.js` pada Tugas 16–23 telah diselesaikan; modul-modulnya masih berada di
+`mesin-video/papan/` sampai setiap tahap migrasi fisik selesai.
+
 ## Aturan
+
 1. `newmotion/renderer/` tidak boleh mengimpor `newmotion.paket_genre` (dijaga `tests/test_renderer_lapisan.py`).
 2. Pindahkan **satu kelompok per langkah**. Tiap langkah: ubah jalur muat di `pembentuk_html.py`,
-   perbarui rujukan (`grep -rn <nama>.js`), jalankan seluruh tes, render ulang satu lembar uji.
-3. Adapter `infrastructure/render/papan_lama.py` tetap sampai semua kelompok pindah.
+   perbarui rujukan, jalankan seluruh tes, dan render ulang satu lembar uji.
+3. Adapter `infrastructure/render/papan_lama.py` tetap sampai semua kelompok yang menjadi tanggung jawabnya pindah dan penggantinya terbukti.
 4. Urutan muat skrip di `pembentuk_html.py` tidak boleh berubah (tes memeriksanya).
+5. Satu PR hanya memindahkan kelompok yang disebutkan; jangan sekaligus mengubah geometri, tampilan, atau kontrak JSON.
 
 ## Tahap
 
 | # | File sekarang | Tujuan | Status |
 |---|---|---|---|
-| 1 | `cerita_benda.js` | `renderer/objek/` | **selesai** |
-| 2 | `cerita_latar.js` | `renderer/latar/` | rencana |
-| 3 | `cerita_wajah.js`, `cerita_pose.js`, `cerita_rig.js`, `karakter/` | `renderer/tokoh/` | rencana (paling banyak rujukan) |
-| 4 | `cerita_panggung.js`, `cerita_kait.js` | `renderer/komposisi/` dan `renderer/kamera/` | rencana (perlu memisahkan kamera dari panggung) |
-| 5 | `cerita_efek.js`, `cerita_teks.js` | `renderer/efek/`, `renderer/teks/` | rencana |
-| 6 | `papan.js`, `papan.css` (komponen `K.*`) | `renderer/komponen_ui/` | rencana (satu blok `(function(){...})()`; pecah per kelompok, `K` dan fungsi bantu dioper sebagai parameter) |
-| 7 | `render.py`, `papan_buat.py`, `audio.py`, `subtitle.py` | `pipeline/frame`, `pipeline/audio`, `pipeline/mp4` | rencana |
+| 1 | `cerita_benda.js` | `newmotion/renderer/objek/` | **SELESAI — PR #127 merged** |
+| 2 | `cerita_latar.js` | `newmotion/renderer/latar/` | BELUM |
+| 3 | `cerita_wajah.js`, `cerita_pose.js`, `cerita_rig.js`, `karakter/` | `newmotion/renderer/tokoh/` | BELUM; paling banyak rujukan |
+| 4 | `cerita_panggung.js`, `cerita_kait.js` | `newmotion/renderer/komposisi/` dan `newmotion/renderer/kamera/` | BELUM; pisahkan kamera dari panggung |
+| 5 | `cerita_efek.js`, `cerita_teks.js` | `newmotion/renderer/efek/`, `newmotion/renderer/teks/` | BELUM |
+| 6 | `papan.js`, `papan.css` (komponen `K.*`) | `newmotion/renderer/komponen_ui/` | BELUM; satu blok IIFE, pecah per kelompok dan oper `K`/fungsi bantu sebagai parameter |
+| 7 | `render.py`, `papan_buat.py`, `audio.py`, `subtitle.py` | `newmotion/pipeline/frame`, `pipeline/audio`, `pipeline/mp4` | BELUM |
 
-## Di luar renderer (tetap di tempatnya)
-- `paket_genre/*`: pengarah naskah, penjaga adab/dalil, panduan gaya per genre.
-- `infrastructure/`: LLM, TTS, bot Telegram, adapter proses.
-- `domain/`: kontrak dan data (spesifikasi adegan/tokoh, katalog, registri genre).
+## Di luar renderer
+
+- `newmotion/paket_genre/*`: pengarah naskah, penjaga adab/dalil, dan panduan gaya per genre.
+- `newmotion/infrastructure/`: LLM, TTS, bot Telegram, dan adapter proses.
+- `newmotion/domain/`: kontrak, data, katalog, dan registri genre.
 
 ## Catatan teknis
-- Paket data: `pyproject.toml` memuat `renderer/*/*.js` agar JS ikut terpasang.
-- Katalog benda (`domain/katalog_renderer.py`) membaca JS dari lokasi baru; jalurnya satu sumber di
+
+- `pyproject.toml` harus memasukkan paket JS tujuan agar ikut terpasang.
+- Renderer benda berada di `newmotion/renderer/objek/cerita_benda.js`; katalog domain membaca lokasi baru melalui
   `newmotion/renderer/objek/__init__.py` (`CERITA_BENDA_JS`).
+- PR #127 dipastikan merged ke `gpt/integrasi` pada 1 Desember 2026, merge commit
+  `deea86d4428125c076e41f409a38326a24fe0489`. Blob renderer benda sebelum/sesudah pemindahan identik.
+- Status pada tabel harus diperbarui hanya setelah PR tahap terkait merged dan pemeriksaan kontrak/CI pada HEAD hasil merge selesai. PR terbuka atau branch yang sekadar memuat file tujuan belum berarti tahap selesai.
