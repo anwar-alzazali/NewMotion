@@ -2,8 +2,7 @@
 import sys
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-import uji_tokoh as U  # noqa: E402
+from newmotion.renderer.tokoh import uji_tokoh as U
 
 ACUAN = {"paha": 100.0, "betis": 100.0, "lengan_atas": 85.0, "lengan_bawah": 80.0}
 
