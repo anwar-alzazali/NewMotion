@@ -66,6 +66,7 @@ def main(keluar: Path) -> int:
     from papan_buat import buat_html
     from playwright.sync_api import sync_playwright
 
+    keluar = keluar.resolve()
     html = keluar.with_suffix(".html")
     potongan: dict[str, Image.Image] = {}
     with sync_playwright() as p:
