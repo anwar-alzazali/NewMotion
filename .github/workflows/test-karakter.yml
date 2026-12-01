@@ -7,10 +7,13 @@ on:
       - 'newmotion/renderer/tokoh/karakter/**'
       - 'newmotion/renderer/tokoh/**'
       - 'mesin-video/papan/cerita.js'
+      - 'newmotion/renderer/komposisi/**'
+      - 'newmotion/renderer/kamera/**'
       - 'newmotion/renderer/tokoh/cerita_wajah.js'
       - 'mesin-video/papan/cerita_teks.js'
       - 'mesin-video/papan/cerita_efek.js'
-      - 'mesin-video/papan/cerita_panggung.js'
+      - 'newmotion/renderer/komposisi/**'
+      - 'newmotion/renderer/kamera/**'
       - 'tests/test_renderer_panggung.py'
       - 'tests/test_renderer_efek.py'
       - 'newmotion/renderer/tokoh/cerita_pose.js'
@@ -52,7 +55,9 @@ jobs:
           node --check newmotion/renderer/tokoh/cerita_wajah.js
           node --check mesin-video/papan/cerita_teks.js
           node --check mesin-video/papan/cerita_efek.js
-          node --check mesin-video/papan/cerita_panggung.js
+          node --check newmotion/renderer/komposisi/cerita_kait.js
+          node --check newmotion/renderer/kamera/cerita_kamera.js
+          node --check newmotion/renderer/komposisi/cerita_panggung.js
           node --check mesin-video/papan/cerita.js
       - name: Validasi JSON Visual 3
         run: python -m json.tool mesin-video/papan/kisah/yajuj2_visual3.json > /dev/null
