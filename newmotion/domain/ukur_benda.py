@@ -22,7 +22,7 @@ def main() -> int:
     from newmotion.pipeline.html.pembentuk import buat_html
     from playwright.sync_api import sync_playwright
 
-    from newmotion.application.katalog_renderer import katalog
+    from newmotion.domain.katalog_renderer import katalog
 
     lama = json.loads(KELUARAN.read_text(encoding="utf-8")) if KELUARAN.is_file() else {}
     # Empat benda ini digambar ulang pada Tugas 5b; ukur ulang meski namanya sudah ada.
