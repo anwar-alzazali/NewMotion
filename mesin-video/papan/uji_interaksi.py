@@ -10,7 +10,7 @@ import json
 import math
 from pathlib import Path
 
-from uji_tokoh import LEBAR, TINGGI, TOKOH, render
+from newmotion.renderer.tokoh.uji_tokoh import LEBAR, TINGGI, TOKOH, render
 
 
 BATAS_TANGAN = 14.0
