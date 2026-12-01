@@ -1,4 +1,4 @@
-"""Katalog suara rekaman (mesin-video/aset/suara/*.mp3) untuk rencana sutradara.
+"""Katalog suara rekaman (newmotion/aset/suara/*.mp3) untuk rencana sutradara.
 
 Dibaca dari folder aset agar katalog selalu sama dengan berkas yang benar-benar ada.
 Suasana = rekaman panjang yang boleh diulang di bawah narasi; efek = sekali bunyi.
