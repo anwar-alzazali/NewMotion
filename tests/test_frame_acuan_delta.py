@@ -3,9 +3,7 @@
 from __future__ import annotations
 
 import hashlib
-import json
-import sys
-from collections import defaultdict
+import jsonfrom collections import defaultdict
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[1]
