@@ -17,7 +17,7 @@ KAMERA = {"z": 1.0, "x": 540, "y": 960}
 
 def test_ukuran_mencakup_hampir_semua_jenis_subjek():
     hilang = set(katalog_subjek()) - set(ukuran())
-    assert len(hilang) <= 3, f"jalankan mesin-video/papan/ukur_benda.py; belum terukur: {sorted(hilang)}"
+    assert len(hilang) <= 3, f"jalankan alat ukur aset NewMotion; belum terukur: {sorted(hilang)}"
 
 
 def test_subjek_terpotong_tepi_digeser_ke_dalam():
