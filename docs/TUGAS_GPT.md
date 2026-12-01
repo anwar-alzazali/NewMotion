@@ -1,6 +1,6 @@
 # Tugas untuk sesi AI pengerja (ChatGPT/Codex) — NewMotion
 
-Pemilik: Anwar Alzazali. Bahasa kerja: Indonesia. Pengaudit: Claude. Diperbarui 1 Des 2026 (kebijakan merge berbasis kesiapan teknis).
+Pemilik: Anwar Alzazali. Bahasa kerja: Indonesia. Pengaudit: Claude. Diperbarui 1 Des 2026 (rencana gaya visual 2,5D ditambahkan).
 
 ## Status
 
@@ -279,6 +279,101 @@ Fitur dorong mobil tidak lagi menjadi tugas/PR terpisah. Branch/PR historis hany
 - **Di luar lingkup:** perubahan kode, perubahan status PR di GitHub, penggabungan ke `main`, perubahan visual/aset, dan mengubah atau menghapus log historis.
 - **Selesai bila:** setiap klaim keadaan kini punya sumber yang bisa diperiksa; riwayat diberi label historis; status tugas dibedakan dari status PR dan persetujuan visual; struktur modul sesuai repo; aturan pencegahan selisih dokumentasi tertulis; tautan dan SHA PR/commit terverifikasi.
 - **Cara membatalkan:** revert hanya perubahan dokumentasi pada PR ini; jangan mengubah kode atau riwayat PR.
+
+
+## Rangkaian rencana — Gaya visual 2,5D (Tugas 29–35)
+
+**Keputusan arah visual:** pemilik memilih **tingkat 2**. Tokoh 2D yang sudah ada (rig, wajah, dan pose) tetap menjadi kartu/billboard di dalam dunia 3D sederhana berperspektif. Adegan prototipe pertama adalah sawah: lantai sawah, air, objek berulang seperti ikan, kamera bergerak, dan blur kedalaman. Gaya SVG saat ini tetap dipertahankan sebagai gaya/jalur bawaan. Gaya 2,5D merupakan mode tambahan yang hanya aktif bila diminta secara eksplisit oleh JSON papan.
+
+**Urutan dan gerbang:**
+
+- Rangkaian ini baru boleh dimulai setelah **migrasi renderer tahap 6** pada `docs/PETA_MIGRASI_RENDERER.md` selesai/merged dan seluruh tugas perapian yang sedang berjalan **26D–26G** selesai.
+- Setiap tugas di bawah adalah satu PR tersendiri ke `gpt/integrasi`, satu branch dari HEAD terbaru, dan hanya mengerjakan cakupan tugas itu.
+- Tugas 30 **dilarang dimulai** sebelum hasil uji kelayakan Tugas 29 dicatat dan disetujui pemilik. Persetujuan pemilik juga menjadi gerbang penggabungan setiap PR rangkaian ini.
+- Setelah Tugas 35, hentikan pekerjaan. Jangan lanjut ke produksi atau memperluas prototipe sebelum pemilik menilai hasil adegan sawah.
+
+**Batas bersama Tugas 29–35:**
+
+- Kode implementasi baru hanya boleh berada dalam satu folder baru di bawah `newmotion/renderer/` (misalnya `newmotion/renderer/gaya_25d/`), termasuk kode pendukung khusus mode ini. Jangan mengubah `cerita_*.js`, `papan.js`, `papan.css`, `newmotion/paket_genre/kisah_islami/penjaga_tokoh.py`, penjaga adab/dalil lain, atau renderer SVG yang ada.
+- Pustaka 3D yang dipakai adalah **Three.js**, dipatok pada versi `0.180.0` dan disimpan/dibundel lokal di folder mode 2,5D. Render tidak boleh mengambil modul, shader, font, tekstur, atau aset dari internet. Chromium headless harus memakai jalur perangkat lunak tanpa GPU perangkat keras.
+- Tokoh menggunakan rig, wajah, pose, dan aturan adab yang sudah ada sebagai kartu 2D; tidak ada perubahan geometri, rig, ekspresi, pose, atau identitas tokoh.
+- Tidak ada gambar AI. Tidak ada pemindahan fitur ini ke jalur produksi; prototipe hanya dapat dipanggil secara eksplisit.
+- Jika titik integrasi JSON papan tidak dapat dilakukan tanpa mengubah kode di luar folder renderer baru, hentikan sebelum implementasi integrasi dan ajukan pertanyaan pada pemilik; jangan melanggar batas folder untuk membuatnya bekerja.
+
+### Tugas 29 — Uji kelayakan 3D di Chromium tanpa GPU
+
+- **Tujuan:** buktikan bahwa satu adegan 3D sederhana dapat dirender di Chromium headless tanpa GPU perangkat keras, dan ukur biaya render per detik video pada komputer pemilik serta CI.
+- **Berkas boleh disentuh:** hanya folder baru `newmotion/renderer/gaya_25d/` untuk harness, adegan uji minimal, pustaka Three.js lokal versi `0.180.0`, lisensi/metadata versi, dan laporan hasil uji di folder tersebut.
+- **Di luar lingkup:** integrasi JSON papan, perubahan jalur render lama, adegan sawah final, tokoh, produksi MP4, dan perubahan berkas di luar folder baru.
+- **Batas:** adegan uji deterministik; Chromium headless tanpa GPU perangkat keras; seluruh pustaka/aset dimuat dari berkas lokal; ukur keluaran 1080×1920, 30 fps, durasi video 5 detik (150 frame); lakukan satu pemanasan yang tidak dihitung lalu lima pengukuran; gunakan adegan dan parameter identik di komputer pemilik dan CI.
+- **Selesai bila:** kelima pengukuran lokal dan CI tercatat; laporan memuat SHA kode, versi Chromium/Three.js, identitas backend grafis perangkat lunak, resolusi, jumlah frame, durasi video, waktu render total, rasio detik-render per detik-video untuk tiap ulangan, median dan nilai maksimum; tidak ada permintaan jaringan saat render; seluruh tes harness lulus. Tidak ditetapkan ambang performa sepihak: laporan harus menyajikan angka mentah agar pemilik dapat menilai kelayakannya.
+- **Persetujuan:** PR dan hasil pengukuran harus disetujui pemilik sebelum merge. Tugas 30 tidak boleh dimulai sampai pemilik secara eksplisit menyetujui hasil kelayakan.
+- **Cara membatalkan:** hapus folder `newmotion/renderer/gaya_25d/`; jalur SVG dan hasil render lama tidak disentuh.
+
+### Tugas 30 — Kontrak opt-in mode 2,5D
+
+- **Tujuan:** tetapkan kontrak bagian baru JSON papan untuk memilih mode 2,5D tanpa mengubah makna atau nilai bawaan papan lama.
+- **Berkas boleh disentuh:** hanya folder baru `newmotion/renderer/gaya_25d/` untuk skema, parser/validator lokal, dokumentasi kontrak, dan tes kontrak.
+- **Di luar lingkup:** membuat adegan sawah, mengubah renderer SVG, mengubah pemanggil render yang sudah ada, atau mengubah JSON papan produksi.
+- **Batas:** properti baru bersifat opsional dan eksplisit, dengan bentuk awal `"visual_2_5d": {"aktif": true, "versi": 1}`; bila bagian tidak ada atau `aktif` bukan `true`, perilaku tetap mode lama. Tolak versi yang tidak dikenal dan struktur/tipe yang salah secara tertutup. Jangan menafsirkan ulang properti lama.
+- **Selesai bila:** tes menerima contoh opt-in valid; menolak sedikitnya 6 kasus tidak valid (tipe salah, versi hilang, versi tak dikenal, nilai aktif salah tipe, objek kosong, dan properti asing yang dilarang); JSON lama tanpa bagian baru tetap lolos tanpa transformasi; hasil serialisasi JSON lama tidak berubah.
+- **Persetujuan:** pemilik menyetujui kontrak dan PR sebelum merge.
+- **Cara membatalkan:** hapus kontrak dan validator baru; papan lama tidak memerlukan migrasi balik.
+
+### Tugas 31 — Dunia 3D dasar dan lantai sawah
+
+- **Tujuan:** buat satu ruang 3D sederhana dengan perspektif kamera dan lantai sawah yang memberi kedalaman visual; belum menambahkan air atau objek berulang.
+- **Berkas boleh disentuh:** hanya modul dan tes di `newmotion/renderer/gaya_25d/`.
+- **Di luar lingkup:** air, ikan, gerak kamera, blur kedalaman, perubahan tokoh, dan perubahan jalur produksi.
+- **Batas:** geometri deterministik; pencahayaan dan material lokal; renderer SVG tidak dipanggil atau diubah; adegan hanya dapat dijalankan melalui harness mode 2,5D.
+- **Selesai bila:** satu render 1080×1920 menampilkan bidang sawah dengan garis perspektif yang terukur (titik hilang berada di dalam 10%–90% lebar dan 5%–70% tinggi gambar); kamera dan bidang lantai memiliki transformasi yang dapat diuji; tiga render dengan input sama menghasilkan hash frame identik.
+- **Persetujuan:** pemilik menyetujui PR sebelum merge.
+- **Cara membatalkan:** hapus modul adegan/lantai dan tes tugas ini.
+
+### Tugas 32 — Bidang air sawah
+
+- **Tujuan:** tambahkan satu bidang air pada adegan sawah dengan batas dan pantulan/variasi permukaan yang terkendali.
+- **Berkas boleh disentuh:** hanya modul dan tes di `newmotion/renderer/gaya_25d/`.
+- **Di luar lingkup:** ikan, tanaman/objek berulang, gerak kamera, blur kedalaman, dan perubahan tokoh.
+- **Batas:** air adalah geometri/material 3D dalam mode 2,5D; tanpa tekstur atau shader dari jaringan; tidak mengubah lantai sawah atau gaya SVG.
+- **Selesai bila:** bidang air terlihat terpisah dari lantai pada render; batas air berada dalam koordinat adegan yang dinyatakan; lima render deterministik menghasilkan hash sama; tes membuktikan tidak ada aset jaringan.
+- **Persetujuan:** pemilik menyetujui PR sebelum merge.
+- **Cara membatalkan:** hapus komponen air dan tesnya tanpa mengubah lantai sawah.
+
+### Tugas 33 — Objek berulang di permukaan air
+
+- **Tujuan:** tampilkan objek berulang berupa ikan sebagai instans 3D sederhana di air, tanpa mengubah sistem tokoh 2D.
+- **Berkas boleh disentuh:** hanya modul dan tes di `newmotion/renderer/gaya_25d/`.
+- **Di luar lingkup:** gerak kamera, blur kedalaman, perilaku ikan kompleks, interaksi tokoh, dan aset produksi.
+- **Batas:** jumlah, posisi, skala, dan seed ditentukan data adegan; gunakan instancing/batching bila didukung pustaka; ikan bukan karakter dan tidak memakai rig tokoh.
+- **Selesai bila:** adegan menampilkan jumlah ikan sesuai data; tidak ada instans di luar batas bidang air; input/seed sama menghasilkan posisi dan hash frame identik; tes mencakup 0, 1, dan 20 ikan.
+- **Persetujuan:** pemilik menyetujui PR sebelum merge.
+- **Cara membatalkan:** nonaktifkan/hapus instans ikan; bidang air dan lantai tetap dapat dirender.
+
+### Tugas 34 — Gerak kamera dan blur kedalaman
+
+- **Tujuan:** tambahkan gerak kamera terjadwal dan blur kedalaman agar ruang 2,5D terbaca tanpa mengaburkan fokus utama.
+- **Berkas boleh disentuh:** hanya modul dan tes di `newmotion/renderer/gaya_25d/`.
+- **Di luar lingkup:** gerak tokoh, perubahan rig/pose, gerak ikan kompleks, audio, dan timeline produksi.
+- **Batas:** lintasan kamera deterministik berdasarkan waktu; parameter fokus/apertur/batas blur eksplisit; pascaproses dan shader disimpan lokal; mode bawaan tetap tanpa efek ini.
+- **Selesai bila:** posisi kamera pada waktu 0%, 50%, dan 100% lintasan sesuai nilai uji dalam toleransi 0,01 unit; objek fokus memiliki ketajaman lebih tinggi daripada bidang depan/belakang; blur tidak menutupi seluruh objek fokus; lima render pada jadwal yang sama menghasilkan hash identik.
+- **Persetujuan:** pemilik menyetujui PR sebelum merge.
+- **Cara membatalkan:** nonaktifkan kamera terjadwal dan blur; komposisi statis tugas sebelumnya tetap berfungsi.
+
+### Tugas 35 — Prototipe satu adegan sawah 2,5D dan titik penilaian
+
+- **Tujuan:** rangkai lantai sawah, air, ikan berulang, kamera bergerak, blur kedalaman, dan tokoh 2D yang sudah ada sebagai kartu menjadi satu prototipe adegan.
+- **Berkas boleh disentuh:** hanya folder baru `newmotion/renderer/gaya_25d/` untuk komposisi adegan, adapter internal, tes, dan bukti prototipe.
+- **Di luar lingkup:** produksi serial/video final, penambahan genre/adegan kedua, perubahan rig/wajah/pose, perubahan aturan adab/dalil, dan pengaktifan otomatis mode 2,5D.
+- **Batas:** pemanggilan tetap opt-in melalui bagian JSON papan Tugas 30; jika opt-in tidak ada, renderer lama dipakai. Tokoh 2D dirender sebagai kartu berorientasi kamera tanpa mengubah aset atau rig. Prototipe tidak menjadi jalur produksi dan tidak boleh menggantikan SVG.
+- **Selesai bila:** satu adegan sawah lengkap dapat dirender menjadi MP4 5 detik, 1080×1920, 30 fps; seluruh komponen 2,5D tampak dalam adegan; tokoh 2D lama tampil tanpa perubahan aset; dua render dengan input sama identik byte demi byte; uji tanpa opt-in membuktikan jalur lama dipilih; seluruh tes dan CI lulus.
+- **Persetujuan:** setelah PR dan bukti prototipe tersedia, hentikan rangkaian. Penggabungan PR dan keputusan apakah prototipe layak diteruskan menunggu persetujuan eksplisit pemilik. Tidak ada Tugas 36 dalam rencana ini.
+- **Cara membatalkan:** matikan opt-in dan hapus hanya folder prototipe; jalur SVG, JSON lama, video lama, dan frame acuan lama tetap utuh.
+
+### Pertanyaan untuk pemilik
+
+1. Batas "kode baru hanya di bawah `newmotion/renderer/`" berarti tidak boleh mengubah satu titik pemanggil/dispatcher render yang sudah ada di luar folder itu. Apakah pemilik mengizinkan perubahan sekecil mungkin pada titik dispatcher tersebut agar bagian opt-in JSON papan dapat memilih renderer 2,5D? Tanpa titik penghubung itu, renderer baru tidak dapat dipanggil dari alur JSON papan yang sekarang tanpa melanggar batas folder.
+
 
 ## Protokol setiap sesi (WAJIB)
 
