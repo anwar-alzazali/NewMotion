@@ -56,7 +56,6 @@
       return s;
     }
 
-
     function kilat(S, C, tl) {
       return S.glitch || C.glitch || C.kilat === false || S.kilat === false ? 0 : clamp(1 - tl / 0.18);
     }
