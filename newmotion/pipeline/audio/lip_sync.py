@@ -12,7 +12,7 @@ def data_tokoh(spec, dasar, durasi_kira):
     import base64, io
     import numpy as np
     from PIL import Image
-    from newmotion.pipeline.audio import puppet
+    from newmotion.pipeline.audio from newmotion.pipeline.audio import puppet
     o = spec["tokoh"] if isinstance(spec["tokoh"], dict) else {"folder": spec["tokoh"]}
     if o.get("gambar"):  # satu gambar saja -> mulut tempel otomatis
         return data_tokoh_tempel(spec, o, dasar, durasi_kira)
@@ -47,7 +47,7 @@ def data_tokoh_tempel(spec, o, dasar, durasi_kira):
     import base64, io
     import numpy as np
     from PIL import Image
-    import puppet
+    from newmotion.pipeline.audio import puppet
     f = cari(o["gambar"], dasar)
     im = Image.open(f).convert("RGB"); W, H = im.size
     m = o.get("mulut")
