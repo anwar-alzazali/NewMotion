@@ -30,7 +30,7 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Buat lembar uji dan laporan
         run: |
-          python mesin-video/papan/uji_tokoh.py -o hasil/uji_tokoh ${{ inputs.ketat && '--ketat' || '' }}
+          python newmotion/renderer/tokoh/uji_tokoh.py -o hasil/uji_tokoh ${{ inputs.ketat && '--ketat' || '' }}
           cat hasil/uji_tokoh/laporan.md >> "$GITHUB_STEP_SUMMARY"
       - name: Simpan lembar uji
         if: always()
