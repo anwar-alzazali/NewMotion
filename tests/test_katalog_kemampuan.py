@@ -71,7 +71,7 @@ def test_html_memuat_modul_kait_sebelum_pengatur_cerita():
         'JALUR_KOMPOSISI, "cerita_kait.js"',
         'JALUR_KAMERA, "cerita_kamera.js"',
         'JALUR_KOMPOSISI, "cerita_panggung.js"',
-        '"papan", "cerita.js"',
+        'JALUR_RUNTIME, "cerita.js"',
     ]
     posisi = [pembentuk.index(teks) for teks in urutan]
     assert posisi == sorted(posisi)
