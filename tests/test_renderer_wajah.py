@@ -3,10 +3,10 @@ from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[1]
 PAPAN = AKAR / "newmotion" / "renderer" / "tokoh"
-SUMBER = (AKAR / "mesin-video" / "papan" / "cerita.js").read_text(encoding="utf-8")
+SUMBER = (AKAR / "newmotion" / "renderer" / "runtime" / "cerita.js").read_text(encoding="utf-8")
 PANGGUNG = (AKAR / "newmotion" / "renderer" / "komposisi" / "cerita_panggung.js").read_text(encoding="utf-8")
 WAJAH = (PAPAN / "cerita_wajah.js").read_text(encoding="utf-8")
-PEMBENTUK = (AKAR / "mesin-video" / "papan" / "pembentuk_html.py").read_text(encoding="utf-8")
+PEMBENTUK = (AKAR / "newmotion" / "pipeline" / "html" / "pembentuk.py").read_text(encoding="utf-8")
 
 
 def test_detail_wajah_dan_lipsync_dimiliki_modul_wajah():
