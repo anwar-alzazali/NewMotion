@@ -1,4 +1,4 @@
-"""Adapter rencana visual tokoh ke kontrak boneka renderer mesin-video.
+"""Adapter rencana visual tokoh ke kontrak boneka renderer NewMotion.
 
 Modul ini hanya menerjemahkan instruksi eksplisit dari paket genre. Ia tidak
 menebak posisi, profil karakter, pose, kendaraan, atau sasaran cerita.
