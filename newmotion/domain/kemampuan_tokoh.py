@@ -10,6 +10,7 @@ from newmotion.renderer.tokoh.karakter.katalog import katalog_kemampuan
 
 
 AKAR = Path(__file__).resolve().parents[2]
+PAKET_RENDERER = AKAR / "newmotion" / "renderer"
 
 HADAP = ("depan", "kanan", "kiri")
 SUKU = ("umum", "arab")
