@@ -47,8 +47,9 @@ jobs:
           node --check newmotion/renderer/latar/cerita_latar.js
           node --check newmotion/renderer/objek/cerita_benda.js
           node --check mesin-video/papan/cerita_kait.js
-          node --check mesin-video/papan/cerita_pose.js
-          node --check mesin-video/papan/cerita_wajah.js
+          node --check newmotion/renderer/tokoh/cerita_rig.js
+          node --check newmotion/renderer/tokoh/cerita_pose.js
+          node --check newmotion/renderer/tokoh/cerita_wajah.js
           node --check mesin-video/papan/cerita_teks.js
           node --check mesin-video/papan/cerita_efek.js
           node --check mesin-video/papan/cerita_panggung.js
@@ -137,7 +138,7 @@ jobs:
           set -euo pipefail
           git worktree add --detach /tmp/newmotion-baseline b8e8aa5955ac430053b966b8a9375cf79bcc58b4
           python /tmp/newmotion-baseline/mesin-video/papan/uji_tokoh.py -o /tmp/newmotion-baseline/hasil/uji_tokoh
-          python mesin-video/papan/uji_tokoh.py -o hasil/uji_tokoh
+          python newmotion/renderer/tokoh/uji_tokoh.py -o hasil/uji_tokoh
           python - <<'PY'
           from pathlib import Path
           from PIL import Image, ImageChops
