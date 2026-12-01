@@ -1,3 +1,4 @@
+import subprocess
 """Kontrak migrasi komponen dasar papan ke paket renderer."""
 import shutil
 from pathlib import Path
