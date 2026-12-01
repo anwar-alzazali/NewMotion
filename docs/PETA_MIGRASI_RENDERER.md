@@ -1,7 +1,8 @@
 # Peta migrasi renderer: `mesin-video/papan/` → `newmotion/renderer/`
 
 Tujuan: renderer menjadi lapisan milik paket `newmotion`, bebas genre, dengan satu kontrak:
-**spesifikasi JSON masuk, frame keluar.** Genre, bot, dan LLM hanya menghasilkan spesifikasi.
+**spesifikasi JSON masuk, frame keluar.** Kelompok pipeline yang sedang dimigrasikan menjadi pemilik
+proses frame/audio/MP4; bukan bagian dari renderer visual.
 
 Dokumen ini melacak **pemindahan fisik modul**, bukan pemecahan internal JavaScript. Pemecahan
 `cerita.js` pada Tugas 16–23 telah diselesaikan. Modul renderer yang sudah dipindahkan berada di
@@ -26,7 +27,7 @@ Dokumen ini melacak **pemindahan fisik modul**, bukan pemecahan internal JavaScr
 | 4 | `cerita_panggung.js`, `cerita_kait.js`, fungsi `kamera()` dari `cerita_efek.js` | `newmotion/renderer/komposisi/` dan `newmotion/renderer/kamera/` | **SELESAI — PR #132 merged** |
 | 5 | `cerita_efek.js`, `cerita_teks.js` | `newmotion/renderer/efek/`, `newmotion/renderer/teks/` | **SELESAI — PR #134 merged** |
 | 6 | `papan.js`, `papan.css` (komponen `K.*`) | `newmotion/renderer/komponen_ui/` | **SELESAI — 06A–06E, PR #136 merged** |
-| 7 | `render.py`, `papan_buat.py`, `audio.py`, `subtitle.py` | `newmotion/pipeline/frame`, `pipeline/audio`, `pipeline/mp4` | BELUM |
+| 7 | `render.py`, `papan_buat.py`, `audio.py`, `subtitle.py` | `newmotion/pipeline/frame`, `pipeline/audio`, `pipeline/mp4` | **BERJALAN — 07A selesai; bagian lain belum dimulai** |
 
 ## Di luar renderer
 
@@ -47,4 +48,6 @@ Dokumen ini melacak **pemindahan fisik modul**, bukan pemecahan internal JavaScr
 - PR #132 merged ke `gpt/integrasi` pada 1 Desember 2026, merge commit `0b51a9fd83af81ebd4fa97c7e7eb62fd713dfd2d`. `cerita_kait.js` dipindahkan tanpa perubahan; isi panggung hanya berubah pada wiring kamera; badan fungsi kamera dipindahkan identik. Empat workflow CI pada HEAD `c1e6ecc7dab378be448143141fbf387d2733d5bf` seluruhnya sukses.
 - PR #134 merged ke `gpt/integrasi` pada 1 Desember 2026, merge commit `8d906074fea3967cf4fc15384639f167fe1cb325`. `cerita_efek.js` dan `cerita_teks.js` berpindah dengan blob identik; pemuat HTML, katalog, validator, tes, dan workflow diarahkan ke paket baru. Tiga workflow CI pada HEAD `0a8a922ee42e5a074ba76ff48089c37373ff9a50` seluruhnya sukses.
 - PR #136 **merged** ke `gpt/integrasi` pada 1 Desember 2026, merge commit `4fd125692e8665b9fda2d350f8418677fb9d5dda`. Seluruh 53 komponen `K.*` dan CSS terkait telah dipindahkan; tiga workflow pada HEAD `cd530c1733b10d919e1d35601ac7ff6de87cfcb9` seluruhnya sukses setelah perbaikan baseline tes visual.
+- PR #138 **merged** ke `gpt/integrasi` pada 1 Desember 2026, merge commit `23ce79401d8d3f73f4987d3fa5783b61eaa762c1`. Implementasi `render_cepat()` dan `periksa_html()` kini berada di `newmotion/pipeline/frame/render.py`; file lama `mesin-video/papan/render.py` tetap menjadi shim kompatibilitas. Blob implementasi dipindahkan identik; tes lokasi modul, identitas fungsi shim, signature API, dan impor CLI lulus. Workflow runtime dan adab pada HEAD `72fab727b86351526ee9597da740e803ebda80ab` sukses.
+- Tahap 7 keseluruhan belum selesai. Pemindahan `audio.py`, `subtitle.py`, dan orkestrasi `papan_buat.py` belum dimulai. Tujuan `subtitle.py` tetap mengikuti peta awal, yaitu `newmotion/pipeline/mp4/`; pembagian sub-tahap lanjutan harus ditetapkan sebelum implementasi agar tidak menyimpang dari peta ini.
 - Status pada tabel diperbarui hanya setelah PR tahap terkait merged dan pemeriksaan kontrak/CI pada HEAD hasil merge selesai. PR terbuka atau branch yang sekadar memuat file tujuan belum berarti tahap selesai.
