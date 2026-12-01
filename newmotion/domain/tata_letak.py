@@ -1,7 +1,7 @@
 """Lapisan tata letak: benda inti utuh di layar dan tidak tertutup, figuran tidak berdempetan.
 
 Bekerja pada satu shot papan memakai kotak batas tiap jenis benda yang diukur dari renderer
-(data/ukuran_benda.json, dibuat mesin-video/papan/ukur_benda.py). Aturan, berurutan:
+(data/ukuran_benda.json, dibuat oleh alat ukur aset). Aturan, berurutan:
 
   1. Subjek (benda yang dipilih sutradara) utuh secara horizontal di bidang kamera.
   2. Benda latar yang digambar di depan subjek dan menutupinya digeser ke samping.
