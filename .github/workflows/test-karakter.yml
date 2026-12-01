@@ -26,9 +26,10 @@ on:
       - 'feature/pembuat-karakter-gabungan'
       - 'tugas-5-interaksi-tokoh-benda'
     paths:
-      - 'mesin-video/papan/karakter/**'
+      - 'newmotion/renderer/tokoh/karakter/**'
+      - 'newmotion/renderer/tokoh/**'
       - 'mesin-video/papan/cerita.js'
-      - 'mesin-video/papan/cerita_wajah.js'
+      - 'newmotion/renderer/tokoh/cerita_wajah.js'
       - 'mesin-video/papan/uji_interaksi.py'
       - 'mesin-video/papan_buat.py'
       - 'tests/test_penataan_panggung.py'
