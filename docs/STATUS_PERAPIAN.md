@@ -36,7 +36,7 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 | MR-05 | Migrasi renderer efek dan teks | SELESAI | #134 | 1 Des 2026 | `docs/log_kerja/2026-12-01-migrasi-renderer-05-efek-teks.md` |
 | MR-06 | Migrasi seluruh komponen UI dan gaya | SELESAI | #136 (merged) | 1 Des 2026 | `docs/log_kerja/2026-12-01-penutupan-mr06.md` |
 | MR-07A | Migrasi renderer frame `render.py` ke `newmotion/pipeline/frame/` dengan shim kompatibilitas | SELESAI | #138 (merged) | 1 Des 2026 | `docs/log_kerja/2026-12-01-penutupan-mr07a.md` |
-| MR-07B | Migrasi pemrosesan audio `audio.py` ke `newmotion/pipeline/audio/` dengan shim kompatibilitas | DIKERJAKAN | — | 1 Des 2026 | — |
+| MR-07B | Migrasi pemrosesan audio `audio.py` ke `newmotion/pipeline/audio/` dengan shim kompatibilitas | SELESAI | #140 (merged) | 1 Des 2026 | `docs/log_kerja/2026-12-01-penutupan-mr07b-audio.md` |
 
 ## Catatan rekonsiliasi PR (1 Desember 2026)
 
@@ -50,6 +50,7 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 - PR #134 **merged** ke `gpt/integrasi` pada commit `8d906074fea3967cf4fc15384639f167fe1cb325`; MR-05 SELESAI. Tiga workflow pada HEAD `0a8a922ee42e5a074ba76ff48089c37373ff9a50` lulus.
 - PR #136 **merged** ke `gpt/integrasi` pada commit `4fd125692e8665b9fda2d350f8418677fb9d5dda`; MR-06 SELESAI. Tiga workflow pada HEAD `cd530c1733b10d919e1d35601ac7ff6de87cfcb9` lulus.
 - PR #138 **merged** ke `gpt/integrasi` pada commit `23ce79401d8d3f73f4987d3fa5783b61eaa762c1`; MR-07A SELESAI. Workflow runtime dan adab pada HEAD `72fab727b86351526ee9597da740e803ebda80ab` seluruhnya sukses.
+- PR #140 **merged** ke `gpt/integrasi` pada commit `3222eaf069907e8776d69a48f6d8ea8c2994a248`; MR-07B SELESAI. Workflow runtime dan tes aturan penggambaran tokoh pada HEAD `1fc4996fca3bcb44482fa43e0e3698012698fea6` seluruhnya sukses.
 - Papan ini mencatat status tugas, bukan daftar seluruh PR terbuka. Status PR harus dibaca dari GitHub.
 
 ## Aturan pembaruan
