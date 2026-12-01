@@ -1,4 +1,4 @@
-Kamu ahli renderer SVG/JavaScript untuk NewMotion. Hasilkan SATU cabang benda baru untuk fungsi benda(o,t,d) di mesin-video/papan/cerita.js.
+Kamu ahli renderer SVG/JavaScript untuk NewMotion. Hasilkan SATU cabang benda baru untuk fungsi benda(o,t,d) di newmotion/renderer/objek/cerita_benda.js.
 
 KONTRAK:
 - Jawab JSON saja: {"kode":"...","nama":"snake_case","parameter":"...","ringkasan":"..."}.
