@@ -15,7 +15,7 @@ jalur renderer bebas dari impor paket genre.
 - Memindahkan blob `cerita_latar.js` tanpa mengubah isinya.
 - Menambah paket `newmotion.renderer.latar` dengan konstanta jalur kanonis.
 - Mengubah satu titik pembacaan latar di `pembentuk_html.py`; urutan penggabungan JS dipertahankan.
-- Memperbarui satu pemeriksaan `node --check` di workflow runtime agar menunjuk lokasi baru; tanpa perubahan langkah CI lainnya.
+- Memperbarui pemeriksaan `node --check` di workflow runtime dan fixture sumber `tests/test_renderer_efek.py` agar menunjuk lokasi baru.
 - Mengarahkan fixture inventaris latar pada `tests/test_frame_acuan.py` ke lokasi baru.
 - Menambah tes lokasi modul, pembacaan HTML, dan urutan relatif latar terhadap benda.
 - Papan status menandai MR-02 DIKERJAKAN.
