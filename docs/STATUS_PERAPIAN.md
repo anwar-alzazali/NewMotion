@@ -25,7 +25,7 @@ PR #96 hanya menambahkan dokumen perencanaan; PR tersebut bukan pelaksanaan Tuga
 | 26B | Frame acuan delta kait, pose/gerak, dan wajah | SELESAI | #122 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-1015-tugas-26b.md` |
 | 26C | Rig karakter: ruas, sendi, badan, lengan, lapisan, kaki dan sepatu | SELESAI | #123 (DRAF) | 30 Nov 2026 | `docs/log_kerja/2026-11-30-1400-tugas-26c.md` |
 
-| 27 | Katalog komponen UI papan untuk jalur manual | DIKERJAKAN | — | 1 Des 2026 | `docs/log_kerja/2026-12-01-0100-tugas-27.md` |
+| 27 | Paket opt-in wajah dan migrasi renderer objek | DIKERJAKAN | #127 | 1 Des 2026 | `docs/log_kerja/2026-12-01-0100-tugas-27.md` |
 
 ## Aturan pembaruan
 
