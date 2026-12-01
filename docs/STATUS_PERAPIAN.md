@@ -29,7 +29,8 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 | 26F | Ekspresi, keringat, dan lip-sync | BELUM | — | — | — |
 | 26G | Integrasi karakter–benda (duduk, setir, dorong mobil) | BELUM | — | — | — |
 | 27 | Paket opt-in wajah dan migrasi renderer objek | SELESAI | #127 (merged) | 1 Des 2026 | `docs/log_kerja/2026-12-01-0100-tugas-27.md` |
-| 28 | Rekonsiliasi dokumen terhadap keadaan repo | SELESAI | #128 | 1 Des 2026 | `docs/log_kerja/2026-12-01-2215-rekonsiliasi-dokumen.md` |\n| MR-02 | Migrasi fisik renderer latar ke `newmotion/renderer/latar/` | DIKERJAKAN | — | 1 Des 2026 | `docs/log_kerja/2026-12-01-2300-migrasi-renderer-02-latar.md` |
+| 28 | Rekonsiliasi dokumen terhadap keadaan repo | SELESAI | #128 | 1 Des 2026 | `docs/log_kerja/2026-12-01-2215-rekonsiliasi-dokumen.md` |
+| MR-02 | Migrasi fisik renderer latar ke `newmotion/renderer/latar/` | DIKERJAKAN | — | 1 Des 2026 | `docs/log_kerja/2026-12-01-2300-migrasi-renderer-02-latar.md` |
 
 ## Catatan rekonsiliasi PR (1 Desember 2026)
 
