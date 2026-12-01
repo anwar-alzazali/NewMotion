@@ -9,7 +9,7 @@ import pytest
 
 
 AKAR = Path(__file__).resolve().parents[1]
-RIG = AKAR / "mesin-video" / "papan" / "cerita_rig.js"
+RIG = AKAR / "newmotion" / "renderer" / "tokoh" / "cerita_rig.js"
 
 
 @pytest.mark.parametrize("atas", [True, False])
