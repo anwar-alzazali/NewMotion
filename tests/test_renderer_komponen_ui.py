@@ -201,7 +201,7 @@ def test_pembentuk_memuat_modul_sebelum_mesin_papan():
     lanjutan = 'JALUR_KOMPONEN_UI, "lanjutan.js"'
     informasi = 'JALUR_KOMPONEN_UI, "informasi.js"'
     visualisasi = 'JALUR_KOMPONEN_UI, "visualisasi.js"'
-    mesin = 'HERE, "papan", "papan.js"'
+    mesin = 'JALUR_KOMPONEN_UI, "papan.js"'
     assert sumber.index(dasar) < sumber.index(lanjutan) < sumber.index(informasi) < sumber.index(visualisasi) < sumber.index(mesin)
     css_modul = 'JALUR_KOMPONEN_UI, "komponen_ui.css"'
     assert css_modul in sumber and '"/*__KOMPONEN_UI__*/"' in sumber
