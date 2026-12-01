@@ -109,3 +109,11 @@ def _buat_html_sudah_dijaga(spec, dasar="."):
         tambahan = "window.TOKOH=" + json.dumps(data_tokoh(spec, dasar, kira)) + ";"
     return (f'<!doctype html><html lang="id"><head><meta charset="utf-8"><title>papan</title><style>{css}</style></head>'
             f'<body><script>window.SPEC={data};{tambahan}</script><script>{js}</script></body></html>')
+
+
+def buat_html(spec, dasar=".", sudah_dijaga=False):
+    """API pembentukan HTML; gerbang adab/dalil dijalankan kecuali telah dibuktikan lulus."""
+    if not sudah_dijaga:
+        from newmotion.pipeline.validasi import jaga_spek
+        jaga_spek(spec)
+    return _buat_html_sudah_dijaga(spec, dasar)
