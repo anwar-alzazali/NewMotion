@@ -12,7 +12,7 @@ AKAR = Path(__file__).resolve().parents[1]
 
 from newmotion.application.katalog_renderer import katalog  # noqa: E402
 from newmotion.renderer.tokoh.karakter.gerak import GERAK_BERULANG, GERAK_STATIS  # noqa: E402
-from lembar_semua_benda import main as buat_lembar_benda  # noqa: E402
+from newmotion.renderer.objek.lembar_semua_benda import main as buat_lembar_benda  # noqa: E402
 DIREKTORI = AKAR / "tests" / "data" / "frame_acuan"
 MANIFEST = json.loads((DIREKTORI / "manifest.json").read_text(encoding="utf-8"))
 KASUS = json.loads((DIREKTORI / "kasus.json").read_text(encoding="utf-8"))["kasus"]
@@ -504,7 +504,7 @@ def test_membuat_lembar_visual_semua_parameter_benda():
 
     from PIL import Image, ImageDraw, ImageFont
     from newmotion.pipeline.html.pembentuk import buat_html
-    import lembar_semua_benda
+    from newmotion.renderer.objek import lembar_semua_benda
     from playwright.sync_api import sync_playwright
 
     ukuran = json.loads(lembar_semua_benda.UKURAN.read_text(encoding="utf-8"))
