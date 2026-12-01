@@ -56,6 +56,7 @@ jobs:
           node --check newmotion/renderer/komposisi/cerita_panggung.js
           node --check newmotion/renderer/komponen_ui/dasar.js
           node --check newmotion/renderer/komponen_ui/lanjutan.js
+          node --check newmotion/renderer/komponen_ui/informasi.js
           node --check mesin-video/papan/cerita.js
           node --check bot/worker.js
       - name: Ruff pada berkas Python yang berubah (hanya galat baru yang menggagalkan)

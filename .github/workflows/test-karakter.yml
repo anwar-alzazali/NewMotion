@@ -64,6 +64,7 @@ jobs:
           node --check newmotion/renderer/komposisi/cerita_panggung.js
           node --check newmotion/renderer/komponen_ui/dasar.js
           node --check newmotion/renderer/komponen_ui/lanjutan.js
+          node --check newmotion/renderer/komponen_ui/informasi.js
           node --check mesin-video/papan/cerita.js
       - name: Validasi JSON Visual 3
         run: python -m json.tool mesin-video/papan/kisah/yajuj2_visual3.json > /dev/null
