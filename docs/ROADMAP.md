@@ -37,7 +37,7 @@ PR #126, **Draf komponen neuron dengan impuls bergerak**, tetap merupakan protot
 
 ## Kebersihan PR dan cabang
 
-- PR #117 adalah PR kanonis yang menyelesaikan Tugas 24. PR #115 dan #116 masih tercatat terbuka walaupun pekerjaan tersebut sudah digabung melalui #117; jangan melanjutkan keduanya sebagai jalur implementasi. Penutupan administratif perlu dilakukan terpisah.
+- PR #117 adalah PR kanonis yang menyelesaikan Tugas 24. PR #115 dan #116 ditutup pada 1 Desember 2026 sebagai duplikat.
 - PR #127 sudah merged ke `gpt/integrasi`, bukan otomatis ke `main`.
 - Pada pemeriksaan 1 Desember 2026, `gpt/integrasi` 63 commit di depan dan 4 commit di belakang `main`. Empat commit di `main` hanya menambah lalu menghapus tes; pohon berkas `main` kembali identik dengan pohon pada merge-base (`d9179b5f7486f15ac1881b79f065da28d8d76920`), sehingga tidak ada perubahan isi yang perlu disalin ke integrasi. Riwayat commit tetap divergen; jangan menggabungkan 63 commit ke `main` sampai rangkaian produksi diuji dan siap dirilis.
 
