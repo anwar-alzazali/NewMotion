@@ -1,3 +1,4 @@
+# ruff: noqa: E401, E701, E702, E731
 #!/usr/bin/env python3
 """Narasi otomatis lewat ElevenLabs (dijalankan di GitHub Actions; kunci di env ELEVENLABS_API_KEY).
 Pakai: python narasi_api.py teks.txt -o audio_manual/<slug>/narasi.mp3 --suara <voice_id> [--model eleven_v4]
