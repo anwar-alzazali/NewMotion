@@ -12,13 +12,13 @@ from functools import lru_cache
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[2]
-CERITA_JS = AKAR / "mesin-video" / "papan" / "cerita.js"
+CERITA_JS = AKAR / "newmotion" / "renderer" / "runtime" / "cerita.js"
 CERITA_EFEK_JS = AKAR / "newmotion" / "renderer" / "efek" / "cerita_efek.js"
 CERITA_TEKS_JS = AKAR / "newmotion" / "renderer" / "teks" / "cerita_teks.js"
 CERITA_PANGGUNG_JS = AKAR / "newmotion" / "renderer" / "komposisi" / "cerita_panggung.js"
 CERITA_KAMERA_JS = AKAR / "newmotion" / "renderer" / "kamera" / "cerita_kamera.js"
 CERITA_BENDA_JS = AKAR / "newmotion" / "renderer" / "objek" / "cerita_benda.js"
-PAPAN_JS = AKAR / "mesin-video" / "papan" / "papan.js"
+PAPAN_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "papan.js"
 KOMPONEN_UI_DASAR_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "dasar.js"
 KOMPONEN_UI_LANJUTAN_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "lanjutan.js"
 KOMPONEN_UI_INFORMASI_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "informasi.js"
