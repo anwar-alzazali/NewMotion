@@ -27,7 +27,7 @@ Dokumen ini melacak **pemindahan fisik modul**, bukan pemecahan internal JavaScr
 | 4 | `cerita_panggung.js`, `cerita_kait.js`, fungsi `kamera()` dari `cerita_efek.js` | `newmotion/renderer/komposisi/` dan `newmotion/renderer/kamera/` | **SELESAI — PR #132 merged** |
 | 5 | `cerita_efek.js`, `cerita_teks.js` | `newmotion/renderer/efek/`, `newmotion/renderer/teks/` | **SELESAI — PR #134 merged** |
 | 6 | `papan.js`, `papan.css` (komponen `K.*`) | `newmotion/renderer/komponen_ui/` | **SELESAI — 06A–06E, PR #136 merged** |
-| 7 | `render.py`, `audio.py`, `subtitle.py`, `papan_buat.py` | `newmotion/pipeline/frame`, `pipeline/audio`, `pipeline/mp4` | **BERJALAN — 07A dan 07B selesai; kelompok tersisa belum dimulai** |
+| 7 | `render.py`, `audio.py`, `subtitle.py`, `papan_buat.py` | `newmotion/pipeline/frame`, `pipeline/audio`, `pipeline/mp4` | **BERJALAN — 07A, 07B, dan 07C selesai; orkestrasi 07D belum dimulai** |
 
 ## Di luar renderer
 
@@ -50,5 +50,6 @@ Dokumen ini melacak **pemindahan fisik modul**, bukan pemecahan internal JavaScr
 - PR #136 **merged** ke `gpt/integrasi` pada 1 Desember 2026, merge commit `4fd125692e8665b9fda2d350f8418677fb9d5dda`. Seluruh 53 komponen `K.*` dan CSS terkait telah dipindahkan; tiga workflow pada HEAD `cd530c1733b10d919e1d35601ac7ff6de87cfcb9` seluruhnya sukses setelah perbaikan baseline tes visual.
 - PR #138 **merged** ke `gpt/integrasi` pada 1 Desember 2026, merge commit `23ce79401d8d3f73f4987d3fa5783b61eaa762c1`. Implementasi `render_cepat()` dan `periksa_html()` kini berada di `newmotion/pipeline/frame/render.py`; file lama `mesin-video/papan/render.py` tetap menjadi shim kompatibilitas. Blob implementasi dipindahkan identik; tes lokasi modul, identitas fungsi shim, signature API, dan impor CLI lulus. Workflow runtime dan adab pada HEAD `72fab727b86351526ee9597da740e803ebda80ab` sukses.
 - PR #140 **merged** ke `gpt/integrasi` pada 1 Desember 2026, merge commit `3222eaf069907e8776d69a48f6d8ea8c2994a248`. Implementasi `durasi_audio()`, `campur_rekaman()`, `render_audio_final()`, dan `efek_kartu_dalil()` berada di `newmotion/pipeline/audio/audio.py`; `mesin-video/papan/audio.py` menjadi shim. API/signature dipertahankan dan seluruh workflow runtime serta adab pada HEAD `1fc4996fca3bcb44482fa43e0e3698012698fea6` sukses.
-- Tahap 7 keseluruhan belum selesai. `subtitle.py` dan orkestrasi `papan_buat.py` belum dimigrasikan. Tujuan `subtitle.py` tetap mengikuti peta awal, yaitu `newmotion/pipeline/mp4/`; urutan dan pembagian kerja lanjutan perlu dikunci sebelum implementasi.
+- PR #142 **merged** ke `gpt/integrasi` pada 1 Desember 2026, merge commit `4321bfb7d3e74c12fa813e873ba92b802a8fb9c0`. Implementasi `frasa()` dan `pasang_waktu()` berada di `newmotion/pipeline/mp4/subtitle.py`; `mesin-video/papan/subtitle.py` menjadi shim dengan identitas fungsi dan signature tetap. Runtime dan adab pada HEAD `37986b59f39b18a0e7c3aa20675190c32c9dbd37` sukses.
+- Tahap 7 keseluruhan belum selesai. 07A–07C telah selesai; orkestrasi `papan_buat.py` masih berada di jalur lama dan menjadi pekerjaan berikutnya. Batas dan urutan CLI harus dipertahankan.
 - Status pada tabel diperbarui hanya setelah PR tahap terkait merged dan pemeriksaan kontrak/CI pada HEAD hasil merge selesai. PR terbuka atau branch yang sekadar memuat file tujuan belum berarti tahap selesai.
