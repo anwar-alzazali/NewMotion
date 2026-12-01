@@ -2,18 +2,12 @@
 from __future__ import annotations
 
 import re
-import sys
 from functools import lru_cache
 from pathlib import Path
 
 from newmotion.domain.katalog_renderer import CERITA_PANGGUNG_JS
+from newmotion.renderer.tokoh.karakter.katalog import katalog_kemampuan
 
-AKAR = Path(__file__).resolve().parents[2]
-PAKET_RENDERER = AKAR / "mesin-video" / "papan"
-if str(PAKET_RENDERER) not in sys.path:
-    sys.path.insert(0, str(PAKET_RENDERER))
-
-from karakter.katalog import katalog_kemampuan  # noqa: E402
 
 HADAP = ("depan", "kanan", "kiri")
 SUKU = ("umum", "arab")
@@ -27,7 +21,7 @@ def _baca(jalur: str) -> dict:
     pose = [item["nama"] for item in katalog if item["jenis"] == "pose"]
     aksi = [item["nama"] for item in katalog if item["jenis"] == "gerak"]
 
-    sumber_pose = sumber.with_name("cerita_pose.js")
+    sumber_pose = Path(__file__).resolve().parents[1] / "renderer" / "tokoh" / "cerita_pose.js"
     teks_pose = sumber_pose.read_text(encoding="utf-8") if sumber_pose.is_file() else s
     a = teks_pose.index("const POSE = {")
     blok_pose = teks_pose[a:teks_pose.index("function poseGerak(", a)]
@@ -40,7 +34,7 @@ def _baca(jalur: str) -> dict:
         m.group(1): m.group(2)
         for m in re.finditer(r'^\s{4}(\w+): \{ sudut: "(\w+)"', blok, re.MULTILINE)
     }
-    sumber_wajah = sumber.with_name("cerita_wajah.js")
+    sumber_wajah = Path(__file__).resolve().parents[1] / "renderer" / "tokoh" / "cerita_wajah.js"
     teks_wajah = sumber_wajah.read_text(encoding="utf-8") if sumber_wajah.is_file() else s
     penutup = sorted(set(re.findall(r'b\.penutup_kepala === "([a-z_]+)"', teks_wajah)))
     return {
