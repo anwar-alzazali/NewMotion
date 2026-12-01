@@ -75,7 +75,7 @@ def _baca(jalur: str) -> tuple[dict, ...]:
     return tuple(sorted(entri, key=lambda item: (item["nama"], item["jenis"])))
 
 
-def katalog_kemampuan(jalur: Path = CERITA_POSE_JS -> tuple[dict, ...]:
+def katalog_kemampuan(jalur: Path = CERITA_POSE_JS) -> tuple[dict, ...]:
     """Satu katalog: satu baris per pasangan (nama, jenis)."""
     return _baca(str(Path(jalur).resolve()))
 
