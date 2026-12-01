@@ -140,7 +140,7 @@ SUPPORTED_JENIS = frozenset({
 })
 CERITA_JS = ROOT / "mesin-video" / "papan" / "cerita.js"
 CERITA_POSE_JS = ROOT / "mesin-video" / "papan" / "cerita_pose.js"
-CERITA_BENDA_JS = ROOT / "mesin-video" / "papan" / "cerita_benda.js"
+CERITA_BENDA_JS = ROOT / "newmotion" / "renderer" / "objek" / "cerita_benda.js"
 CERITA_LATAR_JS = ROOT / "mesin-video" / "papan" / "cerita_latar.js"
 
 
