@@ -2,7 +2,7 @@
 
 Papan status tunggal untuk rangkaian perapian arsitektur. Rincian tujuan, lingkup, dependensi,
 kriteria selesai, dan pembatalan ada di `docs/TUGAS_GPT.md`.
-PR #96 hanya menambahkan dokumen perencanaan; PR tersebut bukan pelaksanaan Tugas 10 atau fitur Tugas 11.
+PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas teknis.
 
 | Nomor | Tugas | Status | PR | Tanggal | Log |
 |---:|---|---|---|---|---|
@@ -31,6 +31,15 @@ PR #96 hanya menambahkan dokumen perencanaan; PR tersebut bukan pelaksanaan Tuga
 | 26G | Integrasi karakter–benda (duduk, setir, dorong mobil) | BELUM | — | — | — |
 | 27 | Paket opt-in wajah dan migrasi renderer objek | SELESAI | #127 (merged) | 1 Des 2026 | `docs/log_kerja/2026-12-01-0100-tugas-27.md` |
 | 28 | Rekonsiliasi dokumen terhadap keadaan repo | DIKERJAKAN | — | 1 Des 2026 | `docs/log_kerja/2026-12-01-2215-rekonsiliasi-dokumen.md` |
+
+## Catatan rekonsiliasi PR (1 Desember 2026)
+
+- PR #127 **merged** ke `gpt/integrasi` pada commit `deea86d4428125c076e41f409a38326a24fe0489`; status Tugas 27 SELESAI.
+- PR #123 dan #124 **merged** ke `gpt/integrasi`; label DRAF pada deskripsi PR #123 adalah teks deskripsi lama, bukan status GitHub saat ini.
+- PR #117 adalah pelaksanaan kanonis Tugas 24 dan sudah merged. PR #115 dan #116 masih open tetapi merupakan jalur lama yang tumpang tindih; keduanya bukan pekerjaan aktif dan perlu penutupan administratif terpisah.
+- PR #126 masih open sebagai DRAF dan menunggu pemeriksaan visual pemilik; jangan merge sebelum persetujuan.
+- Papan ini mencatat status tugas, bukan daftar seluruh PR terbuka. Status PR harus dibaca dari GitHub.
+
 
 ## Aturan pembaruan
 
