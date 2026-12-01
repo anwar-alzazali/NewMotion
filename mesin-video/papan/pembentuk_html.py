@@ -64,6 +64,8 @@ def _buat_html_sudah_dijaga(spec, dasar="."):
         + "\n"
         + open(os.path.join(JALUR_KOMPONEN_UI, "informasi.js"), encoding="utf-8").read()
         + "\n"
+        + open(os.path.join(JALUR_KOMPONEN_UI, "visualisasi.js"), encoding="utf-8").read()
+        + "\n"
         + open(os.path.join(HERE, "papan", "papan.js"), encoding="utf-8").read()
     )
     if spec.get("cerita"):

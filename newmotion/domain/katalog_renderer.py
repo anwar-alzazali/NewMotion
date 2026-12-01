@@ -22,6 +22,7 @@ PAPAN_JS = AKAR / "mesin-video" / "papan" / "papan.js"
 KOMPONEN_UI_DASAR_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "dasar.js"
 KOMPONEN_UI_LANJUTAN_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "lanjutan.js"
 KOMPONEN_UI_INFORMASI_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "informasi.js"
+KOMPONEN_UI_VISUALISASI_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "visualisasi.js"
 
 # Parameter umum yang dipakai renderer untuk semua jenis (posisi/tampilan), bukan keadaan cerita.
 UMUM = frozenset({"x", "y", "s", "op", "at", "jenis", "kabur", "depan", "belakang", "hias", "seed", "warna"})
@@ -111,7 +112,7 @@ def katalog_komponen(jalur: Path = PAPAN_JS) -> dict[str, dict]:
     """Semua komponen UI papan (tipe di spesifikasi papan, bukan benda cerita)."""
     hasil = _baca_komponen(str(jalur))
     if jalur == PAPAN_JS:
-        for modul in (KOMPONEN_UI_DASAR_JS, KOMPONEN_UI_LANJUTAN_JS, KOMPONEN_UI_INFORMASI_JS):
+        for modul in (KOMPONEN_UI_DASAR_JS, KOMPONEN_UI_LANJUTAN_JS, KOMPONEN_UI_INFORMASI_JS, KOMPONEN_UI_VISUALISASI_JS):
             if modul.is_file():
                 hasil.update(_baca_komponen(str(modul)))
     return hasil

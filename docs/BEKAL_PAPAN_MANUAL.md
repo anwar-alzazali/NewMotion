@@ -238,7 +238,7 @@ Lembar kontak + video + hasil `periksa.py`. GAGAL = kerusakan teknis atau batas 
 - kode: - [parameter: baris, kec, sorot]
 - kolom: - (boleh berisi anak)
 - kuis: kuis pilihan ganda (hitung mundur lalu jawaban benar menyala) [parameter: benar, jawab, opsi, pilih, tanya]
-- layarhp: layar HP berisi ikon: kepadatan berubah (sebelum/sesudah ubah DPI / lebar terkecil) [parameter: bunyi, jumlah, kolom_akhir, kolom_awal, label, label2, lebar, masuk, ubah]
+- layarhp: layar HP berisi ikon: kepadatan berubah (sebelum/sesudah ubah DPI / lebar terkecil) [parameter: jumlah, kolom_akhir, kolom_awal, label, label2, lebar, masuk, ubah]
 - lembar: lembar kerja tiruan (spreadsheet generik) [parameter: baris, judul, kolom, langkah, lebar_kolom, pilih]
 - lencana: - [parameter: item, jeda, warna]
 - login: formulir / login (tiruan generik) [parameter: bidang, galat, hasil, jeda, judul, ketuk, mulai, tombol]
