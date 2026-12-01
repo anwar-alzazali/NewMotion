@@ -8,8 +8,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
-FOLDER = Path(__file__).resolve().parents[2] / "mesin-video" / "aset" / "suara"
-JALUR_SPEK = "aset/suara"  # papan_buat.cari() mencari relatif ke folder mesin-video
+FOLDER = Path(__file__).resolve().parents[2] / "newmotion" / "aset" / "suara"
+JALUR_SPEK = "aset/suara"  # pipeline NewMotion mencari relatif ke akar paket
 
 SUASANA = {
     "air_mengalir": "aliran air", "angin_gurun": "angin padang tandus", "angin_sejuk": "angin lembut",
