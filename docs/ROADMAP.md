@@ -1,73 +1,53 @@
 # Roadmap NewMotion
 
-Prioritas pemilik: **Kisah Islami dulu**. Genre lain (komedi, edukasi/NGOPAI, cerita anak) baru dibuka setelah
-beberapa video Kisah Islami lengkap dibuat lewat jalur ini, lulus `periksa.py`, dan disetujui pemilik secara
-konsisten — satu video yang kebetulan berhasil belum cukup. Diperbarui 29 Nov 2026.
+Prioritas produk: **Kisah Islami**. Genre komedi, edukasi/NGOPAI, dan cerita anak tetap dipisah sebagai paket genre; pembukaan produksi rutin genre lain menunggu beberapa video Kisah Islami selesai, diperiksa, dan disetujui pemilik.
 
-## Sudah jadi (di main)
+> **Cakupan dokumen:** status arsitektur di cabang `gpt/integrasi`, bukan pernyataan bahwa seluruh perubahan sudah ada di `main`. Terakhir direkonsiliasi 1 Desember 2026. Papan status tugas tetap hanya `docs/STATUS_PERAPIAN.md`.
 
-- **Bot Mesin KONTEN** di repo ini: ide/naskah → dalil → tinjauan → pratinjau visual → final → statistik.
-- **Jalur hibrida:** naskah LLM (skill + validator + pemeriksa naskah terhadap dalil), sutradara LLM dengan
-  katalog renderer otomatis, periksa visual (vision) + revisi rencana, narasi ElevenLabs satu permintaan dengan
-  intonasi dan jeda, render final bersuara. Model per tahap dan cadangan di `config/model.toml`.
-- **Jalur manual tanpa LLM:** JSON lengkap (visual + narasi) dari AI sesi chat atau AI berakses GitHub →
-  narasi sekali → render → periksa. Bekal dan prompt siap pakai (`/bekal`, `/prompt`).
-- **Renderer:** ±140 benda vektor, tokoh bersendi lima sudut (Lapis A 0 temuan), wajah perempuan santun,
-  figuran Arab, tampak samping/belakang utuh, kait kendaraan/kursi, interaksi serah-terima benda, tata letak
-  dari ukuran benda, visual konsep abstrak, laut terbelah bergaya ombak Nuh, ciri raja Mesir kuno.
-- **Belajar:** revisi pemilik dan naskah final disimpan sebagai pelajaran; pembuat draf komponen renderer;
-  antrean kebutuhan renderer; statistik tayang + analisis dengan kekuatan bukti.
+## Fondasi produk
 
-## Sekarang
+- Bot Telegram Mesin KONTEN dan alur produksi naskah, tinjauan, pratinjau, produksi final, serta statistik.
+- Jalur hibrida: penulisan naskah, pemeriksaan dalil, pengarahan genre, pemeriksaan visual, narasi/TTS, dan render.
+- Jalur manual tanpa LLM: JSON lengkap (visual dan narasi), validasi, narasi, dan render.
+- Visual Kisah Islami menggunakan renderer vektor; aturan adab/dalil berada di paket genre dan harus tetap menjadi gerbang sebelum render.
+- Detail penggunaan operasional, rahasia, biaya, dan pemecahan masalah ada di `docs/CARA_PAKAI.md`.
 
-1. **Uji video gabungan pertama** lewat bot (naskah Firaun sudah menunggu di tombol Lanjut): nilai pratinjau
-   visual, lalu final bersuara. Ini bukti pertama jalur hibrida dari ujung ke ujung.
-2. **Uji jalur manual dengan narasi sungguhan** (satu JSON pendek) untuk memastikan ElevenLabs + penyelarasan
-   waktu berjalan di Actions.
-3. Perbaiki temuan dari dua uji di atas sebelum menambah fitur.
+## Capaian arsitektur di `gpt/integrasi`
 
-## Berikutnya (setelah uji video lolos)
+- Tugas 10–25: baseline acuan, katalog kemampuan, gerbang render, pemisahan tanggung jawab, arah dependensi, pemecahan `cerita.js`, modularisasi antrean, dan penghapusan shim/legacy yang telah disetujui.
+- Tugas 26A–26C: pemetaan kemampuan, frame acuan delta, dan kontrak/implementasi awal rig. Rincian serta batas bukti tiap tahap ada di log masing-masing.
+- Tugas 27: opsi wajah opt-in, katalog UI papan, dan pemindahan renderer benda ke `newmotion/renderer/objek/`. PR #127 telah di-merge ke `gpt/integrasi` pada commit `deea86d4428125c076e41f409a38326a24fe0489`.
+- Pemilik proses dan batas antar-lapisan: `docs/TANGGUNG_JAWAB.md`.
+- Status fisik migrasi renderer: `docs/PETA_MIGRASI_RENDERER.md`.
 
-- **Studio Alur** (`docs/TUGAS_ANTARMUKA.md`): halaman web alur produksi node per node, pratinjau, edit
-  tokoh/figuran per beat. UI-3 dst. dibuka dengan berkas izin setelah uji video lolos.
-- Komponen renderer dari naskah nyata berikutnya (`docs/ATURAN_KOMPONEN.md`), termasuk penghalusan
-  dinding air runtuh bila diminta.
-- Verifikasi dalil opsional untuk jalur manual (membaca `sub` di teks layar).
+## Pekerjaan berikutnya
 
-## Nanti (bersyarat)
+Urutan kemampuan karakter yang belum selesai:
 
-- **Genre lain** sebagai paket terpisah di `newmotion/paket_genre/` (fondasi pemisahan genre sudah ada),
-  dimulai setelah beberapa video Kisah Islami konsisten.
-- Pengisi statistik otomatis dari API Facebook Page (`statistik_video.ambil_dari_facebook`).
-- Usulan pedoman dari statistik setelah ±20–30 video tercatat (disetujui pemilik, tidak otomatis).
+1. **26D — Anchor universal dan IK:** anchor lintas aset, transformasi lokal/dunia, dan laporan target IK yang tidak terjangkau.
+2. **26E — Pose dan gerak:** evaluasi pose/gerak memakai katalog kanonis, rig, dan anchor.
+3. **26F — Ekspresi, keringat, lip-sync:** ekspresi lintas sudut dan sinkronisasi visem.
+4. **26G — Integrasi karakter–benda:** duduk di jok/kursi/sofa, interaksi setir, dan mendorong mobil. Fitur dorong mobil dari riwayat Tugas 11 telah digabung ke cakupan 26G, bukan pekerjaan terpisah.
+
+Setiap tahap 26D–26G harus mengikuti dependensi, lingkup, kriteria selesai, dan persetujuan visual yang ditetapkan di `docs/TUGAS_GPT.md`. Jangan memulai tahap berikutnya dengan menganggap hasil visual tahap sebelumnya sudah disetujui bila belum ada bukti persetujuan.
+
+## Prototipe terpisah
+
+PR #126, **Draf komponen neuron dengan impuls bergerak**, tetap merupakan prototipe terpisah dan berstatus DRAF. PR tersebut menunggu pemeriksaan visual pemilik; bukan bagian dari Tugas 27 dan tidak boleh dianggap sebagai kemampuan produksi yang sudah disetujui.
+
+## Kebersihan PR dan cabang
+
+- PR #117 adalah PR kanonis yang menyelesaikan Tugas 24. PR #115 dan #116 masih tercatat terbuka walaupun pekerjaan tersebut sudah digabung melalui #117; jangan melanjutkan keduanya sebagai jalur implementasi. Penutupan administratif perlu dilakukan terpisah.
+- PR #127 sudah merged ke `gpt/integrasi`, bukan otomatis ke `main`.
+- Pada pemeriksaan 1 Desember 2026, perbandingan `main...gpt/integrasi` menunjukkan 63 commit di depan dan 4 commit di belakang. Karena cabang divergen, jangan menyatakan keduanya sinkron atau menggabungkan ke `main` tanpa rekonsiliasi khusus.
+
+## Studio Alur dan pengembangan fitur
+
+Studio Alur mengikuti `docs/TUGAS_ANTARMUKA.md`; UI-3 dan seterusnya tetap menunggu izin eksplisit pemilik. Permintaan komponen dari naskah nyata mengikuti `docs/ATURAN_KOMPONEN.md`. Jangan membuka pekerjaan paralel baru tanpa instruksi dan dasar bukti.
 
 ## Bukan tujuan
 
-- Gambar AI di Kisah Islami (renderer vektor tetap satu-satunya sumber visual).
-- Workflow yang berjalan otomatis pada setiap push (kuota Actions).
-- Proyek paralel baru sebelum ada bukti video yang konsisten.
-
-## Perapian arsitektur
-
-Peta pemilik proses: [docs/TANGGUNG_JAWAB.md](TANGGUNG_JAWAB.md). Urutan tugas, dependensi,
-kriteria selesai, dan aturan pengerjaan: [docs/TUGAS_GPT.md](TUGAS_GPT.md). Satu-satunya papan status:
-[docs/STATUS_PERAPIAN.md](STATUS_PERAPIAN.md).
-
-Urutan saat ini: Tugas 10 frame acuan menyeluruh → Tugas 11 fitur mendorong mobil → Tugas 12 katalog
-karakter tunggal → Tugas 13 gerbang render → Tugas 14–15 pemisahan orkestrasi dan arah impor →
-Tugas 16–23 pemecahan lengkap `cerita.js` (latar, benda, kait/IK, pose/gerak, wajah/lip-sync/pakaian,
-teks, efek, perakitan panggung) → Tugas 24 antrean naskah → Tugas 25 penghapusan shim/legacy setelah
-aturan dipindahkan, diuji, dan disetujui pemilik.
-
-Pemisahan `cerita.js` harus mempertahankan hasil katalog sebelum/sesudah identik. Inventaris final
-berdasarkan pencarian penuh pada commit `4378c2b` tercantum di `docs/TUGAS_GPT.md`: pembaca langsung
-mencakup `mesin-video/papan_buat.py:379` (titik tunggal penyisipan melalui `buat_html()`), katalog
-renderer, kemampuan tokoh, validator papan manual, pengarah naskah Kisah Islami, dan `uji_tokoh.py`;
-penulis tunggal adalah `newmotion/application/penerbit_komponen.py`. Semua pemanggil `buat_html()`
-tercakup sebagai satu kelompok tidak langsung, bukan daftar berkas yang harus diubah satu per satu.
-Penerbit bergantung pada penanda fungsi benda dan titik kait; rincian tes, workflow, serta syarat
-mempertahankan penanda tercantum di `docs/TUGAS_GPT.md`. Tidak ditemukan pembaca dinamis lain atau
-glob `*.js`; `test_genre.py:154` tidak membaca `cerita.js`. Pada awal Tugas 17–23 cukup jalankan
-perintah grep ringan yang ditetapkan di `docs/TUGAS_GPT.md` untuk menangkap rujukan baru, bukan
-mengulang audit penuh. Perapian tidak boleh mengubah hasil video lama; setiap perubahan visual
-menunggu pemeriksaan pemilik.
+- Gambar AI untuk renderer Kisah Islami; visual tetap vektor.
+- Workflow otomatis pada setiap push jika tidak diperlukan.
+- Menyatukan kebijakan genre ke renderer atau menghapus pemisahan paket genre.
+- Menganggap CI hijau sebagai persetujuan visual pemilik.
