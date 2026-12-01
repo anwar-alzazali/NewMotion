@@ -9,7 +9,7 @@ from newmotion.application.katalog_renderer import katalog
 
 
 AKAR = Path(__file__).resolve().parents[1]
-JALUR = AKAR / "mesin-video" / "papan" / "lembar_semua_benda.py"
+JALUR = AKAR / "newmotion" / "renderer" / "objek" / "lembar_semua_benda.py"
 SPESIFIKASI = importlib.util.spec_from_file_location("lembar_semua_benda", JALUR)
 assert SPESIFIKASI and SPESIFIKASI.loader
 LEMBAR = importlib.util.module_from_spec(SPESIFIKASI)
