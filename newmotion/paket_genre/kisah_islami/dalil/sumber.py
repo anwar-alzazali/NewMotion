@@ -55,7 +55,7 @@ def ambil_hadis(kitab: str, nomor: int | str) -> dict:
 
 
 class SumberDalilResmi:
-    """Antarmuka kompatibel untuk penjaga kartu dalil mesin-video."""
+    """Antarmuka kompatibel untuk penjaga kartu dalil lama."""
 
     def teks_ayat(self, surah: int, ayat: int) -> str:
         return ambil_ayat(surah, ayat)["teks_arab"]
