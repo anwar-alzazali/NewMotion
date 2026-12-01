@@ -25,11 +25,11 @@ jobs:
           python -m pip install -e '.[uji,render]'
           python -m playwright install --with-deps chromium
       - name: Ukur seluruh benda
-        run: python mesin-video/papan/ukur_benda.py
+        run: python -m newmotion.domain.ukur_benda
       - name: Uji tokoh lapis A
-        run: python mesin-video/papan/uji_tokoh.py -o hasil/uji_tokoh
+        run: python -m newmotion.renderer.tokoh.uji_tokoh -o hasil/uji_tokoh
       - name: Buat lembar semua benda (dua keadaan)
-        run: python mesin-video/papan/lembar_semua_benda.py
+        run: python -m newmotion.renderer.objek.lembar_semua_benda
       - name: Ringkasan jumlah benda, ukuran, dan temuan Lapis A
         if: always()
         shell: bash
