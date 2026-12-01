@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import Any
 
 AKAR = Path(__file__).resolve().parents[2]
-FOLDER_REFERENSI = AKAR / "mesin-video" / "papan" / "kisah"
+FOLDER_REFERENSI = AKAR / "newmotion" / "data" / "kisah"
 REFERENSI = ("nuh1", "mahsyar1", "yajuj1", "yajuj2")
 
 # Kunci shot yang mengubah tampilan lingkungan (bukan kamera/benda/boneka/teks/waktu).
