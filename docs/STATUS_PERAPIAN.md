@@ -24,13 +24,12 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 | 26A | Pemetaan kemampuan karakter (dokumen) | SELESAI | #121 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-1200-tugas-26.md` |
 | 26B | Frame acuan delta kait, pose/gerak, dan wajah | SELESAI | #122 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-1015-tugas-26b.md` |
 | 26C | Rig karakter: ruas, sendi, badan, lengan, lapisan, kaki dan sepatu | SELESAI | #123 (merged); #124 (solver IK, merged) | 30 Nov 2026 | `docs/log_kerja/2026-11-30-1400-tugas-26c.md` |
-
 | 26D | Anchor universal dan IK | BELUM | — | — | — |
 | 26E | Pose dan gerak berbasis rig/anchor | BELUM | — | — | — |
 | 26F | Ekspresi, keringat, dan lip-sync | BELUM | — | — | — |
 | 26G | Integrasi karakter–benda (duduk, setir, dorong mobil) | BELUM | — | — | — |
 | 27 | Paket opt-in wajah dan migrasi renderer objek | SELESAI | #127 (merged) | 1 Des 2026 | `docs/log_kerja/2026-12-01-0100-tugas-27.md` |
-| 28 | Rekonsiliasi dokumen terhadap keadaan repo | DIKERJAKAN | — | 1 Des 2026 | `docs/log_kerja/2026-12-01-2215-rekonsiliasi-dokumen.md` |
+| 28 | Rekonsiliasi dokumen terhadap keadaan repo | SELESAI | #128 | 1 Des 2026 | `docs/log_kerja/2026-12-01-2215-rekonsiliasi-dokumen.md` |
 
 ## Catatan rekonsiliasi PR (1 Desember 2026)
 
