@@ -1,7 +1,7 @@
 """Lembar uji tokoh: ukuran "bagus" untuk renderer boneka bersendi di cerita_panggung.js.
 
 Merender setiap pose/aksi dari beberapa sudut lewat jalur yang sama dengan video
-(HTML dari papan_buat.buat_html yang memuat cerita_panggung.js, di Chromium), lalu:
+(HTML dari pembentuk HTML NewMotion yang memuat cerita_panggung.js, di Chromium), lalu:
 
   Lapis A (otomatis, dari kait window.__catatBoneka di cerita_panggung.js)
     A1 panjang tulang tetap      paha, betis, lengan atas, lengan bawah tidak memanjang/memendek
@@ -16,8 +16,8 @@ Merender setiap pose/aksi dari beberapa sudut lewat jalur yang sama dengan video
     versi *_kecil.png  ukuran layar HP (keterbacaan)
 
 Pemakaian (dari akar repo):
-  python mesin-video/papan/uji_tokoh.py -o hasil/uji_tokoh
-  python mesin-video/papan/uji_tokoh.py -o hasil/uji_tokoh --chrome /usr/bin/google-chrome
+  python -m newmotion.renderer.tokoh.uji_tokoh -o hasil/uji_tokoh
+  python -m newmotion.renderer.tokoh.uji_tokoh -o hasil/uji_tokoh --chrome /usr/bin/google-chrome
 Hasil: lembar PNG, laporan.json, laporan.md. Kode keluar 0 kecuali --ketat dan ada temuan A.
 """
 from __future__ import annotations
@@ -30,9 +30,9 @@ import sys
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[3]
-PAPAN = AKAR / "mesin-video" / "papan"
+PAPAN = AKAR / "newmotion" / "data" / "kisah"
 JALUR_TOKOH = AKAR / "newmotion" / "renderer" / "tokoh"
-sys.path.insert(0, str(AKAR / "mesin-video"))
+
 
 # Sudut yang wajib bisa digambar renderer. Nilai = kunci boneka yang dipakai cerita_panggung.js saat ini.
 # "tiga_perempat" sementara memakai `arah` (hanya kepala menoleh) karena badan 3/4 belum ada;
@@ -89,7 +89,7 @@ def spek_lembar(baris: list[tuple[str, list[tuple[str, dict]]]], durasi: float) 
 
 def render(spek: dict, waktu: list[float], kerja: Path, nama: str, chrome: str | None, ambil_serah: bool = False):
     """Render spek pada beberapa detik. Kembalikan [(png_bytes, catatan_boneka)] per waktu."""
-    from papan_buat import buat_html
+    from newmotion.pipeline.html.pembentuk import buat_html
     from playwright.sync_api import sync_playwright
 
     html = buat_html(json.loads(json.dumps(spek)), str(PAPAN))
