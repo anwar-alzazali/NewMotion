@@ -1,6 +1,5 @@
 """Efek suara sintetis (numpy) untuk papan: tanpa berkas luar, tanpa biaya.
 campur(events, durasi, path_wav): events = [[detik, jenis, volume], ...]"""
-"""
 # ruff: noqa: E702, E731
 import wave
 import numpy as np
