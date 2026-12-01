@@ -35,8 +35,8 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 
 - PR #127 **merged** ke `gpt/integrasi` pada commit `deea86d4428125c076e41f409a38326a24fe0489`; status Tugas 27 SELESAI.
 - PR #123 dan #124 **merged** ke `gpt/integrasi`; label DRAF pada deskripsi PR #123 adalah teks deskripsi lama, bukan status GitHub saat ini.
-- PR #117 adalah pelaksanaan kanonis Tugas 24 dan sudah merged. PR #115 dan #116 masih open tetapi merupakan jalur lama yang tumpang tindih; keduanya bukan pekerjaan aktif dan perlu penutupan administratif terpisah.
-- PR #126 masih open sebagai DRAF dan menunggu pemeriksaan visual pemilik; jangan merge sebelum persetujuan.
+- PR #117 adalah pelaksanaan kanonis Tugas 24 dan sudah merged. PR #115 dan #116 ditutup pada 1 Desember 2026 sebagai duplikat.
+- PR #126 masih open sebagai DRAF dan menunggu bukti MP4 pada HEAD terbaru; tidak memerlukan persetujuan visual rutin pemilik.
 - Papan ini mencatat status tugas, bukan daftar seluruh PR terbuka. Status PR harus dibaca dari GitHub.
 
 
@@ -46,4 +46,4 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 - Jangan mengubah status tugas lain; catat hambatan di log tugas sendiri dan minta pemilik memperbarui penugasan bila perlu.
 - Gunakan hanya status `BELUM`, `DIKERJAKAN`, `SELESAI`, atau `MACET`.
 - Satu tugas = satu branch = satu PR ke `gpt/integrasi`.
-- PR yang mengubah hasil visual/gambar menunggu pemeriksaan pemilik sebelum merge.
+- PR yang mengubah hasil visual/gambar mengikuti kriteria teknis yang sama: CI dan tes lulus serta bukti render tidak menunjukkan kerusakan besar. Penyempurnaan estetika minor dilakukan pada pratinjau video produksi; tidak menunggu persetujuan visual rutin pemilik.
