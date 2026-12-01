@@ -159,7 +159,7 @@ def test_renderer_mendukung_pengendara_terikat_dan_lepas_saat_jatuh():
     akar = Path(__file__).parents[1] / "mesin-video" / "papan"
     sumber = (akar / "cerita_panggung.js").read_text(encoding="utf-8")
     kait = (akar / "cerita_kait.js").read_text(encoding="utf-8")
-    pose = (akar / "cerita_pose.js").read_text(encoding="utf-8")
+    pose = (Path(__file__).resolve().parents[1] / "newmotion" / "renderer" / "tokoh" / "cerita_pose.js").read_text(encoding="utf-8")
     # Status lepas dan integrasi kendaraan tetap di renderer; pose berkendara dimiliki modul pose.
     assert "b.kendaraan_id" in kait
     assert "b.lepas_kendaraan_at" in sumber
