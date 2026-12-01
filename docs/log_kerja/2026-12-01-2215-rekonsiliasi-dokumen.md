@@ -10,7 +10,7 @@ Basis PR: `gpt/integrasi` pada merge commit PR #127 `deea86d4428125c076e41f409a3
 - GitHub PR #127: `merged=true`, merged 1 Desember 2026, merge commit `deea86d4428125c076e41f409a38326a24fe0489`.
 - GitHub PR #123 dan #124: keduanya merged ke `gpt/integrasi`. Deskripsi PR #123 masih berisi teks historis “Draf/Belum siap digabung”; itu bukan status PR saat ini.
 - GitHub PR #117: merged dan merupakan pelaksanaan kanonis Tugas 24.
-- GitHub PR #115 dan #116: masih open walaupun pekerjaan Tugas 24 telah diselesaikan melalui #117; keduanya dicatat sebagai PR lama yang tumpang tindih, bukan pekerjaan aktif.
+- GitHub PR #115 dan #116: ditutup pada 1 Desember 2026 dengan komentar bahwa pekerjaan Tugas 24 sudah merged melalui #117; keduanya PR lama yang tumpang tindih.
 - GitHub PR #126: masih open dan DRAF; menunggu pemeriksaan visual pemilik.
 - Perbandingan `main...gpt/integrasi` pada saat pemeriksaan: diverged, `gpt/integrasi` 63 commit ahead dan 4 commit behind. Angka ini adalah snapshot pemeriksaan, bukan status permanen.
 
@@ -36,7 +36,7 @@ Basis PR: `gpt/integrasi` pada merge commit PR #127 `deea86d4428125c076e41f409a3
 ## Batas pekerjaan
 
 - Tidak mengubah kode, aset, hasil render, status PR lain, maupun cabang `main`.
-- PR #115 dan #116 tidak ditutup dalam tugas dokumentasi ini; penutupan administratif perlu tindakan terpisah.
+- PR #115 dan #116 ditutup sebagai duplikat setelah verifikasi bahwa PR #117 sudah merged.
 - PR #126 tetap DRAF dan tidak disentuh.
 - Tidak mengklaim seluruh `gpt/integrasi` sudah ada di `main`.
 
