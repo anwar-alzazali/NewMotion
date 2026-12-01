@@ -54,6 +54,10 @@ def _baca(jalur: str) -> tuple[dict, ...]:
     sumber = Path(jalur)
     teks = sumber.read_text(encoding="utf-8")
     modul_pose = sumber.with_name("cerita_pose.js")
+    if not modul_pose.is_file():
+        # Berkas bootstrap/panggung lama tetap dapat menjadi argumen kompatibilitas;
+        # definisi pose dan gerak kini dimiliki paket renderer tokoh.
+        modul_pose = Path(__file__).resolve().parents[1] / "cerita_pose.js"
     teks_pose = modul_pose.read_text(encoding="utf-8") if modul_pose.is_file() else None
     pose, gerak = _daftar_renderer(teks, teks_pose)
     entri = []
