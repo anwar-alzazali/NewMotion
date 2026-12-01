@@ -32,7 +32,7 @@ def test_renderer_tokoh_berada_di_lapisan_renderer():
 
 
 def test_renderer_tidak_mengimpor_paket_genre():
-    pola = re.compile(r"^\\s*(from|import)\\s+newmotion\\.paket_genre", re.M)
+    pola = re.compile(r"^\s*(from|import)\s+newmotion\.paket_genre", re.M)
     for berkas in (AKAR / "newmotion" / "renderer").rglob("*.py"):
         assert not pola.search(berkas.read_text(encoding="utf-8")), berkas
 
