@@ -3,7 +3,7 @@
 # ruff: noqa: E702, F541
 import os
 
-from papan.jalur import cari
+from newmotion.pipeline.berkas import cari
 from newmotion.pipeline.frame.render import render_cepat
 
 def durasi_audio(f):
@@ -47,11 +47,11 @@ def render_audio_final(spec, sfx, dur, suara, dasar, keluaran, tanpa_suara, html
     import json
     import os
     import subprocess
-    import papan_suara
+    from newmotion.pipeline.audio import suara
 
     dasar_keluaran = os.path.splitext(keluaran)[0]
     json.dump(sfx, open(dasar_keluaran + ".sfx.json", "w"))
-    wav = papan_suara.campur(sfx, dur, dasar_keluaran + ".sfx.wav")
+    wav = suara.campur(sfx, dur, dasar_keluaran + ".sfx.wav")
     if tanpa_suara:
         render_cepat(html, dur, keluaran)
         return
@@ -59,8 +59,8 @@ def render_audio_final(spec, sfx, dur, suara, dasar, keluaran, tanpa_suara, html
     render_cepat(html, dur, sunyi)
     musik = spec.get("musik", "santai" if suara else None)
     if suara and musik:
-        import papan_musik
-        mw = papan_musik.buat(musik, dur, dasar_keluaran + ".musik.wav", seed=spec.get("musik_seed", 3))
+        from newmotion.pipeline.audio import musik
+        mw = musik.buat(musik, dur, dasar_keluaran + ".musik.wav", seed=spec.get("musik_seed", 3))
         v, vm = spec.get("volume_efek", 0.45), spec.get("volume_musik", 0.2)
         fc = (f"[1:a]apad,asplit[n1][n2];[2:a]volume={v}[s];[3:a]volume={vm}[m0];"
               f"[m0][n2]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=350[m];"
