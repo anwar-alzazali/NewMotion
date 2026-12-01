@@ -1,8 +1,9 @@
-"""Kontrak pemisahan pemilik proses papan_buat tanpa mengubah API lama."""
+"""Kontrak migrasi orkestrasi papan_buat tanpa mengubah API/CLI lama."""
 
 from __future__ import annotations
 
 import ast
+import subprocess
 import sys
 from pathlib import Path
 
@@ -12,9 +13,10 @@ sys.path.insert(0, str(MESIN_VIDEO))
 
 import papan_buat  # noqa: E402
 from papan import audio, pembentuk_html, jalur, lip_sync, render, subtitle, validasi  # noqa: E402
+from newmotion.pipeline import produksi  # noqa: E402
 
 
-def test_papan_buat_hanya_mengatur_alur_dan_mengekspor_api_kompatibilitas():
+def test_papan_buat_lama_hanya_shim_ke_pipeline():
     sumber = (MESIN_VIDEO / "papan_buat.py").read_text(encoding="utf-8")
     pohon = ast.parse(sumber)
     fungsi = {
@@ -23,11 +25,13 @@ def test_papan_buat_hanya_mengatur_alur_dan_mengekspor_api_kompatibilitas():
         if isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef))
     }
 
-    assert fungsi == {"_buat_html_sudah_dijaga", "buat_html", "main"}
-    assert len(sumber.splitlines()) < 140
+    assert not fungsi
+    assert len(sumber.splitlines()) < 40
+    assert papan_buat.main is produksi.main
 
 
-def test_fungsi_lama_dimiliki_modul_tanggung_jawabnya():
+def test_pipeline_menjadi_pemilik_implementasi_dan_api_lama_tetap_sama():
+    assert Path(produksi.__file__).resolve() == (AKAR / "newmotion/pipeline/produksi.py").resolve()
     assert papan_buat.cari is jalur.cari
     assert papan_buat.frasa is subtitle.frasa
     assert papan_buat.pasang_waktu is subtitle.pasang_waktu
@@ -41,10 +45,12 @@ def test_fungsi_lama_dimiliki_modul_tanggung_jawabnya():
     assert papan_buat.render_cepat is render.render_cepat
     assert papan_buat.periksa_html is render.periksa_html
     assert papan_buat.sematkan_gambar is pembentuk_html.sematkan_gambar
+    assert papan_buat.buat_html is produksi.buat_html
+    assert papan_buat._buat_html_sudah_dijaga is produksi._buat_html_sudah_dijaga
 
 
 def test_cli_lama_tetap_menyediakan_semua_opsi():
-    sumber = (MESIN_VIDEO / "papan_buat.py").read_text(encoding="utf-8")
+    sumber = (AKAR / "newmotion/pipeline/produksi.py").read_text(encoding="utf-8")
     pohon = ast.parse(sumber)
     main = next(
         node for node in pohon.body
@@ -63,8 +69,8 @@ def test_cli_lama_tetap_menyediakan_semua_opsi():
     assert {"spec", "-o", "--html", "--pratinjau", "-d", "--tanpa-suara"} <= opsi
 
 
-def test_audio_final_dimiliki_modul_audio_dan_dipanggil_cli():
-    sumber = (MESIN_VIDEO / "papan_buat.py").read_text(encoding="utf-8")
+def test_audio_final_tetap_didelegasikan_dengan_delapan_argumen():
+    sumber = (AKAR / "newmotion/pipeline/produksi.py").read_text(encoding="utf-8")
     pohon = ast.parse(sumber)
     main = next(
         node for node in pohon.body
@@ -82,10 +88,23 @@ def test_audio_final_dimiliki_modul_audio_dan_dipanggil_cli():
 
 
 def test_cli_mendelegasikan_pemeriksaan_html_dan_pratinjau_ke_renderer():
-    sumber = (MESIN_VIDEO / "papan_buat.py").read_text(encoding="utf-8")
+    sumber = (AKAR / "newmotion/pipeline/produksi.py").read_text(encoding="utf-8")
     utama = sumber[sumber.index("def main():"):]
     assert "periksa_html(html, a.d, a.pratinjau, a.o)" in utama
     assert "sync_playwright" not in utama
+
+
+def test_entrypoint_lama_masih_menampilkan_bantuan_cli():
+    hasil = subprocess.run(
+        [sys.executable, str(MESIN_VIDEO / "papan_buat.py"), "--help"],
+        cwd=AKAR,
+        capture_output=True,
+        text=True,
+        check=True,
+    )
+    assert "spec" in hasil.stdout
+    assert "--pratinjau" in hasil.stdout
+    assert "--tanpa-suara" in hasil.stdout
 
 
 def test_pembentuk_html_memuat_modul_renderer_berurutan_sebelum_bootstrap():
