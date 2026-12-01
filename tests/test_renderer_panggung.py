@@ -93,8 +93,8 @@ def test_runtime_rig_menjadi_sumber_ik_dan_lapisan_opt_in():
     assert "function selesaikanDuaRuas(" in rig
     assert "function ik2(" in rig
     assert "function jalurMelaluiSendi(" in rig
-    assert "const { ik2 } = rig;" in kait
-    assert "function ik2(" not in kait
+    assert "const { ik2 } = rig;" in KAIT
+    assert "function ik2(" not in KAIT
     assert "rendererRig.jalurMelaluiSendi(S, E, H" in pose
     assert "rendererRig.urutkanLapisan(bagian)" in pose
     assert "const rendererRig = window.buatRendererRig({ clamp });" in panggung
