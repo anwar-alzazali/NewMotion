@@ -86,7 +86,7 @@ def test_penjaga_adab_tidak_melarang_konsep_abstrak_pada_narasi_umum():
 def test_genangan_menampilkan_lima_label_ketinggian():
     from pathlib import Path
 
-    renderer = Path(__file__).resolve().parents[1] / "mesin-video" / "papan" / "cerita_benda.js"
+    renderer = Path(__file__).resolve().parents[1] / "newmotion" / "renderer" / "objek" / "cerita_benda.js"
     sumber = renderer.read_text(encoding="utf-8")
     for label in ("mata kaki", "lutut", "pinggang", "dada", "mulut"):
         assert f'"{label}"' in sumber
