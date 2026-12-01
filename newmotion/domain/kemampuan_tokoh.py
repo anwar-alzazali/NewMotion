@@ -9,6 +9,8 @@ from newmotion.domain.katalog_renderer import CERITA_PANGGUNG_JS
 from newmotion.renderer.tokoh.karakter.katalog import katalog_kemampuan
 
 
+AKAR = Path(__file__).resolve().parents[2]
+
 HADAP = ("depan", "kanan", "kiri")
 SUKU = ("umum", "arab")
 
