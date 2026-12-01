@@ -33,6 +33,7 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 | MR-02 | Migrasi fisik renderer latar ke `newmotion/renderer/latar/` | SELESAI | #130 | 1 Des 2026 | `docs/log_kerja/2026-12-01-2300-migrasi-renderer-02-latar.md` |
 | MR-03 | Migrasi fisik renderer tokoh ke `newmotion/renderer/tokoh/` | SELESAI | #131 | 1 Des 2026 | `docs/log_kerja/2026-12-01-migrasi-renderer-03-tokoh.md` |
 | MR-04 | Migrasi renderer komposisi panggung dan kamera | SELESAI | #132 | 1 Des 2026 | `docs/log_kerja/2026-12-01-migrasi-renderer-04-komposisi-kamera.md` |
+| MR-05 | Migrasi renderer efek dan teks | SELESAI | #134 | 1 Des 2026 | `docs/log_kerja/2026-12-01-migrasi-renderer-05-efek-teks.md` |
 
 ## Catatan rekonsiliasi PR (1 Desember 2026)
 
@@ -43,6 +44,7 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 - PR #126 masih open sebagai DRAF dan menunggu bukti MP4 pada HEAD terbaru; tidak memerlukan persetujuan visual rutin pemilik.
 - PR #131 memenuhi syarat migrasi MR-03: seluruh workflow terkait sukses, Lapis A 0 temuan, dan seluruh lembar render pembanding identik.
 - PR #132 **merged** ke `gpt/integrasi` pada commit `0b51a9fd83af81ebd4fa97c7e7eb62fd713dfd2d`; MR-04 SELESAI setelah seluruh empat workflow pada HEAD `c1e6ecc7dab378be448143141fbf387d2733d5bf` lulus.
+- PR #134 **merged** ke `gpt/integrasi` pada commit `8d906074fea3967cf4fc15384639f167fe1cb325`; MR-05 SELESAI. Tiga workflow pada HEAD `0a8a922ee42e5a074ba76ff48089c37373ff9a50` lulus.
 - Papan ini mencatat status tugas, bukan daftar seluruh PR terbuka. Status PR harus dibaca dari GitHub.
 
 ## Aturan pembaruan

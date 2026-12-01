@@ -24,7 +24,7 @@ Dokumen ini melacak **pemindahan fisik modul**, bukan pemecahan internal JavaScr
 | 2 | `cerita_latar.js` | `newmotion/renderer/latar/` | **SELESAI — PR #130 merged** |
 | 3 | `cerita_wajah.js`, `cerita_pose.js`, `cerita_rig.js`, `karakter/` | `newmotion/renderer/tokoh/` | **SELESAI — PR #131 merged** |
 | 4 | `cerita_panggung.js`, `cerita_kait.js`, fungsi `kamera()` dari `cerita_efek.js` | `newmotion/renderer/komposisi/` dan `newmotion/renderer/kamera/` | **SELESAI — PR #132 merged** |
-| 5 | `cerita_efek.js`, `cerita_teks.js` | `newmotion/renderer/efek/`, `newmotion/renderer/teks/` | BELUM |
+| 5 | `cerita_efek.js`, `cerita_teks.js` | `newmotion/renderer/efek/`, `newmotion/renderer/teks/` | **SELESAI — PR #134 merged** |
 | 6 | `papan.js`, `papan.css` (komponen `K.*`) | `newmotion/renderer/komponen_ui/` | BELUM; satu blok IIFE, pecah per kelompok dan oper `K`/fungsi bantu sebagai parameter |
 | 7 | `render.py`, `papan_buat.py`, `audio.py`, `subtitle.py` | `newmotion/pipeline/frame`, `pipeline/audio`, `pipeline/mp4` | BELUM |
 
@@ -45,4 +45,5 @@ Dokumen ini melacak **pemindahan fisik modul**, bukan pemecahan internal JavaScr
   `0532c1abcff364a068767581b1ef64242b5e62e0`. Blob `cerita_latar.js` sebelum/sesudah pemindahan identik.
 - PR #131 merged ke `gpt/integrasi` pada 1 Desember 2026, merge commit `702ad295619c0dd765c0e0fc08ffac20b7501058`. Blob tiga modul JavaScript identik, katalog dan urutan muat terjaga, CI sukses, Lapis A 0 temuan, dan lembar render pembanding 0 piksel berbeda.
 - PR #132 merged ke `gpt/integrasi` pada 1 Desember 2026, merge commit `0b51a9fd83af81ebd4fa97c7e7eb62fd713dfd2d`. `cerita_kait.js` dipindahkan tanpa perubahan; isi panggung hanya berubah pada wiring kamera; badan fungsi kamera dipindahkan identik. Empat workflow CI pada HEAD `c1e6ecc7dab378be448143141fbf387d2733d5bf` seluruhnya sukses.
+- PR #134 merged ke `gpt/integrasi` pada 1 Desember 2026, merge commit `8d906074fea3967cf4fc15384639f167fe1cb325`. `cerita_efek.js` dan `cerita_teks.js` berpindah dengan blob identik; pemuat HTML, katalog, validator, tes, dan workflow diarahkan ke paket baru. Tiga workflow CI pada HEAD `0a8a922ee42e5a074ba76ff48089c37373ff9a50` seluruhnya sukses.
 - Status pada tabel diperbarui hanya setelah PR tahap terkait merged dan pemeriksaan kontrak/CI pada HEAD hasil merge selesai. PR terbuka atau branch yang sekadar memuat file tujuan belum berarti tahap selesai.
