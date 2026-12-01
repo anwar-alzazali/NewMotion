@@ -11,7 +11,7 @@ from pathlib import Path
 import pytest
 
 AKAR = Path(__file__).resolve().parents[1]
-KISAH = AKAR / "mesin-video" / "papan" / "kisah"
+KISAH = AKAR / "newmotion" / "data" / "kisah"
 REFERENSI = ["nuh1", "mahsyar1", "yajuj1", "yajuj2"]
 
 
@@ -31,4 +31,4 @@ def test_semua_rujukan_berkas_referensi_tersedia(nama):
 
 
 def test_naskah_mahsyar1_tersedia():
-    assert (AKAR / "mesin-video" / "naskah" / "mahsyar1.txt").read_text(encoding="utf-8").strip()
+    assert (AKAR / "newmotion" / "data" / "kisah" / "mahsyar1.txt").read_text(encoding="utf-8").strip()
