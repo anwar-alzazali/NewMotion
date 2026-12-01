@@ -33,7 +33,7 @@ Setiap tahap 26D–26G harus mengikuti dependensi, lingkup, dan kriteria selesai
 
 ## Prototipe terpisah
 
-PR #126, **Draf komponen neuron dengan impuls bergerak**, tetap merupakan prototipe terpisah dan berstatus DRAF. PR tersebut menunggu pemeriksaan visual pemilik; bukan bagian dari Tugas 27 dan tidak boleh dianggap sebagai kemampuan produksi yang sudah disetujui.
+PR #126, **Draf komponen neuron dengan impuls bergerak**, tetap merupakan prototipe terpisah dan berstatus DRAF sampai bukti MP4 pada HEAD terbaru tersedia serta CI lulus. Tidak memerlukan persetujuan visual rutin pemilik; bukan bagian dari Tugas 27 dan belum menjadi kemampuan produksi final.
 
 ## Kebersihan PR dan cabang
 
