@@ -32,6 +32,7 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 | 28 | Rekonsiliasi dokumen terhadap keadaan repo | SELESAI | #128 | 1 Des 2026 | `docs/log_kerja/2026-12-01-2215-rekonsiliasi-dokumen.md` |
 | MR-02 | Migrasi fisik renderer latar ke `newmotion/renderer/latar/` | SELESAI | #130 | 1 Des 2026 | `docs/log_kerja/2026-12-01-2300-migrasi-renderer-02-latar.md` |
 | MR-03 | Migrasi fisik renderer tokoh ke `newmotion/renderer/tokoh/` | SELESAI | #131 | 1 Des 2026 | `docs/log_kerja/2026-12-01-migrasi-renderer-03-tokoh.md` |
+| MR-04 | Migrasi renderer komposisi panggung dan kamera | DIKERJAKAN | — | 1 Des 2026 | `docs/log_kerja/2026-12-01-migrasi-renderer-04-komposisi-kamera.md` |
 
 ## Catatan rekonsiliasi PR (1 Desember 2026)
 
