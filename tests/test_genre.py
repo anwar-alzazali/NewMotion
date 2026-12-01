@@ -741,7 +741,7 @@ def test_gerbang_renderer_memblokir_roster_semantik_yang_melanggar_adab(monkeypa
     import importlib.util
 
     akar = Path(__file__).resolve().parents[1]
-    sumber = akar / "mesin-video" / "papan_buat.py"
+    sumber = akar / "newmotion" / "pipeline" / "produksi.py"
     spec_modul = importlib.util.spec_from_file_location("newmotion_uji_papan_buat_roster", sumber)
     modul_render = importlib.util.module_from_spec(spec_modul)
     spec_modul.loader.exec_module(modul_render)
