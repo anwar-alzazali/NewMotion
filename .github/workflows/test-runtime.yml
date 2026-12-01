@@ -155,7 +155,7 @@ jobs:
           kata = []
           waktu = 0.0
           for shot in spec.get("cerita", {}).get("shot", []):
-              for teks in re.findall(r"\\w+(?:['’]\\w+)?", shot.get("narasi", "")):
+              for teks in re.findall(r"\w+(?:['’]\w+)?", shot.get("narasi", "")):
                   kata.append({"teks": teks, "t0": round(waktu, 2), "t1": round(waktu + 0.24, 2)})
                   waktu += 0.32
           if not kata:
