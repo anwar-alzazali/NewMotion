@@ -20,6 +20,7 @@ from pathlib import Path
 
 from newmotion.application.katalog_renderer import (
     CERITA_EFEK_JS,
+    CERITA_KAMERA_JS,
     CERITA_PANGGUNG_JS,
     CERITA_JS,
     UMUM,
@@ -44,6 +45,7 @@ def _kunci_shot() -> frozenset[str]:
         (
             CERITA_JS.read_text(encoding="utf-8"),
             CERITA_EFEK_JS.read_text(encoding="utf-8"),
+            CERITA_KAMERA_JS.read_text(encoding="utf-8"),
             CERITA_PANGGUNG_JS.read_text(encoding="utf-8"),
         )
     )

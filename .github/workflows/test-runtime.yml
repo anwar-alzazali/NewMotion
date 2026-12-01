@@ -46,13 +46,14 @@ jobs:
           python -m compileall -q newmotion tests
           node --check newmotion/renderer/latar/cerita_latar.js
           node --check newmotion/renderer/objek/cerita_benda.js
-          node --check mesin-video/papan/cerita_kait.js
+          node --check newmotion/renderer/komposisi/cerita_kait.js
           node --check newmotion/renderer/tokoh/cerita_rig.js
           node --check newmotion/renderer/tokoh/cerita_pose.js
           node --check newmotion/renderer/tokoh/cerita_wajah.js
           node --check mesin-video/papan/cerita_teks.js
           node --check mesin-video/papan/cerita_efek.js
-          node --check mesin-video/papan/cerita_panggung.js
+          node --check newmotion/renderer/kamera/cerita_kamera.js
+          node --check newmotion/renderer/komposisi/cerita_panggung.js
           node --check mesin-video/papan/cerita.js
           node --check bot/worker.js
       - name: Ruff pada berkas Python yang berubah (hanya galat baru yang menggagalkan)

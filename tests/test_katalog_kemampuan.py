@@ -41,8 +41,8 @@ def test_katalog_kait_dibaca_dari_modul_pemilik():
 def test_renderer_kait_ik_dan_transformasi_dimiliki_modul_terpisah():
     papan = AKAR / "mesin-video" / "papan"
     cerita = (papan / "cerita.js").read_text(encoding="utf-8")
-    panggung = (papan / "cerita_panggung.js").read_text(encoding="utf-8")
-    kait = (papan / "cerita_kait.js").read_text(encoding="utf-8")
+    panggung = (AKAR / "newmotion" / "renderer" / "komposisi" / "cerita_panggung.js").read_text(encoding="utf-8")
+    kait = (AKAR / "newmotion" / "renderer" / "komposisi" / "cerita_kait.js").read_text(encoding="utf-8")
     for nama in (
         "kaitDunia",
         "keT",
@@ -70,8 +70,9 @@ def test_html_memuat_modul_kait_sebelum_pengatur_cerita():
         'JALUR_LATAR, "cerita_latar.js"',
         'JALUR_OBJEK, "cerita_benda.js"',
         'JALUR_TOKOH, "cerita_rig.js"',
-        '"papan", "cerita_kait.js"',
-        '"papan", "cerita_panggung.js"',
+        'JALUR_KOMPOSISI, "cerita_kait.js"',
+        'JALUR_KAMERA, "cerita_kamera.js"',
+        'JALUR_KOMPOSISI, "cerita_panggung.js"',
         '"papan", "cerita.js"',
     ]
     posisi = [pembentuk.index(teks) for teks in urutan]

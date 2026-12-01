@@ -23,7 +23,7 @@ Dokumen ini melacak **pemindahan fisik modul**, bukan pemecahan internal JavaScr
 | 1 | `cerita_benda.js` | `newmotion/renderer/objek/` | **SELESAI — PR #127 merged** |
 | 2 | `cerita_latar.js` | `newmotion/renderer/latar/` | **SELESAI — PR #130 merged** |
 | 3 | `cerita_wajah.js`, `cerita_pose.js`, `cerita_rig.js`, `karakter/` | `newmotion/renderer/tokoh/` | **SELESAI — PR #131 merged** |
-| 4 | `cerita_panggung.js`, `cerita_kait.js` | `newmotion/renderer/komposisi/` dan `newmotion/renderer/kamera/` | BELUM; pisahkan kamera dari panggung |
+| 4 | `cerita_panggung.js`, `cerita_kait.js`, fungsi `kamera()` dari `cerita_efek.js` | `newmotion/renderer/komposisi/` dan `newmotion/renderer/kamera/` | DIKERJAKAN — MR-04; panggung/kait ke komposisi, algoritme kamera diekstrak dari efek |
 | 5 | `cerita_efek.js`, `cerita_teks.js` | `newmotion/renderer/efek/`, `newmotion/renderer/teks/` | BELUM |
 | 6 | `papan.js`, `papan.css` (komponen `K.*`) | `newmotion/renderer/komponen_ui/` | BELUM; satu blok IIFE, pecah per kelompok dan oper `K`/fungsi bantu sebagai parameter |
 | 7 | `render.py`, `papan_buat.py`, `audio.py`, `subtitle.py` | `newmotion/pipeline/frame`, `pipeline/audio`, `pipeline/mp4` | BELUM |

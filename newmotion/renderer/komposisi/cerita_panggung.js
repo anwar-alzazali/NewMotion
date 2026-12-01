@@ -166,6 +166,7 @@
     const { teks, tengah, meteran, urutan, gelembung } = rendererTeks;
   
     const rendererEfek = window.buatRendererEfek({ clamp, rng, v, balik, warna, INK });
+    const rendererKamera = window.buatRendererKamera({ v, balik });
     const benda = window.buatRendererBenda({
       C, CERAH, clamp, halus, mix, warna, rng, esc, v, INK, campur, VAR,
       retak: rendererEfek.retak, garis2, bintik4, lembar, kitab, sosok, lidah: rendererEfek.lidah, figur,
@@ -363,7 +364,7 @@
       const cahaya = rendererEfek.cahaya(p, warna); RIM = cahaya.RIM; PANAS = cahaya.PANAS;
       BADAN = C.badan === "siluet" ? "#3b2a40" : warna("#6b5560", "#8a4a36", p); // tanah liat berdebu: kelabu saat bangkit, kemerahan terbakar saat terik
       BAYANG = PAL ? campur(warna(PAL.tanah[1], "#1d1520", 0.55), "#0b1030", MALAM) : CERAH ? campur(warna("#8a5a44", "#9a5a36", p), "#0b1030", MALAM) : warna("#4a3a48", "#5a3328", p);
-      const { z, kx, ky } = rendererEfek.kamera(S, tl, d);
+      const { z, kx, ky } = rendererKamera.kamera(S, tl, d);
       let isi = LATAR.langit(p) + rendererEfek.definisiFilter();
       (S.benda || []).filter((o) => o.jenis === "bintang" || o.jenis === "bulan" || o.belakang).forEach((o) => { isi += o.hias ? `<g data-hias="1">${benda(o, tl, d)}</g>` : benda(o, tl, d); });
       if (S.latar_gambar) { // lukisan latar (AI) penuh layar; S.redup 0-1 menggelapkan agar tokoh menonjol

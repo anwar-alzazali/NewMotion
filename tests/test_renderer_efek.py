@@ -4,8 +4,9 @@ from pathlib import Path
 AKAR = Path(__file__).resolve().parents[1]
 PAPAN = AKAR / "mesin-video" / "papan"
 SUMBER = (PAPAN / "cerita.js").read_text(encoding="utf-8")
-PANGGUNG = (PAPAN / "cerita_panggung.js").read_text(encoding="utf-8")
+PANGGUNG = (AKAR / "newmotion" / "renderer" / "komposisi" / "cerita_panggung.js").read_text(encoding="utf-8")
 EFEK = (PAPAN / "cerita_efek.js").read_text(encoding="utf-8")
+KAMERA = (AKAR / "newmotion" / "renderer" / "kamera" / "cerita_kamera.js").read_text(encoding="utf-8")
 LATAR = (AKAR / "newmotion" / "renderer" / "latar" / "cerita_latar.js").read_text(encoding="utf-8")
 PEMBENTUK = (PAPAN / "pembentuk_html.py").read_text(encoding="utf-8")
 
@@ -18,7 +19,6 @@ def test_semua_renderer_efek_umum_dimiliki_modul_efek():
         "function naungan(",
         "function lapisanTanah(",
         "function hujan(",
-        "function kamera(",
         "function kilat(",
         "function glitch(",
         "function bayanganTokoh(",
@@ -32,6 +32,8 @@ def test_semua_renderer_efek_umum_dimiliki_modul_efek():
 
 
 def test_efek_latar_yang_sudah_dimodulkan_tidak_diduplikasi():
+    assert "function kamera(" not in EFEK
+    assert "function kamera(" in KAMERA
     for nama in ("debu", "panas", "kerumunan"):
         assert f"function {nama}(" in LATAR
         assert f"function {nama}(" not in EFEK
@@ -41,6 +43,7 @@ def test_renderer_efek_dimuat_dan_disiapkan_sebelum_renderer_benda():
     assert (
         PEMBENTUK.index("cerita_teks.js")
         < PEMBENTUK.index("cerita_efek.js")
+        < PEMBENTUK.index("cerita_kamera.js")
         < PEMBENTUK.index("cerita_panggung.js")
         < PEMBENTUK.index("cerita.js")
     )
@@ -56,8 +59,6 @@ def test_seed_waktu_dan_parameter_efek_tetap_dipertahankan():
         "rng(31)",
         "rng(77)",
         "rng(Math.floor(t * 30) * 13 + 7)",
-        "S.kamera.hentak",
-        "S.kamera.guncang",
         "tl / 0.18",
         "tl / 0.3",
     ):
@@ -72,6 +73,9 @@ def test_transisi_tokoh_kilat_glitch_dan_serah_terima_tetap_terhubung():
     assert "lidah: rendererEfek.lidah" in PANGGUNG
     assert "rendererEfek.kilat(S, C, tl)" in PANGGUNG
     assert "rendererEfek.glitch(adegan, S, C, t, tl)" in PANGGUNG
+    assert "rendererKamera.kamera(S, tl, d)" in PANGGUNG
+    assert "rendererEfek.kamera" not in PANGGUNG
+    assert "S.kamera.hentak" in KAMERA and "S.kamera.guncang" in KAMERA
     assert "serah_terima" in PANGGUNG
 
 

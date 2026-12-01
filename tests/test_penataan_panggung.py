@@ -156,9 +156,10 @@ def test_kontinuitas_lolos_bila_awal_shot_menyambung_akhir_sebelumnya():
 def test_renderer_mendukung_pengendara_terikat_dan_lepas_saat_jatuh():
     from pathlib import Path
 
-    akar = Path(__file__).parents[1] / "mesin-video" / "papan"
-    sumber = (akar / "cerita_panggung.js").read_text(encoding="utf-8")
-    kait = (akar / "cerita_kait.js").read_text(encoding="utf-8")
+    akar = Path(__file__).resolve().parents[1]
+    komposisi = akar / "newmotion" / "renderer" / "komposisi"
+    sumber = (komposisi / "cerita_panggung.js").read_text(encoding="utf-8")
+    kait = (komposisi / "cerita_kait.js").read_text(encoding="utf-8")
     pose = (Path(__file__).resolve().parents[1] / "newmotion" / "renderer" / "tokoh" / "cerita_pose.js").read_text(encoding="utf-8")
     # Status lepas dan integrasi kendaraan tetap di renderer; pose berkendara dimiliki modul pose.
     assert "b.kendaraan_id" in kait
@@ -170,7 +171,7 @@ def test_renderer_mendukung_pengendara_terikat_dan_lepas_saat_jatuh():
 def test_pengendara_menghadap_samping_dan_memegang_setang():
     akar = Path(__file__).resolve().parents[1]
     cerita = __import__("json").loads((akar / "tests/data/adegan_uji_visual.json").read_text())["cerita"]
-    sumber = (akar / "mesin-video/papan/cerita_panggung.js").read_text()
+    sumber = (akar / "newmotion/renderer/komposisi/cerita_panggung.js").read_text()
     pose = (akar / "newmotion/renderer/tokoh/cerita_pose.js").read_text()
     wajah = (akar / "newmotion/renderer/tokoh/cerita_wajah.js").read_text()
     for indeks in (0, 1, 2):
@@ -179,7 +180,7 @@ def test_pengendara_menghadap_samping_dan_memegang_setang():
     assert 'b.profil === "kanan"' in sumber
     assert "profilMotor: (b.profil ===" in sumber
     # 27 Nov: tangan & kaki pengendara menempel ke titik kait motor (IK), diukur uji_tokoh A6
-    kait = (akar / "mesin-video/papan/cerita_kait.js").read_text()
+    kait = (akar / "newmotion/renderer/komposisi/cerita_kait.js").read_text()
     # Konfigurasi titik kait dan solver IK berada di modul baru; renderer tetap memakainya.
     assert 'motor: { sudut: "samping"' in kait
     rig = (akar / "newmotion/renderer/tokoh/cerita_rig.js").read_text(encoding="utf-8")

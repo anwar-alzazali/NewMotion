@@ -4,7 +4,7 @@ from pathlib import Path
 AKAR = Path(__file__).resolve().parents[1]
 PAPAN = AKAR / "mesin-video" / "papan"
 SUMBER = (PAPAN / "cerita.js").read_text(encoding="utf-8")
-PANGGUNG = (PAPAN / "cerita_panggung.js").read_text(encoding="utf-8")
+PANGGUNG = (AKAR / "newmotion" / "renderer" / "komposisi" / "cerita_panggung.js").read_text(encoding="utf-8")
 TEKS = (PAPAN / "cerita_teks.js").read_text(encoding="utf-8")
 PEMBENTUK = (PAPAN / "pembentuk_html.py").read_text(encoding="utf-8")
 
@@ -41,6 +41,7 @@ def test_renderer_teks_dimuat_sebelum_renderer_adegan():
         PEMBENTUK.index('cerita_wajah.js'),
         PEMBENTUK.index('cerita_teks.js'),
         PEMBENTUK.index('cerita_efek.js'),
+        PEMBENTUK.index('cerita_kamera.js'),
         PEMBENTUK.index('cerita_panggung.js'),
         PEMBENTUK.index('cerita.js'),
     ]

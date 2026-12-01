@@ -4,7 +4,11 @@ from pathlib import Path
 AKAR = Path(__file__).resolve().parents[1]
 PAPAN = AKAR / "mesin-video" / "papan"
 BOOTSTRAP = (PAPAN / "cerita.js").read_text(encoding="utf-8")
-PANGGUNG = (PAPAN / "cerita_panggung.js").read_text(encoding="utf-8")
+KOMPOSISI = AKAR / "newmotion" / "renderer" / "komposisi"
+KAMERA = AKAR / "newmotion" / "renderer" / "kamera"
+PANGGUNG = (KOMPOSISI / "cerita_panggung.js").read_text(encoding="utf-8")
+KAIT = (KOMPOSISI / "cerita_kait.js").read_text(encoding="utf-8")
+SUMBER_KAMERA = (KAMERA / "cerita_kamera.js").read_text(encoding="utf-8")
 PEMBENTUK = (PAPAN / "pembentuk_html.py").read_text(encoding="utf-8")
 
 
@@ -30,6 +34,7 @@ def test_cerita_js_hanya_bootstrap_dan_primitif_bersama():
 def test_modul_panggung_memiliki_orkestrasi_dan_keluaran_svg():
     for simbol in (
         "window.buatRendererPanggung = function",
+        "rendererKamera.kamera(S, tl, d)",
         "function gambarBendaSerah(",
         "function boneka(",
         "function gambar(",
@@ -48,6 +53,7 @@ def test_renderer_disiapkan_di_panggung_dalam_urutan_ketergantungan():
         "window.buatRendererLatar(",
         "window.buatRendererTeks(",
         "window.buatRendererEfek(",
+        "window.buatRendererKamera(",
         "window.buatRendererBenda(",
         "window.buatRendererKait(",
         "window.buatRendererWajah(",
@@ -71,6 +77,7 @@ def test_html_memuat_panggung_setelah_semua_pemilik_dan_sebelum_bootstrap():
         "cerita_wajah.js",
         "cerita_teks.js",
         "cerita_efek.js",
+        "cerita_kamera.js",
         "cerita_panggung.js",
         "cerita.js",
     )
@@ -80,15 +87,14 @@ def test_html_memuat_panggung_setelah_semua_pemilik_dan_sebelum_bootstrap():
 
 def test_runtime_rig_menjadi_sumber_ik_dan_lapisan_opt_in():
     rig = (AKAR / "newmotion" / "renderer" / "tokoh" / "cerita_rig.js").read_text(encoding="utf-8")
-    kait = (PAPAN / "cerita_kait.js").read_text(encoding="utf-8")
     pose = (AKAR / "newmotion" / "renderer" / "tokoh" / "cerita_pose.js").read_text(encoding="utf-8")
     panggung = PANGGUNG
     assert "window.buatRendererRig" in rig
     assert "function selesaikanDuaRuas(" in rig
     assert "function ik2(" in rig
     assert "function jalurMelaluiSendi(" in rig
-    assert "const { ik2 } = rig;" in kait
-    assert "function ik2(" not in kait
+    assert "const { ik2 } = rig;" in KAIT
+    assert "function ik2(" not in KAIT
     assert "rendererRig.jalurMelaluiSendi(S, E, H" in pose
     assert "rendererRig.urutkanLapisan(bagian)" in pose
     assert "const rendererRig = window.buatRendererRig({ clamp });" in panggung
@@ -116,3 +122,6 @@ def test_pembaca_sumber_menggunakan_modul_panggung_baru():
     assert "CERITA_PANGGUNG_JS.read_text" in validasi
     assert "CERITA_PANGGUNG_JS" in katalog_karakter
     assert "CERITA_PANGGUNG_JS" in katalog_aplikasi
+    assert "CERITA_KAMERA_JS" in katalog
+    assert "CERITA_KAMERA_JS" in validasi
+    assert "function kamera(S, tl, d)" in SUMBER_KAMERA
