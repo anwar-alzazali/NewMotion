@@ -8,9 +8,9 @@ MESIN_VIDEO = AKAR / "mesin-video"
 if str(MESIN_VIDEO) not in sys.path:
     sys.path.insert(0, str(MESIN_VIDEO))
 
-from papan import render as render_lama
-from newmotion.pipeline.frame import periksa_html, render_cepat
-from newmotion.pipeline.frame import render as render_baru
+from papan import render as render_lama  # noqa: E402
+from newmotion.pipeline.frame import periksa_html, render_cepat  # noqa: E402
+from newmotion.pipeline.frame import render as render_baru  # noqa: E402
 
 
 def test_implementasi_frame_dimiliki_pipeline_baru():
