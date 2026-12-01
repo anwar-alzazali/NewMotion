@@ -13,13 +13,14 @@ AKAR = Path(__file__).resolve().parents[1]
 
 
 def test_modul_runtime_tidak_mengimpor_atau_membaca_mesin_video():
-    pola_impor_lama = re.compile(r"^\s*(?:from|import)\s+papan\b", re.M)
-    for berkas in (AKAR / "newmotion").rglob("*.py"):
-        sumber = berkas.read_text(encoding="utf-8")
-        assert "mesin-video" not in sumber, berkas
-        assert not pola_impor_lama.search(sumber), berkas
-        assert "papan_suara" not in sumber, berkas
-        assert "papan_musik" not in sumber, berkas
+    pola_impor_lama = re.compile(r"^\\s*(?:from|import)\\s+papan\\b", re.M)
+    for ekstensi in ("*.py", "*.js", "*.css"):
+        for berkas in (AKAR / "newmotion").rglob(ekstensi):
+            sumber = berkas.read_text(encoding="utf-8")
+            assert "mesin-video" not in sumber, berkas
+            assert not pola_impor_lama.search(sumber), berkas
+            assert "papan_suara" not in sumber, berkas
+            assert "papan_musik" not in sumber, berkas
 
 
 def test_shim_lintas_repo_sudah_dihapus():
