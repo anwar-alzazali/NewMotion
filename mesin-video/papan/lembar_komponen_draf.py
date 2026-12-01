@@ -119,7 +119,7 @@ def main(argv=None) -> int:
         "galat_javascript": galat_js,
         "status": "lulus_render" if not galat_js and ukuran else "gagal_render",
         "video_animasi": str(video.relative_to(AKAR)) if video else None,
-        "catatan": "Bukti render saja; audit gaya, makna, dan adab tetap wajib oleh manusia.",
+        "catatan": "Lembar awal/akhir dan MP4 dipakai untuk memeriksa bentuk serta gerak. Uji ini memastikan renderer menghasilkan keluaran, bukan persetujuan estetika akhir produksi.",
     }
     (keluaran / f"{nama}-laporan.json").write_text(
         json.dumps(laporan, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
