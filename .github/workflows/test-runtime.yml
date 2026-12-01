@@ -6,6 +6,7 @@ on:
   push:
     branches:
       - 'tugas-*'
+      - 'komponen-draf-*'
     paths:
       - 'newmotion/**'
       - 'mesin-video/papan/**'
