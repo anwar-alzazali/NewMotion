@@ -9,6 +9,7 @@ from newmotion.renderer.komposisi import CERITA_KAIT_JS, CERITA_PANGGUNG_JS
 from newmotion.renderer.kamera import CERITA_KAMERA_JS
 from newmotion.renderer.efek import CERITA_EFEK_JS
 from newmotion.renderer.teks import CERITA_TEKS_JS
+from newmotion.renderer.komponen_ui import KOMPONEN_DASAR_JS
 
 AKAR = Path(__file__).resolve().parents[1]
 
@@ -115,3 +116,8 @@ def test_html_memuat_teks_efek_kamera_dan_panggung_dalam_urutan_asal():
     ]
     posisi = [sumber.index(item) for item in urutan]
     assert posisi == sorted(posisi)
+
+
+def test_renderer_komponen_ui_dasar_berada_di_paket_baru():
+    assert KOMPONEN_DASAR_JS.is_file()
+    assert KOMPONEN_DASAR_JS.relative_to(AKAR).as_posix() == "newmotion/renderer/komponen_ui/dasar.js"

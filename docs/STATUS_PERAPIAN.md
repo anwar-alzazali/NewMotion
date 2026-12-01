@@ -34,6 +34,7 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 | MR-03 | Migrasi fisik renderer tokoh ke `newmotion/renderer/tokoh/` | SELESAI | #131 | 1 Des 2026 | `docs/log_kerja/2026-12-01-migrasi-renderer-03-tokoh.md` |
 | MR-04 | Migrasi renderer komposisi panggung dan kamera | SELESAI | #132 | 1 Des 2026 | `docs/log_kerja/2026-12-01-migrasi-renderer-04-komposisi-kamera.md` |
 | MR-05 | Migrasi renderer efek dan teks | SELESAI | #134 | 1 Des 2026 | `docs/log_kerja/2026-12-01-migrasi-renderer-05-efek-teks.md` |
+| MR-06 | Migrasi seluruh komponen UI dan gaya | DIKERJAKAN | #136 | 1 Des 2026 | `docs/log_kerja/2026-12-01-migrasi-renderer-06-komponen-ui.md` |
 
 ## Catatan rekonsiliasi PR (1 Desember 2026)
 

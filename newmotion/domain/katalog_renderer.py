@@ -19,6 +19,11 @@ CERITA_PANGGUNG_JS = AKAR / "newmotion" / "renderer" / "komposisi" / "cerita_pan
 CERITA_KAMERA_JS = AKAR / "newmotion" / "renderer" / "kamera" / "cerita_kamera.js"
 CERITA_BENDA_JS = AKAR / "newmotion" / "renderer" / "objek" / "cerita_benda.js"
 PAPAN_JS = AKAR / "mesin-video" / "papan" / "papan.js"
+KOMPONEN_UI_DASAR_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "dasar.js"
+KOMPONEN_UI_LANJUTAN_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "lanjutan.js"
+KOMPONEN_UI_INFORMASI_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "informasi.js"
+KOMPONEN_UI_VISUALISASI_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "visualisasi.js"
+KOMPONEN_UI_CSS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "komponen_ui.css"
 
 # Parameter umum yang dipakai renderer untuk semua jenis (posisi/tampilan), bukan keadaan cerita.
 UMUM = frozenset({"x", "y", "s", "op", "at", "jenis", "kabur", "depan", "belakang", "hias", "seed", "warna"})
@@ -78,7 +83,7 @@ def teks_katalog(jalur: Path = CERITA_BENDA_JS) -> str:
 
 
 # ---- Komponen UI papan (K.<tipe> di papan.js): dapat dipakai semua genre ----
-_POLA_KOMPONEN = re.compile(r"^  K\.([a-z_0-9]+) *= *\(s\) *=>", re.M)
+_POLA_KOMPONEN = re.compile(r"^\s*K\.([a-z_0-9]+) *= *\(s\) *=>", re.M)
 _POLA_JUDUL = re.compile(r"^\s*// -{3,} (.+?) -{3,}\s*$")
 
 
@@ -106,7 +111,12 @@ def _baca_komponen(jalur: str) -> dict[str, dict]:
 
 def katalog_komponen(jalur: Path = PAPAN_JS) -> dict[str, dict]:
     """Semua komponen UI papan (tipe di spesifikasi papan, bukan benda cerita)."""
-    return _baca_komponen(str(jalur))
+    hasil = _baca_komponen(str(jalur))
+    if jalur == PAPAN_JS:
+        for modul in (KOMPONEN_UI_DASAR_JS, KOMPONEN_UI_LANJUTAN_JS, KOMPONEN_UI_INFORMASI_JS, KOMPONEN_UI_VISUALISASI_JS):
+            if modul.is_file():
+                hasil.update(_baca_komponen(str(modul)))
+    return hasil
 
 
 def teks_katalog_komponen(jalur: Path = PAPAN_JS) -> str:
