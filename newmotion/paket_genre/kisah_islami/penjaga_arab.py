@@ -13,7 +13,6 @@ Dipasang di `narasi_api.py` (titik kirim ke ElevenLabs).
 """
 from __future__ import annotations
 
-from typing import Optional
 
 
 # Blok Unicode untuk huruf/mark Arab, termasuk harakat, bentuk presentasi,
