@@ -12,9 +12,10 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-AKAR = Path(__file__).resolve().parents[3]
+AKAR = Path(__file__).resolve().parents[4]
 CERITA_JS = AKAR / "mesin-video" / "papan" / "cerita.js"
 CERITA_PANGGUNG_JS = AKAR / "mesin-video" / "papan" / "cerita_panggung.js"
+CERITA_POSE_JS = AKAR / "newmotion" / "renderer" / "tokoh" / "cerita_pose.js"
 
 # Keanggotaan lama dipertahankan sebagai metadata kompatibilitas, bukan penentu jenis.
 KELOMPOK_LAMA = {
@@ -74,7 +75,7 @@ def _baca(jalur: str) -> tuple[dict, ...]:
     return tuple(sorted(entri, key=lambda item: (item["nama"], item["jenis"])))
 
 
-def katalog_kemampuan(jalur: Path = CERITA_PANGGUNG_JS) -> tuple[dict, ...]:
+def katalog_kemampuan(jalur: Path = CERITA_POSE_JS -> tuple[dict, ...]:
     """Satu katalog: satu baris per pasangan (nama, jenis)."""
     return _baca(str(Path(jalur).resolve()))
 
