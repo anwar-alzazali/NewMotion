@@ -174,6 +174,10 @@ jobs:
               f.write(f"### Uji tokoh lapis A\n{ringkas}\n")
           assert not r["temuan"], f"uji tokoh lapis A: {ringkas}"
           PY
+      - name: Render lembar tokoh anak berpeci (alat bantu, bukan jalur produksi)
+        run: |
+          mkdir -p hasil
+          python mesin-video/papan/lembar_tokoh_anak_berpeci.py hasil/lembar_tokoh_anak_berpeci.png
       - name: Bukti render komponen-draf (hanya PR berlabel cabang komponen-draf)
         if: startsWith(github.head_ref, 'komponen-draf-') || startsWith(github.ref_name, 'komponen-draf-')
         run: python mesin-video/papan/lembar_komponen_draf.py hasil/komponen-draf/komponen_draf.json
@@ -184,6 +188,7 @@ jobs:
           name: bukti-uji-${{ github.run_id }}
           path: |
             hasil/uji_tokoh/*.png
+            hasil/lembar_tokoh_anak_berpeci.png
             hasil/uji_tokoh/laporan.json
             hasil/pustaka-benda-baru.png
             hasil/konsep-abstrak.png
