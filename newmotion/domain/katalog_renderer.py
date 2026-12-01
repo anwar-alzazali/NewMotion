@@ -23,6 +23,7 @@ KOMPONEN_UI_DASAR_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "dasar.
 KOMPONEN_UI_LANJUTAN_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "lanjutan.js"
 KOMPONEN_UI_INFORMASI_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "informasi.js"
 KOMPONEN_UI_VISUALISASI_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "visualisasi.js"
+KOMPONEN_UI_CSS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "komponen_ui.css"
 
 # Parameter umum yang dipakai renderer untuk semua jenis (posisi/tampilan), bukan keadaan cerita.
 UMUM = frozenset({"x", "y", "s", "op", "at", "jenis", "kabur", "depan", "belakang", "hias", "seed", "warna"})

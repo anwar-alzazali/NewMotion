@@ -25,7 +25,7 @@ newmotion = "newmotion.cli:main"
 include = ["newmotion*"]
 
 [tool.setuptools.package-data]
-newmotion = ["paket_genre/*/skill/*.md", "application/data/*.json", "renderer/*/*.js"]
+newmotion = ["paket_genre/*/skill/*.md", "application/data/*.json", "renderer/*/*.js", "renderer/*/*.css"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

@@ -57,6 +57,10 @@ def sematkan_gambar(spec, dasar):
 def _buat_html_sudah_dijaga(spec, dasar="."):
     """Bangun HTML setelah pemanggil memastikan gerbang wajib sudah lulus."""
     css = open(os.path.join(HERE, "papan", "papan.css"), encoding="utf-8").read()
+    css = css.replace(
+        "/*__KOMPONEN_UI__*/",
+        open(os.path.join(JALUR_KOMPONEN_UI, "komponen_ui.css"), encoding="utf-8").read(),
+    )
     js = (
         open(os.path.join(JALUR_KOMPONEN_UI, "dasar.js"), encoding="utf-8").read()
         + "\n"
