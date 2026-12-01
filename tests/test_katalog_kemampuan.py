@@ -67,7 +67,7 @@ def test_renderer_kait_ik_dan_transformasi_dimiliki_modul_terpisah():
 def test_html_memuat_modul_kait_sebelum_pengatur_cerita():
     pembentuk = (AKAR / "mesin-video" / "papan" / "pembentuk_html.py").read_text(encoding="utf-8")
     urutan = [
-        '"papan", "cerita_latar.js"',
+        'JALUR_LATAR, "cerita_latar.js"',
         'JALUR_OBJEK, "cerita_benda.js"',
         '"papan", "cerita_rig.js"',
         '"papan", "cerita_kait.js"',

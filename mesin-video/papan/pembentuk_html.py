@@ -9,7 +9,8 @@ from papan.jalur import cari
 from papan.lip_sync import data_tokoh
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-# Renderer benda dimiliki newmotion/renderer/objek (dipindah dari mesin-video/papan).
+# Renderer latar dan benda dimiliki newmotion/renderer/ (dipindah bertahap dari mesin-video/papan).
+JALUR_LATAR = os.path.join(os.path.dirname(HERE), "newmotion", "renderer", "latar")
 JALUR_OBJEK = os.path.join(os.path.dirname(HERE), "newmotion", "renderer", "objek")
 
 def sematkan_gambar(spec, dasar):
@@ -57,7 +58,7 @@ def _buat_html_sudah_dijaga(spec, dasar="."):
         terapkan_rencana_visual_tokoh(spec)
         from papan.karakter.integrasi import integrasikan_spec
         integrasikan_spec(spec)
-        js += "\n" + open(os.path.join(HERE, "papan", "cerita_latar.js"), encoding="utf-8").read()
+        js += "\n" + open(os.path.join(JALUR_LATAR, "cerita_latar.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(JALUR_OBJEK, "cerita_benda.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(HERE, "papan", "cerita_rig.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(HERE, "papan", "cerita_kait.js"), encoding="utf-8").read()

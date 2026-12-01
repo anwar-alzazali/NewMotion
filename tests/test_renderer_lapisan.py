@@ -2,6 +2,7 @@
 import re
 from pathlib import Path
 
+from newmotion.renderer.latar import CERITA_LATAR_JS
 from newmotion.renderer.objek import CERITA_BENDA_JS
 
 AKAR = Path(__file__).resolve().parents[1]
@@ -26,3 +27,19 @@ def test_html_memuat_benda_dari_lapisan_renderer():
     sumber = Path(pembentuk_html.__file__).read_text(encoding="utf-8")
     assert "JALUR_OBJEK" in sumber
     assert Path(pembentuk_html.JALUR_OBJEK, "cerita_benda.js").is_file()
+
+
+def test_renderer_latar_berada_di_lapisan_renderer():
+    assert CERITA_LATAR_JS.is_file()
+    assert CERITA_LATAR_JS.relative_to(AKAR).as_posix() == "newmotion/renderer/latar/cerita_latar.js"
+    assert not (AKAR / "mesin-video" / "papan" / "cerita_latar.js").exists()
+
+
+def test_html_memuat_latar_dari_lapisan_renderer_tanpa_mengubah_urutan():
+    import sys
+    sys.path.insert(0, str(AKAR / "mesin-video"))
+    from papan import pembentuk_html
+    sumber = Path(pembentuk_html.__file__).read_text(encoding="utf-8")
+    assert "JALUR_LATAR" in sumber
+    assert Path(pembentuk_html.JALUR_LATAR, "cerita_latar.js").is_file()
+    assert sumber.index("JALUR_LATAR, \"cerita_latar.js\"") < sumber.index("JALUR_OBJEK, \"cerita_benda.js\"")
