@@ -1,6 +1,6 @@
 """Musik latar sintetis bebas royalti (numpy, tanpa berkas luar).
 buat(gaya, durasi, path_wav, seed): gaya = santai (lo-fi), semangat (pop ceria), tenang (pad lembut), teknologi (synth pulse), mencekam (misteri, tanpa drum).
-Dicampur di papan_buat.py dengan ducking (volume turun saat narasi bicara)."""
+Dicampur di pipeline NewMotion dengan ducking (volume turun saat narasi bicara)."""
 import wave
 import numpy as np
 
