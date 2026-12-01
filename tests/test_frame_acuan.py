@@ -9,8 +9,6 @@ import sys
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[1]
-sys.path.insert(0, str(AKAR / "mesin-video"))
-sys.path.insert(0, str(AKAR / "mesin-video" / "papan"))
 
 from newmotion.application.katalog_renderer import katalog  # noqa: E402
 from newmotion.renderer.tokoh.karakter.gerak import GERAK_BERULANG, GERAK_STATIS  # noqa: E402
@@ -18,7 +16,7 @@ from lembar_semua_benda import main as buat_lembar_benda  # noqa: E402
 DIREKTORI = AKAR / "tests" / "data" / "frame_acuan"
 MANIFEST = json.loads((DIREKTORI / "manifest.json").read_text(encoding="utf-8"))
 KASUS = json.loads((DIREKTORI / "kasus.json").read_text(encoding="utf-8"))["kasus"]
-SUMBER = (AKAR / "mesin-video" / "papan" / "cerita.js").read_text(encoding="utf-8")
+SUMBER = (AKAR / "newmotion" / "renderer" / "runtime" / "cerita.js").read_text(encoding="utf-8")
 SUMBER_PANGGUNG = (AKAR / "newmotion" / "renderer" / "komposisi" / "cerita_panggung.js").read_text(
     encoding="utf-8"
 )
@@ -228,7 +226,7 @@ def _render_lembar_kandidat(spek, waktu, label, nama_berkas, potong=None, ukuran
     import math
 
     from PIL import Image, ImageDraw, ImageFont
-    from papan_buat import buat_html
+    from newmotion.pipeline.html.pembentuk import buat_html
     from playwright.sync_api import sync_playwright
 
     hasil = AKAR / "hasil"
@@ -237,7 +235,7 @@ def _render_lembar_kandidat(spek, waktu, label, nama_berkas, potong=None, ukuran
     spek.setdefault("konteks_konten", "umum")
     html = hasil / f"{nama_berkas}.html"
     html.write_text(
-        buat_html(spek, str(AKAR / "mesin-video" / "papan")),
+        buat_html(spek, str(AKAR / "newmotion" / "data" / "kisah")),
         encoding="utf-8",
     )
     gambar_kandidat = []
@@ -505,7 +503,7 @@ def test_membuat_lembar_visual_semua_parameter_benda():
     import io
 
     from PIL import Image, ImageDraw, ImageFont
-    from papan_buat import buat_html
+    from newmotion.pipeline.html.pembentuk import buat_html
     import lembar_semua_benda
     from playwright.sync_api import sync_playwright
 
@@ -540,7 +538,7 @@ def test_membuat_lembar_visual_semua_parameter_benda():
     }
     html = AKAR / "hasil" / "frame-acuan-parameter.html"
     html.parent.mkdir(parents=True, exist_ok=True)
-    html.write_text(buat_html(spek, str(AKAR / "mesin-video" / "papan")), encoding="utf-8")
+    html.write_text(buat_html(spek, str(AKAR / "newmotion" / "data" / "kisah")), encoding="utf-8")
     hasil = []
     galat = []
     with sync_playwright() as p:
