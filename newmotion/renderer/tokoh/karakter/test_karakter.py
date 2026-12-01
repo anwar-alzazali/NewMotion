@@ -115,7 +115,7 @@ def test_katalog_kanonis_mencakup_semua_kemampuan_renderer():
 
 
 def test_katalog_menetapkan_jenis_menurut_evaluator_renderer():
-    from karakter.katalog import katalog_kemampuan
+    from newmotion.renderer.tokoh.karakter.katalog import katalog_kemampuan
 
     pasangan = {(item["nama"], item["jenis"]) for item in katalog_kemampuan()}
     assert ("mundur", "pose") in pasangan
