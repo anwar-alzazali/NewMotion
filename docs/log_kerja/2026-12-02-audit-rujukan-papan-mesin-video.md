@@ -36,6 +36,17 @@ Cakupan dibatasi pada tiga tugas yang diminta pemilik.
 
 Tidak satu pun pilihan di atas diterapkan dalam PR ini. Keputusan tetap pada pemilik.
 
+## Hasil CI pada HEAD PR
+
+HEAD: `46895d91d83f97b2a84f533688582b241e9ad4c2`.
+
+Run yang terpicu oleh PR:
+- [Uji runtime NewMotion](https://github.com/anwar-alzazali/NewMotion/actions/runs/46773552279): masih berjalan saat sesi ditutup; job `uji` sedang memasang paket dan renderer.
+- [Uji bot Telegram](https://github.com/anwar-alzazali/NewMotion/actions/runs/46773552050): uji worker Telegram lulus; job masih berjalan pada tahap penyiapan paket.
+- [Tes aturan penggambaran tokoh](https://github.com/anwar-alzazali/NewMotion/actions/runs/46773552378): lulus.
+
+Karena dua run masih berjalan, **belum ada klaim bahwa seluruh CI lulus**. PR dibiarkan terbuka dan belum digabung. Tidak ada percobaan perbaikan CI karena belum ada kegagalan.
+
 ## Batas perubahan dan validasi
 
 - Berkas runtime yang diubah hanya `bot/worker.js` untuk sumber papan /papan.
