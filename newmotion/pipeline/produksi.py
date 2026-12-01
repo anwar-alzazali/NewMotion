@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 from pathlib import Path
 import sys
 
@@ -51,7 +52,7 @@ def main():
     ap.add_argument("--tanpa-suara", action="store_true", help="video tanpa trek efek suara (berkas .sfx.wav/.sfx.json tetap dibuat)")
     a = ap.parse_args()
     spec = json.load(open(a.spec, encoding="utf-8"))
-    dasar = str(Path(a.spec).resolve().parent)
+    dasar = os.path.dirname(os.path.abspath(a.spec))
     pasang_waktu(spec, dasar)
     efek_kartu_dalil(spec)
     jaga_spek(spec)  # gerbang wajib sebelum gambar disematkan dan HTML ditulis
@@ -59,7 +60,7 @@ def main():
     suara = cari(spec["suara"], dasar) if spec.get("suara") else None
     if suara and not spec.get("durasi"):
         spec["durasi"] = round(durasi_audio(suara) + spec.get("ekor_suara", 1.2), 2)
-    html = a.html or (str(Path(a.o or a.spec).with_suffix("")) + "_papan.html")
+    html = a.html or (os.path.splitext(a.o or a.spec)[0] + "_papan.html")
     open(html, "w", encoding="utf-8").write(_buat_html_sudah_dijaga(spec, dasar))
     dur, sfx, pratinjau_selesai = periksa_html(html, a.d, a.pratinjau, a.o)
     if pratinjau_selesai:
