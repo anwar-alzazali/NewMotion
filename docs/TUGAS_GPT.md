@@ -1,12 +1,13 @@
 # Tugas untuk sesi AI pengerja (ChatGPT/Codex) — NewMotion
 
-Pemilik: Anwar Alzazali. Bahasa kerja: Indonesia. Pengaudit: Claude. Diperbarui 29 Nov 2026.
+Pemilik: Anwar Alzazali. Bahasa kerja: Indonesia. Pengaudit: Claude. Diperbarui 1 Des 2026 (kebijakan merge berbasis kesiapan teknis).
 
 ## Status
 
-Tugas 1–9 selesai dan sudah di main (spesifikasi di `docs/arsip/tugas_gpt_selesai.md`, jejak di
-`docs/log_kerja/`). Rangkaian perapian berikutnya direncanakan di PR dokumentasi #96. Papan status tunggal:
-`docs/STATUS_PERAPIAN.md`.
+Tugas 1–9 adalah riwayat tahap awal. Rangkaian perapian arsitektur dikerjakan bertahap pada
+`gpt/integrasi`; jangan menyimpulkan perubahan di cabang itu sudah ada di `main`. Papan status tunggal:
+`docs/STATUS_PERAPIAN.md`. Status PR dan commit harus diverifikasi langsung di GitHub; log kerja adalah
+riwayat keputusan, bukan pengganti status GitHub.
 
 Pekerjaan Studio Alur tetap mengikuti `docs/TUGAS_ANTARMUKA.md`: UI-1 dan UI-2 boleh; UI-3 dst.
 menunggu izin pemilik/Claude di `docs/log_kerja/*izin-ui-3*.md`. Permintaan komponen dari naskah
@@ -196,7 +197,7 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 
 - **Tujuan:** kemampuan umum lintas adegan/benda: rig, anchor/titik kait, anchor universal, IK, pose, gerak, ekspresi, keringat, lip-sync, dan interaksi karakter–benda. Bukan tambalan koordinat per adegan.
 - **Prinsip:** satu kontrak ruang koordinat/transformasi; pivot, anchor, sendi, dan titik kontak dibedakan; metadata anchor milik aset; solver melaporkan keterjangkauan; pose/gerak memakai katalog kanonis Tugas 12.
-- **Batas umum:** kemampuan baru opt-in; video lama tidak berubah; penjaga/adab tidak dilemahkan; tanpa gambar AI; tanpa salin kode/aset/data gerak referensi; tanpa dependensi baru tanpa persetujuan pemilik. Perubahan visual wajib memiliki bukti gambar dan menunggu pemeriksaan/persetujuan pemilik. Penjaga aktif newmotion/paket_genre/kisah_islami/penjaga_tokoh.py tidak disentuh.
+- **Batas umum:** kemampuan baru opt-in; video lama tidak berubah; penjaga/adab tidak dilemahkan; tanpa gambar AI; tanpa salin kode/aset/data gerak referensi; tanpa dependensi baru tanpa persetujuan pemilik. Perubahan visual wajib memiliki bukti render yang dapat diuji. Merge tidak menunggu persetujuan visual rutin; CI/tes harus lulus dan bukti tidak boleh menunjukkan kerusakan besar, pelanggaran adab, atau regresi. Penyempurnaan estetika minor dilakukan pada pratinjau video produksi. Penjaga aktif newmotion/paket_genre/kisah_islami/penjaga_tokoh.py tidak disentuh.
 - **Pembagian:** setiap tahap 26A–26G satu PR tersendiri ke gpt/integrasi, branch dari HEAD terbaru. 26A hanya dokumen dan berhenti untuk keputusan pemilik.
 - **Aturan semua tahap:** tujuan, berkas boleh disentuh, dependensi, kriteria selesai terukur, dan cara membatalkan wajib tertulis. Tes memakai fixture/HTTP/TTS palsu; tidak memanggil LLM, ElevenLabs, atau layanan berbayar. Jangan tambah workflow baru. Jalur lama tetap default.
 
@@ -268,8 +269,16 @@ Fitur dorong mobil tidak lagi menjadi tugas/PR terpisah. Branch/PR historis hany
 - **Di luar lingkup:** perubahan visual bawaan; perubahan kontrak JSON; pemindahan renderer lain seperti `cerita_latar.js`; perubahan sutradara LLM atau pengarah `cerita_umum`; perubahan/pelemahan penjaga adab atau dalil; impor lokal untuk menyamarkan siklus.
 - **Batas:** `rompi` hanya tampil bila diberi warna dan `kepala_lebar` default 1; `cerita_benda.js` harus identik byte demi byte setelah rename; skrip lembar tokoh hanya alat bantu render.
 - **Selesai bila:** seluruh tes sebelum/sesudah dicatat; `node --check` kedua JS lulus; bekal manual sama persis dengan keluaran `jalur_manual --bekal`; seluruh frame acuan identik tanpa menimpa baseline; lembar anak berpeci berhasil dirender dan dilampirkan; seluruh workflow CI pada HEAD hijau.
-- **Persetujuan:** perubahan renderer wajah/objek dan hasil render menunggu persetujuan pemilik; PR tidak boleh digabung sendiri.
+- **Validasi historis:** saat PR #127 dikerjakan, bukti visual memang diperiksa dan disetujui pemilik sebelum merge. Itu keputusan untuk PR tersebut, bukan gerbang umum tugas berikutnya; protokol terbaru pada bagian sesi menetapkan merge berdasarkan kesiapan teknis.
 - **Cara membatalkan:** revert perubahan opt-in wajah, revert katalog UI, dan revert rename renderer objek secara terpisah; rename objek aman dibatalkan karena isi file tidak berubah.
+- **Pelaksanaan:** PR #127 telah merged ke `gpt/integrasi` pada 1 Desember 2026 (merge commit `deea86d4428125c076e41f409a38326a24fe0489`). CI dan persetujuan visual diverifikasi sebelum merge; lihat log kerja dan status PR GitHub.
+
+### Tugas 28 — Rekonsiliasi dokumen terhadap keadaan repo
+- **Tujuan:** menyelaraskan dokumen aktif dengan struktur kode, status tugas, PR, commit, dan hasil CI yang benar-benar ada di GitHub.
+- **Berkas boleh disentuh:** `README.md`, `docs/ROADMAP.md`, `docs/TANGGUNG_JAWAB.md`, `docs/PETA_MIGRASI_RENDERER.md`, `docs/STATUS_PERAPIAN.md`, `docs/TUGAS_GPT.md`, dan satu log baru.
+- **Di luar lingkup:** perubahan kode, perubahan status PR di GitHub, penggabungan ke `main`, perubahan visual/aset, dan mengubah atau menghapus log historis.
+- **Selesai bila:** setiap klaim keadaan kini punya sumber yang bisa diperiksa; riwayat diberi label historis; status tugas dibedakan dari status PR dan persetujuan visual; struktur modul sesuai repo; aturan pencegahan selisih dokumentasi tertulis; tautan dan SHA PR/commit terverifikasi.
+- **Cara membatalkan:** revert hanya perubahan dokumentasi pada PR ini; jangan mengubah kode atau riwayat PR.
 
 ## Protokol setiap sesi (WAJIB)
 
@@ -278,8 +287,13 @@ Fitur dorong mobil tidak lagi menjadi tugas/PR terpisah. Branch/PR historis hany
 3. Gunakan hanya `docs/STATUS_PERAPIAN.md` sebagai papan status. Pelaksana hanya mengubah baris tugasnya sendiri, sekali di awal menjadi `DIKERJAKAN` dan sekali di akhir menjadi `SELESAI` atau `MACET`.
 4. Akhir sesi buat satu log BARU `docs/log_kerja/YYYY-MM-DD-HHMM-tugas-N.md`. Jangan ubah log lama. Catat tugas, PR/commit, yang diubah/tidak diubah, keputusan/alasan, hasil uji yang benar-benar dijalankan, masalah terbuka, dan langkah berikutnya.
 5. Tugas kode diuji lewat CI `test-runtime.yml` dan tes terkait. Jangan mengarang hasil uji atau menambah workflow baru.
-6. CI hijau dapat di-merge sendiri ke `gpt/integrasi`, kecuali PR mengubah gambar/aset/hasil render: tunggu pemeriksaan dan persetujuan pemilik. PR `komponen-draf` juga menunggu pemilik.
+6. **Merge berdasarkan kesiapan teknis, bukan persetujuan visual rutin.** Jika CI pada HEAD terbaru lulus, kontrak dan tes perilaku lulus, fitur berjalan sesuai lingkup, serta bukti render tidak menunjukkan kerusakan besar, PR boleh langsung di-merge ke `gpt/integrasi`. Jangan menunggu persetujuan pemilik untuk setiap lembar uji atau hasil render. PR yang mengubah gambar/aset/hasil render juga mengikuti aturan ini; pastikan tidak ada pelanggaran adab, objek/anggota hilang, tumpang tindih atau terpotong parah, gerak salah, regresi baseline, atau kontrak rusak. Perapian estetika minor dilakukan saat produksi melalui pratinjau video.
 7. Satu masalah gagal dua kali dengan cara berbeda: catat `MACET:` di log. Jangan audit diri berulang; satu putaran periksa + CI cukup.
+8. **Dokumentasi mengikuti bukti:** status PR diambil dari GitHub (open/closed/merged), hasil CI dari run pada HEAD yang sama, dan lokasi modul dari pohon berkas/rujukan kode. Jangan menyalin status lama dari deskripsi PR atau log.
+9. **Pisahkan status tugas, status PR, dan validasi produksi.** Status tugas ada di papan, status PR ada di GitHub, sedangkan kualitas visual dipastikan melalui bukti render saat pengembangan dan pratinjau video saat produksi. Tidak ada tahap persetujuan visual rutin dari pemilik sebelum merge. Setelah video dipratinjau, ketidaksesuaian dicatat, ditelusuri ke sumbernya (naskah, storyboard, data aset, renderer, gerak/kamera, audio, atau timeline), lalu diperbaiki pada lapisan yang benar. PR merged tidak boleh tetap diberi label DRAF.
+10. **Setelah merge/penutupan:** buat log tindak lanjut baru bila log lama menyebut PR masih terbuka/CI berjalan. Jangan mengedit atau menghapus log historis. Perbarui papan status dan dokumen aktif pada PR dokumentasi tersendiri bila ada perubahan lintas tugas.
+11. **Klaim cabang:** selalu sebut cabang acuan (`gpt/integrasi` atau `main`). Jangan menulis “sudah di main” hanya karena PR merged ke `gpt/integrasi`. Periksa selisih cabang sebelum menyatakan keduanya sinkron.
+12. **Target pengembangan adalah video yang bekerja ujung-ke-ujung.** Prioritaskan alur naskah → storyboard → aset/komponen → render frame → gerak → audio → timeline → MP4. Tes komponen saja tidak cukup untuk klaim video berhasil; minimal satu uji render video atau bukti MP4 harus tersedia untuk fitur animasi yang bergantung pada waktu.
 
 ## Batas wajib (semua tugas)
 

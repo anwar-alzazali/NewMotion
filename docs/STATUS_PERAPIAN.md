@@ -2,7 +2,7 @@
 
 Papan status tunggal untuk rangkaian perapian arsitektur. Rincian tujuan, lingkup, dependensi,
 kriteria selesai, dan pembatalan ada di `docs/TUGAS_GPT.md`.
-PR #96 hanya menambahkan dokumen perencanaan; PR tersebut bukan pelaksanaan Tugas 10 atau fitur Tugas 11.
+PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas teknis.
 
 | Nomor | Tugas | Status | PR | Tanggal | Log |
 |---:|---|---|---|---|---|
@@ -23,9 +23,22 @@ PR #96 hanya menambahkan dokumen perencanaan; PR tersebut bukan pelaksanaan Tuga
 | 25 | Hapus shim dan legacy penjaga setelah migrasi, uji, dan persetujuan pemilik | SELESAI | #118 (migrasi); #119 (lepas ketergantungan internal); #120 (hapus shim) | 30 Nov 2026 | `docs/log_kerja/2026-11-30-tugas-25-lepas-ketergantungan-shim-internal.md` |
 | 26A | Pemetaan kemampuan karakter (dokumen) | SELESAI | #121 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-1200-tugas-26.md` |
 | 26B | Frame acuan delta kait, pose/gerak, dan wajah | SELESAI | #122 | 30 Nov 2026 | `docs/log_kerja/2026-11-30-1015-tugas-26b.md` |
-| 26C | Rig karakter: ruas, sendi, badan, lengan, lapisan, kaki dan sepatu | SELESAI | #123 (DRAF) | 30 Nov 2026 | `docs/log_kerja/2026-11-30-1400-tugas-26c.md` |
+| 26C | Rig karakter: ruas, sendi, badan, lengan, lapisan, kaki dan sepatu | SELESAI | #123 (merged); #124 (solver IK, merged) | 30 Nov 2026 | `docs/log_kerja/2026-11-30-1400-tugas-26c.md` |
+| 26D | Anchor universal dan IK | BELUM | — | — | — |
+| 26E | Pose dan gerak berbasis rig/anchor | BELUM | — | — | — |
+| 26F | Ekspresi, keringat, dan lip-sync | BELUM | — | — | — |
+| 26G | Integrasi karakter–benda (duduk, setir, dorong mobil) | BELUM | — | — | — |
+| 27 | Paket opt-in wajah dan migrasi renderer objek | SELESAI | #127 (merged) | 1 Des 2026 | `docs/log_kerja/2026-12-01-0100-tugas-27.md` |
+| 28 | Rekonsiliasi dokumen terhadap keadaan repo | SELESAI | #128 | 1 Des 2026 | `docs/log_kerja/2026-12-01-2215-rekonsiliasi-dokumen.md` |
 
-| 27 | Paket opt-in wajah dan migrasi renderer objek | SELESAI | #127 | 1 Des 2026 | `docs/log_kerja/2026-12-01-0100-tugas-27.md` |
+## Catatan rekonsiliasi PR (1 Desember 2026)
+
+- PR #127 **merged** ke `gpt/integrasi` pada commit `deea86d4428125c076e41f409a38326a24fe0489`; status Tugas 27 SELESAI.
+- PR #123 dan #124 **merged** ke `gpt/integrasi`; label DRAF pada deskripsi PR #123 adalah teks deskripsi lama, bukan status GitHub saat ini.
+- PR #117 adalah pelaksanaan kanonis Tugas 24 dan sudah merged. PR #115 dan #116 ditutup pada 1 Desember 2026 sebagai duplikat.
+- PR #126 masih open sebagai DRAF dan menunggu bukti MP4 pada HEAD terbaru; tidak memerlukan persetujuan visual rutin pemilik.
+- Papan ini mencatat status tugas, bukan daftar seluruh PR terbuka. Status PR harus dibaca dari GitHub.
+
 
 ## Aturan pembaruan
 
@@ -33,4 +46,4 @@ PR #96 hanya menambahkan dokumen perencanaan; PR tersebut bukan pelaksanaan Tuga
 - Jangan mengubah status tugas lain; catat hambatan di log tugas sendiri dan minta pemilik memperbarui penugasan bila perlu.
 - Gunakan hanya status `BELUM`, `DIKERJAKAN`, `SELESAI`, atau `MACET`.
 - Satu tugas = satu branch = satu PR ke `gpt/integrasi`.
-- PR yang mengubah hasil visual/gambar menunggu pemeriksaan pemilik sebelum merge.
+- PR yang mengubah hasil visual/gambar mengikuti kriteria teknis yang sama: CI dan tes lulus serta bukti render tidak menunjukkan kerusakan besar. Penyempurnaan estetika minor dilakukan pada pratinjau video produksi; tidak menunggu persetujuan visual rutin pemilik.
