@@ -1,4 +1,4 @@
-"""Render bukti penuh dan seperempat layar untuk satu komponen-draf."""
+"""Render bukti layar dan MP4 gerak untuk satu komponen-draf."""
 from __future__ import annotations
 
 import json
