@@ -16,6 +16,7 @@ AKAR = Path(__file__).resolve().parents[1]
 PAPAN_JS = AKAR / "newmotion" / "renderer" / "komponen_ui" / "papan.js"
 PEMBENTUK = AKAR / "newmotion" / "pipeline" / "html" / "pembentuk.py"
 CSS_BASELINE = AKAR / "tests" / "data" / "renderer_baseline" / "papan.css"
+CSS_PAPAN = AKAR / "newmotion" / "renderer" / "komponen_ui" / "papan.css"
 
 JENIS_DASAR = {
     "kartu", "kolom", "baris", "spasi", "tempel", "stempel", "teks",
@@ -209,7 +210,7 @@ def test_pembentuk_memuat_modul_sebelum_mesin_papan():
     gaya = KOMPONEN_UI_CSS.read_text(encoding="utf-8")
     for selector in (".kartu{", ".produk{", ".menu-w{", ".donat{", ".lhp{", ".gambar.logo{"):
         assert selector in gaya
-    css_lama = CSS_BASELINE.read_text(encoding="utf-8")
+    css_lama = CSS_PAPAN.read_text(encoding="utf-8")
     for selector in ("body{--fg:", "body.gelap,body.biru{--fg:", "\nem{"):
         assert selector not in gaya
         assert selector in css_lama
