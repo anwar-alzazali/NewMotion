@@ -13,7 +13,7 @@ from functools import lru_cache
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[4]
-CERITA_JS = AKAR / "mesin-video" / "papan" / "cerita.js"
+CERITA_JS = AKAR / "newmotion" / "renderer" / "runtime" / "cerita.js"
 CERITA_PANGGUNG_JS = AKAR / "newmotion" / "renderer" / "komposisi" / "cerita_panggung.js"
 CERITA_POSE_JS = AKAR / "newmotion" / "renderer" / "tokoh" / "cerita_pose.js"
 
