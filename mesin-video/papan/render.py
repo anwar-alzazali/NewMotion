@@ -7,6 +7,6 @@ AKAR_PROYEK = Path(__file__).resolve().parents[2]
 if str(AKAR_PROYEK) not in sys.path:
     sys.path.insert(0, str(AKAR_PROYEK))
 
-from newmotion.pipeline.frame.render import periksa_html, render_cepat
+from newmotion.pipeline.frame.render import periksa_html, render_cepat  # noqa: E402
 
 __all__ = ["periksa_html", "render_cepat"]
