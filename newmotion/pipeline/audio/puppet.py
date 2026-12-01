@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
+# ruff: noqa: E401, E702, E741
 """
-# ruff: noqa: E401, E702, E741Animasi mulut karakter dari audio: gambar mulut tertutup / bulat / terbuka diganti mengikuti volume suara.
+Animasi mulut karakter dari audio: gambar mulut tertutup / bulat / terbuka diganti mengikuti volume suara.
 Pemakaian: python puppet.py karakter/anwar_kartun audio.mp3 -d 6.5 -o out.mp4 [--tunda 0.15]"""
 import argparse, os, shutil, subprocess, tempfile
 import numpy as np
