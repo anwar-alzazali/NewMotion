@@ -12,6 +12,7 @@ HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 # Renderer latar dan benda dimiliki newmotion/renderer/ (dipindah bertahap dari mesin-video/papan).
 JALUR_LATAR = os.path.join(os.path.dirname(HERE), "newmotion", "renderer", "latar")
 JALUR_OBJEK = os.path.join(os.path.dirname(HERE), "newmotion", "renderer", "objek")
+JALUR_TOKOH = os.path.join(os.path.dirname(HERE), "newmotion", "renderer", "tokoh")
 
 def sematkan_gambar(spec, dasar):
     """Nilai "src" (komponen gambar) dan "latar_gambar" (adegan) berupa jalur berkas -> data URI, supaya HTML mandiri."""
@@ -56,14 +57,14 @@ def _buat_html_sudah_dijaga(spec, dasar="."):
         # Gerbang adab di atas harus selesai sebelum roster visual masuk renderer.
         from newmotion.adapter_visual_tokoh import terapkan_rencana_visual_tokoh
         terapkan_rencana_visual_tokoh(spec)
-        from papan.karakter.integrasi import integrasikan_spec
+        from newmotion.renderer.tokoh.karakter.integrasi import integrasikan_spec
         integrasikan_spec(spec)
         js += "\n" + open(os.path.join(JALUR_LATAR, "cerita_latar.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(JALUR_OBJEK, "cerita_benda.js"), encoding="utf-8").read()
-        js += "\n" + open(os.path.join(HERE, "papan", "cerita_rig.js"), encoding="utf-8").read()
+        js += "\n" + open(os.path.join(JALUR_TOKOH, "cerita_rig.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(HERE, "papan", "cerita_kait.js"), encoding="utf-8").read()
-        js += "\n" + open(os.path.join(HERE, "papan", "cerita_pose.js"), encoding="utf-8").read()
-        js += "\n" + open(os.path.join(HERE, "papan", "cerita_wajah.js"), encoding="utf-8").read()
+        js += "\n" + open(os.path.join(JALUR_TOKOH, "cerita_pose.js"), encoding="utf-8").read()
+        js += "\n" + open(os.path.join(JALUR_TOKOH, "cerita_wajah.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(HERE, "papan", "cerita_teks.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(HERE, "papan", "cerita_efek.js"), encoding="utf-8").read()
         js += "\n" + open(os.path.join(HERE, "papan", "cerita_panggung.js"), encoding="utf-8").read()
