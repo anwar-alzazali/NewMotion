@@ -26,7 +26,6 @@ import argparse
 import json
 import math
 import re
-import sys
 from pathlib import Path
 
 AKAR = Path(__file__).resolve().parents[3]
@@ -267,7 +266,7 @@ def periksa_loncatan(urutan: list[list[dict]], label, ambang: float = 35.0) -> l
             s = c.get("sendi")
             if not s:
                 continue
-            titik = [p for kaki in s["kaki"] for p in kaki] + [p for l in s["lengan"] for p in l]
+            titik = [p for kaki in s["kaki"] for p in kaki] + [p for lengan in s["lengan"] for p in lengan]
             lalu = riwayat.setdefault(c["id"], [])
             if len(lalu) == 2:
                 p0, p1 = lalu
