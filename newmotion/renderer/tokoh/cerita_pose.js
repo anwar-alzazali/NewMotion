@@ -143,6 +143,7 @@
         let H = [sg < 0 ? -6 : 10, hy0];
         let [K, F] = ik2(H, F0, 104, 100, true);
         if (petaRig) { const r = rendererRig.titikAnggota(petaRig, "kaki", sg < 0 ? "kiri" : "kanan"); H = r.pangkal; K = r.sendi; F = r.ujung; }
+        if (o.rigOptIn === true) F[1] -= 2;
         titik.push([H, K, F]);
         kaki += `<polyline points="${H} ${K} ${F}" fill="none" stroke="${sg < 0 ? warna(wnK, "#000000", 0.24) : wnK}" stroke-width="${wKaki}" stroke-linecap="round" stroke-linejoin="round"/>`;
         kaki += gambarSepatu(F, sg);
@@ -172,6 +173,9 @@
       // berdiri/jalan: kaki yang menapak tepat di tanah (langkah miring memendekkan jangkauan vertikal)
       const tapak = !petaRig && J.turun < 50 && aksi !== "lompat" ? -Math.max(...titik.map(([, , F]) => F[1])) : 0;
       if (tapak) { titik.forEach((tk) => tk.forEach((q) => { q[1] += tapak; })); geserY = tapak; }
+      // Sol profil memanjang hingga sekitar 14 px di bawah titik ujung kaki.
+      // Pada opt-in, angkat ujung kaki setelah tapak dihitung agar sol tetap di atas y=0.
+      if (o.rigOptIn === true) titik.forEach(([, , F]) => { F[1] -= 16; });
       titik.forEach(([H, K, F], i) => { const sg = i ? 1 : -1;
         kaki += `<polyline points="${H} ${K} ${F}" fill="none" stroke="${sg < 0 ? warna(wnK, "#000000", 0.24) : wnK}" stroke-width="${wKaki}" stroke-linecap="round" stroke-linejoin="round"/>`;
         kaki += `<path d="M ${F[0] - 24} ${F[1] - 8} q 30 -12 62 4 l 10 14 q -36 10 -72 -2 Z" fill="#2a2024"/>`;
@@ -335,7 +339,11 @@
     const g = o.rigOptIn ? gRig : gLama;
     const depan = J.depan > 0.5 && !o.belakang ? `<g transform="${T}">${L.bwh}${Rk.bwh}${barang}</g>` : "";
     // sendi (koordinat lokal, sebelum T untuk lengan) dipakai alat uji tokoh (newmotion/renderer/tokoh/uji_tokoh.py)
-    const sendi = { kaki: titik, lengan: [[L.S, L.E, L.H], [Rk.S, Rk.E, Rk.H]], turun: J.turun, badan: J.badan, geserY };
+    const batasSepatu = o.rigOptIn === true
+      ? titik.map(([, , F]) => F[1] + (o.profilMotor ? 14 : 2))
+      : [];
+    const sendi = { kaki: titik, lengan: [[L.S, L.E, L.H], [Rk.S, Rk.E, Rk.H]],
+      batas_sepatu: batasSepatu, turun: J.turun, badan: J.badan, geserY };
     return { g, depan, T, kepala: J.kepala, guling: J.guling, sendi };
   }
     return { POSE, poseGerak, isiPose, paduPose, poseKini, rangka };
