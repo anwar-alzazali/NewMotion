@@ -1,17 +1,27 @@
 # Tugas untuk sesi AI pengerja (ChatGPT/Codex) — NewMotion
 
-Pemilik: Anwar Alzazali. Bahasa kerja: Indonesia. Pengaudit: Claude. Diperbarui 1 Des 2026 (rencana gaya visual 2,5D ditambahkan).
+Pemilik: Anwar Alzazali. Bahasa kerja: Indonesia. Pengaudit: Claude. Diperbarui 3 Des 2026 (rekonsiliasi status tugas, migrasi renderer, dan konsolidasi main).
 
 ## Status
 
-Tugas 1–9 adalah riwayat tahap awal. Rangkaian perapian arsitektur dikerjakan bertahap pada
-`gpt/integrasi`; jangan menyimpulkan perubahan di cabang itu sudah ada di `main`. Papan status tunggal:
-`docs/STATUS_PERAPIAN.md`. Status PR dan commit harus diverifikasi langsung di GitHub; log kerja adalah
+Tugas 1–25 dan tahap migrasi renderer MR-02–MR-07E telah ditutup sesuai papan status dan log kerja.
+26D, 26E, 26G, dan Tugas 27–28 juga telah ditutup dengan batas bukti masing-masing.
+26F, geometri permukaan duduk, multi-target tangan untuk dorong mobil, serta rencana 2,5D
+bukan pekerjaan aktif; rinciannya hanya berada di `docs/BACKLOG.md`.
+
+Keadaan kode yang menjadi dasar rekonsiliasi ini adalah cabang `gpt/integrasi`. PR #152
+(penutupan 26G) sudah merged. PR #153 adalah konsolidasi ke `main` dan masih harus melewati
+seluruh CI pada HEAD terbaru sebelum merge. Jangan menganggap isi `gpt/integrasi` sudah berada
+di `main` sebelum PR #153 merged dan CI pada `main` lulus.
+
+Papan status tunggal: `docs/STATUS_PERAPIAN.md`. Status PR dan commit diverifikasi di GitHub;
+hasil CI harus berasal dari SHA yang sama dengan perubahan yang dinilai. Log kerja adalah
 riwayat keputusan, bukan pengganti status GitHub.
 
-Pekerjaan Studio Alur tetap mengikuti `docs/TUGAS_ANTARMUKA.md`: UI-1 dan UI-2 boleh; UI-3 dst.
-menunggu izin pemilik/Claude di `docs/log_kerja/*izin-ui-3*.md`. Permintaan komponen dari naskah
-pemilik mengikuti `docs/ATURAN_KOMPONEN.md`. Jangan mengarang pekerjaan lain.
+Pekerjaan Studio Alur tetap mengikuti `docs/TUGAS_ANTARMUKA.md`: UI-1 dan UI-2 boleh;
+UI-3 dst. menunggu izin pemilik/Claude di `docs/log_kerja/*izin-ui-3*.md`.
+Permintaan komponen dari naskah pemilik mengikuti `docs/ATURAN_KOMPONEN.md`.
+Jangan mengarang pekerjaan lain.
 
 ## Daftar tugas
 
@@ -251,7 +261,7 @@ Pelaksanaan ekspresi, keringat, dan lip-sync belum ditutup karena validasi CI/re
 - **Hasil yang diselesaikan:** integrasi karakter mengendarai motor. Tes render pada t=0.0, 0.8, dan 1.6 membuktikan kedua tangan menempel pada anchor setang dan kedua kaki pada anchor pijakan dengan galat maksimum 1 px.
 - **Batas penyelesaian:** kursi/sofa tidak diklaim selesai. Anchor dudukan yang tersedia hanya titik/orientasi pinggul, bukan geometri bidang duduk; penetrasi paha tidak dapat diukur secara sahih. Kebutuhan ini dipindahkan ke `docs/BACKLOG.md`.
 - **Di luar lingkup:** dorong mobil, kursi/sofa sampai tersedia geometri permukaan duduk yang eksplisit, refaktor anchor universal, perubahan geometri rig, audio/TTS, baseline, dan renderer 2,5D.
-- **Validasi historis:** workflow runtime #46903080273 pada HEAD kode `4ac3a6eaaa3b16e40601fc153af58e38317d04e9` berstatus success. Validasi ulang pada HEAD PR penutupan tetap wajib sebelum status akhir ditetapkan.
+- **Validasi historis:** workflow runtime #46903080273 pada HEAD kode `4ac3a6eaaa3b16e40601fc153af58e38317d04e9` berstatus success. PR #152 telah merged ke `gpt/integrasi`; status tugas pada papan adalah SELESAI. CI PR konsolidasi #153 tetap menjadi gerbang integrasi ke `main`, bukan pembukaan ulang kriteria 26G.
 - **Cara membatalkan:** revert hanya adapter, data, dan tes integrasi motor; jalur bawaan tetap tersedia.
 
 
@@ -274,7 +284,8 @@ Fitur dorong mobil bukan bagian Tugas 26G. Branch/PR historis hanya bahan audit,
 - **Tujuan:** menyelaraskan dokumen aktif dengan struktur kode, status tugas, PR, commit, dan hasil CI yang benar-benar ada di GitHub.
 - **Berkas boleh disentuh:** `README.md`, `docs/ROADMAP.md`, `docs/TANGGUNG_JAWAB.md`, `docs/PETA_MIGRASI_RENDERER.md`, `docs/STATUS_PERAPIAN.md`, `docs/TUGAS_GPT.md`, dan satu log baru.
 - **Di luar lingkup:** perubahan kode, perubahan status PR di GitHub, penggabungan ke `main`, perubahan visual/aset, dan mengubah atau menghapus log historis.
-- **Selesai bila:** setiap klaim keadaan kini punya sumber yang bisa diperiksa; riwayat diberi label historis; status tugas dibedakan dari status PR dan persetujuan visual; struktur modul sesuai repo; aturan pencegahan selisih dokumentasi tertulis; tautan dan SHA PR/commit terverifikasi.- **Cara membatalkan:** revert hanya perubahan dokumentasi pada PR ini; jangan mengubah kode atau riwayat PR.
+- **Selesai bila:** setiap klaim keadaan kini punya sumber yang bisa diperiksa; riwayat diberi label historis; status tugas dibedakan dari status PR dan persetujuan visual; struktur modul sesuai repo; aturan pencegahan selisih dokumentasi tertulis; tautan dan SHA PR/commit terverifikasi.
+- **Cara membatalkan:** revert hanya perubahan dokumentasi pada PR ini; jangan mengubah kode atau riwayat PR.
 
 
 ## Rencana yang ditunda
@@ -285,7 +296,7 @@ Seluruh rencana gaya visual 2,5D (materi lama Tugas 29–35 dan penghubung 30B) 
 ## Protokol setiap sesi (WAJIB)
 
 1. Baca dokumen ini sampai habis, lalu log terbaru di `docs/log_kerja/` menurut urutan nama. Jangan mengulang pekerjaan selesai atau membuka keputusan tanpa masalah tercatat.
-2. Cabang dasar `gpt/integrasi`. Satu tugas = satu branch `tugas-<nomor>-<ringkas>` dari cabang terbaru = satu PR ke `gpt/integrasi`; bukan ke `main`.
+2. Selama PR #153 belum selesai, jangan mulai tugas implementasi baru atau membuat branch paralel. Setelah konsolidasi berhasil, `main` menjadi satu-satunya cabang permanen; pekerjaan berikutnya dimulai dari HEAD `main` dan PR diarahkan ke `main`, kecuali pemilik menetapkan protokol baru.
 3. Gunakan hanya `docs/STATUS_PERAPIAN.md` sebagai papan status. Pelaksana hanya mengubah baris tugasnya sendiri, sekali di awal menjadi `DIKERJAKAN` dan sekali di akhir menjadi `SELESAI` atau `MACET`.
 4. Akhir sesi buat satu log BARU `docs/log_kerja/YYYY-MM-DD-HHMM-tugas-N.md`. Jangan ubah log lama. Catat tugas, PR/commit, yang diubah/tidak diubah, keputusan/alasan, hasil uji yang benar-benar dijalankan, masalah terbuka, dan langkah berikutnya.
 5. Tugas kode diuji lewat CI `test-runtime.yml` dan tes terkait. Jangan mengarang hasil uji atau menambah workflow baru.
@@ -294,3 +305,4 @@ Seluruh rencana gaya visual 2,5D (materi lama Tugas 29–35 dan penghubung 30B) 
 8. **Dokumentasi mengikuti bukti:** status PR diambil dari GitHub (open/closed/merged), hasil CI dari run pada HEAD yang sama, dan lokasi modul dari pohon berkas/rujukan kode. Jangan menyalin status lama dari deskripsi PR atau log.
 9. **Pisahkan status tugas, status PR, dan validasi produksi.** Status tugas ada di papan, status PR ada di GitHub, sedangkan kualitas visual dipastikan melalui bukti render saat pengembangan dan pratinjau video saat produksi. Tidak ada tahap persetujuan visual rutin dari pemilik sebelum merge. Setelah video dipratinjau, ketidaksesuaian dicatat, ditelusuri ke sumbernya (naskah, storyboard, data aset, renderer, gerak/kamera, audio, atau timeline), lalu diperbaiki pada lapisan yang benar. PR merged tidak boleh tetap diberi label DRAF.
 10. **Setelah merge/penutupan:** buat log tindak lanjut baru bila log lama menyebut PR masih terbuka/CI berjalan. Jangan mengedit atau menghapus log historis. Perbarui papan status dan dokumen aktif pada PR dokumentasi tersendiri bila ada perubahan lintas tugas.
+11. **Konsolidasi repository:** PR #153 adalah gerbang integrasi terakhir ke `main`. Jangan menghapus branch sebelum merge terverifikasi, CI `main` lulus, PR terbuka selain konsolidasi ditutup, dan seluruh perubahan penting dapat ditemukan di `main`. Setelah itu pertahankan hanya branch `main` sebagai branch permanen; branch kerja sementara boleh dibuat dari `main` dan dihapus setelah PR selesai.
