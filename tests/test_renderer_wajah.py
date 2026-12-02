@@ -66,7 +66,7 @@ def test_ekspresi_campuran_mempertahankan_bobot_dan_ekspresi_samping():
 
 def test_lipsync_samping_memakai_visem_dan_waktu_shot():
     assert 'if (!b._uc) b._uc = susunUcap(b.ucap)' in WAJAH
-    assert 'for (const seg of b._uc) if (t >= seg[0] && t < seg[1])' in WAJAH
+    assert 'for (const seg of b._uc) if (ta >= seg[0] && ta < seg[1])' in WAJAH
     assert 'mukaSamping(b, wajah, mata, kedip, ta, cewek)' in WAJAH
     assert 'keringat > 0' in WAJAH
     assert 'Math.min(1, keringat)' in WAJAH
