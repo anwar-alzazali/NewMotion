@@ -70,3 +70,78 @@ def test_lipsync_samping_memakai_visem_dan_waktu_shot():
     assert 'mukaSamping(b, wajah, mata, kedip, ta, cewek)' in WAJAH
     assert 'keringat > 0' in WAJAH
     assert 'Math.min(1, keringat)' in WAJAH
+
+def test_render_26f_ekspresi_keringat_dan_visem_semua_sudut(tmp_path):
+    from PIL import Image, ImageChops
+    from newmotion.pipeline.html.pembentuk import buat_html
+    from playwright.sync_api import sync_playwright
+
+    akar = Path(__file__).resolve().parents[1]
+    ekspresi = ("netral", "lelah", "marah", "sedih", "takut",
+                {"marah": 0.6, "takut": 0.4})
+    bukti = tmp_path / "bukti-26f"
+    bukti.mkdir()
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        for gender in ("laki-laki", "perempuan"):
+            for profil in (None, "kanan", "kiri"):
+                gambar = {}
+                for i, wajah in enumerate(ekspresi):
+                    boneka = {
+                        "id": 26, "x": 540, "y": 1500, "s": 0.9, "hidup": True,
+                        "jenis_kelamin": gender, "wajah": wajah, "keringat": 1.2,
+                        "ucap": [[0.1, 0.9, "membaca"]],
+                    }
+                    if profil:
+                        boneka["profil"] = profil
+                        if gender == "perempuan":
+                            boneka.update({"rambut": "kerudung", "kerudung": "#526b8c"})
+                    else:
+                        boneka["rambut"] = "kerudung" if gender == "perempuan" else "pendek"
+                    spec = {
+                        "genre": "cerita_umum", "konteks_konten": "umum",
+                        "latar": "gelap", "musik": False, "stempel": False,
+                        "dekor": False, "durasi": 1.2,
+                        "cerita": {"shot": [{
+                            "at": 0, "horizon": 1990, "kamera": {"z": 1, "x": 540, "y": 960},
+                            "boneka": [boneka],
+                        }]},
+                    }
+                    html = bukti / f"{gender}-{profil or 'depan'}-{i}.html"
+                    png = bukti / f"{gender}-{profil or 'depan'}-{i}.png"
+                    html.write_text(buat_html(spec, str(akar / "newmotion" / "data" / "kisah")), encoding="utf-8")
+                    page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+                    errors = []
+                    page.on("pageerror", lambda error: errors.append(str(error)))
+                    page.goto("file://" + str(html.resolve()))
+                    page.evaluate("document.fonts.ready")
+                    page.evaluate("window.setT(0.3)")
+                    page.screenshot(path=str(png), full_page=False)
+                    assert not errors, "; ".join(errors)
+                    assert png.is_file() and png.stat().st_size > 0
+                    gambar[i] = Image.open(png).convert("RGB")
+                    page.close()
+                    html.unlink(missing_ok=True)
+                dasar = gambar[0]
+                for i in range(1, len(ekspresi)):
+                    beda = ImageChops.difference(dasar, gambar[i])
+                    assert beda.getbbox(), (
+                        f"ekspresi tidak menghasilkan perubahan visual: {gender}/{profil or 'depan'}/{ekspresi[i]}"
+                    )
+                # Visem harus berubah mengikuti posisi waktu, bukan sekadar membuka mulut acak.
+                boneka["wajah"] = "netral"
+                boneka["ucap"] = [[0.1, 0.9, "membaca"]]
+                spec["cerita"]["shot"][0]["boneka"] = [boneka]
+                html.write_text(buat_html(spec, str(akar / "newmotion" / "data" / "kisah")), encoding="utf-8")
+                page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+                page.goto("file://" + str(html.resolve()))
+                page.evaluate("document.fonts.ready")
+                page.evaluate("window.setT(0.2)")
+                awal = page.screenshot()
+                page.evaluate("window.setT(0.7)")
+                akhir = page.screenshot()
+                assert ImageChops.difference(Image.open(__import__("io").BytesIO(awal)),
+                                             Image.open(__import__("io").BytesIO(akhir))).getbbox()
+                page.close()
+        browser.close()
+
