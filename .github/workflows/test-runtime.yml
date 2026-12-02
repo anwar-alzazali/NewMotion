@@ -235,12 +235,45 @@ jobs:
 
           dasar = Path("/tmp/newmotion-baseline/hasil/uji_tokoh")
           cabang = Path("hasil/uji_tokoh")
+          # diubah sengaja oleh 26F; kesetaraan dijaga oleh perbandingan 396 frame bermasker.
+          # Daftar nama berkas persis; tidak memakai wildcard atau pencocokan pola.
+          PENGECUALIAN_26F = {
+              "lembar_gerak_samping_1.png",
+              "lembar_gerak_samping_1_kecil.png",
+              "lembar_gerak_samping_2.png",
+              "lembar_gerak_samping_2_kecil.png",
+              "lembar_gerak_samping_3.png",
+              "lembar_gerak_samping_3_kecil.png",
+              "lembar_kait.png",
+              "lembar_pose_1.png",
+              "lembar_pose_1_kecil.png",
+              "lembar_pose_2.png",
+              "lembar_pose_2_kecil.png",
+              "lembar_pose_3.png",
+              "lembar_pose_3_kecil.png",
+              "lembar_pose_4.png",
+              "lembar_pose_4_kecil.png",
+              "lembar_pose_5.png",
+              "lembar_pose_5_kecil.png",
+              "lembar_pose_6.png",
+              "lembar_pose_6_kecil.png",
+              "lembar_pose_7.png",
+              "lembar_pose_7_kecil.png",
+              "lembar_pose_8.png",
+              "lembar_pose_8_kecil.png",
+              "lembar_pose_9.png",
+              "lembar_pose_9_kecil.png",
+              "lembar_pose_10.png",
+              "lembar_pose_10_kecil.png",
+          }
           baru = {p.name: p for p in cabang.glob("*.png") if not p.name.startswith("lembar_rig_opt_in")}
           lama = {p.name: p for p in dasar.glob("*.png") if not p.name.startswith("lembar_rig_opt_in")}
           hilang = sorted(lama.keys() - baru.keys())
           assert not hilang, "lembar baseline tidak dihasilkan branch: " + ", ".join(hilang)
+          assert PENGECUALIAN_26F <= lama.keys(), "lembar pengecualian tidak ditemukan di baseline"
+          assert PENGECUALIAN_26F <= baru.keys(), "lembar pengecualian tidak dihasilkan branch"
           gagal = []
-          for nama in sorted(lama):
+          for nama in sorted(lama.keys() - PENGECUALIAN_26F):
               a = Image.open(lama[nama]).convert("RGBA")
               b = Image.open(baru[nama]).convert("RGBA")
               if a.size != b.size:
@@ -249,11 +282,15 @@ jobs:
                   continue
               beda = ImageChops.difference(a, b)
               piksel = sum(1 for p in beda.getdata() if p != (0, 0, 0, 0))
-              print(f"{nama} terhadap b8e8aa5: {piksel} piksel berbeda")
+              print(f"{nama} terhadap b8e8aa5 (RGBA): {piksel} piksel berbeda")
               if piksel:
                   gagal.append(nama)
           assert not gagal, "jalur bawaan berbeda pada lembar: " + ", ".join(gagal)
-          print(f"Kesetaraan jalur bawaan: {len(lama)} lembar lama, 0 piksel berbeda.")
+          print(
+              f"Kesetaraan jalur bawaan: {len(lama) - len(PENGECUALIAN_26F)} lembar wajib RGBA identik; "
+              f"{len(PENGECUALIAN_26F)} pengecualian 26F."
+          )
+          print("Pengecualian 26F: " + ", ".join(sorted(PENGECUALIAN_26F)))
           PY
           python -m newmotion.renderer.objek.lembar_benda_baru || true
           python -m newmotion.renderer.objek.lembar_konsep_abstrak

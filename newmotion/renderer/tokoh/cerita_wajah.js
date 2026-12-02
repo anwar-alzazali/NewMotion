@@ -12,6 +12,48 @@
     marah: { a: [14, -9], ay: 5, pu: 0.85, mu: "geram", sen: -1 }, sedih: { a: [-9, 7], ay: -2, kl: 0.25, lirik: [0, 4], mu: "cemberut", sen: -1 },
     lelah: { a: [-8, 8], kl: 0.55, mu: "o_lelah" }, malu: { a: [-6, 5], ay: -2, lirik: [-6, 6], mu: "senyum_kecil", sen: 1 },
   };
+  // Ekspresi campuran menerima {"marah": 0.6, "takut": 0.4}; bobot dinormalisasi.
+  function dataWajah(wajah) {
+    if (typeof wajah === "string") return WJ[wajah] || WJ.netral;
+    if (!wajah || typeof wajah !== "object" || Array.isArray(wajah)) return WJ.netral;
+    const entri = Object.entries(wajah).filter(([nama, bobot]) => WJ[nama] && Number.isFinite(bobot) && bobot > 0);
+    const total = entri.reduce((n, [, bobot]) => n + bobot, 0);
+    if (!total) return WJ.netral;
+    const hasil = { a: [0, 0], ay: 0, mr: 0, pu: 0, kl: 0, sen: 0, lirik: [0, 0] };
+    for (const [nama, bobot] of entri) {
+      const w = bobot / total, e = WJ[nama];
+      for (const k of ["ay", "kl", "sen"]) hasil[k] += (e[k] || 0) * w;
+      hasil.mr += (e.mr == null ? 1 : e.mr) * w; hasil.pu += (e.pu == null ? 1 : e.pu) * w;
+      for (let i = 0; i < 2; i++) { hasil.a[i] += (e.a || [0, 0])[i] * w; hasil.lirik[i] += (e.lirik || [0, 0])[i] * w; }
+    }
+    hasil.mata = entri.reduce((a, b) => b[1] > a[1] ? b : a)[0] ? WJ[entri.reduce((a, b) => b[1] > a[1] ? b : a)[0]].mata : undefined;
+    hasil.mu = WJ[entri.reduce((a, b) => b[1] > a[1] ? b : a)[0]].mu;
+    return hasil;
+  }
+  function mukaSamping(b, wajah, mata, kedip, ta, cewek) {
+    const W = dataWajah(wajah), cx = 38, cy = 2, r = 11 * (W.mr || 1);
+    const alis = W.a || [0, 0], tebal = cewek ? 5 : 7;
+    let k = "";
+    if (W.mata === "lengkung" || mata === "tutup" || kedip) {
+      k += `<path d="M ${cx - 12} ${cy + 4} Q ${cx} ${cy - 10} ${cx + 13} ${cy + 3}" fill="none" stroke="${INK}" stroke-width="${tebal}" stroke-linecap="round"/>`;
+    } else {
+      k += `<ellipse cx="${cx}" cy="${cy}" rx="${r}" ry="${15 * (W.mr || 1)}" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="${cx + 4}" cy="${cy + 1}" r="${8 * (W.pu || 1)}" fill="${INK}"/><circle cx="${cx + 6}" cy="${cy - 3}" r="2.4" fill="#fff"/>`;
+      if (W.kl > 0) k += `<path d="M ${cx - r} ${cy - 2} Q ${cx} ${cy - 15 + 18 * W.kl} ${cx + r} ${cy - 2}" fill="${b.kulit || "#d9b48c"}" stroke="${INK}" stroke-width="3"/>`;
+    }
+    k += `<path d="M 18 ${-36 + (W.ay || 0)} Q 34 ${-42 + (alis[0] + alis[1]) / 2} 49 ${-34 + (W.ay || 0) + alis[1]}" fill="none" stroke="${INK}" stroke-width="${tebal}" stroke-linecap="round"/>`;
+    const mx = 50, my = 43, sen = W.sen || 0;
+    if (!b._uc) b._uc = susunUcap(b.ucap);
+    let bt = null, amp = 1;
+    for (const seg of b._uc) if (ta >= seg[0] && ta < seg[1]) { bt = seg[2]; amp = seg[3]; break; }
+    if (!bt && (b.bicara || []).some(([a, z]) => ta >= a && ta <= z)) {
+      const R = rng(Math.floor(ta * 7.5) * 31 + (b.id || 0));
+      bt = ["a", "e", "o", "m", "a", "i", "u", "e"][Math.floor(R() * 8)];
+    }
+    if (cewek && !bt && (typeof wajah === "string" ? ["netral", "lega", "senang"].includes(wajah) : false))
+      k += `<path d="M ${mx - 9} ${my} Q ${mx} ${my + 5} ${mx + 9} ${my}" fill="none" stroke="#7a3a3a" stroke-width="4.5" stroke-linecap="round"/>`;
+    else k += mulutH(bt || W.mu, mx, my, amp, sen, ta);
+    return k;
+  }
   function mulutH(nm, mx, my, amp, sen, t) {
     const L = (d, w = 5) => `<path d="${d}" fill="none" stroke="${INK}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`, cs = -3 * sen;
     const lidah = (y, rx = 7, ry = 4) => `<ellipse cx="${mx}" cy="${y}" rx="${rx}" ry="${ry}" fill="#d96a6a"/>`;
@@ -54,7 +96,7 @@
     return S;
   }
   function mukaHidup(b, o) { // alis, mata, mulut gaya hidup
-    const { wajah, mata, ex, ey, arah, tunduk, t, H, kl } = o, W = WJ[wajah] || WJ.netral, id = b.id || 0; let k = "";
+    const { wajah, mata, ex, ey, arah, tunduk, t, H, kl } = o, W = dataWajah(wajah), id = b.id || 0; let k = "";
     const cw = b.rambut === "kerudung" || b.wanita === true || /^(wanita|perempuan)$/.test(b.jenis_kelamin || "");
     [-1, 1].forEach((sg) => {
       const Ws = Object.assign({}, W, sg < 0 ? W.L : W.R), a = Ws.a || [0, 0], r = 15 * (Ws.mr || 1), cx = ex + sg * 28, cy = 2 + ey, by = -25 + ey + (Ws.ay || 0) - (r - 15) - 9 * H.pop * 10;
@@ -174,6 +216,8 @@
     }
 
     function gambarKepala({ b, t, d, nafas, arah, tunduk, mata, wajah, keringat, kedip, HD, H, ta, P, KLB, BADAN, KB, BAYANG, PANAS }) {
+    // Pertahankan nilai opt-in dari data tokoh walau pemanggil belum meneruskannya sebagai argumen.
+    keringat = Math.max(Number(keringat) || 0, Number(b && b.keringat) || 0);
     // kepala
     const hx = arah * 10, hy = -492 - (KB - 1) * 96 + nafas + tunduk * 14 + (H ? H.ky : 0), ex = arah * 24, ey = tunduk * 14 + (mata === "atas" ? -8 : mata === "bawah" ? 8 : 0);
     let k = b.profil === "kanan" || b.profil === true || b.profil === "kiri"
@@ -204,16 +248,8 @@
         k += `<path d="M -84 14 Q -96 -92 4 -100 Q 70 -98 70 -42 Q 44 -64 10 -60 Q -22 -56 -40 -28 Q -50 -8 -58 16 Q -70 22 -84 14 Z" fill="${b.warna_rambut || INK}" stroke="${INK}" stroke-width="6"/>`;
         k += `<ellipse data-telinga="1" cx="-16" cy="10" rx="15" ry="20" fill="${kp}" stroke="${INK}" stroke-width="6"/><path d="M -12 2 Q -24 8 -14 20" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
       }
-      if (cewek) {
-        // Selaras dengan tampak depan: mata bulat sebesar depan pada tinggi yang sama, alis tipis, senyum kecil.
-        k += `<path d="M 22 -28 Q 36 -36 50 -28" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
-        k += `<ellipse cx="38" cy="2" rx="11" ry="15" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="42" cy="3" r="8.5" fill="${INK}"/><circle cx="44.5" cy="-0.5" r="2.4" fill="#fff"/><circle cx="40" cy="6" r="1.6" fill="#fff" opacity=".9"/>`;
-        k += `<ellipse cx="18" cy="28" rx="13" ry="7" fill="#f2a0a0" opacity=".18"/>`;
-        k += `<path d="M 44 42 Q 51 47 57 41" fill="none" stroke="#7a3a3a" stroke-width="4.5" stroke-linecap="round"/>`;
-      } else {
-        k += `<path d="M 18 -36 Q 34 -42 48 -34" fill="none" stroke="${INK}" stroke-width="7" stroke-linecap="round"/><circle cx="34" cy="-14" r="9" fill="#fff" stroke="${INK}" stroke-width="3"/><circle cx="38" cy="-14" r="5" fill="${INK}"/>`;
-        k += `<path d="M 44 50 Q 54 54 60 48" fill="none" stroke="${INK}" stroke-width="5" stroke-linecap="round"/>`;
-      }
+      k += mukaSamping(b, wajah, mata, kedip, ta, cewek);
+      if (cewek) k += `<ellipse cx="18" cy="28" rx="13" ry="7" fill="#f2a0a0" opacity=".18"/>`;
       // berkerudung: kepala+kain diperkecil agar sebesar tampak depan (kain depan top -75, bawah 122)
       if (b.rambut === "kerudung") k = k.slice(0, k0) + `<g transform="translate(2 10) scale(0.86)">` + k.slice(k0) + `</g>`;
     } else if (belakang) {
@@ -353,9 +389,9 @@
       lelah: `<ellipse cx="${mx}" cy="${my + 4}" rx="${13 + Math.sin(t * 5 + (b.ph || 0)) * 3}" ry="${11 + Math.sin(t * 5 + (b.ph || 0)) * 5}" fill="${INK}"/><ellipse cx="${mx}" cy="${my + 10}" rx="7" ry="4" fill="#c95b5b"/>` }[wajah] || "";
     if (wajah === "lelah") [-1, 1].forEach((sg) => { const cx = ex + sg * 28, cy = 2 + ey; k += `<path d="M ${cx - 17} ${cy - 1} Q ${cx} ${cy - 20} ${cx + 17} ${cy - 1} Z" fill="${b.kulit || KL}" stroke="${INK}" stroke-width="4"/>`; }); // kelopak berat
     }
-    // keringat
-    if (keringat > 0) [[-62, -20, 0], [58, -34, 0.7], [-50, 10, 1.4], [40, -60, 0.4], [-30, -64, 1.1], [64, 14, 0.9]].slice(0, keringat > 1 ? 6 : 3).forEach(([dx, dy, ph]) => { const q = ((t * 0.9 + ph) % 1.6) / 1.6; k += `<path transform="translate(${dx} ${dy + q * 70})" d="M 0 -12 Q 9 2 0 8 Q -9 2 0 -12 Z" fill="#9fdcff" stroke="${INK}" stroke-width="3" opacity="${Math.min(1, keringat) * (1 - q)}"/>`; });
     }
+    // Keringat berlaku untuk tampak depan dan samping, bukan hanya saat muka depan dirender.
+    if (keringat > 0 && gaya !== "siluet" && !belakang) [[-62, -20, 0], [58, -34, 0.7], [-50, 10, 1.4], [40, -60, 0.4], [-30, -64, 1.1], [64, 14, 0.9]].slice(0, keringat > 1 ? 6 : 3).forEach(([dx, dy, ph]) => { const q = ((t * 0.9 + ph) % 1.6) / 1.6; k += `<path data-keringat="${keringat}" transform="translate(${dx} ${dy + q * 70})" d="M 0 -12 Q 9 2 0 8 Q -9 2 0 -12 Z" fill="#9fdcff" stroke="${INK}" stroke-width="3" opacity="${Math.min(1, keringat) * (1 - q)}"/>`; });
     if (muka && cewek && gaya !== "siluet") { // (27 Nov, sederhana & santun) tanpa bulu mata/riasan: sorot mata lembut + rona tipis alami
       [-1, 1].forEach((sg) => { const cx = ex + sg * 28, cy = 2 + ey;
         if (mata !== "tutup" && !HD) k += `<circle cx="${cx - 3}" cy="${cy + 4}" r="1.8" fill="#fff" opacity=".9"/>`; // sorot mata kedua, lembut
