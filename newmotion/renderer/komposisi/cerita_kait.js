@@ -10,14 +10,14 @@
     kasur: { sudut: "depan", duduk: [0, -130], skala: 1 },
   };
   const JOK_MOBIL = { jok_belakang: 260, jok_depan: 720 }; // ruang "mobil": x kursi (tampak samping, menghadap kanan)
-  function anchorDuniaAset(o, t, d) {
-    const data = o && (o.anchor_data || o.anchors);
+  function anchorDuniaAset(asetTarget, t, d) {
+    const data = asetTarget && (asetTarget.anchor_data || asetTarget.anchors);
     if (!Array.isArray(data) || !data.length) return null;
     const transformasi = {
-      x: v(o.x, tl, d, 540),
-      y: v(o.y, tl, d, 1000),
-      skala: v(o.s, tl, d, 1),
-      rotasi: v(o.miring, tl, d, 0),
+      x: v(asetTarget.x, t, d, 540),
+      y: v(asetTarget.y, t, d, 1000),
+      skala: v(asetTarget.s, t, d, 1),
+      rotasi: v(asetTarget.miring, t, d, 0),
       poros_rotasi: [0, -62],
     };
     return data.map((anchor) => rig.transformasikanAnchor(anchor, transformasi));
