@@ -10,7 +10,7 @@
     kasur: { sudut: "depan", duduk: [0, -130], skala: 1 },
   };
   const JOK_MOBIL = { jok_belakang: 260, jok_depan: 720 }; // ruang "mobil": x kursi (tampak samping, menghadap kanan)
-  function kaitDuniaAset(o, tl, d) {
+  function anchorDuniaAset(o, tl, d) {
     const data = o && (o.anchor_data || o.anchors);
     if (!Array.isArray(data) || !data.length) return null;
     const transformasi = {
@@ -20,7 +20,11 @@
       rotasi: v(o.miring, tl, d, 0),
       poros_rotasi: [0, -62],
     };
-    const dunia = data.map((anchor) => rig.transformasikanAnchor(anchor, transformasi));
+    return data.map((anchor) => rig.transformasikanAnchor(anchor, transformasi));
+  }
+  function kaitDuniaAset(o, tl, d) {
+    const dunia = anchorDuniaAset(o, tl, d);
+    if (!dunia) return null;
     const pasanganPeran = {
       dudukan: "pinggul",
       pijakan: "telapak",
@@ -114,6 +118,6 @@
     const cermin = b.cermin || b.profil === "kiri";
     return [x + H[0] * sk * (cermin ? -1 : 1), y + H[1] * sk];
   }
-    return { KAIT, kaitDunia, ik2, keT, putarTitik, tanganDunia, targetTanganLokal, posisiTanganBawaan };
+    return { KAIT, kaitDunia, anchorDuniaAset, ik2, keT, putarTitik, tanganDunia, targetTanganLokal, posisiTanganBawaan };
   };
 })();
