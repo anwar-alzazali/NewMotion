@@ -105,7 +105,12 @@ def bandingkan(dasar: Path, cabang: Path):
             # Abaikan hanya area mata/alis/mulut; geometri kepala, rambut,
             # badan, pakaian, dan seluruh pose tetap dibandingkan piksel demi piksel.
             if nama.endswith("-samping.png") or nama.endswith("-samping_kiri.png"):
-                b.paste(a.crop((132, 160, 180, 212)), (132, 160))
+                # Sel pose berukuran 270x384; kepala berada di sekitar pusat
+                # karakter (x=135), y=182. Fitur wajah samping hasil 26F
+                # menempati area lokal x=105..165, y=165..220. Jangan ikut
+                # menutupi rambut, telinga, leher, atau badan.
+                kotak_wajah = (105, 165, 165, 220)
+                b.paste(a.crop(kotak_wajah), kotak_wajah[:2])
             beda = ImageChops.difference(a, b)
             jumlah = sum(1 for px in beda.getdata() if px != (0, 0, 0, 0))
             if jumlah:
