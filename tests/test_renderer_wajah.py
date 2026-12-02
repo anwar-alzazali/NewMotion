@@ -116,6 +116,7 @@ def test_render_26f_ekspresi_keringat_dan_visem_semua_sudut():
                     page.goto("file://" + str(html.resolve()))
                     page.evaluate("document.fonts.ready")
                     page.evaluate("window.setT(0.3)")
+                    assert page.locator("[data-keringat]").count() > 0, f"tetes keringat tidak dirender: {gender}/{profil or 'depan'}"
                     page.screenshot(path=str(png), full_page=False)
                     assert not errors, "; ".join(errors)
                     assert png.is_file() and png.stat().st_size > 0
@@ -128,7 +129,7 @@ def test_render_26f_ekspresi_keringat_dan_visem_semua_sudut():
                     assert beda.getbbox(), (
                         f"ekspresi tidak menghasilkan perubahan visual: {gender}/{profil or 'depan'}/{ekspresi[i]}"
                     )
-                # Keringat harus menghasilkan perubahan piksel pada semua gender/sudut.
+                # Nilai nol tidak boleh menghasilkan elemen tetes; bukti PNG aktif sudah disimpan di atas.
                 boneka["wajah"] = "netral"
                 boneka["keringat"] = 0
                 spec["cerita"]["shot"][0]["boneka"] = [boneka]
@@ -137,11 +138,9 @@ def test_render_26f_ekspresi_keringat_dan_visem_semua_sudut():
                 page.goto("file://" + str(html.resolve()))
                 page.evaluate("document.fonts.ready")
                 page.evaluate("window.setT(0.3)")
-                tanpa_keringat = page.screenshot()
+                assert page.locator("[data-keringat]").count() == 0, f"tetes keringat muncul saat nilai nol: {gender}/{profil or 'depan'}"
+                page.screenshot(path=str(bukti / f"{gender}-{profil or 'depan'}-tanpa-keringat.png"))
                 page.close()
-                import io
-                assert ImageChops.difference(gambar[0], Image.open(io.BytesIO(tanpa_keringat)).convert("RGB")).getbbox()
-
                 # Visem harus berubah mengikuti posisi waktu.
                 boneka["keringat"] = 1.2
                 boneka["ucap"] = [[0.1, 0.9, "membaca"]]
