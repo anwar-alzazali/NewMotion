@@ -156,5 +156,7 @@ def test_render_26f_ekspresi_keringat_dan_visem_semua_sudut():
                 assert ImageChops.difference(Image.open(io.BytesIO(awal)),
                                              Image.open(io.BytesIO(akhir))).getbbox()
                 page.close()
+                for gambar_uji in gambar.values():
+                    gambar_uji.close()
         browser.close()
 
