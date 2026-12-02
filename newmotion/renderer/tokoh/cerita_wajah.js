@@ -22,7 +22,8 @@
     const hasil = { a: [0, 0], ay: 0, mr: 0, pu: 0, kl: 0, sen: 0, lirik: [0, 0] };
     for (const [nama, bobot] of entri) {
       const w = bobot / total, e = WJ[nama];
-      for (const k of ["ay", "kl", "sen"]) hasil[k] += (e[k] || 0) * w;\n      hasil.mr += (e.mr == null ? 1 : e.mr) * w; hasil.pu += (e.pu == null ? 1 : e.pu) * w;
+      for (const k of ["ay", "kl", "sen"]) hasil[k] += (e[k] || 0) * w;
+      hasil.mr += (e.mr == null ? 1 : e.mr) * w; hasil.pu += (e.pu == null ? 1 : e.pu) * w;
       for (let i = 0; i < 2; i++) { hasil.a[i] += (e.a || [0, 0])[i] * w; hasil.lirik[i] += (e.lirik || [0, 0])[i] * w; }
     }
     hasil.mata = entri.reduce((a, b) => b[1] > a[1] ? b : a)[0] ? WJ[entri.reduce((a, b) => b[1] > a[1] ? b : a)[0]].mata : undefined;
