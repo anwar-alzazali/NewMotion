@@ -10,7 +10,7 @@
     kasur: { sudut: "depan", duduk: [0, -130], skala: 1 },
   };
   const JOK_MOBIL = { jok_belakang: 260, jok_depan: 720 }; // ruang "mobil": x kursi (tampak samping, menghadap kanan)
-  function anchorDuniaAset(o, tl, d) {
+  function anchorDuniaAset(o, t, d) {
     const data = o && (o.anchor_data || o.anchors);
     if (!Array.isArray(data) || !data.length) return null;
     const transformasi = {
