@@ -268,9 +268,10 @@
         kedip = H.kedip;
       }
       const tubuh = 520 * (1 - naik) * 1.1;
-      const pakaian = rendererWajah.siapkanPakaian({ b, t, d, nafas, ayun, BADAN, KULIT });
-      const { P, KLB, BD, WC, bawahP, GM, SH, KB, BLK } = pakaian;
       const RIG = b.pose != null || HD || b.profil ? poseKini(b, HD ? ta : t, HD) : null; // tampak samping selalu bersendi (badan ikut menyamping)
+      const bTampilan = RIG && RIG.hadap ? Object.assign({}, b, { belakang: RIG.hadap === "belakang" }) : b;
+      const pakaian = rendererWajah.siapkanPakaian({ b: bTampilan, t, d, nafas, ayun, BADAN, KULIT });
+      const { P, KLB, BD, WC, bawahP, GM, SH, KB, BLK } = pakaian;
       if (RIG && b._gabungan) { x += RIG.geser || 0; arah += (RIG.toleh || 0) * 4 + (RIG.pandang || 0); tunduk += (RIG.angguk || 0) * 3; }
       // AKSI GALI: pose kerja adalah aksi berulang, bukan pose statis.
       // Fase diberi offset per NPC agar pekerja tidak mengayun serempak.
@@ -325,7 +326,7 @@
       let lenganKanan = RIG ? "" : `<line x1="${SH}" y1="${-360 + nafas}" x2="${SH + 22 + ayun * 0.3}" y2="${-200 + nafas}" stroke="${LBD}" stroke-width="${LW}" stroke-linecap="round"/>` + tangan(SH + 22 + ayun * 0.3, -192 + nafas);
       if (BLK && lenganKanan) { g = lenganKanan + g; lenganKanan = ""; }
       const kepala = rendererWajah.gambarKepala({
-        b, t, d, nafas, arah, tunduk, mata, wajah, keringat, kedip, HD, H, ta, P, KLB, BADAN, KB, BAYANG, PANAS,
+        b: bTampilan, t, d, nafas, arah, tunduk, mata, wajah, keringat, kedip, HD, H, ta, P, KLB, BADAN, KB, BAYANG, PANAS,
       });
       let k = kepala.k;
       const { hx, hy, ex, ey, muka, KL, gaya, belakang } = kepala;
