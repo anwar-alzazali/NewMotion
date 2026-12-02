@@ -40,3 +40,16 @@ Pemeriksaan visual artefak run 46779892071 menemukan bahwa label, pembanding, da
 Perbaikan terakhir ini hanya pada cabang `rigOptIn`: titik akhir polyline dipendekkan sehingga ujung bulat berakhir sekurangnya 2 px di atas dasar sepatu; geometri sepatu dan clipPath tidak diubah. Metadata render kini melaporkan batas bawah sepatu dan batas bawah tinta garis kaki. Uji numerik menolak jika salah satunya melewati garis tanah `y=0`, atau jika tinta garis kaki tidak berhenti sekurangnya 1 px di atas dasar sepatu.
 
 Ini adalah percobaan terakhir untuk cacat tersebut. Hasil visual baru dan kesetaraan baseline 0 piksel harus diverifikasi pada CI HEAD commit ini. Jika salah satu gagal, pekerjaan dihentikan tanpa iterasi tambahan. Tidak menyentuh solver IK, anchor, jalur bawaan, atau 26D–26G.
+
+
+## Iterasi ketiga — isolasi ujung polyline dari jalur bawaan
+
+Pemeriksaan run 46782723667 mengonfirmasi Lapis A tetap 0 temuan, tetapi pemeriksaan kesetaraan baseline gagal lagi pada 33 lembar. Sumbernya lebih sempit daripada diagnosis sebelumnya: walaupun penggeseran titik (F) sudah dibatasi `rigOptIn`, ekspresi `ujungGaris` yang memendekkan polyline masih dihitung tanpa kondisi. Akibatnya jalur bawaan memakai titik akhir berbeda dari `F` dan mengubah bentuk garis kaki.
+
+Perbaikan iterasi ketiga: kedua cabang (profil dan depan) kini memilih titik akhir secara eksplisit:
+- `rigOptIn === true`: gunakan titik pendek yang memperhitungkan ujung bulat `stroke-linecap="round"`.
+- selain itu: gunakan objek titik `F` secara langsung, sehingga daftar koordinat `points="${H} ${K} ${F}"` kembali sama persis dengan jalur sebelum PR.
+
+Tidak ada perubahan geometri sepatu, clip, solver, anchor, atau pose/gerak. Uji pembanding seluruh lembar baseline terhadap `b8e8aa5955ac430053b966b8a9375cf79bcc58b4` tetap menjadi bukti runtime utama: wajib 0 piksel berbeda. Uji geometri opt-in tetap memeriksa batas tinta kaki setidaknya 1 px di atas dasar sepatu dan dasar sepatu tidak melewati `y=0`. Bukti gambar dari run baru ditandai menunggu persetujuan pemilik.
+
+Ini satu perbaikan terakhir sesuai izin khusus iterasi ketiga. Jika CI pada HEAD baru masih gagal, hentikan tanpa iterasi keempat. PR tetap terbuka dan tidak digabung.

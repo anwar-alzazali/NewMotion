@@ -176,7 +176,9 @@
       // Pada opt-in, angkat ujung kaki setelah tapak dihitung agar sol tetap di atas y=0.
       if (o.rigOptIn === true) titik.forEach(([, , F]) => { F[1] -= 16; });
       titik.forEach(([H, K, F], i) => { const sg = i ? 1 : -1;
-        const ujungGaris = [F[0], F[1] + 14 - wKaki / 2 - 2];
+        const ujungGaris = o.rigOptIn === true
+          ? [F[0], F[1] + 14 - wKaki / 2 - 2]
+          : F;
         kaki += `<polyline points="${H} ${K} ${ujungGaris}" fill="none" stroke="${sg < 0 ? warna(wnK, "#000000", 0.24) : wnK}" stroke-width="${wKaki}" stroke-linecap="round" stroke-linejoin="round"/>`;
         kaki += `<path d="M ${F[0] - 24} ${F[1] - 8} q 30 -12 62 4 l 10 14 q -36 10 -72 -2 Z" fill="#2a2024"/>`;
       });
@@ -203,7 +205,9 @@
         if (o.rigOptIn === true) F[1] -= 2;
         titik.push([H, K, F]);
         const dudukDepan = J.turun >= 50 && J.pp <= 0.6 && !J.guling && (!P || bawahP === "celana");
-        const ujungGaris = [F[0], F[1] + 1.5 - wKaki / 2 - 2];
+        const ujungGaris = o.rigOptIn === true
+          ? [F[0], F[1] + 1.5 - wKaki / 2 - 2]
+          : F;
         kaki += `<polyline points="${H} ${K} ${ujungGaris}" fill="none" stroke="${dudukDepan ? warna(wnK, "#000000", 0.12) : wnK}" stroke-width="${wKaki}" stroke-linecap="round" stroke-linejoin="round"/>`;
         kaki += gambarSepatu(F, sg);
       });
