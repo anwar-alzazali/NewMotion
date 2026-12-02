@@ -25,6 +25,8 @@ Jangan mengarang pekerjaan lain.
 
 ## Daftar tugas
 
+**Catatan historis:** spesifikasi Tugas 10–28 di bawah merekam lingkup dan lokasi berkas pada saat tugas dikerjakan. Path `mesin-video/` di dalam spesifikasi historis bukan arahan untuk pekerjaan baru dan bukan bukti ketergantungan runtime saat ini. Lokasi kanonis sekarang ada di `newmotion/renderer/`, `newmotion/pipeline/`, `newmotion/domain/`, dan `newmotion/paket_genre/`; lihat `README.md` serta `docs/PETA_MIGRASI_RENDERER.md`.
+
 Setiap nomor adalah satu tugas dan satu PR. Tugas 15 selesai pada PR #103; catatan pelaksanaan dan hasil CI ada di `docs/log_kerja/2026-11-29-2240-tugas-15.md`. Rincian pemilik proses ada di
 `docs/TANGGUNG_JAWAB.md`. Kebutuhan dorong mobil dan kursi/sofa yang belum dapat dibuktikan dicatat di `docs/BACKLOG.md`; bukan bagian hasil 26G yang ditutup.
 
@@ -103,7 +105,7 @@ Tugas 11 tidak lagi dikerjakan sebagai tugas/PR terpisah. Fitur dorong mobil dit
   - `.github/workflows/test-runtime.yml:47,110`, `.github/workflows/test-karakter.yml:5–20,40`, `.github/workflows/uji-tokoh.yml:33`, dan `.github/workflows/uji-renderer.yml:30`.
 - **Batas hasil pencarian:** tidak ditemukan pembaca lain yang menyusun nama `cerita.js` secara dinamis maupun pola glob `*.js`. Daftar ini adalah inventaris final berdasarkan pencarian penuh pada commit `4378c2b`; bukan permintaan untuk mengulang audit penuh.
 
-**Pemetaan lokasi setelah Tugas 15 (berlaku untuk pekerjaan berikutnya):**
+**Pemetaan lokasi setelah Tugas 15 (catatan historis untuk tahap pemisahan; lokasi saat ini ditentukan oleh peta migrasi renderer):**
 
 - Katalog benda: `newmotion/domain/katalog_renderer.py` (sebelumnya `application/katalog_renderer.py`).
 - Kemampuan tokoh: `newmotion/domain/kemampuan_tokoh.py` (sebelumnya `application/kemampuan_tokoh.py`).
@@ -300,7 +302,7 @@ Seluruh rencana gaya visual 2,5D (materi lama Tugas 29–35 dan penghubung 30B) 
 3. Gunakan hanya `docs/STATUS_PERAPIAN.md` sebagai papan status. Pelaksana hanya mengubah baris tugasnya sendiri, sekali di awal menjadi `DIKERJAKAN` dan sekali di akhir menjadi `SELESAI` atau `MACET`.
 4. Akhir sesi buat satu log BARU `docs/log_kerja/YYYY-MM-DD-HHMM-tugas-N.md`. Jangan ubah log lama. Catat tugas, PR/commit, yang diubah/tidak diubah, keputusan/alasan, hasil uji yang benar-benar dijalankan, masalah terbuka, dan langkah berikutnya.
 5. Tugas kode diuji lewat CI `test-runtime.yml` dan tes terkait. Jangan mengarang hasil uji atau menambah workflow baru.
-6. **Merge berdasarkan kesiapan teknis, bukan persetujuan visual rutin.** Jika CI pada HEAD terbaru lulus, kontrak dan tes perilaku lulus, fitur berjalan sesuai lingkup, serta bukti render tidak menunjukkan kerusakan besar, PR boleh langsung di-merge ke `gpt/integrasi`. Jangan menunggu persetujuan pemilik untuk setiap lembar uji atau hasil render. PR yang mengubah gambar/aset/hasil render juga mengikuti aturan ini; pastikan tidak ada pelanggaran adab, objek/anggota hilang, tumpang tindih atau terpotong parah, gerak salah, regresi baseline, atau kontrak rusak. Perapian estetika minor dilakukan saat produksi melalui pratinjau video.
+6. **Merge berdasarkan kesiapan teknis, bukan persetujuan visual rutin.** Jika CI pada HEAD terbaru lulus, kontrak dan tes perilaku lulus, fitur berjalan sesuai lingkup, serta bukti render tidak menunjukkan kerusakan besar, PR boleh langsung di-merge ke branch target yang ditetapkan protokol repository saat itu. Jangan menunggu persetujuan pemilik untuk setiap lembar uji atau hasil render. PR yang mengubah gambar/aset/hasil render juga mengikuti aturan ini; pastikan tidak ada pelanggaran adab, objek/anggota hilang, tumpang tindih atau terpotong parah, gerak salah, regresi baseline, atau kontrak rusak. Perapian estetika minor dilakukan saat produksi melalui pratinjau video.
 7. Satu masalah gagal dua kali dengan cara berbeda: catat `MACET:` di log. Jangan audit diri berulang; satu putaran periksa + CI cukup.
 8. **Dokumentasi mengikuti bukti:** status PR diambil dari GitHub (open/closed/merged), hasil CI dari run pada HEAD yang sama, dan lokasi modul dari pohon berkas/rujukan kode. Jangan menyalin status lama dari deskripsi PR atau log.
 9. **Pisahkan status tugas, status PR, dan validasi produksi.** Status tugas ada di papan, status PR ada di GitHub, sedangkan kualitas visual dipastikan melalui bukti render saat pengembangan dan pratinjau video saat produksi. Tidak ada tahap persetujuan visual rutin dari pemilik sebelum merge. Setelah video dipratinjau, ketidaksesuaian dicatat, ditelusuri ke sumbernya (naskah, storyboard, data aset, renderer, gerak/kamera, audio, atau timeline), lalu diperbaiki pada lapisan yang benar. PR merged tidak boleh tetap diberi label DRAF.
