@@ -249,13 +249,15 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 - **Selesai bila:** netral/lelah/marah/sedih/takut dan campurannya terukur berbeda; gender dan arah pandang konsisten/santun; visem sesuai kebutuhan bahasa Indonesia; waktu sinkron; gambar disetujui pemilik.
 - **Cara membatalkan:** fitur baru opt-in; pulihkan jalur wajah lama tanpa mengubah audio.
 
-#### 26G — Kasus integrasi karakter–benda
-- **Tujuan:** uji duduk di jok mobil memegang setir, duduk di kursi/sofa, dan mendorong mobil saat diam lalu bergerak; tangan tetap menempel, kaki tidak meluncur, ekspresi ngeden terlihat.
-- **Berkas boleh disentuh:** fixture/JSON uji, adapter integrasi, data anchor kendaraan/kursi/sofa, tes lintasan, alat bukti render dan log. Renderer hanya melalui antarmuka yang disetujui 26C–26F.
-- **Di luar lingkup:** cabang khusus tiap adegan, merusak gerak lama, ganti aset tanpa izin, melemahkan penjaga.
-- **Dependensi:** 26B–26F dan persetujuan pemilik atas gambar acuan.
-- **Selesai bila:** jarak tangan–setir/bidang dorong dan telapak–pijakan dalam toleransi pada semua waktu; paha tidak menembus; lutut sesuai tepi jok; mobil bergerak tanpa tangan lepas/kaki meluncur; ekspresi ngeden terbaca; kursi/sofa memakai data anchor generik; pemilik menyetujui bukti gambar.
-- **Cara membatalkan:** nonaktifkan kemampuan baru per kasus; hapus adapter/data/fixture 26G; jalur lama tetap tersedia.
+#### 26G — Integrasi karakter–benda (cakupan dikunci pemilik)
+- **Tujuan:** mengintegrasikan tepat tiga kelompok: (1) karakter duduk di jok **motor** dan memegang **setang motor**; (2) karakter duduk di kursi/sofa; (3) karakter mendorong **mobil dari diam hingga bergerak**. Mobil pada kelompok 3 tidak berisi karakter yang duduk di dalamnya. Istilah "setir" pada instruksi lama untuk kelompok 1 berarti setang motor.
+- **Prinsip integrasi:** gunakan metadata anchor milik benda dan jalur anchor renderer yang sudah ada; benda mendeklarasikan anchor, karakter menautkan anggota tubuh ke anchor. Dilarang menambah percabangan khusus jenis adegan (mis. `if motor` atau `if sofa`). Jangan refaktor jalur anchor universal dalam 26G. Jika jalur yang ada tidak cukup, catat kekurangan secara terukur sebagai pekerjaan anchor universal terpisah dan jangan mengklaim kelompok tersebut lulus.
+- **Berkas boleh disentuh:** fixture/JSON uji, adapter integrasi yang memakai antarmuka tersedia, data anchor motor/kursi/sofa/mobil, tes lintasan, alat bukti render, dokumentasi, dan log. Renderer hanya melalui antarmuka yang sudah disetujui pada 26C–26F.
+- **Di luar lingkup:** kelompok keempat; duduk di jok mobil atau memegang setir mobil; karakter duduk di dalam mobil kelompok 3; cabang khusus adegan; refaktor anchor universal; perubahan geometri rig; katalog pose tambahan di luar kebutuhan tiga kelompok; audio/TTS; perubahan baseline; renderer 2.5D; MR-06; penggantian aset tanpa izin; pelemahan penjaga.
+- **Dependensi:** 26B–26F. Gunakan baseline pembanding teknis `b8e8aa5` tanpa mengubah baseline.
+- **Selesai bila:** setiap kelompok memiliki tes integrasi render tersendiri dan gagal bila anchor yang diwajibkan dihapus. Kontak tangan dan kaki diuji pada awal, tengah, akhir (minimal) dengan toleransi maksimum 1 px; duduk mengukur penetrasi paha ke alas duduk sesuai ambang tes dan kestabilan lutut antar-frame; dorong mobil menguji keadaan diam→bergerak, kedua tangan tetap pada anchor dorong, serta tidak ada penetrasi tubuh. Jalur bawaan yang tidak termasuk perubahan tetap identik terhadap `b8e8aa5` pada pembanding 396 frame dan lembar `uji_tokoh` (RGBA termasuk alpha). Pengecualian hanya boleh berupa nama file eksplisit satu per satu beserta alasan; tanpa wildcard atau masker tebakan. Kelulusan tiap tes, hasil render, serta kekurangan anchor yang belum teratasi dicatat apa adanya.
+- **Aturan CI:** jangan push saat CI masih berjalan karena concurrency dapat membatalkan run sebelumnya. Bila CI merah, baca langkah gagal pertama dan pesan `BERBEDA:`/AssertionError pertama sebelum mengubah kode; laporkan diagnosis terlebih dahulu.
+- **Cara membatalkan:** nonaktifkan kemampuan baru per kelompok; hapus adapter/data/fixture 26G; jalur lama tetap tersedia.
 
 #### Riwayat Tugas 11 — digabung ke 26G
 Fitur dorong mobil tidak lagi menjadi tugas/PR terpisah. Branch/PR historis hanya bahan audit, bukan bukti implementasi universal kanonis. Kebutuhan dorong mobil diuji ulang sebagai kasus 26G bersama duduk dan setir.
