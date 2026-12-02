@@ -404,7 +404,7 @@
         let tokoh = b;
         if (K) { // titik kait: pinggul di dudukan (pinggul boneka duduk = 130 px di atas kaki, skala s)
           const sb = b.s != null ? v(b.s, tl, d, 1) : K.skala;
-          tokoh = Object.assign({}, b, { x: K.duduk[0], y: K.duduk[1] + 130 * sb, s: sb });
+          tokoh = Object.assign({}, b, { x: K.duduk[0], y: K.universal ? K.duduk[1] : K.duduk[1] + 130 * sb, s: sb });
           if (K.sudut === "samping") Object.assign(tokoh, { profil: true, cermin: K.arah < 0, pose: b.pose || "duduk_samping", _kaitDunia: K });
           else tokoh.pose = b.pose || "duduk";
         }

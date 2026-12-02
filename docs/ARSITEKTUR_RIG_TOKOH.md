@@ -1,6 +1,6 @@
 # Arsitektur runtime rig karakter
 
-Status: implementasi 26C; bukti visual penutupan terbaru menunggu persetujuan pemilik.
+Status: 26C selesai dan bukti visual penutupan disetujui pemilik; 26D sedang dikerjakan pada PR #149.
 
 ## Tujuan
 
@@ -64,3 +64,22 @@ Adapter titik anggota `titikAnggota(peta, jenis, sisi)` menyusun tiga titik (pan
 Pada `cerita_panggung.js`, data `boneka.rig_data` (atau `boneka.rigData`) diteruskan sebagai `rigData`. Hanya bila `rig_opt_in`/`rigOptIn` bernilai benar dan data rig disediakan, `cerita_pose.js` memakai titik rig untuk pangkal-bahu, siku, pergelangan tangan serta pangkal-pinggul, lutut, pergelangan kaki. Titik rig berada pada koordinat lokal tokoh sebelum transformasi badan `T`; data harus disiapkan sesuai arah pandang yang sedang dirender.
 
 Integrasi ini belum mengganti bentuk siluet badan dengan ruas badan, belum mengorientasikan bentuk sepatu menurut ruas kaki, dan belum membuktikan fixture depan/profil kiri/profil kanan. Jika `rigData` tidak diberikan, koordinat lama tetap menjadi sumber titik. Karena itu pemakaian rig belum dinyatakan selesai.
+
+
+## Anchor universal dan IK — Tugas 26D
+
+Metadata anchor aset bersifat opsional dan disimpan pada objek scene melalui `anchor_data`. Setiap anchor memiliki ID unik, posisi lokal 2D, orientasi, tag, daftar kompatibilitas, peran, dan aturan koneksi (peran tujuan, ambang jarak, serta ambang selisih orientasi). Peran universal yang dikenali adapter kait adalah:
+
+- `dudukan`: target panggul tokoh.
+- `tepi_depan`: acuan tepi depan aset.
+- `pijakan`: target telapak kaki.
+- `pegangan`: target tangan.
+- `bidang_dorong`: bidang kontak tangan untuk dorongan.
+
+Transformasi anchor memakai urutan transformasi aset SVG yang sama: skala lokal, pencerminan bila dinyatakan, rotasi terhadap poros aset, lalu translasi dunia. Resolver tidak menyimpan koordinat khusus adegan; ia memilih anchor berdasarkan peran dan memetakan titik hasil ke adapter kait. Metadata yang tidak sah, tidak kompatibel, atau tidak memiliki aturan koneksi wajib gagal-tertutup.
+
+Implementasi domain berada di `newmotion/domain/anchor.py`; runtime geometri dan resolver koneksi berada di `newmotion/renderer/tokoh/cerita_rig.js`; adapter metadata aset berada di `newmotion/renderer/komposisi/cerita_kait.js`. `cerita_panggung.js` menempatkan panggul tepat pada anchor dudukan universal. Objek tanpa `anchor_data` tetap memakai resolver legacy agar spek lama tidak berubah; konstanta legacy bukan sumber untuk aset baru yang memakai anchor universal.
+
+Solver IK mempertahankan panjang ruas dan batas sudut. Hasil solver melaporkan `terjangkau`, residual/jarak, dan `peringatan` berkode `target_tidak_terjangkau` dengan jarak target serta ambang jangkauan. API kompatibilitas `ik2()` tetap mengembalikan pasangan titik lama.
+
+Tugas 26D selesai secara teknis pada PR #149; ketiga workflow CI pada HEAD validasi lulus. Aset produksi belum dimigrasikan massal dan tetap opt-in melalui metadata.

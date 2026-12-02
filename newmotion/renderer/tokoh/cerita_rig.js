@@ -124,6 +124,60 @@
         .map((x) => x.r.id);
     }
 
+    // Anchor memakai transformasi yang sama dengan grup SVG aset.
+    function transformasikanAnchor(anchor, transformasi = {}) {
+      const valid = anchor && typeof anchor.id === "string" && anchor.id.trim() &&
+        Array.isArray(anchor.posisi) && anchor.posisi.length === 2 &&
+        anchor.posisi.every(Number.isFinite) && Number.isFinite(anchor.orientasi) &&
+        Array.isArray(anchor.tag) && anchor.tag.length > 0 &&
+        anchor.tag.every((x) => typeof x === "string" && x.trim()) &&
+        Array.isArray(anchor.kompatibel_dengan) &&
+        anchor.kompatibel_dengan.every((x) => typeof x === "string" && x.trim()) &&
+        Array.isArray(anchor.aturan_koneksi) &&
+        anchor.aturan_koneksi.every((a) => a && typeof a.peran_tujuan === "string" && a.peran_tujuan.trim() &&
+          Number.isFinite(a.jarak_maks) && a.jarak_maks >= 0 &&
+          Number.isFinite(a.selisih_orientasi_maks) &&
+          a.selisih_orientasi_maks >= 0 && a.selisih_orientasi_maks <= 180);
+      if (!valid) throw new Error("Metadata anchor tidak sah");
+      const x = transformasi.x || 0, y = transformasi.y || 0;
+      const skala = transformasi.skala == null ? 1 : transformasi.skala;
+      const rotasi = transformasi.rotasi || 0;
+      const cermin = transformasi.cermin_x === true;
+      const poros = transformasi.poros_rotasi || [0, 0];
+      if (![x, y, skala, rotasi, ...poros].every(Number.isFinite) ||
+          poros.length !== 2 || skala <= 0) throw new Error("Transformasi anchor tidak sah");
+      let lokal = [anchor.posisi[0] - poros[0], anchor.posisi[1] - poros[1]];
+      if (cermin) lokal[0] *= -1;
+      lokal = putar([lokal[0] * skala, lokal[1] * skala], rotasi);
+      return {
+        id: anchor.id,
+        posisi: [lokal[0] + poros[0] + x, lokal[1] + poros[1] + y],
+        orientasi: (cermin ? -anchor.orientasi : anchor.orientasi) + rotasi,
+        tag: anchor.tag.slice(),
+        kompatibel_dengan: anchor.kompatibel_dengan.slice(),
+        aturan_koneksi: anchor.aturan_koneksi.map((a) => Object.assign({}, a)),
+        peran: anchor.peran || "umum",
+      };
+    }
+
+    function periksaKoneksiAnchor(sumber, tujuan) {
+      if (!sumber || !tujuan || !Array.isArray(sumber.posisi) || !Array.isArray(tujuan.posisi)) {
+        throw new Error("Anchor koneksi tidak sah");
+      }
+      const alasan = [];
+      if (!sumber.kompatibel_dengan.some((tag) => tujuan.tag.includes(tag))) alasan.push("tag tujuan tidak kompatibel");
+      if (!tujuan.kompatibel_dengan.some((tag) => sumber.tag.includes(tag))) alasan.push("tag sumber tidak kompatibel");
+      const aturan = sumber.aturan_koneksi.find((a) => a.peran_tujuan === tujuan.peran);
+      const ambang = aturan ? aturan.jarak_maks : 0;
+      const ambangOrientasi = aturan ? aturan.selisih_orientasi_maks : 0;
+      if (!aturan) alasan.push("aturan koneksi untuk peran tujuan tidak ditemukan");
+      const jarak = Math.hypot(sumber.posisi[0] - tujuan.posisi[0], sumber.posisi[1] - tujuan.posisi[1]);
+      const beda = Math.abs(((sumber.orientasi - tujuan.orientasi + 180) % 360 + 360) % 360 - 180);
+      if (jarak > ambang) alasan.push("jarak anchor melampaui ambang");
+      if (beda > ambangOrientasi) alasan.push("orientasi anchor melampaui ambang");
+      return { cocok: alasan.length === 0, jarak, ambang, selisih_orientasi: beda, alasan };
+    }
+
     function selesaikanDuaRuas(A, P, l1, l2, atas, batas = null) {
       const dx = P[0] - A[0], dy = P[1] - A[1];
       const jarakAsli = Math.hypot(dx, dy);
@@ -141,12 +195,15 @@
       const ujungAwal = [A[0] + Math.cos(arah) * D, A[1] + Math.sin(arah) * D];
 
       if (!batas) {
+        const ambang = [Math.abs(l1 - l2) + 0.5, l1 + l2 - 0.5];
+        const terjangkau = jarakAsli >= ambang[0] && jarakAsli <= ambang[1];
+        const sisa = Math.max(0, ambang[0] - jarakAsli, jarakAsli - ambang[1]);
         return {
           pangkal: A.slice(), siku: sikuAwal, ujung: ujungAwal,
-          panjang: [l1, l2],
-          terjangkau: jarakAsli >= Math.abs(l1 - l2) + 0.5 && jarakAsli <= l1 + l2 - 0.5,
-          sisa: Math.max(0, jarakAsli - (l1 + l2 - 0.5),
-            Math.abs(l1 - l2) + 0.5 - jarakAsli),
+          panjang: [l1, l2], terjangkau, sisa, jarak_target: jarakAsli, ambang,
+          peringatan: terjangkau ? null : {
+            kode: "target_tidak_terjangkau", jarak: jarakAsli, ambang
+          },
           sudut: [
             Math.atan2(sikuAwal[1] - A[1], sikuAwal[0] - A[0]) * 180 / Math.PI,
             Math.atan2(ujungAwal[1] - sikuAwal[1], ujungAwal[0] - sikuAwal[0]) * 180 / Math.PI
@@ -170,8 +227,12 @@
       const siku = [A[0] + Math.cos(radAtas) * l1, A[1] + Math.sin(radAtas) * l1];
       const ujung = [siku[0] + Math.cos(radBawah) * l2, siku[1] + Math.sin(radBawah) * l2];
       const sisa = Math.hypot(P[0] - ujung[0], P[1] - ujung[1]);
+      const terjangkau = sisa < 0.01;
       return { pangkal: A.slice(), siku, ujung, panjang: [l1, l2],
-        terjangkau: sisa < 0.01, sisa, sudut: [atasSudut, bawahSudut] };
+        terjangkau, sisa, jarak_target: jarakAsli, ambang: 0.01,
+        peringatan: terjangkau ? null : {
+          kode: "target_tidak_terjangkau", jarak: sisa, ambang: 0.01
+        }, sudut: [atasSudut, bawahSudut] };
     }
 
     // Kompatibilitas: sama persis dengan aturan lama, termasuk pilihan sendi berdasarkan y layar.
@@ -189,6 +250,6 @@
       const c1=[E[0]-u0[0]*panjang,E[1]-u0[1]*panjang], c2=[E[0]+u1[0]*panjang,E[1]+u1[1]*panjang];
       return `<path d="M ${S[0]} ${S[1]} C ${S[0]+u0[0]*panjang} ${S[1]+u0[1]*panjang} ${c1[0]} ${c1[1]} ${E[0]} ${E[1]} C ${c2[0]} ${c2[1]} ${H[0]-u1[0]*panjang} ${H[1]-u1[1]*panjang} ${H[0]} ${H[1]}" stroke-width="${lebar}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
     }
-    return { validasi, evaluasi, petakanBagian, titikAnggota, urutkanLapisan, selesaikanDuaRuas, ik2, jalurMelaluiSendi, putar, tambah };
+    return { validasi, evaluasi, petakanBagian, titikAnggota, urutkanLapisan, transformasikanAnchor, periksaKoneksiAnchor, selesaikanDuaRuas, ik2, jalurMelaluiSendi, putar, tambah };
   };
 })();
