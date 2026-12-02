@@ -36,38 +36,33 @@ Allah tidak digambar. Nabi, rasul, dan malaikat berupa cahaya + nama; sahabat be
 Bacaan Arab tidak disuarakan AI (tulisan Arab + latin + arti di layar). Hanya dalil sahih/hasan dengan sumber
 tampil di layar. Label AI aktif saat unggah; tanpa watermark. Rinciannya di `docs/TUGAS_GPT.md` dan panduan gaya.
 
-## Struktur kode (cabang `gpt/integrasi`)
+## Struktur kode
+
+Renderer dan pipeline produksi kanonis berada di NewMotion. Direktori `mesin-video/` masih tersimpan
+sebagai arsip referensi, fixture, dan bahan historis; **bukan dependensi runtime NewMotion**.
 
 ```
-bot/                         Worker Telegram
-mesin-video/
-  papan_buat.py              entry point/orchestrator render lama
-  papan/
-    pembentuk_html.py        perakit HTML dan urutan muat renderer
-    cerita.js                penggabung/entry point kompatibilitas
-    cerita_latar.js          latar dan ruang
-    cerita_pose.js           pose dan gerak
-    cerita_rig.js            rig dan solver IK
-    cerita_wajah.js          wajah, ekspresi, pakaian, lip-sync
-    cerita_kait.js           kait/adapter komposisi
-    cerita_panggung.js       perakitan panggung
-    cerita_teks.js           teks
-    cerita_efek.js           efek
-    karakter/                katalog dan adapter karakter
+bot/                              Worker Telegram
 newmotion/
-  application/               use case, orkestrasi, fasad dan adapter
-  domain/                     kontrak, katalog, validator dan algoritme generik
-  paket_genre/kisah_islami/   sutradara, aturan genre, penjaga adab, dalil, narasi
-  renderer/objek/             renderer benda yang sudah dipindahkan
-  infrastructure/             integrasi LLM, layanan, dan adapter infrastruktur
-antrean/<id>/                  status, naskah, rencana, papan, audio, statistik tiap video
-.github/workflows/             CI dan alur yang dipicu manual/bot
+  application/                    use case dan orkestrasi
+  domain/                         kontrak, katalog, validator, algoritme generik
+  paket_genre/                    kebijakan dan strategi per genre
+    kisah_islami/                 sutradara, penjaga adab/dalil, narasi
+  renderer/                       renderer visual vektor
+    latar/ objek/ tokoh/
+    komposisi/ kamera/ teks/ efek/
+    komponen_ui/
+  pipeline/                       HTML, frame, audio, subtitle, MP4
+  infrastructure/                 LLM, TTS, layanan dan adapter
+  data/kisah/                     papan kisah kanonis
+antrean/<id>/                      status, naskah, rencana, papan, audio, statistik
+.github/workflows/                 CI dan alur manual/bot
+mesin-video/                       arsip referensi/fixture; bukan runtime
 ```
 
-Catatan: daftar ini menggambarkan cabang `gpt/integrasi`, bukan jaminan isi `main`.
-Migrasi renderer masih bertahap; hanya `cerita_benda.js` yang sudah dipindahkan ke
-`newmotion/renderer/objek/`. Status kelompok berikutnya ada di
-[`docs/PETA_MIGRASI_RENDERER.md`](docs/PETA_MIGRASI_RENDERER.md).
+Peta pemindahan fisik dan bukti penutupan seluruh kelompok ada di
+[`docs/PETA_MIGRASI_RENDERER.md`](docs/PETA_MIGRASI_RENDERER.md). Ketergantungan runtime pada
+`mesin-video/` diputus melalui MR-07E (PR #145); bukti MP4 mandiri dan CI tercatat di log penutupan.
 
 ## Menjalankan lokal
 
@@ -78,9 +73,9 @@ python -m pip install -e '.[uji,render]'
 python -m playwright install chromium
 python -m pytest -q                                   # uji (tanpa LLM/TTS sungguhan)
 node --test bot/*.test.mjs                            # uji bot
-python mesin-video/papan_buat.py mesin-video/papan/kisah/mahsyar1.json -o mahsyar1.mp4
-python -m newmotion.application.jalur_manual mesin-video/papan/kisah/mahsyar1.json -o hasil.mp4
-python mesin-video/papan/uji_tokoh.py -o /tmp/uji_tokoh    # uji anatomi tokoh (Lapis A)
+python -m newmotion.pipeline.produksi newmotion/data/kisah/mahsyar1.json -o mahsyar1.mp4
+python -m newmotion.application.jalur_manual newmotion/data/kisah/mahsyar1.json -o hasil.mp4
+python -m newmotion.renderer.tokoh.uji_tokoh -o /tmp/uji_tokoh    # uji anatomi tokoh (Lapis A)
 ```
 
 ## Ketentuan bahasa
