@@ -62,6 +62,27 @@ Enam skenario kait merupakan cakupan delta terhadap Tugas 10, bukan bukti bahwa 
 sudah universal. Indeks ini mengikuti harness yang telah dipakai oleh uji tokoh; tidak mengubah
 geometri, metadata, maupun perilaku renderer.
 
+## Pembandingan relatif 26E terhadap commit dasar
+
+Untuk keluarga yang disentuh Tugas 26E, workflow runtime membangun ulang frame pada dua worktree:
+commit dasar `b8e8aa5955ac430053b966b8a9375cf79bcc58b4` (renderer historis di
+`mesin-video/papan/`) dan branch NewMotion saat ini. Pembandingan dilakukan per berkas PNG,
+secara piksel tepat (RGBA), tanpa toleransi warna maupun ambang selisih. Kasus yang dicakup:
+
+- 39 pose × 5 sudut = **195** frame;
+- 34 nama gerak × 3 waktu acuan = **102** frame;
+- seluruh sampel waktu pada satu jadwal transisi gabungan 34 aksi (saat ini **100** frame).
+
+Berkas per kasus dinamai dengan ID kemampuan/sudut/waktu. Bila ukuran atau piksel berbeda,
+workflow gagal dan mencetak nama kasus serta jumlah piksel berbeda; hasil tidak boleh diluluskan
+dengan menaikkan toleransi atau mengganti acuan. Perbandingan ini membuktikan **identik relatif
+terhadap commit dasar b8e8aa5**, bukan kesetaraan terhadap semua riwayat renderer.
+
+**Batas klaim:** hasil relatif terhadap commit dasar bukan **baseline visual yang disetujui pemilik**.
+Status manifest 774 kasus tetap `kandidat_belum_disetujui_pemilik`; tidak ada PNG kandidat yang
+diangkat atau ditimpa sebagai baseline. Bukti visual baru untuk integrasi target anchor juga
+ditandai menunggu persetujuan pemilik.
+
 ## Bukti dan persetujuan
 
 Uji `tests/test_frame_acuan.py` membandingkan inventaris terhadap sumber renderer dan memastikan
