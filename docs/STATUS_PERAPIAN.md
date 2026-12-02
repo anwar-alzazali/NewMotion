@@ -41,6 +41,8 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 | MR-07D | Migrasi orkestrasi `papan_buat.py` ke `newmotion/pipeline/` | SELESAI | #144 (merged) | 1 Des 2026 | `docs/log_kerja/2026-12-01-penutupan-mr07d.md` |
 | MR-07E | Lepas seluruh ketergantungan runtime NewMotion pada `mesin-video`, hapus shim lintas-repo, dan buktikan MP4 mandiri | SELESAI | #145 (merged) | 2 Des 2026 | `docs/log_kerja/2026-12-02-penutupan-mr07e.md` |
 
+**Catatan 26C:** status tugas tetap `SELESAI` sesuai rekonsiliasi PR #123/#124. Bukti visual rig opt-in terbaru (PNG utama dan versi kecil) dari pembukaan terbatas ini **menunggu persetujuan pemilik**; belum ada klaim persetujuan visual.
+
 ## Catatan rekonsiliasi PR (1 Desember 2026)
 
 - PR #127 **merged** ke `gpt/integrasi` pada commit `deea86d4428125c076e41f409a38326a24fe0489`; status Tugas 27 SELESAI.
