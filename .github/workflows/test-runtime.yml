@@ -221,6 +221,20 @@ jobs:
           git worktree add --detach /tmp/newmotion-baseline b8e8aa5955ac430053b966b8a9375cf79bcc58b4
           python /tmp/newmotion-baseline/mesin-video/papan/uji_tokoh.py -o /tmp/newmotion-baseline/hasil/uji_tokoh
           python newmotion/renderer/tokoh/uji_tokoh.py -o hasil/uji_tokoh
+          # Bandingkan 195 pose/sudut, 34 gerak pada tiga waktu, dan seluruh
+          # sampel jadwal transisi terhadap renderer commit dasar b8e8aa5.
+          mkdir -p /tmp/newmotion-baseline/tests/data/frame_acuan
+          cp tests/banding_frame_pose_gerak.py /tmp/newmotion-baseline/tests/
+          cp tests/data/frame_acuan/manifest.json /tmp/newmotion-baseline/tests/data/frame_acuan/
+          python /tmp/newmotion-baseline/tests/banding_frame_pose_gerak.py \\
+            --render --renderer /tmp/newmotion-baseline/mesin-video/papan/uji_tokoh.py \\
+            --keluar /tmp/newmotion-baseline/hasil/frame-26e
+          python tests/banding_frame_pose_gerak.py \\
+            --render --renderer newmotion/renderer/tokoh/uji_tokoh.py \\
+            --keluar hasil/frame-26e
+          python tests/banding_frame_pose_gerak.py \\
+            --dasar /tmp/newmotion-baseline/hasil/frame-26e --cabang hasil/frame-26e \\
+            --keluar hasil/frame-26e
           python - <<'PY'
           from pathlib import Path
           from PIL import Image, ImageChops
