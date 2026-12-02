@@ -38,12 +38,15 @@ def jadwal_gerak(spec, durasi: float | None = None) -> list[list[float | str | d
         if batas is not None and waktu > batas:
             raise ValueError(f"waktu gerak {waktu:g} melampaui durasi shot {batas:g}")
         if isinstance(entri, dict):
-            if set(entri) - {"aksi", "pandang", "target_aset", "target_anchor"}:
+            if set(entri) - {"aksi", "pandang", "hadap", "target_aset", "target_anchor"}:
                 raise ValueError("properti langkah gerak tidak dikenal")
             nama = entri.get("aksi")
             if not isinstance(nama, str) or nama not in SEMUA:
                 raise ValueError(f"gerak karakter tidak dikenal: {nama}")
             pandang = entri.get("pandang")
+            hadap = entri.get("hadap")
+            if hadap is not None and hadap not in {"depan", "belakang"}:
+                raise ValueError("hadap harus depan atau belakang")
             if pandang is not None and (isinstance(pandang, bool) or not isinstance(pandang, (int, float)) or not math.isfinite(pandang) or not -180 <= pandang <= 180):
                 raise ValueError("pandang harus berupa sudut finite antara -180 dan 180 derajat")
             aset = entri.get("target_aset")
