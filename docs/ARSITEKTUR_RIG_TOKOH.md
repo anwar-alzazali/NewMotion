@@ -1,6 +1,6 @@
 # Arsitektur runtime rig karakter
 
-Status: implementasi awal 26C, belum disetujui pemilik.
+Status: implementasi 26C; bukti visual penutupan terbaru menunggu persetujuan pemilik.
 
 ## Tujuan
 
@@ -31,7 +31,11 @@ Urutan lapisan ditentukan sebagai data dan diurutkan stabil. Pada tahap awal, ur
 
 ## Batas implementasi saat ini
 
-Runtime rig sudah dihubungkan ke solver kait, geometri lengan, dan urutan lapisan opt-in. Hierarki transformasi sudah tersedia sebagai API runtime dan kini menyediakan titik pangkal/ujung ruas beserta label bagian/lapisan untuk adapter geometri. Namun, belum seluruh bagian tubuh (badan, bahu, pinggul, kaki, sepatu) dimigrasikan menjadi node aktif. Migrasi itu harus dilakukan dengan fixture umum dan tanpa mengubah jalur default, bukan melalui aturan khusus adegan. Karena itu 26C belum boleh ditandai selesai.
+Runtime rig dihubungkan ke solver kait, geometri lengan, dan urutan lapisan opt-in. Hierarki transformasi menyediakan titik pangkal/ujung ruas beserta label bagian/lapisan. Renderer pose memakai metadata `rigOptIn` untuk memilih komposisi badan satu atau dua ruas, geometri kaki/sepatu opt-in, serta pemisahan kaki dari transformasi miring badan. Tanpa opt-in, komposisi lama (`gLama`) tetap dipilih.
+
+Bukti visual sebelumnya menunjukkan sepatu profil terpotong oleh batas bawah clip tokoh. `clipPath` panggung berakhir pada koordinat lokal `y = -potong` (umumnya `y = 0`); geometri sepatu profil sebelumnya mencapai sekitar 14 px di bawah ujung kaki, sementara ujung kaki pada pose berdiri dirapatkan ke `y = 0`. Karena itu bagian bawah sepatu berada di luar clip. Jalur bawaan tidak boleh dilonggarkan: koreksi geometri kaki/sepatu dan batas pengukuran hanya aktif pada `rigOptIn`.
+
+Lembar bukti penutupan 26C sekarang memuat depan, profil kanan, profil kiri dan satu baris pembanding badan satu ruas/dua ruas. Alat uji mengukur batas bawah sepatu dari koordinat ujung kaki; render opt-in gagal bila batas terukur melewati `y = 0`. Hasil PNG dan PNG kecil tetap harus diperiksa pemilik; status persetujuannya dicatat terpisah di `STATUS_PERAPIAN.md` dan log sesi.
 
 Mesh deformation/skinning tetap di luar cakupan. Evaluasi ulang hanya jika path/ruas + pivot + constraint terbukti tidak mampu menjaga kontur dan sambungan pada fixture wajib.
 
