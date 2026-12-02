@@ -1,53 +1,57 @@
 # Roadmap NewMotion
 
-Prioritas produk: **Kisah Islami**. Genre komedi, edukasi/NGOPAI, dan cerita anak tetap dipisah sebagai paket genre; pembukaan produksi rutin genre lain menunggu beberapa video Kisah Islami selesai, diperiksa, dan disetujui pemilik.
+Prioritas produk: **Kisah Islami**. Genre komedi, edukasi/NGOPAI, dan cerita anak tetap dipisah sebagai paket genre; produksi rutin genre lain menunggu keputusan pemilik.
 
-> **Cakupan dokumen:** status arsitektur di cabang `gpt/integrasi`, bukan pernyataan bahwa seluruh perubahan sudah ada di `main`. Terakhir direkonsiliasi 1 Desember 2026. Papan status tugas tetap hanya `docs/STATUS_PERAPIAN.md`.
+> **Cakupan:** keadaan cabang integrasi per 3 Desember 2026. `main` belum menjadi salinan final sampai PR #153 selesai. Status tugas ada di `docs/STATUS_PERAPIAN.md`; pekerjaan yang ditunda hanya berada di `docs/BACKLOG.md`.
 
-## Fondasi produk
+## Produk dan alur
 
-- Bot Telegram Mesin KONTEN dan alur produksi naskah, tinjauan, pratinjau, produksi final, serta statistik.
-- Jalur hibrida: penulisan naskah, pemeriksaan dalil, pengarahan genre, pemeriksaan visual, narasi/TTS, dan render.
-- Jalur manual tanpa LLM: JSON lengkap (visual dan narasi), validasi, narasi, dan render.
-- Visual Kisah Islami menggunakan renderer vektor; aturan adab/dalil berada di paket genre dan harus tetap menjadi gerbang sebelum render.
-- Detail penggunaan operasional, rahasia, biaya, dan pemecahan masalah ada di `docs/CARA_PAKAI.md`.
+- Jalur hibrida: ide/naskah → validasi naskah dan dalil → pengarahan genre → pemeriksaan visual → pratinjau → narasi/TTS → produksi final.
+- Jalur manual: JSON lengkap → validasi dan gerbang adab/dalil → narasi bila diperlukan → render final.
+- Bot Telegram Mesin KONTEN menjadi antarmuka operasional.
+- Visual Kisah Islami digambar vektor oleh renderer NewMotion; aturan genre, adab, dan dalil tetap dimiliki paket genre dan menjadi gerbang wajib sebelum render.
 
-## Capaian arsitektur di `gpt/integrasi`
+## Arsitektur kanonis
 
-- Tugas 10–25: baseline acuan, katalog kemampuan, gerbang render, pemisahan tanggung jawab, arah dependensi, pemecahan `cerita.js`, modularisasi antrean, dan penghapusan shim/legacy yang telah disetujui.
-- Tugas 26A–26C: pemetaan kemampuan, frame acuan delta, dan kontrak/implementasi awal rig. Rincian serta batas bukti tiap tahap ada di log masing-masing.
-- Tugas 27: opsi wajah opt-in, katalog UI papan, dan pemindahan renderer benda ke `newmotion/renderer/objek/`. PR #127 telah di-merge ke `gpt/integrasi` pada commit `deea86d4428125c076e41f409a38326a24fe0489`.
-- Pemilik proses dan batas antar-lapisan: `docs/TANGGUNG_JAWAB.md`.
-- Status fisik migrasi renderer: `docs/PETA_MIGRASI_RENDERER.md`.
+- `newmotion/application/`: orkestrasi use case, antrean, validasi alur, pratinjau dan produksi.
+- `newmotion/domain/`: kontrak, katalog, data, registri genre, dan algoritme generik.
+- `newmotion/paket_genre/`: kebijakan dan strategi genre; Kisah Islami memiliki sutradara, penjaga adab/dalil, dan narasi.
+- `newmotion/renderer/`: renderer visual vektor dan komponen UI.
+- `newmotion/pipeline/`: pembentukan HTML, render frame, audio, subtitle, dan MP4.
+- `newmotion/infrastructure/`: integrasi LLM, TTS, bot, dan adapter.
+- `mesin-video/`: arsip referensi/fixture historis, bukan sumber runtime NewMotion.
 
-## Pekerjaan berikutnya
+## Pekerjaan yang sudah ditutup
 
-Urutan kemampuan karakter yang belum selesai:
+- Tugas 10–25: baseline, katalog, gerbang render, pemisahan modul, arah dependensi, pemecahan renderer, antrean, dan penghapusan shim/legacy yang disetujui.
+- Tugas 26A–26E: pemetaan, frame acuan delta, rig, anchor universal/IK, serta pose dan gerak.
+- Tugas 26G: integrasi motor; kedua tangan mengikuti anchor setang dan kedua kaki mengikuti anchor pijakan pada tiga sampel waktu dengan galat maksimum 1 px. Kursi/sofa dan dorong mobil tidak diklaim selesai.
+- Tugas 27–28: paket opt-in wajah/migrasi objek dan rekonsiliasi dokumen.
+- MR-02–MR-06: seluruh kelompok renderer visual dan komponen UI dipindahkan.
+- MR-07A–MR-07E: pipeline frame, audio, subtitle, orkestrasi, aset dan runtime dipindahkan ke NewMotion. MR-07E membuktikan MP4 mandiri tanpa direktori `mesin-video/`.
+- Rincian dan bukti per tahap ada di `docs/log_kerja/` dan `docs/PETA_MIGRASI_RENDERER.md`.
 
-1. **26D — Anchor universal dan IK:** anchor lintas aset, transformasi lokal/dunia, dan laporan target IK yang tidak terjangkau.
-2. **26E — Pose dan gerak:** evaluasi pose/gerak memakai katalog kanonis, rig, dan anchor.
-3. **26F — Ekspresi, keringat, lip-sync:** ekspresi lintas sudut dan sinkronisasi visem.
-4. **26G — Integrasi karakter–benda:** duduk di jok/kursi/sofa, interaksi setir, dan mendorong mobil. Fitur dorong mobil dari riwayat Tugas 11 telah digabung ke cakupan 26G, bukan pekerjaan terpisah.
+## Pekerjaan tertunda
 
-Setiap tahap 26D–26G harus mengikuti dependensi, lingkup, dan kriteria selesai di `docs/TUGAS_GPT.md`. Merge ditentukan oleh CI, kontrak, uji perilaku, dan bukti render tanpa kerusakan besar; persetujuan visual rutin pemilik tidak menjadi gerbang merge. Penyempurnaan estetika dilakukan saat pratinjau video produksi.
+Tidak ada tugas implementasi aktif yang boleh diasumsikan dari backlog. Item berikut hanya dikerjakan setelah keputusan eksplisit pemilik:
 
-## Prototipe terpisah
+- 26F: matriks validasi ekspresi, keringat, dan lip-sync belum lengkap.
+- Anchor Universal: geometri permukaan duduk untuk kursi/sofa.
+- Anchor Universal: multi-target tangan untuk mendorong mobil.
+- Gaya visual 2,5D: rencana ditunda; SVG tetap jalur bawaan.
 
-PR #126, **Draf komponen neuron dengan impuls bergerak**, tetap merupakan prototipe terpisah dan berstatus DRAF sampai bukti MP4 pada HEAD terbaru tersedia serta CI lulus. Tidak memerlukan persetujuan visual rutin pemilik; bukan bagian dari Tugas 27 dan belum menjadi kemampuan produksi final.
+Rincian kriteria dan batas ada di `docs/BACKLOG.md`.
 
-## Kebersihan PR dan cabang
+## Konsolidasi repository
 
-- PR #117 adalah PR kanonis yang menyelesaikan Tugas 24. PR #115 dan #116 ditutup pada 1 Desember 2026 sebagai duplikat.
-- PR #127 sudah merged ke `gpt/integrasi`, bukan otomatis ke `main`.
-- Pada pemeriksaan 1 Desember 2026, `gpt/integrasi` 63 commit di depan dan 4 commit di belakang `main`. Empat commit di `main` hanya menambah lalu menghapus tes; pohon berkas `main` kembali identik dengan pohon pada merge-base (`d9179b5f7486f15ac1881b79f065da28d8d76920`), sehingga tidak ada perubahan isi yang perlu disalin ke integrasi. Riwayat commit tetap divergen; jangan menggabungkan 63 commit ke `main` sampai rangkaian produksi diuji dan siap dirilis.
-
-## Studio Alur dan pengembangan fitur
-
-Studio Alur mengikuti `docs/TUGAS_ANTARMUKA.md`; UI-3 dan seterusnya tetap menunggu izin eksplisit pemilik. Permintaan komponen dari naskah nyata mengikuti `docs/ATURAN_KOMPONEN.md`. Jangan membuka pekerjaan paralel baru tanpa instruksi dan dasar bukti.
+- PR #152 menutup lingkup 26G dan sudah merged ke `gpt/integrasi`.
+- PR #153 adalah satu-satunya PR terbuka yang menggabungkan integrasi ke `main`.
+- Pada HEAD PR #153 `39c2d8faa005ddd420ce17e696150b1fabe5c318`, lima workflow sudah sukses dan workflow runtime masih berjalan saat rekonsiliasi ini dibuat. Merge menunggu seluruh pemeriksaan pada HEAD terbaru selesai.
+- Setelah merge dan CI `main` lulus, verifikasi bahwa `main` memuat dokumen dan runtime yang sama; baru setelah itu hapus branch remote lain sesuai keputusan pemilik.
 
 ## Bukan tujuan
 
-- Gambar AI untuk renderer Kisah Islami; visual tetap vektor.
-- Workflow otomatis pada setiap push jika tidak diperlukan.
-- Menyatukan kebijakan genre ke renderer atau menghapus pemisahan paket genre.
-- Menganggap CI hijau sebagai persetujuan visual pemilik.
+- Menghasilkan visual Kisah Islami dengan gambar AI.
+- Menyatukan kebijakan genre ke renderer.
+- Mengaktifkan 2,5D tanpa keputusan eksplisit.
+- Menganggap CI hijau sebagai pengganti pratinjau video produksi.
