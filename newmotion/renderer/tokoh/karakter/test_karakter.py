@@ -166,6 +166,22 @@ def test_jadwal_gerak_menolak_target_anchor_kosong():
         jadwal_gerak([[0, {"aksi": "jalan", "target_anchor": " "}]], durasi=2)
 
 
+def test_jadwal_gerak_menolak_target_anchor_tanpa_id_aset():
+    with pytest.raises(ValueError, match="target_aset"):
+        jadwal_gerak([[0, {"aksi": "jalan", "target_anchor": "pegangan_1"}]])
+
+
+def test_jadwal_gerak_menerima_target_anchor_dengan_id_aset():
+    hasil = jadwal_gerak([[0, {"aksi": "jalan", "target_aset": "gerobak_1", "target_anchor": "pegangan_1"}]])
+    assert hasil[0][1]["target_aset"] == "gerobak_1"
+    assert hasil[0][1]["target_anchor"] == "pegangan_1"
+
+
+def test_jadwal_gerak_menolak_id_aset_target_kosong():
+    with pytest.raises(ValueError, match="target_aset"):
+        jadwal_gerak([[0, {"aksi": "jalan", "target_aset": " ", "target_anchor": "pegangan_1"}]])
+
+
 def test_integrasi_tokoh_mengambil_nama_aksi_dari_entri_bertipe():
     tokoh = integrasikan_tokoh({}, {"gerak": [[0, {"aksi": "jalan", "pandang": 15}]]}, 2)
     assert tokoh["pose"] == [[0.0, {"aksi": "jalan", "pandang": 15}]]
