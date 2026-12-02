@@ -72,6 +72,7 @@ def test_lipsync_samping_memakai_visem_dan_waktu_shot():
     assert 'Math.min(1, keringat)' in WAJAH
 
 def test_render_26f_ekspresi_keringat_dan_visem_semua_sudut():
+    import io
     from PIL import Image, ImageChops
     from newmotion.pipeline.html.pembentuk import buat_html
     from playwright.sync_api import sync_playwright
