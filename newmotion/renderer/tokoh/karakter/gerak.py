@@ -27,11 +27,13 @@ def jadwal_gerak(spec) -> list[list[float | str]]:
         jadwal.sort(key=lambda item: item[0])
     else:
         raise ValueError("karakter.gerak harus berupa nama aksi atau jadwal [[detik, nama], ...]")
-    for waktu, nama in jadwal:
+    for indeks, (waktu, nama) in enumerate(jadwal):
         if not math.isfinite(waktu):
             raise ValueError("waktu gerak harus berupa angka terbatas")
         if waktu < 0:
             raise ValueError("waktu gerak tidak boleh negatif")
         if nama not in SEMUA:
             raise ValueError(f"gerak karakter tidak dikenal: {nama}")
+        if indeks and waktu == jadwal[indeks - 1][0]:
+            raise ValueError(f"waktu gerak duplikat tidak diperbolehkan: {waktu:g}")
     return jadwal
