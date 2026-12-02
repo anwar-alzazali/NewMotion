@@ -17,6 +17,7 @@ on:
       - 'newmotion/renderer/komponen_ui/papan.js'
       - 'newmotion/pipeline/html/pembentuk.py'
       - 'tests/test_renderer_panggung.py'
+      - 'tests/test_renderer_wajah.py'
       - 'tests/test_renderer_efek.py'
       - 'newmotion/renderer/tokoh/cerita_pose.js'
       - 'newmotion/renderer/tokoh/uji_tokoh.py'
