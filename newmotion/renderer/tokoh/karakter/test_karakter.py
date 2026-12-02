@@ -186,3 +186,13 @@ def test_integrasi_tokoh_mengambil_nama_aksi_dari_entri_bertipe():
     tokoh = integrasikan_tokoh({}, {"gerak": [[0, {"aksi": "jalan", "pandang": 15}]]}, 2)
     assert tokoh["pose"] == [[0.0, {"aksi": "jalan", "pandang": 15}]]
     assert tokoh["_gabungan"] is True
+
+
+def test_jadwal_gerak_menerima_arah_hadap_tubuh():
+    hasil = jadwal_gerak([[0, {"aksi": "jalan", "hadap": "belakang"}]])
+    assert hasil == [[0.0, {"aksi": "jalan", "hadap": "belakang"}]]
+
+
+def test_jadwal_gerak_menolak_arah_hadap_tubuh_tidak_dikenal():
+    with pytest.raises(ValueError, match="hadap harus depan atau belakang"):
+        jadwal_gerak([[0, {"aksi": "jalan", "hadap": "utara"}]])
