@@ -114,7 +114,7 @@ def render(spek: dict, waktu: list[float], kerja: Path, nama: str, chrome: str |
     return hasil
 
 
-def beri_label(png: bytes, baris, judul: str, tujuan: Path, posisi_kolom: list[int] | None = None) -> None:
+def beri_label(png: bytes, baris, judul: str, tujuan: Path, posisi_kolom: list[int] | None = None, posisi_baris: list[int] | None = None) -> None:
     from io import BytesIO
 
     from PIL import Image, ImageDraw, ImageFont
@@ -132,8 +132,8 @@ def beri_label(png: bytes, baris, judul: str, tujuan: Path, posisi_kolom: list[i
         x = posisi_kolom[j] if posisi_kolom is not None else _sel(0, j)[0]
         d.text((x - 100, 66), lk, font=fk, fill="#ffd27a")
     for i, (lb, _) in enumerate(baris):
-        _, y = _sel(i, 0)
-        d.text((10, y + 18), lb, font=fk, fill="#ffffff")
+        y = posisi_baris[i] if posisi_baris is not None else _sel(i, 0)[1] + 18
+        d.text((10, y), lb, font=fk, fill="#ffffff")
     img.save(tujuan)
     kecil = img.resize((LEBAR // 4, TINGGI // 4))
     kecil.save(tujuan.with_name(tujuan.stem + "_kecil.png"))
@@ -294,25 +294,58 @@ def ringkas(temuan: list[dict]) -> dict:
 
 
 def uji_rig_opt_in(out: Path, chrome: str | None) -> None:
-    """Bukti render rig opt-in dari depan dan dua profil; tidak mengganti lembar lama."""
-    kolom = [
+    """Bukti rig opt-in: tiga arah, kaki utuh, dan pembanding badan satu/dua ruas."""
+    kolom_awal = [
         ("depan", {"rig_opt_in": True, "rig_ruas_badan": 1}),
         ("profil kanan", {"profil": "kanan", "rig_opt_in": True, "rig_ruas_badan": 2}),
         ("profil kiri", {"profil": "kiri", "rig_opt_in": True, "rig_ruas_badan": 2}),
     ]
-    # Badan sengaja miring 22 derajat; tiga tokoh diberi jarak yang cukup.
     pose_uji = {"badan": 22, "kepala": 8, "la": [15, 20], "ra": [88, 35], "depan": 1}
-    baris = [("Rig opt-in — badan dan lengan", [(nama, {**kunci, "pose": pose_uji}) for nama, kunci in kolom])]
+    baris = [
+        ("Rig opt-in — badan dan lengan", [
+            (nama, {**kunci, "pose": pose_uji}) for nama, kunci in kolom_awal
+        ]),
+        ("Pembanding badan: satu ruas vs dua ruas", [
+            ("depan — 1 ruas", {"rig_opt_in": True, "rig_ruas_badan": 1, "pose": pose_uji}),
+            ("depan — 2 ruas", {"rig_opt_in": True, "rig_ruas_badan": 2, "pose": pose_uji}),
+            ("profil kanan — 2 ruas", {"profil": "kanan", "rig_opt_in": True, "rig_ruas_badan": 2, "pose": pose_uji}),
+        ]),
+    ]
     spek = spek_lembar(baris, 2.0)
     posisi = [180, 540, 900]
-    for boneka, x in zip(spek["cerita"]["shot"][0]["boneka"], posisi):
-        boneka["x"] = x
-        boneka["y"] = 900
-        boneka["s"] = 0.65
-    [(png, _)] = render(spek, [1.0], out, "rig_opt_in", chrome)
-    beri_label(png, baris, "Bukti rig opt-in — depan / profil kanan / profil kiri",
-               out / "lembar_rig_opt_in.png", posisi_kolom=posisi)
-
+    posisi_y = [550, 1450]
+    for i, boneka in enumerate(spek["cerita"]["shot"][0]["boneka"]):
+        baris_i, kolom_i = divmod(i, 3)
+        boneka["x"] = posisi[kolom_i]
+        boneka["y"] = posisi_y[baris_i]
+        boneka["s"] = 0.42
+    [(png, catatan)] = render(spek, [1.0], out, "rig_opt_in", chrome)
+    for c in catatan:
+        sendi = c.get("sendi") or {}
+        batas = sendi.get("batas_sepatu")
+        garis = sendi.get("batas_garis_kaki")
+        if not batas or not garis or len(batas) != len(garis):
+            raise AssertionError(
+                f"Batas sepatu/garis kaki rig opt-in tidak lengkap: id={c.get('id')} "
+                f"sepatu={batas} garis={garis}"
+            )
+        if any(y > 0.01 for y in batas):
+            raise AssertionError(
+                f"Sepatu rig opt-in melewati garis tanah y=0: id={c.get('id')} batas={batas}"
+            )
+        if any(y > 0.01 for y in garis):
+            raise AssertionError(
+                f"Garis kaki rig opt-in melewati garis tanah y=0: id={c.get('id')} batas={garis}"
+            )
+        if any(kaki > sepatu - 1 for kaki, sepatu in zip(garis, batas)):
+            raise AssertionError(
+                f"Tinta kaki tidak berhenti di atas dasar sepatu: id={c.get('id')} "
+                f"garis={garis} dasar_sepatu={batas}"
+            )
+    beri_label(
+        png, baris, "Bukti rig opt-in — depan / profil kanan / profil kiri",
+        out / "lembar_rig_opt_in.png", posisi_kolom=posisi, posisi_baris=[130, 1030],
+    )
 
 
 def main(argv=None) -> int:
