@@ -10,16 +10,49 @@
     kasur: { sudut: "depan", duduk: [0, -130], skala: 1 },
   };
   const JOK_MOBIL = { jok_belakang: 260, jok_depan: 720 }; // ruang "mobil": x kursi (tampak samping, menghadap kanan)
+  function kaitDuniaAset(o, tl, d) {
+    const data = o && (o.anchor_data || o.anchors);
+    if (!Array.isArray(data) || !data.length) return null;
+    const transformasi = {
+      x: v(o.x, tl, d, 540),
+      y: v(o.y, tl, d, 1000),
+      skala: v(o.s, tl, d, 1),
+      rotasi: v(o.miring, tl, d, 0),
+      poros_rotasi: [0, -62],
+    };
+    const dunia = data.map((anchor) => rig.transformasikanAnchor(anchor, transformasi));
+    const peran = (nama) => dunia.filter((anchor) => anchor.peran === nama);
+    const dudukan = peran("dudukan")[0];
+    if (!dudukan) throw new Error("Metadata aset berkait wajib menyediakan anchor peran dudukan");
+    const tepi = peran("tepi_depan")[0] || null;
+    const orientasi = dudukan.orientasi;
+    return {
+      universal: true,
+      sudut: Math.abs(orientasi) >= 45 ? "samping" : "depan",
+      arah: orientasi < 0 ? -1 : 1,
+      skala: transformasi.skala,
+      duduk: dudukan.posisi,
+      pijak: peran("pijakan").slice(0, 2).map((a) => a.posisi),
+      pegang: peran("pegangan").slice(0, 2).map((a) => a.posisi),
+      tepi_depan: tepi && tepi.posisi,
+      bidang_dorong: peran("bidang_dorong").map((a) => a.posisi),
+      anchor: dunia,
+    };
+  }
+
   function kaitDunia(S, b, tl, d) {
     const kid = b.kait != null ? b.kait : b.kendaraan_id;
     if (kid == null) return null;
+    const aset = (S.benda || []).find((q) => q.id != null && String(q.id) === String(kid));
+    const universal = aset && kaitDuniaAset(aset, tl, d);
+    if (universal) return universal;
     const R = S.ruang && (typeof S.ruang === "string" ? { jenis: S.ruang } : S.ruang);
     if (R && R.jenis === "mobil" && JOK_MOBIL[kid] != null) {
       const jx = JOK_MOBIL[kid], st = (S.benda || []).find((o) => o.jenis === "setir");
       const pegang = kid === "jok_depan" && st ? [[v(st.x, tl, d, 0) - 10, v(st.y, tl, d, 0) - 60], [v(st.x, tl, d, 0) + 6, v(st.y, tl, d, 0) + 40]] : null;
       return { sudut: "samping", arah: 1, skala: 1, duduk: [jx + 10, 1402], pijak: [[jx + 128, 1556], [jx + 142, 1556]], pegang };
     }
-    const o = (S.benda || []).find((q) => q.id != null && String(q.id) === String(kid));
+    const o = aset;
     const K = o && KAIT[o.jenis];
     if (!K) return null;
     const ox = v(o.x, tl, d, 540), oy = v(o.y, tl, d, 1500), os = v(o.s, tl, d, 1), ar = o.arah === -1 ? -1 : 1;
