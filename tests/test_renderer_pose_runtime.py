@@ -31,15 +31,15 @@ const tokoh = { _gabungan: true, pose: [
   [0, { aksi: "jalan", hadap: "depan", pandang: -20 }],
   [1, { aksi: "jalan", hadap: "belakang", pandang: 20 }]
 ] };
-const awal = renderer.poseKini(tokoh, 1.49, false);
-const tengah = renderer.poseKini(tokoh, 1.5, false);
-const akhir = renderer.poseKini(tokoh, 1.51, false);
+const awal = renderer.poseKini(tokoh, 1.224, false);
+const tengah = renderer.poseKini(tokoh, 1.225, false);
+const akhir = renderer.poseKini(tokoh, 1.226, false);
 process.stdout.write(JSON.stringify({ awal, tengah, akhir }));
 """;
     hasil = subprocess.run([node, "-e", program, str(POSE)], check=True, capture_output=True, text=True)
     data = json.loads(hasil.stdout)
     assert data["awal"]["hadap"] == "depan"
-    assert data["tengah"]["hadap"] == "belakang"
+    assert data["tengah"]["hadap"] == "depan"
     assert data["akhir"]["hadap"] == "belakang"
     assert -20 < data["awal"]["pandang"] < 20
     assert data["akhir"]["pandang"] > data["awal"]["pandang"]
