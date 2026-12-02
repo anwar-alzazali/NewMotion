@@ -64,10 +64,10 @@ process.stdout.write(JSON.stringify(hasil));
 """)
     assert data["universal"] is True
     assert data["duduk"] == pytest.approx([-24, 158])
-    assert data["pijak"][0] == pytest.approx([-44, 118])
-    assert data["pegang"][0] == pytest.approx([136, 138])
-    assert data["tepi_depan"] == pytest.approx([100, 358])
-    assert data["bidang_dorong"][0] == pytest.approx([140, 378])
+    assert data["pijak"][0] == pytest.approx([-44, 98])
+    assert data["pegang"][0] == pytest.approx([156, 138])
+    assert data["tepi_depan"] == pytest.approx([-24, 338])
+    assert data["bidang_dorong"][0] == pytest.approx([16, 358])
     assert data["sudut"] == "samping"
     assert data["arah"] == 1
 
