@@ -216,6 +216,8 @@
     }
 
     function gambarKepala({ b, t, d, nafas, arah, tunduk, mata, wajah, keringat, kedip, HD, H, ta, P, KLB, BADAN, KB, BAYANG, PANAS }) {
+    // Pertahankan nilai opt-in dari data tokoh walau pemanggil belum meneruskannya sebagai argumen.
+    keringat = Math.max(Number(keringat) || 0, Number(b && b.keringat) || 0);
     // kepala
     const hx = arah * 10, hy = -492 - (KB - 1) * 96 + nafas + tunduk * 14 + (H ? H.ky : 0), ex = arah * 24, ey = tunduk * 14 + (mata === "atas" ? -8 : mata === "bawah" ? 8 : 0);
     let k = b.profil === "kanan" || b.profil === true || b.profil === "kiri"
