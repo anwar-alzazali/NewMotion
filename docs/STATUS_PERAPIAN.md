@@ -26,7 +26,7 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 | 26C | Rig karakter: ruas, sendi, badan, lengan, lapisan, kaki dan sepatu | SELESAI | #123 (merged); #124 (solver IK, merged) | 30 Nov 2026 | `docs/log_kerja/2026-11-30-1400-tugas-26c.md` |
 | 26D | Anchor universal dan IK | SELESAI | #149 | 2 Des 2026 | `docs/log_kerja/2026-12-02-0915-tugas-26d-penutupan.md` |
 | 26E | Pose dan gerak berbasis rig/anchor | SELESAI | #150 (merged) | 2 Des 2026 | `docs/log_kerja/2026-12-02-1520-tugas-26e-penutupan-bukti.md`; `docs/log_kerja/2026-12-02-1505-tindak-lanjut-26e-setelah-merge.md` |
-| 26G | Integrasi karakter–benda (motor: setang dan pijakan) | DIKERJAKAN | — | 3 Des 2026 | `docs/log_kerja/2026-12-03-26g-penutupan.md` |
+| 26G | Integrasi karakter–benda (motor: setang dan pijakan) | SELESAI | #152 (merged) | 3 Des 2026 | `docs/log_kerja/2026-12-03-26g-penutupan.md` |
 | 27 | Paket opt-in wajah dan migrasi renderer objek | SELESAI | #127 (merged) | 1 Des 2026 | `docs/log_kerja/2026-12-01-0100-tugas-27.md` |
 | 28 | Rekonsiliasi dokumen terhadap keadaan repo | SELESAI | #128 | 1 Des 2026 | `docs/log_kerja/2026-12-01-2215-rekonsiliasi-dokumen.md` |
 | MR-02 | Migrasi fisik renderer latar ke `newmotion/renderer/latar/` | SELESAI | #130 | 1 Des 2026 | `docs/log_kerja/2026-12-01-2300-migrasi-renderer-02-latar.md` |
@@ -64,6 +64,13 @@ Pekerjaan yang belum memenuhi kriteria selesai tidak lagi tercantum sebagai tuga
 
 
 - PR #145 **merged** ke `gpt/integrasi` pada 2 Desember 2026, merge commit `231869408dbeae8b804d58ff8c5fcbaec950b390`; seluruh enam pemeriksaan pada HEAD `a080a75617f4e41ac6d13c1014cde15d22745975` sukses, termasuk produksi MP4 mandiri 1080×1920/30 fps dengan audio AAC selama 61,4 detik. Artefak CI `bukti-uji-46702726441` menyimpan MP4 dan bukti render. MR-07E SELESAI.
+
+## Snapshot konsolidasi repository (3 Desember 2026)
+
+- PR #152 (penutupan 26G) **merged** ke `gpt/integrasi`; hasil 26G hanya mencakup integrasi motor yang terukur. Kursi/sofa dan dorong mobil tetap backlog.
+- PR #153 adalah satu-satunya PR terbuka pada saat snapshot ini dibuat; targetnya menggabungkan `gpt/integrasi` ke `main`.
+- Pada HEAD PR #153 `39c2d8faa005ddd420ce17e696150b1fabe5c318`, lima workflow sukses; workflow runtime masih berjalan. Status akhir PR/CI harus dibaca ulang langsung dari GitHub sebelum merge.
+- Branch selain `main` belum dihapus. Penghapusan hanya dilakukan setelah PR #153 merged dan CI pada `main` lulus.
 
 ## Aturan pembaruan
 
