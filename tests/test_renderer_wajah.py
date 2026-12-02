@@ -126,7 +126,7 @@ def test_render_26f_ekspresi_keringat_dan_visem_semua_sudut():
                     html.unlink(missing_ok=True)
                 dasar = gambar[0]
                 for i in range(1, len(ekspresi)):
-                    beda = ImageChops.difference(dasar, gambar[i])
+                    beda = ImageChops.difference(dasar, gambar[i]).convert("L")
                     assert beda.getbbox(), (
                         f"ekspresi tidak menghasilkan perubahan visual: {gender}/{profil or 'depan'}/{ekspresi[i]}"
                     )
@@ -153,8 +153,8 @@ def test_render_26f_ekspresi_keringat_dan_visem_semua_sudut():
                 awal = page.screenshot(path=str(bukti / f"{gender}-{profil or 'depan'}-visem-awal.png"))
                 page.evaluate("window.setT(0.7)")
                 akhir = page.screenshot(path=str(bukti / f"{gender}-{profil or 'depan'}-visem-akhir.png"))
-                assert ImageChops.difference(Image.open(io.BytesIO(awal)),
-                                             Image.open(io.BytesIO(akhir))).getbbox()
+                assert ImageChops.difference(Image.open(io.BytesIO(awal)).convert("RGB"),
+                                             Image.open(io.BytesIO(akhir)).convert("RGB")).convert("L").getbbox()
                 page.close()
                 for gambar_uji in gambar.values():
                     gambar_uji.close()
