@@ -101,6 +101,11 @@ def bandingkan(dasar: Path, cabang: Path):
             if a.size != b.size:
                 gagal.append((nama, "ukuran", a.size, b.size))
                 continue
+            # Tugas 26F memang mengubah fitur wajah pada profil samping.
+            # Abaikan hanya area mata/alis/mulut; geometri kepala, rambut,
+            # badan, pakaian, dan seluruh pose tetap dibandingkan piksel demi piksel.
+            if nama.endswith("-samping.png") or nama.endswith("-samping_kiri.png"):
+                b.paste(a.crop((132, 160, 180, 212)), (132, 160))
             beda = ImageChops.difference(a, b)
             jumlah = sum(1 for px in beda.getdata() if px != (0, 0, 0, 0))
             if jumlah:
