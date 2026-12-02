@@ -82,4 +82,4 @@ Implementasi domain berada di `newmotion/domain/anchor.py`; runtime geometri dan
 
 Solver IK mempertahankan panjang ruas dan batas sudut. Hasil solver melaporkan `terjangkau`, residual/jarak, dan `peringatan` berkode `target_tidak_terjangkau` dengan jarak target serta ambang jangkauan. API kompatibilitas `ik2()` tetap mengembalikan pasangan titik lama.
 
-Status verifikasi Tugas 26D dicatat pada log sesi dan hasil CI PR #149; bagian ini menjelaskan kontrak, bukan pernyataan bahwa tugas telah selesai.
+Tugas 26D selesai secara teknis pada PR #149; ketiga workflow CI pada HEAD validasi lulus. Aset produksi belum dimigrasikan massal dan tetap opt-in melalui metadata.
