@@ -61,7 +61,7 @@ def test_target_anchor_lintas_aset_mencapai_tangan_dan_menghasilkan_bukti():
             page.evaluate("document.fonts.ready")
             page.wait_for_timeout(350)
             page.evaluate("window.__tanganBoneka = {}; window.__catatBoneka = []; setT(0.8)")
-            tangan = page.evaluate("window.__tanganBoneka['tokoh-uji-26e']")
+            tangan = page.evaluate("window.__tanganBoneka['0']")
             page.screenshot(path=str(bukti), full_page=False)
             browser.close()
         assert not galat, "galat runtime adegan lintas-aset: " + "; ".join(galat)
