@@ -13,7 +13,7 @@ GERAK_BERULANG = KELOMPOK_LAMA["berulang"]
 SEMUA = frozenset(item["nama"] for item in KATALOG)
 
 
-def jadwal_gerak(spec) -> list[list[float | str]]:
+def jadwal_gerak(spec, durasi: float | None = None) -> list[list[float | str]]:
     """Validasi dan normalkan nama kemampuan atau jadwal [[detik, nama], ...]."""
     if isinstance(spec, str):
         jadwal = [[0.0, spec]]
@@ -27,11 +27,16 @@ def jadwal_gerak(spec) -> list[list[float | str]]:
         jadwal.sort(key=lambda item: item[0])
     else:
         raise ValueError("karakter.gerak harus berupa nama aksi atau jadwal [[detik, nama], ...]")
+    batas = None if durasi is None else float(durasi)
+    if batas is not None and (not math.isfinite(batas) or batas < 0):
+        raise ValueError("durasi gerak harus finite dan tidak negatif")
     for indeks, (waktu, nama) in enumerate(jadwal):
         if not math.isfinite(waktu):
             raise ValueError("waktu gerak harus berupa angka terbatas")
         if waktu < 0:
             raise ValueError("waktu gerak tidak boleh negatif")
+        if batas is not None and waktu > batas:
+            raise ValueError(f"waktu gerak {waktu:g} melampaui durasi shot {batas:g}")
         if nama not in SEMUA:
             raise ValueError(f"gerak karakter tidak dikenal: {nama}")
         if indeks and waktu == jadwal[indeks - 1][0]:
