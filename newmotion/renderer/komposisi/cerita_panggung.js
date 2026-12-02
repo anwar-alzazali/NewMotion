@@ -212,7 +212,7 @@
     // Perhitungan rangka disediakan modul cerita_pose.js.
   
     // ---- tokoh boneka: kepala detail, badan siluet gelap (sopan), kaki di (0,0) ----
-    function boneka(b, t, d) {
+    function boneka(b, t, d, S) {
       if (b.npc != null && !b._npc) { // figuran berwarna acak tetap (seed = b.npc); kunci yang diisi manual menimpa
         const R = rng(b.npc * 97 + 13), pk = (arr) => arr[Math.floor(R() * arr.length)], BJ = ["#5a7a9a", "#d9534f", "#6aa6a0", "#f2c14e", "#9a7ac9", "#e9e4d8", "#3f8a4a", "#c96a4a", "#4a6a8a"];
         const prAcak = R() < 0.45, tua = R() < 0.2, pr = b.jenis_kelamin ? /^(wanita|perempuan)$/.test(b.jenis_kelamin) : prAcak; /* jenis_kelamin mengunci (mis. pasukan = pria) */ let kulit = pk(["#f2dcc2", "#e9c6a2", "#d9b48c", "#c99a72", "#a87a56"]);
@@ -296,7 +296,7 @@
         return { pijak: K.pijak && K.pijak.map(L), pegang: K.pegang && K.pegang.map(L) }; })() : null;
       if (RIG && RIG.target_anchor) {
         const asetTarget = (S.benda || []).find((o) => o.id != null && String(o.id) === String(RIG.target_aset));
-        const daftar = asetTarget ? anchorDuniaAset(asetTarget, tl, d) || [] : [];
+        const daftar = asetTarget ? anchorDuniaAset(asetTarget, t, d) || [] : [];
         const target = daftar.find((anchor) => anchor.id === RIG.target_anchor);
         if (!target || !["pegangan", "bidang_dorong"].includes(target.peran) ||
             !target.kompatibel_dengan.includes("tokoh.tangan")) {
@@ -436,7 +436,7 @@
         const bd = BADAN, by = BAYANG;
         if (CERAH && tokoh.gaya === "siluet") { BADAN = ["#b98262", "#a7806e", "#c79a74", "#9c7a68"][i % 4]; BAYANG = "#d9b08a"; }
         if (tokoh.gaya === "dajjal") BADAN = tokoh.baju || "#201a26"; else if (PAL && (tokoh.baju || C.baju)) BADAN = tokoh.baju || C.baju;
-        isi += boneka(tokoh, tl, d); BADAN = bd; BAYANG = by;
+        isi += boneka(tokoh, tl, d, S); BADAN = bd; BAYANG = by;
       });
       for (const lintas of lintasanSerah) {
         if (lintas.galat) continue;
