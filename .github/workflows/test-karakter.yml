@@ -98,5 +98,7 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: bukti-interaksi-tokoh
-          path: hasil/uji_interaksi/
+          path: |
+            hasil/uji_interaksi/
+            hasil/uji_tokoh/26f/
           if-no-files-found: ignore
