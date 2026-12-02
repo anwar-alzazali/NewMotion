@@ -178,7 +178,7 @@
     let rendererPose;
     const poseKini = (...args) => rendererPose.poseKini(...args);
     const rendererRig = window.buatRendererRig({ clamp });
-    const { KAIT, kaitDunia, ik2, keT, putarTitik, tanganDunia, targetTanganLokal, posisiTanganBawaan } = window.buatRendererKait({ v, clamp, poseKini, rig: rendererRig });
+    const { KAIT, kaitDunia, anchorDuniaAset, ik2, keT, putarTitik, tanganDunia, targetTanganLokal, posisiTanganBawaan } = window.buatRendererKait({ v, clamp, poseKini, rig: rendererRig });
   
   
     // ---- RANGKA BERSENDI (6 Nov): boneka.pose = nama | {sendi...} | [[t, nama|{...}], ...] (relatif shot; transisi `lama` 0,45 dtk)
@@ -294,7 +294,8 @@
       const kaitL = b._kaitDunia ? (() => { const cm = b.cermin || b.profil === "kiri" ? -1 : 1, L = (p) => [cm * (p[0] - x) / s, (p[1] - y) / s - tubuh], K = b._kaitDunia;
         return { pijak: K.pijak && K.pijak.map(L), pegang: K.pegang && K.pegang.map(L) }; })() : null;
       if (RIG && RIG.target_anchor) {
-        const daftar = b._kaitDunia && b._kaitDunia.anchor || [];
+        const asetTarget = (S.benda || []).find((o) => o.id != null && String(o.id) === String(RIG.target_aset));
+        const daftar = asetTarget ? anchorDuniaAset(asetTarget, tl, d) || [] : [];
         const target = daftar.find((anchor) => anchor.id === RIG.target_anchor);
         if (!target || !["pegangan", "bidang_dorong"].includes(target.peran) ||
             !target.kompatibel_dengan.includes("tokoh.tangan")) {
