@@ -21,6 +21,21 @@ def test_jadwal_gerak_menolak_nama_tidak_dikenal():
         jadwal_gerak("terbang")
 
 
+def test_jadwal_gerak_menolak_waktu_kunci_duplikat():
+    with pytest.raises(ValueError, match="duplikat"):
+        jadwal_gerak([[1, "jalan"], [1, "tunjuk"]])
+
+
+def test_jadwal_gerak_menolak_waktu_melebihi_durasi_shot():
+    with pytest.raises(ValueError, match="melampaui durasi"):
+        jadwal_gerak([[0, "jalan"], [2, "tunjuk"]], durasi=1.5)
+
+
+def test_integrasi_tokoh_memvalidasi_batas_durasi_jadwal():
+    with pytest.raises(ValueError, match="melampaui durasi"):
+        integrasikan_tokoh({}, {"gerak": [[0, "jalan"], [2, "tunjuk"]]}, 1.5)
+
+
 def test_jadwal_gerak_menolak_waktu_negatif():
     with pytest.raises(ValueError, match="negatif"):
         jadwal_gerak([[-1, "jalan"]])
@@ -133,3 +148,51 @@ def test_daftar_kompatibilitas_lama_diturunkan_dari_katalog():
     assert "menenangkan" not in GERAK_BERULANG
 
 
+
+
+
+def test_jadwal_gerak_menerima_entri_terjadwal_bertipe_dengan_pandang():
+    jadwal = jadwal_gerak([[0, {"aksi": "jalan", "pandang": 24}], [1, "berdiri"]], durasi=2)
+    assert jadwal[0][1] == {"aksi": "jalan", "pandang": 24}
+
+
+def test_jadwal_gerak_menolak_sudut_pandang_di_luar_batas():
+    with pytest.raises(ValueError, match="pandang"):
+        jadwal_gerak([[0, {"aksi": "jalan", "pandang": 181}]], durasi=2)
+
+
+def test_jadwal_gerak_menolak_target_anchor_kosong():
+    with pytest.raises(ValueError, match="target_anchor"):
+        jadwal_gerak([[0, {"aksi": "jalan", "target_anchor": " "}]], durasi=2)
+
+
+def test_jadwal_gerak_menolak_target_anchor_tanpa_id_aset():
+    with pytest.raises(ValueError, match="target_aset"):
+        jadwal_gerak([[0, {"aksi": "jalan", "target_anchor": "pegangan_1"}]])
+
+
+def test_jadwal_gerak_menerima_target_anchor_dengan_id_aset():
+    hasil = jadwal_gerak([[0, {"aksi": "jalan", "target_aset": "gerobak_1", "target_anchor": "pegangan_1"}]])
+    assert hasil[0][1]["target_aset"] == "gerobak_1"
+    assert hasil[0][1]["target_anchor"] == "pegangan_1"
+
+
+def test_jadwal_gerak_menolak_id_aset_target_kosong():
+    with pytest.raises(ValueError, match="target_aset"):
+        jadwal_gerak([[0, {"aksi": "jalan", "target_aset": " ", "target_anchor": "pegangan_1"}]])
+
+
+def test_integrasi_tokoh_mengambil_nama_aksi_dari_entri_bertipe():
+    tokoh = integrasikan_tokoh({}, {"gerak": [[0, {"aksi": "jalan", "pandang": 15}]]}, 2)
+    assert tokoh["pose"] == [[0.0, {"aksi": "jalan", "pandang": 15}]]
+    assert tokoh["_gabungan"] is True
+
+
+def test_jadwal_gerak_menerima_arah_hadap_tubuh():
+    hasil = jadwal_gerak([[0, {"aksi": "jalan", "hadap": "belakang"}]])
+    assert hasil == [[0.0, {"aksi": "jalan", "hadap": "belakang"}]]
+
+
+def test_jadwal_gerak_menolak_arah_hadap_tubuh_tidak_dikenal():
+    with pytest.raises(ValueError, match="hadap harus depan atau belakang"):
+        jadwal_gerak([[0, {"aksi": "jalan", "hadap": "utara"}]])

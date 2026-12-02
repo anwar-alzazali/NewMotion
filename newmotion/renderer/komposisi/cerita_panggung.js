@@ -178,7 +178,7 @@
     let rendererPose;
     const poseKini = (...args) => rendererPose.poseKini(...args);
     const rendererRig = window.buatRendererRig({ clamp });
-    const { KAIT, kaitDunia, ik2, keT, putarTitik, tanganDunia, targetTanganLokal, posisiTanganBawaan } = window.buatRendererKait({ v, clamp, poseKini, rig: rendererRig });
+    const { KAIT, kaitDunia, anchorDuniaAset, ik2, keT, putarTitik, tanganDunia, targetTanganLokal, posisiTanganBawaan } = window.buatRendererKait({ v, clamp, poseKini, rig: rendererRig });
   
   
     // ---- RANGKA BERSENDI (6 Nov): boneka.pose = nama | {sendi...} | [[t, nama|{...}], ...] (relatif shot; transisi `lama` 0,45 dtk)
@@ -212,7 +212,7 @@
     // Perhitungan rangka disediakan modul cerita_pose.js.
   
     // ---- tokoh boneka: kepala detail, badan siluet gelap (sopan), kaki di (0,0) ----
-    function boneka(b, t, d) {
+    function boneka(b, t, d, S) {
       if (b.npc != null && !b._npc) { // figuran berwarna acak tetap (seed = b.npc); kunci yang diisi manual menimpa
         const R = rng(b.npc * 97 + 13), pk = (arr) => arr[Math.floor(R() * arr.length)], BJ = ["#5a7a9a", "#d9534f", "#6aa6a0", "#f2c14e", "#9a7ac9", "#e9e4d8", "#3f8a4a", "#c96a4a", "#4a6a8a"];
         const prAcak = R() < 0.45, tua = R() < 0.2, pr = b.jenis_kelamin ? /^(wanita|perempuan)$/.test(b.jenis_kelamin) : prAcak; /* jenis_kelamin mengunci (mis. pasukan = pria) */ let kulit = pk(["#f2dcc2", "#e9c6a2", "#d9b48c", "#c99a72", "#a87a56"]);
@@ -268,10 +268,11 @@
         kedip = H.kedip;
       }
       const tubuh = 520 * (1 - naik) * 1.1;
-      const pakaian = rendererWajah.siapkanPakaian({ b, t, d, nafas, ayun, BADAN, KULIT });
-      const { P, KLB, BD, WC, bawahP, GM, SH, KB, BLK } = pakaian;
       const RIG = b.pose != null || HD || b.profil ? poseKini(b, HD ? ta : t, HD) : null; // tampak samping selalu bersendi (badan ikut menyamping)
-      if (RIG && b._gabungan) { x += RIG.geser || 0; arah += (RIG.toleh || 0) * 4; tunduk += (RIG.angguk || 0) * 3; }
+      const bTampilan = RIG && RIG.hadap ? Object.assign({}, b, { belakang: RIG.hadap === "belakang" }) : b;
+      const pakaian = rendererWajah.siapkanPakaian({ b: bTampilan, t, d, nafas, ayun, BADAN, KULIT });
+      const { P, KLB, BD, WC, bawahP, GM, SH, KB, BLK } = pakaian;
+      if (RIG && b._gabungan) { x += RIG.geser || 0; arah += (RIG.toleh || 0) * 4 + (RIG.pandang || 0); tunduk += (RIG.angguk || 0) * 3; }
       // AKSI GALI: pose kerja adalah aksi berulang, bukan pose statis.
       // Fase diberi offset per NPC agar pekerja tidak mengayun serempak.
       if (RIG && (RIG._aksi === "gali" || (!b._gabungan && (b.aksi === "gali" || b.pose === "kerja")))) {
@@ -293,6 +294,17 @@
       const { tangan, LBD, LW, lenganKiri } = pakaian;
       const kaitL = b._kaitDunia ? (() => { const cm = b.cermin || b.profil === "kiri" ? -1 : 1, L = (p) => [cm * (p[0] - x) / s, (p[1] - y) / s - tubuh], K = b._kaitDunia;
         return { pijak: K.pijak && K.pijak.map(L), pegang: K.pegang && K.pegang.map(L) }; })() : null;
+      if (RIG && RIG.target_anchor) {
+        const asetTarget = (S.benda || []).find((o) => o.id != null && String(o.id) === String(RIG.target_aset));
+        const daftar = asetTarget ? anchorDuniaAset(asetTarget, t, d) || [] : [];
+        const target = daftar.find((anchor) => anchor.id === RIG.target_anchor);
+        if (!target || !["pegangan", "bidang_dorong"].includes(target.peran) ||
+            !target.kompatibel_dengan.includes("tokoh.tangan")) {
+          throw new Error("Target IK pose tidak ditemukan atau tidak kompatibel: " + RIG.target_anchor);
+        }
+        RIG.pegang = null;
+        RIG.tanganTarget = targetTanganLokal(target.posisi, x, y, s, b.cermin || b.profil === "kiri", tubuh, RIG);
+      }
       if (RIG && b._serahTarget) {
         RIG.pegang = null;
         RIG.tanganTarget = targetTanganLokal(b._serahTarget, x, y, s, b.cermin || b.profil === "kiri", tubuh, RIG);
@@ -314,7 +326,7 @@
       let lenganKanan = RIG ? "" : `<line x1="${SH}" y1="${-360 + nafas}" x2="${SH + 22 + ayun * 0.3}" y2="${-200 + nafas}" stroke="${LBD}" stroke-width="${LW}" stroke-linecap="round"/>` + tangan(SH + 22 + ayun * 0.3, -192 + nafas);
       if (BLK && lenganKanan) { g = lenganKanan + g; lenganKanan = ""; }
       const kepala = rendererWajah.gambarKepala({
-        b, t, d, nafas, arah, tunduk, mata, wajah, keringat, kedip, HD, H, ta, P, KLB, BADAN, KB, BAYANG, PANAS,
+        b: bTampilan, t, d, nafas, arah, tunduk, mata, wajah, keringat, kedip, HD, H, ta, P, KLB, BADAN, KB, BAYANG, PANAS,
       });
       let k = kepala.k;
       const { hx, hy, ex, ey, muka, KL, gaya, belakang } = kepala;
@@ -424,7 +436,7 @@
         const bd = BADAN, by = BAYANG;
         if (CERAH && tokoh.gaya === "siluet") { BADAN = ["#b98262", "#a7806e", "#c79a74", "#9c7a68"][i % 4]; BAYANG = "#d9b08a"; }
         if (tokoh.gaya === "dajjal") BADAN = tokoh.baju || "#201a26"; else if (PAL && (tokoh.baju || C.baju)) BADAN = tokoh.baju || C.baju;
-        isi += boneka(tokoh, tl, d); BADAN = bd; BAYANG = by;
+        isi += boneka(tokoh, tl, d, S); BADAN = bd; BAYANG = by;
       });
       for (const lintas of lintasanSerah) {
         if (lintas.galat) continue;

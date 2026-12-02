@@ -147,17 +147,16 @@ def integrasikan_tokoh(boneka, karakter, durasi, fps=None):
         boneka["rig_opt_in"] = True
         boneka["rig_data"] = rig_data
         boneka["rig_ruas_badan"] = rig_data["ruas_badan"]
-    jadwal = jadwal_gerak(karakter.get("gerak", "berdiri"))
-    nama_gerak = {nama for _, nama in jadwal}
+    lama = max(0.0, float(durasi))
+    if lama > 120:
+        raise ValueError("durasi gerak satu shot melebihi batas 120 detik")
+    jadwal = jadwal_gerak(karakter.get("gerak", "berdiri"), durasi=lama)
+    nama_gerak = {entri["aksi"] if isinstance(entri, dict) else entri for _, entri in jadwal}
     alat = karakter.get("alat")
     if alat is None:
         alat = "beliung" if "gali" in nama_gerak else ("palu" if "palu" in nama_gerak else None)
     if alat not in (None, "beliung", "palu"):
         raise ValueError("karakter.alat harus beliung atau palu")
-    lama = max(0.0, float(durasi))
-    if lama > 120:
-        raise ValueError("durasi gerak satu shot melebihi batas 120 detik")
-
     # JS menerima nama aksi dan waktu mulai; bukan sudut sendi atau pose per-frame.
     boneka["pose"] = jadwal
     boneka["_gabungan"] = True

@@ -10,17 +10,21 @@
     kasur: { sudut: "depan", duduk: [0, -130], skala: 1 },
   };
   const JOK_MOBIL = { jok_belakang: 260, jok_depan: 720 }; // ruang "mobil": x kursi (tampak samping, menghadap kanan)
-  function kaitDuniaAset(o, tl, d) {
-    const data = o && (o.anchor_data || o.anchors);
+  function anchorDuniaAset(asetTarget, t, d) {
+    const data = asetTarget && (asetTarget.anchor_data || asetTarget.anchors);
     if (!Array.isArray(data) || !data.length) return null;
     const transformasi = {
-      x: v(o.x, tl, d, 540),
-      y: v(o.y, tl, d, 1000),
-      skala: v(o.s, tl, d, 1),
-      rotasi: v(o.miring, tl, d, 0),
+      x: v(asetTarget.x, t, d, 540),
+      y: v(asetTarget.y, t, d, 1000),
+      skala: v(asetTarget.s, t, d, 1),
+      rotasi: v(asetTarget.miring, t, d, 0),
       poros_rotasi: [0, -62],
     };
-    const dunia = data.map((anchor) => rig.transformasikanAnchor(anchor, transformasi));
+    return data.map((anchor) => rig.transformasikanAnchor(anchor, transformasi));
+  }
+  function kaitDuniaAset(o, tl, d) {
+    const dunia = anchorDuniaAset(o, tl, d);
+    if (!dunia) return null;
     const pasanganPeran = {
       dudukan: "pinggul",
       pijakan: "telapak",
@@ -46,7 +50,7 @@
       universal: true,
       sudut: Math.abs(orientasi) >= 45 ? "samping" : "depan",
       arah: orientasi < 0 ? -1 : 1,
-      skala: transformasi.skala,
+      skala: v(o.s, tl, d, 1),
       duduk: dudukan.posisi,
       pijak: peran("pijakan").slice(0, 2).map((a) => a.posisi),
       pegang: peran("pegangan").slice(0, 2).map((a) => a.posisi),
@@ -114,6 +118,6 @@
     const cermin = b.cermin || b.profil === "kiri";
     return [x + H[0] * sk * (cermin ? -1 : 1), y + H[1] * sk];
   }
-    return { KAIT, kaitDunia, ik2, keT, putarTitik, tanganDunia, targetTanganLokal, posisiTanganBawaan };
+    return { KAIT, kaitDunia, anchorDuniaAset, ik2, keT, putarTitik, tanganDunia, targetTanganLokal, posisiTanganBawaan };
   };
 })();
