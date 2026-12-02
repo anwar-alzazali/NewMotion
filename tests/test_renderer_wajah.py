@@ -54,3 +54,19 @@ def test_renderer_adegan_menggunakan_pemilik_wajah():
     assert "KL, gaya, belakang" in WAJAH
     assert "mukaHidup(b, {" in WAJAH
     assert "simbolH(b.simbol, ta)" in WAJAH
+
+def test_ekspresi_campuran_mempertahankan_bobot_dan_ekspresi_samping():
+    assert 'function dataWajah(wajah)' in WAJAH
+    assert 'Object.entries(wajah)' in WAJAH
+    assert 'hasil.mr += (e.mr == null ? 1 : e.mr) * w' in WAJAH
+    assert 'hasil.pu += (e.pu == null ? 1 : e.pu) * w' in WAJAH
+    assert 'function mukaSamping(' in WAJAH
+    assert 'k += mukaSamping(b, wajah, mata, kedip, ta, cewek)' in WAJAH
+
+
+def test_lipsync_samping_memakai_visem_dan_waktu_shot():
+    assert 'if (!b._uc) b._uc = susunUcap(b.ucap)' in WAJAH
+    assert 'for (const seg of b._uc) if (t >= seg[0] && t < seg[1])' in WAJAH
+    assert 'mukaSamping(b, wajah, mata, kedip, ta, cewek)' in WAJAH
+    assert 'keringat > 0' in WAJAH
+    assert 'Math.min(1, keringat)' in WAJAH
