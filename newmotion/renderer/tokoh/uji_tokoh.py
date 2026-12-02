@@ -133,7 +133,7 @@ def beri_label(png: bytes, baris, judul: str, tujuan: Path, posisi_kolom: list[i
         d.text((x - 100, 66), lk, font=fk, fill="#ffd27a")
     for i, (lb, _) in enumerate(baris):
         y = posisi_baris[i] if posisi_baris is not None else _sel(i, 0)[1] + 18
-        d.text((20, y), lb, font=fk, fill="#ffffff")
+        d.text((10, y), lb, font=fk, fill="#ffffff")
     img.save(tujuan)
     kecil = img.resize((LEBAR // 4, TINGGI // 4))
     kecil.save(tujuan.with_name(tujuan.stem + "_kecil.png"))
