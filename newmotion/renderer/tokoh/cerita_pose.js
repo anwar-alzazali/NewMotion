@@ -112,7 +112,7 @@
   } // pose aksi dievaluasi oleh renderer JS, bukan dikirim sebagai sudut dari Python
   function paduPose(a, b, f) {
     const r = {}; for (const k in b) { const A = a[k], B = b[k];
-      r[k] = typeof B === "number" ? mix(typeof A === "number" ? A : B, B, f) : Array.isArray(B) ? B.map((x, i) => mix(A ? A[i] : x, x, f)) : f > 0.5 ? B : A; }
+      r[k] = typeof B === "number" ? mix(typeof A === "number" ? A : B, B, f) : Array.isArray(B) ? B.map((x, i) => mix(A ? A[i] : x, x, f)) : f > 0.5 + 1e-9 ? B : A; }
     return r;
   }
   function poseKini(b, t, hd) { // hd (tokoh hidup): pindah pose 0,2 dtk dengan ancang-ancang + kebablasan, lalu ditahan
