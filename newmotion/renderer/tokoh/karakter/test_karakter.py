@@ -148,3 +148,25 @@ def test_daftar_kompatibilitas_lama_diturunkan_dari_katalog():
     assert "menenangkan" not in GERAK_BERULANG
 
 
+
+
+
+def test_jadwal_gerak_menerima_entri_terjadwal_bertipe_dengan_pandang():
+    jadwal = jadwal_gerak([[0, {"aksi": "jalan", "pandang": 24}], [1, "berdiri"]], durasi=2)
+    assert jadwal[0][1] == {"aksi": "jalan", "pandang": 24}
+
+
+def test_jadwal_gerak_menolak_sudut_pandang_di_luar_batas():
+    with pytest.raises(ValueError, match="pandang"):
+        jadwal_gerak([[0, {"aksi": "jalan", "pandang": 181}]], durasi=2)
+
+
+def test_jadwal_gerak_menolak_target_anchor_kosong():
+    with pytest.raises(ValueError, match="target_anchor"):
+        jadwal_gerak([[0, {"aksi": "jalan", "target_anchor": " "}]], durasi=2)
+
+
+def test_integrasi_tokoh_mengambil_nama_aksi_dari_entri_bertipe():
+    tokoh = integrasikan_tokoh({}, {"gerak": [[0, {"aksi": "jalan", "pandang": 15}]]}, 2)
+    assert tokoh["pose"] == [[0.0, {"aksi": "jalan", "pandang": 15}]]
+    assert tokoh["_gabungan"] is True
