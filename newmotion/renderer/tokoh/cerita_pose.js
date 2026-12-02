@@ -106,6 +106,7 @@
   }
   function isiPose(p, t = 0) {
     const q = typeof p === "string" ? (poseGerak(p, t) || POSE[p] || {})
+      : p && p.aksi ? Object.assign({}, poseGerak(p.aksi, t) || POSE[p.aksi] || {}, p)
       : p.dari || p.pakai ? Object.assign({}, POSE[p.dari], p, POSE[p.pakai]) : p;
     return Object.assign({}, POSE.berdiri, q);
   } // pose aksi dievaluasi oleh renderer JS, bukan dikirim sebagai sudut dari Python
@@ -118,7 +119,7 @@
     let kf = b.pose == null ? "berdiri" : b.pose; if (!Array.isArray(kf) || !Array.isArray(kf[0])) kf = [[0, kf]];
     let cur = isiPose(kf[0][1], t - kf[0][0]), tk0 = -9, aksiKini = kf[0][1];
     for (let i = 1; i < kf.length; i++) { const [tk, pk] = kf[i]; if (t < tk) break; aksiKini = pk; const L = (pk && pk.lama) || (hd && !b._gabungan ? 0.2 : 0.45); const f = hd && !b._gabungan ? sentak((t - tk) / L) : halus((t - tk) / L); cur = paduPose(cur, isiPose(pk, t - tk), f); tk0 = tk; }
-    cur._tk = tk0; cur._aksi = typeof aksiKini === "string" ? aksiKini : null; return cur;
+    cur._tk = tk0; cur._aksi = typeof aksiKini === "string" ? aksiKini : (aksiKini && aksiKini.aksi) || null; return cur;
   }
     function rangka(J, o) {
     const { P, BD, WC, KLB, nafas, ayun, bawahP, t, aksi, id, offset } = o, GM = o.gm || 0, R = Math.PI / 180, hy0 = -200 + J.turun;
