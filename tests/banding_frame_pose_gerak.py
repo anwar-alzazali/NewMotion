@@ -136,13 +136,14 @@ def masker_wajah_profil(nama: str):
 
 
 def selisih_di_luar_masker(a: Image.Image, b: Image.Image, masker):
-    beda = ImageChops.difference(a.convert("RGB"), b.convert("RGB"))
+    # RGBA penuh: selisih kanal alpha di luar wajah juga harus menggagalkan tes.
+    beda = ImageChops.difference(a.convert("RGBA"), b.convert("RGBA"))
     if masker is None:
         return beda
     _, (x1, y1, x2, y2) = masker
     wilayah = Image.new("L", beda.size, 255)
     ImageDraw.Draw(wilayah).rectangle((x1, y1, x2 - 1, y2 - 1), fill=0)
-    return Image.composite(beda, Image.new("RGB", beda.size), wilayah)
+    return Image.composite(beda, Image.new("RGBA", beda.size, (0, 0, 0, 0)), wilayah)
 
 def bandingkan(dasar: Path, cabang: Path):
     nama_dasar = {p.name for p in dasar.glob("*.png")}
@@ -160,7 +161,7 @@ def bandingkan(dasar: Path, cabang: Path):
                 continue
             masker = masker_wajah_profil(nama)
             beda = selisih_di_luar_masker(a, b, masker)
-            jumlah = sum(1 for px in beda.getdata() if px != (0, 0, 0))
+            jumlah = sum(1 for px in beda.getdata() if px != (0, 0, 0, 0))
             if jumlah:
                 kotak = beda.getbbox()
                 sudut = masker[0] if masker else "bukan_pose_profil"
