@@ -176,7 +176,8 @@
       // Pada opt-in, angkat ujung kaki setelah tapak dihitung agar sol tetap di atas y=0.
       if (o.rigOptIn === true) titik.forEach(([, , F]) => { F[1] -= 16; });
       titik.forEach(([H, K, F], i) => { const sg = i ? 1 : -1;
-        kaki += `<polyline points="${H} ${K} ${F}" fill="none" stroke="${sg < 0 ? warna(wnK, "#000000", 0.24) : wnK}" stroke-width="${wKaki}" stroke-linecap="round" stroke-linejoin="round"/>`;
+        const ujungGaris = [F[0], F[1] + 14 - wKaki / 2 - 2];
+        kaki += `<polyline points="${H} ${K} ${ujungGaris}" fill="none" stroke="${sg < 0 ? warna(wnK, "#000000", 0.24) : wnK}" stroke-width="${wKaki}" stroke-linecap="round" stroke-linejoin="round"/>`;
         kaki += `<path d="M ${F[0] - 24} ${F[1] - 8} q 30 -12 62 4 l 10 14 q -36 10 -72 -2 Z" fill="#2a2024"/>`;
       });
       if (P && bawahP !== "celana") { // gamis/sarung tampak samping: kain dari pinggul menutup kaki
@@ -202,7 +203,8 @@
         if (o.rigOptIn === true) F[1] -= 2;
         titik.push([H, K, F]);
         const dudukDepan = J.turun >= 50 && J.pp <= 0.6 && !J.guling && (!P || bawahP === "celana");
-        kaki += `<polyline points="${H} ${K} ${F}" fill="none" stroke="${dudukDepan ? warna(wnK, "#000000", 0.12) : wnK}" stroke-width="${wKaki}" stroke-linecap="round" stroke-linejoin="round"/>`;
+        const ujungGaris = [F[0], F[1] + 1.5 - wKaki / 2 - 2];
+        kaki += `<polyline points="${H} ${K} ${ujungGaris}" fill="none" stroke="${dudukDepan ? warna(wnK, "#000000", 0.12) : wnK}" stroke-width="${wKaki}" stroke-linecap="round" stroke-linejoin="round"/>`;
         kaki += gambarSepatu(F, sg);
       });
     }
@@ -340,10 +342,15 @@
     const depan = J.depan > 0.5 && !o.belakang ? `<g transform="${T}">${L.bwh}${Rk.bwh}${barang}</g>` : "";
     // sendi (koordinat lokal, sebelum T untuk lengan) dipakai alat uji tokoh (newmotion/renderer/tokoh/uji_tokoh.py)
     const batasSepatu = o.rigOptIn === true
-      ? titik.map(([, , F]) => F[1] + (o.profilMotor ? 14 : 2))
+      ? titik.map(([, , F]) => F[1] + (o.profilMotor ? 14 : 1.5))
+      : [];
+    // Batas terbawah tinta garis kaki setelah ujung bulat dipendekkan ke dalam sepatu.
+    const batasGarisKaki = o.rigOptIn === true
+      ? titik.map(([, , F]) => F[1] + (o.profilMotor ? 14 : 1.5) - 2)
       : [];
     const sendi = { kaki: titik, lengan: [[L.S, L.E, L.H], [Rk.S, Rk.E, Rk.H]],
-      batas_sepatu: batasSepatu, turun: J.turun, badan: J.badan, geserY };
+      batas_sepatu: batasSepatu, batas_garis_kaki: batasGarisKaki,
+      turun: J.turun, badan: J.badan, geserY };
     return { g, depan, T, kepala: J.kepala, guling: J.guling, sendi };
   }
     return { POSE, poseGerak, isiPose, paduPose, poseKini, rangka };

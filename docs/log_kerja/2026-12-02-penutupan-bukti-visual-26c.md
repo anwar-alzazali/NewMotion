@@ -31,3 +31,12 @@ Pada commit `a3646340ab707e302467892da84fa79e88050ab4`, koordinat-x label generi
 - Kegagalan awal memperlihatkan bahwa perubahan kecil pada helper label bersama dapat merusak syarat kesetaraan seluruh lembar baseline. Pertahankan koordinat generik persis sama.
 - Status visual tetap **menunggu persetujuan pemilik**.
 - Tidak mengerjakan 26D–26G atau pekerjaan di luar pembukaan terbatas ini.
+
+
+## Iterasi kedua — ujung garis kaki di atas sepatu
+
+Pemeriksaan visual artefak run 46779892071 menemukan bahwa label, pembanding, dan sepatu depan sudah benar, tetapi garis kaki masih menjulur melewati dasar sepatu. Diagnosis kode membuktikan sumbernya: kaki digambar dengan polyline berujung bulat, sehingga batas tinta memanjang setengah lebar `stroke-width` setelah titik `F` (44–46 px pada depan; 44 px pada profil). Pengukuran lama hanya memeriksa batas geometri sepatu dan tidak mengukur tinta garis kaki.
+
+Perbaikan terakhir ini hanya pada cabang `rigOptIn`: titik akhir polyline dipendekkan sehingga ujung bulat berakhir sekurangnya 2 px di atas dasar sepatu; geometri sepatu dan clipPath tidak diubah. Metadata render kini melaporkan batas bawah sepatu dan batas bawah tinta garis kaki. Uji numerik menolak jika salah satunya melewati garis tanah `y=0`, atau jika tinta garis kaki tidak berhenti sekurangnya 1 px di atas dasar sepatu.
+
+Ini adalah percobaan terakhir untuk cacat tersebut. Hasil visual baru dan kesetaraan baseline 0 piksel harus diverifikasi pada CI HEAD commit ini. Jika salah satu gagal, pekerjaan dihentikan tanpa iterasi tambahan. Tidak menyentuh solver IK, anchor, jalur bawaan, atau 26D–26G.

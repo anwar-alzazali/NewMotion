@@ -321,10 +321,26 @@ def uji_rig_opt_in(out: Path, chrome: str | None) -> None:
         boneka["s"] = 0.42
     [(png, catatan)] = render(spek, [1.0], out, "rig_opt_in", chrome)
     for c in catatan:
-        batas = (c.get("sendi") or {}).get("batas_sepatu")
-        if not batas or any(y > 0.01 for y in batas):
+        sendi = c.get("sendi") or {}
+        batas = sendi.get("batas_sepatu")
+        garis = sendi.get("batas_garis_kaki")
+        if not batas or not garis or len(batas) != len(garis):
+            raise AssertionError(
+                f"Batas sepatu/garis kaki rig opt-in tidak lengkap: id={c.get('id')} "
+                f"sepatu={batas} garis={garis}"
+            )
+        if any(y > 0.01 for y in batas):
             raise AssertionError(
                 f"Sepatu rig opt-in melewati garis tanah y=0: id={c.get('id')} batas={batas}"
+            )
+        if any(y > 0.01 for y in garis):
+            raise AssertionError(
+                f"Garis kaki rig opt-in melewati garis tanah y=0: id={c.get('id')} batas={garis}"
+            )
+        if any(kaki > sepatu - 1 for kaki, sepatu in zip(garis, batas)):
+            raise AssertionError(
+                f"Tinta kaki tidak berhenti di atas dasar sepatu: id={c.get('id')} "
+                f"garis={garis} dasar_sepatu={batas}"
             )
     beri_label(
         png, baris, "Bukti rig opt-in — depan / profil kanan / profil kiri",
