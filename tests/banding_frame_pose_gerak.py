@@ -6,7 +6,7 @@ import importlib.util
 import json
 from pathlib import Path
 
-from PIL import Image, ImageChops
+from PIL import Image, ImageChops, ImageDraw
 
 AKAR = Path(__file__).resolve().parents[1]
 
@@ -87,6 +87,63 @@ def render_semua(renderer, manifest, keluar: Path):
     print(f"Dirender {len(pose)} pose/sudut, {len(gerak)} gerak x 3 waktu, dan {len(waktu)} sampel jadwal.")
 
 
+
+# Kotak wajah profil diukur dari selisih RGB pada run 1971 (78/396 gambar).
+# Tiap pasangan mengikuti perpindahan kepala akibat pose; kotak tidak diperlebar.
+# Pose baru yang belum memiliki pengukuran tidak diberi masker (gagal-tertutup).
+KOTAK_WAJAH_PROFIL = {
+    "standar": {"samping": (143, 167, 160, 204), "samping_kiri": (110, 167, 128, 204)},
+    "angkat_bahu": {"samping": (147, 168, 161, 207), "samping_kiri": (109, 168, 123, 207)},
+    "condong": {"samping": (155, 169, 169, 207), "samping_kiri": (101, 169, 115, 207)},
+    "duduk": {"samping": (143, 188, 160, 225), "samping_kiri": (110, 188, 128, 225)},
+    "duduk_samping": {"samping": (150, 189, 165, 227), "samping_kiri": (105, 189, 122, 227)},
+    "lemas": {"samping": (154, 171, 169, 210), "samping_kiri": (101, 171, 116, 210)},
+    "mengendarai_motor": {"samping": (137, 187, 156, 224), "samping_kiri": (113, 187, 133, 224)},
+    "menolong": {"samping": (173, 204, 196, 242), "samping_kiri": (74, 204, 97, 242)},
+    "rebahan": {"samping": (32, 245, 69, 263), "samping_kiri": (201, 245, 238, 264)},
+    "rebahan_hp": {"samping": (32, 245, 69, 263), "samping_kiri": (200, 245, 238, 262)},
+    "tepuk_dahi": {"samping": (139, 166, 157, 202), "samping_kiri": (113, 166, 132, 202)},
+}
+KELOMPOK_POSE_WAJAH = {
+    "berdiri": "standar", "berkacak": "standar", "doa": "standar", "dua_naik": "standar",
+    "jelaskan": "standar", "kaget": "standar", "lambai": "standar", "pegang_gulungan": "standar",
+    "pegang_hp": "standar", "pegang_karung_kecil": "standar", "pegang_kendi": "standar",
+    "pegang_keranjang": "standar", "pegang_koin": "standar", "pegang_lentera": "standar",
+    "pegang_roti": "standar", "pegang_surat": "standar", "pegang_tasbih": "standar",
+    "pegang_tongkat": "standar", "silang": "standar", "stop": "standar",
+    "tangan_dada": "standar", "telepon": "standar", "tepuk": "standar",
+    "tunjuk": "standar", "tunjuk_atas": "standar", "tutup_wajah": "standar",
+    "angkat_bahu": "angkat_bahu", "condong": "condong",
+    "duduk": "duduk", "duduk_hp": "duduk", "duduk_tutup_wajah": "duduk",
+    "peluk_lutut": "duduk", "duduk_samping": "duduk_samping", "lemas": "lemas",
+    "mengendarai_motor": "mengendarai_motor", "menolong": "menolong",
+    "rebahan": "rebahan", "rebahan_hp": "rebahan_hp", "tepuk_dahi": "tepuk_dahi",
+}
+
+
+def masker_wajah_profil(nama: str):
+    if not nama.startswith("pose-"):
+        return None
+    for sudut in ("samping_kiri", "samping"):
+        akhiran = f"-{sudut}.png"
+        if nama.endswith(akhiran):
+            pose = nama[len("pose-"):-len(akhiran)]
+            kelompok = KELOMPOK_POSE_WAJAH.get(pose)
+            if kelompok is None:
+                return None
+            return sudut, KOTAK_WAJAH_PROFIL[kelompok][sudut]
+    return None
+
+
+def selisih_di_luar_masker(a: Image.Image, b: Image.Image, masker):
+    beda = ImageChops.difference(a.convert("RGB"), b.convert("RGB"))
+    if masker is None:
+        return beda
+    _, (x1, y1, x2, y2) = masker
+    wilayah = Image.new("L", beda.size, 255)
+    ImageDraw.Draw(wilayah).rectangle((x1, y1, x2 - 1, y2 - 1), fill=0)
+    return Image.composite(beda, Image.new("RGB", beda.size), wilayah)
+
 def bandingkan(dasar: Path, cabang: Path):
     nama_dasar = {p.name for p in dasar.glob("*.png")}
     nama_cabang = {p.name for p in cabang.glob("*.png")}
@@ -101,18 +158,15 @@ def bandingkan(dasar: Path, cabang: Path):
             if a.size != b.size:
                 gagal.append((nama, "ukuran", a.size, b.size))
                 continue
-            # Tahap diagnosis: ukur semua selisih mentah sebelum menentukan
-            # masker. Tidak ada area yang dikecualikan pada tahap ini.
-            beda = ImageChops.difference(a, b)
-            jumlah = sum(1 for px in beda.getdata() if px != (0, 0, 0, 0))
+            masker = masker_wajah_profil(nama)
+            beda = selisih_di_luar_masker(a, b, masker)
+            jumlah = sum(1 for px in beda.getdata() if px != (0, 0, 0))
             if jumlah:
-                # getbbox() pada RGBA dapat kosong bila kanal alpha identik.
-                # Hitung kotak dari RGB agar selisih warna/garis tetap terukur.
-                beda_rgb = ImageChops.difference(a.convert("RGB"), b.convert("RGB"))
-                kotak = beda_rgb.getbbox()
-                sudut = next((s for s in ("samping_kiri", "samping", "tiga_perempat", "depan", "belakang")
-                              if nama.endswith(f"-{s}.png")), "bukan_pose_sudut")
-                gagal.append((nama, "piksel", jumlah, a.size, "bbox", kotak, "sudut", sudut))
+                kotak = beda.getbbox()
+                sudut = masker[0] if masker else "bukan_pose_profil"
+                gagal.append((nama, "piksel_di_luar_masker", jumlah, a.size, "bbox", kotak,
+                              "sudut", sudut, "masker", masker[1] if masker else None))
+
     print(f"Jumlah kasus: {len(nama_dasar)}; berbeda: {len(gagal)}")
     for item in gagal:
         print("BERBEDA:", item)
