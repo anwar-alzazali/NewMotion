@@ -151,7 +151,7 @@ def integrasikan_tokoh(boneka, karakter, durasi, fps=None):
     if lama > 120:
         raise ValueError("durasi gerak satu shot melebihi batas 120 detik")
     jadwal = jadwal_gerak(karakter.get("gerak", "berdiri"), durasi=lama)
-    nama_gerak = {nama for _, nama in jadwal}
+    nama_gerak = {entri["aksi"] if isinstance(entri, dict) else entri for _, entri in jadwal}
     alat = karakter.get("alat")
     if alat is None:
         alat = "beliung" if "gali" in nama_gerak else ("palu" if "palu" in nama_gerak else None)
