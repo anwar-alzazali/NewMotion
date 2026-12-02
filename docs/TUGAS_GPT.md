@@ -16,7 +16,7 @@ pemilik mengikuti `docs/ATURAN_KOMPONEN.md`. Jangan mengarang pekerjaan lain.
 ## Daftar tugas
 
 Setiap nomor adalah satu tugas dan satu PR. Tugas 15 selesai pada PR #103; catatan pelaksanaan dan hasil CI ada di `docs/log_kerja/2026-11-29-2240-tugas-15.md`. Rincian pemilik proses ada di
-`docs/TANGGUNG_JAWAB.md`. Kebutuhan fitur dorong mobil dari riwayat Tugas 11 dipindahkan ke backlog Anchor Universal; bukan bagian Tugas 26G.
+`docs/TANGGUNG_JAWAB.md`. Kebutuhan dorong mobil dan kursi/sofa yang belum dapat dibuktikan dicatat di `docs/BACKLOG.md`; bukan bagian hasil 26G yang ditutup.
 
 ### Tugas 10 — Frame acuan menyeluruh sebagai pembanding
 - **Tujuan:** menetapkan baseline visual lama yang disetujui dan mencakup seluruh keluarga kemampuan renderer.
@@ -241,26 +241,19 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 - **Selesai bila:** entri bertipe pose/gerak; jadwal tervalidasi; entri lama tetap ada; transisi mulus; spek lama diterima; frame Tugas 10 identik.
 - **Cara membatalkan:** pulihkan evaluator/adapter; jangan hapus entri lama.
 
-#### 26F — Ekspresi, keringat, lip-sync
-- **Tujuan:** ekspresi terbaca pada depan/samping kiri/kanan dan arah lain yang didukung, laki-laki/perempuan; campuran emosi terukur; keringat dan visem sinkron tanpa mengubah suara.
-- **Berkas boleh disentuh:** cerita_wajah.js atau modul wajah baru, adapter karakter, katalog ekspresi, tes wajah/lip-sync, fixture delta 26B, dokumentasi dan bukti.
-- **Di luar lingkup:** ubah audio/narasi, TTS, layanan berbayar, kebijakan adab.
-- **Dependensi:** 26B dan 26C; 26E bila ekspresi dijadwalkan dengan pose/gerak.
-- **Selesai bila:** netral/lelah/marah/sedih/takut dan campurannya terukur berbeda; gender dan arah pandang konsisten/santun; visem sesuai kebutuhan bahasa Indonesia; waktu sinkron; gambar disetujui pemilik.
-- **Cara membatalkan:** fitur baru opt-in; pulihkan jalur wajah lama tanpa mengubah audio.
+#### 26F — Dipindahkan ke backlog
 
-#### 26G — Integrasi karakter–benda (motor + kursi/sofa)
+Pelaksanaan ekspresi, keringat, dan lip-sync belum ditutup karena validasi CI/render matriks belum lengkap. Rincian dan bukti yang masih diperlukan berada di `docs/BACKLOG.md`; tidak ada pekerjaan aktif 26F.
 
-- **Tujuan:** mengintegrasikan dua kelompok: (1) karakter duduk di jok motor dan memegang setang motor; (2) karakter duduk di kursi/sofa. Dorong mobil bukan bagian tugas ini.
-- **Prinsip integrasi:** gunakan metadata anchor milik benda dan jalur anchor renderer yang sudah ada; benda mendeklarasikan anchor, karakter menautkan anggota tubuh ke anchor. Dilarang menambah percabangan khusus jenis adegan. Jangan refaktor jalur anchor universal dalam 26G. Jika jalur yang ada tidak cukup untuk membuktikan kriteria kontak, catat sebagai blocker dan pindahkan kebutuhan kemampuan baru ke backlog Anchor Universal.
-- **Berkas boleh disentuh:** fixture/JSON uji, adapter integrasi yang memakai antarmuka tersedia, data anchor motor/kursi/sofa, tes lintasan, alat bukti render, dokumentasi, dan log. Renderer hanya melalui antarmuka yang sudah disetujui pada 26C–26F.
-- **Di luar lingkup:** dorong mobil; kelompok keempat; duduk di jok mobil atau memegang setir mobil; cabang khusus adegan; refaktor anchor universal; perubahan geometri rig; katalog pose tambahan di luar kebutuhan dua kelompok; audio/TTS; perubahan baseline; renderer 2.5D; MR-06; penggantian aset tanpa izin; pelemahan penjaga.
-- **Dependensi:** 26B–26F. Gunakan baseline pembanding teknis `b8e8aa5` tanpa mengubah baseline.
-- **Selesai bila:** setiap kelompok memiliki tes integrasi render tersendiri dan gagal bila anchor wajib dihapus. Motor: kontak kedua tangan pada setang dan kedua kaki pada pijakan diuji pada awal, tengah, akhir (minimal), toleransi maksimum 1 px. Kursi/sofa: kontak pinggul ke anchor dudukan, penetrasi paha ke bidang duduk dengan ambang terukur dari geometri permukaan yang benar-benar tersedia, serta kestabilan lutut antar-frame. Jalur bawaan yang tidak termasuk perubahan tetap identik terhadap `b8e8aa5` pada pembanding 396 frame dan lembar `uji_tokoh` (RGBA termasuk alpha). Pengecualian hanya boleh berupa nama file eksplisit satu per satu beserta alasan; tanpa wildcard atau masker tebakan. Kelulusan tiap tes, hasil render, serta kekurangan anchor yang belum teratasi dicatat apa adanya.
-- **Aturan CI:** jangan push saat CI masih berjalan karena concurrency dapat membatalkan run sebelumnya. Bila CI merah, baca langkah gagal pertama dan pesan `BERBEDA:`/AssertionError pertama sebelum mengubah kode; laporkan diagnosis terlebih dahulu.
-- **Backlog Anchor Universal — dorong mobil:** metadata `bidang_dorong` tersedia, tetapi `RIG.tanganTarget` hanya menyelesaikan satu target tangan kanan pada satu waktu. Kriteria penerimaan: dua tangan masing-masing tetap menempel pada anchor dorong selama mobil bergerak, diuji pada beberapa sampel waktu dengan galat maksimum 1 px, serta tidak ada penetrasi tubuh.
-- **Backlog Anchor Universal — geometri permukaan duduk:** anchor `dudukan` saat ini dipetakan ke peran `pinggul` dan hanya menyediakan titik/orientasi; metadata tersebut tidak mendefinisikan bidang atau poligon permukaan kursi/sofa. Kriteria penerimaan: permukaan kontak dinyatakan eksplisit dalam data/kontrak anchor dan tes penetrasi paha mengukurnya dari geometri itu, bukan dari bidang tebakan.
-- **Cara membatalkan:** nonaktifkan kemampuan baru per kelompok; hapus adapter/data/fixture 26G; jalur lama tetap tersedia.
+
+#### 26G — Integrasi karakter–benda (motor)
+
+- **Hasil yang diselesaikan:** integrasi karakter mengendarai motor. Tes render pada t=0.0, 0.8, dan 1.6 membuktikan kedua tangan menempel pada anchor setang dan kedua kaki pada anchor pijakan dengan galat maksimum 1 px.
+- **Batas penyelesaian:** kursi/sofa tidak diklaim selesai. Anchor dudukan yang tersedia hanya titik/orientasi pinggul, bukan geometri bidang duduk; penetrasi paha tidak dapat diukur secara sahih. Kebutuhan ini dipindahkan ke `docs/BACKLOG.md`.
+- **Di luar lingkup:** dorong mobil, kursi/sofa sampai tersedia geometri permukaan duduk yang eksplisit, refaktor anchor universal, perubahan geometri rig, audio/TTS, baseline, dan renderer 2,5D.
+- **Validasi historis:** workflow runtime #46903080273 pada HEAD kode `4ac3a6eaaa3b16e40601fc153af58e38317d04e9` berstatus success. Validasi ulang pada HEAD PR penutupan tetap wajib sebelum status akhir ditetapkan.
+- **Cara membatalkan:** revert hanya adapter, data, dan tes integrasi motor; jalur bawaan tetap tersedia.
+
 
 #### Riwayat Tugas 11 — ditunda ke Anchor Universal
 Fitur dorong mobil bukan bagian Tugas 26G. Branch/PR historis hanya bahan audit, bukan bukti implementasi universal kanonis.
@@ -284,130 +277,10 @@ Fitur dorong mobil bukan bagian Tugas 26G. Branch/PR historis hanya bahan audit,
 - **Selesai bila:** setiap klaim keadaan kini punya sumber yang bisa diperiksa; riwayat diberi label historis; status tugas dibedakan dari status PR dan persetujuan visual; struktur modul sesuai repo; aturan pencegahan selisih dokumentasi tertulis; tautan dan SHA PR/commit terverifikasi.- **Cara membatalkan:** revert hanya perubahan dokumentasi pada PR ini; jangan mengubah kode atau riwayat PR.
 
 
-## Rangkaian rencana — Gaya visual 2,5D (Tugas 29–35, dengan penghubung terpisah 30B)
+## Rencana yang ditunda
 
-**Keputusan arah visual:** pemilik memilih **tingkat 2**. Tokoh 2D yang sudah ada (rig, wajah, dan pose) tetap menjadi kartu/billboard di dalam dunia 3D sederhana berperspektif. Adegan prototipe pertama adalah sawah: lantai sawah, air, objek berulang seperti ikan, kamera bergerak, dan blur kedalaman. Gaya SVG saat ini tetap dipertahankan sebagai gaya/jalur bawaan. Gaya 2,5D merupakan mode tambahan yang hanya aktif bila diminta secara eksplisit oleh JSON papan.
+Seluruh rencana gaya visual 2,5D (materi lama Tugas 29–35 dan penghubung 30B) belum menjadi pekerjaan aktif. Rincian dan gerbang keputusan dipindahkan ke `docs/BACKLOG.md`. Tidak ada tugas baru yang dibuat.
 
-**Urutan dan gerbang:**
-
-- Rangkaian ini baru boleh dimulai setelah **migrasi renderer tahap 6** pada `docs/PETA_MIGRASI_RENDERER.md` selesai/merged dan seluruh tugas perapian yang sedang berjalan **26D–26G** selesai.
-- Setiap tugas di bawah adalah satu PR tersendiri ke `gpt/integrasi`, satu branch dari HEAD terbaru, dan hanya mengerjakan cakupan tugas itu. Tugas 30B juga wajib menjadi PR terpisah.
-- Tugas 30 **dilarang dimulai** sebelum hasil uji kelayakan Tugas 29 dicatat dan disetujui pemilik. Tugas 30B hanya boleh dimulai setelah Tugas 30 disetujui.
-- Persetujuan pemilik menjadi gerbang penggabungan setiap PR rangkaian ini.
-- Setelah Tugas 35, hentikan pekerjaan. Jangan lanjut ke produksi atau memperluas prototipe sebelum pemilik menilai hasil adegan sawah.
-
-**Batas bersama Tugas 29–35:**
-
-- Kode implementasi baru hanya boleh berada dalam satu folder baru di bawah `newmotion/renderer/` (misalnya `newmotion/renderer/gaya_25d/`), termasuk kode pendukung khusus mode ini. Satu-satunya pengecualian di luar folder tersebut adalah Tugas 30B: satu titik penghubung pada awal fungsi `_buat_html_sudah_dijaga` di `mesin-video/papan/pembentuk_html.py`, setelah `jaga_spek` selesai. Tugas 30B merupakan PR terpisah setelah Tugas 30 disetujui. Jangan mengubah `render.py`, `papan.js`, `papan.css`, `cerita_*.js`, `newmotion/paket_genre/kisah_islami/penjaga_tokoh.py`, penjaga adab/dalil lain, atau renderer SVG yang ada.
-- Pustaka 3D yang dipakai adalah **Three.js**, dipatok pada versi `0.180.0` dan disimpan/dibundel lokal di folder mode 2,5D. Render tidak boleh mengambil modul, shader, font, tekstur, atau aset dari internet. Chromium headless harus memakai jalur perangkat lunak tanpa GPU perangkat keras.
-- Tokoh menggunakan rig, wajah, pose, dan aturan adab yang sudah ada sebagai kartu 2D; tidak ada perubahan geometri, rig, ekspresi, pose, atau identitas tokoh.
-- Tidak ada gambar AI. Tidak ada pemindahan fitur ini ke jalur produksi; prototipe hanya dapat dipanggil secara eksplisit.
-- Modul 3D harus berupa JavaScript mandiri yang sama persis dapat dimuat oleh halaman web biasa maupun Chromium headless; antarmuka/pratinjau UI bukan bagian rangkaian ini.
-- Halaman HTML mode 2,5D harus menyediakan `setT(t)` dan keluaran durasi dengan kontrak yang sama seperti halaman lama agar `render.py` tidak perlu berubah.
-
-### Tugas 29 — Uji kelayakan 3D di Chromium tanpa GPU
-
-- **Tujuan:** buktikan bahwa satu adegan 3D sederhana dapat dirender di Chromium headless tanpa GPU perangkat keras, dan ukur biaya render per detik video pada komputer pemilik serta CI.
-- **Berkas boleh disentuh:** hanya folder baru `newmotion/renderer/gaya_25d/` untuk satu perintah harness, adegan uji minimal, pustaka Three.js lokal versi `0.180.0`, lisensi/metadata versi, dan laporan hasil uji di folder tersebut.
-- **Di luar lingkup:** integrasi JSON papan, perubahan jalur render lama, adegan sawah final, tokoh, produksi MP4, dan perubahan berkas di luar folder baru.
-- **Batas:** satu perintah (misalnya `python -m newmotion.renderer.gaya_25d.uji_kelayakan`) harus menjalankan harness dan mencetak satu laporan lengkap yang dapat ditempelkan apa adanya; perintah dan kode JS yang diuji sama di komputer pemilik dan CI. Chromium headless tanpa GPU perangkat keras; seluruh pustaka/aset dimuat dari berkas lokal; ukur keluaran 1080×1920, 30 fps, durasi video 5 detik (150 frame); lakukan satu pemanasan yang tidak dihitung lalu lima pengukuran satu proses. Selain itu, ukur render paralel dengan 2, 4, dan 8 proses: bagi rentang frame secara merata antaraproses, tunggu seluruh bagian selesai, lalu sambungkan hasilnya menjadi satu video dengan urutan frame asli. Untuk setiap jumlah proses, lakukan lima pengukuran dengan adegan/parameter identik. Catat waktu total setiap konfigurasi dan kenaikan kecepatan (*speedup*) terhadap median satu proses, dengan rumus `median_waktu_1_proses / median_waktu_N_proses`. Bandingkan keluaran paralel hasil sambungan dengan keluaran satu proses menggunakan pemeriksaan byte demi byte; seluruh berkas hasil harus identik, bukan sekadar durasi atau tampilan yang sama. Gunakan adegan dan parameter identik di komputer pemilik dan CI. CI menjalankan perintah yang sama. Jangan menguji GPU perangkat keras atau layanan eksternal; keputusan menguji keduanya berada pada pemilik setelah angka CPU/perangkat lunak ini tersedia. Pemilik menjalankannya sendiri di komputernya dan menempelkan keluaran laporan ke PR/log; pelaksana tidak mengklaim dapat menjalankan pengukuran pada komputer pemilik.
-- **Selesai bila:** satu perintah menghasilkan laporan lengkap; laporan dari komputer pemilik dan CI memuat SHA kode, versi Chromium/Three.js, identitas backend grafis perangkat lunak, resolusi, jumlah frame, durasi video, waktu render total dan rasio detik-render per detik-video untuk lima ulangan satu proses; untuk 2, 4, dan 8 proses memuat waktu total tiap ulangan, median, nilai maksimum, serta speedup terhadap median satu proses; satu pemanasan dan lima ulangan satu proses serta lima ulangan tiap konfigurasi paralel tercatat; hasil video paralel yang telah disambung terbukti identik byte demi byte dengan hasil satu proses; tidak ada permintaan jaringan saat render; seluruh tes harness lulus. Tugas 29 belum selesai sebelum pemilik menjalankan perintah di komputernya dan menempelkan hasilnya. Tidak ditetapkan ambang performa sepihak: laporan harus menyajikan angka mentah agar pemilik dapat menilai kelayakannya.
-- **Persetujuan:** PR dan hasil pengukuran harus disetujui pemilik sebelum merge. Tugas 30 tidak boleh dimulai sampai pemilik secara eksplisit menyetujui hasil kelayakan.
-- **Cara membatalkan:** hapus folder `newmotion/renderer/gaya_25d/`; jalur SVG dan hasil render lama tidak disentuh.
-
-### Tugas 30 — Kontrak opt-in mode 2,5D
-
-- **Tujuan:** tetapkan kontrak bagian baru JSON papan untuk memilih mode 2,5D tanpa mengubah makna atau nilai bawaan papan lama.
-- **Berkas boleh disentuh:** hanya folder baru `newmotion/renderer/gaya_25d/` untuk skema, parser/validator lokal, dokumentasi kontrak, dan tes kontrak.
-- **Di luar lingkup:** membuat adegan sawah, mengubah renderer SVG, mengubah pemanggil render yang sudah ada (penghubung dilakukan terpisah pada Tugas 30B), atau mengubah JSON papan produksi.
-- **Batas:** properti baru bersifat opsional dan eksplisit, dengan bentuk awal `"visual_2_5d": {"aktif": true, "versi": 1}`; bila bagian tidak ada atau `aktif` bukan `true`, perilaku tetap mode lama. Tolak versi yang tidak dikenal dan struktur/tipe yang salah secara tertutup. Jangan menafsirkan ulang properti lama.
-- **Selesai bila:** tes menerima contoh opt-in valid; menolak sedikitnya 6 kasus tidak valid (tipe salah, versi hilang, versi tak dikenal, nilai aktif salah tipe, objek kosong, dan properti asing yang dilarang); JSON lama tanpa bagian baru tetap lolos tanpa transformasi; hasil serialisasi JSON lama tidak berubah.
-- **Persetujuan:** pemilik menyetujui kontrak dan PR sebelum merge.
-- **Cara membatalkan:** hapus kontrak dan validator baru; papan lama tidak memerlukan migrasi balik.
-
-### Tugas 30B — Penghubung opt-in setelah gerbang adab/dalil
-
-- **Tujuan:** hubungkan kontrak JSON Tugas 30 ke renderer 2,5D tanpa melewati pemeriksaan adab/dalil dan tanpa mengubah jalur lama.
-- **Waktu:** tugas terpisah, hanya boleh dimulai setelah Tugas 30 disetujui pemilik. Bukan bagian Tugas 29 atau Tugas 30.
-- **Berkas boleh disentuh:** hanya satu titik pada awal fungsi `_buat_html_sudah_dijaga` di `mesin-video/papan/pembentuk_html.py`, tepat setelah gerbang `jaga_spek` selesai; serta modul/tes di `newmotion/renderer/gaya_25d/`.
-- **Di luar lingkup:** `render.py`, `papan.js`, semua `cerita_*.js`, `papan.css`, seluruh penjaga adab/dalil, jalur SVG, dan bagian lain `pembentuk_html.py`.
-- **Batas:** cabang 2,5D hanya aktif jika `visual_2_5d.aktif` bernilai boolean `true`. Impor `newmotion.renderer.gaya_25d` dilakukan malas hanya di cabang aktif itu. Jika opt-in tidak ada, perilaku, urutan, dan impor jalur lama harus persis seperti sebelumnya. `jaga_spek` selalu berjalan lebih dahulu dan tidak dapat dilewati. Halaman HTML 2,5D menyediakan `setT(t)` dan keluaran durasi yang kompatibel dengan halaman lama agar `render.py` tidak berubah.
-- **Selesai bila:** tes membuktikan JSON lama tidak memicu impor `gaya_25d`; seluruh frame acuan lama identik byte demi byte; opt-in valid memilih jalur 2,5D; opt-in tidak valid ditolak sesuai kontrak Tugas 30; gerbang `jaga_spek` tetap dieksekusi sebelum cabang; kontrak `setT(t)` dan durasi cocok dengan halaman lama; tidak ada perubahan pada berkas terlarang.
-- **Persetujuan:** PR dan hasil tes harus disetujui pemilik sebelum merge.
-- **Cara membatalkan:** hapus cabang penghubung dan pulihkan `pembentuk_html.py`; modul 2,5D tetap dapat diuji mandiri tanpa mengaktifkan integrasi.
-
-### Tugas 31 — Dunia 3D dasar dan lantai sawah
-
-- **Tujuan:** buat satu ruang 3D sederhana dengan perspektif kamera dan lantai sawah yang memberi kedalaman visual; belum menambahkan air atau objek berulang.
-- **Berkas boleh disentuh:** hanya modul dan tes di `newmotion/renderer/gaya_25d/`.
-- **Di luar lingkup:** air, ikan, gerak kamera, blur kedalaman, perubahan tokoh, dan perubahan jalur produksi.
-- **Batas:** geometri deterministik; pencahayaan dan material lokal; renderer SVG tidak dipanggil atau diubah; adegan hanya dapat dijalankan melalui harness mode 2,5D.
-- **Selesai bila:** satu render 1080×1920 menampilkan bidang sawah dengan garis perspektif yang terukur (titik hilang berada di dalam 10%–90% lebar dan 5%–70% tinggi gambar); kamera dan bidang lantai memiliki transformasi yang dapat diuji; tiga render dengan input sama menghasilkan hash frame identik.
-- **Persetujuan:** pemilik menyetujui PR sebelum merge.
-- **Cara membatalkan:** hapus modul adegan/lantai dan tes tugas ini.
-
-### Tugas 32 — Bidang air sawah
-
-- **Tujuan:** tambahkan satu bidang air pada adegan sawah dengan batas dan pantulan/variasi permukaan yang terkendali.
-- **Berkas boleh disentuh:** hanya modul dan tes di `newmotion/renderer/gaya_25d/`.
-- **Di luar lingkup:** ikan, tanaman/objek berulang, gerak kamera, blur kedalaman, dan perubahan tokoh.
-- **Batas:** air adalah geometri/material 3D dalam mode 2,5D; tanpa tekstur atau shader dari jaringan; tidak mengubah lantai sawah atau gaya SVG.
-- **Selesai bila:** bidang air terlihat terpisah dari lantai pada render; batas air berada dalam koordinat adegan yang dinyatakan; lima render deterministik menghasilkan hash sama; tes membuktikan tidak ada aset jaringan.
-- **Persetujuan:** pemilik menyetujui PR sebelum merge.
-- **Cara membatalkan:** hapus komponen air dan tesnya tanpa mengubah lantai sawah.
-
-### Tugas 33 — Objek berulang di permukaan air
-
-- **Tujuan:** tampilkan objek berulang berupa ikan sebagai instans 3D sederhana di air, tanpa mengubah sistem tokoh 2D.
-- **Berkas boleh disentuh:** hanya modul dan tes di `newmotion/renderer/gaya_25d/`.
-- **Di luar lingkup:** gerak kamera, blur kedalaman, perilaku ikan kompleks, interaksi tokoh, dan aset produksi.
-- **Batas:** jumlah, posisi, skala, dan seed ditentukan data adegan; gunakan instancing/batching bila didukung pustaka; ikan bukan karakter dan tidak memakai rig tokoh.
-- **Selesai bila:** adegan menampilkan jumlah ikan sesuai data; tidak ada instans di luar batas bidang air; input/seed sama menghasilkan posisi dan hash frame identik; tes mencakup 0, 1, dan 20 ikan.
-- **Persetujuan:** pemilik menyetujui PR sebelum merge.
-- **Cara membatalkan:** nonaktifkan/hapus instans ikan; bidang air dan lantai tetap dapat dirender.
-
-### Tugas 34 — Gerak kamera dan blur kedalaman
-
-- **Tujuan:** tambahkan gerak kamera terjadwal dan blur kedalaman agar ruang 2,5D terbaca tanpa mengaburkan fokus utama.
-- **Berkas boleh disentuh:** hanya modul dan tes di `newmotion/renderer/gaya_25d/`.
-- **Di luar lingkup:** gerak tokoh, perubahan rig/pose, gerak ikan kompleks, audio, dan timeline produksi.
-- **Batas:** lintasan kamera deterministik berdasarkan waktu; parameter fokus/apertur/batas blur eksplisit; pascaproses dan shader disimpan lokal; mode bawaan tetap tanpa efek ini.
-- **Selesai bila:** posisi kamera pada waktu 0%, 50%, dan 100% lintasan sesuai nilai uji dalam toleransi 0,01 unit; objek fokus memiliki ketajaman lebih tinggi daripada bidang depan/belakang; blur tidak menutupi seluruh objek fokus; lima render pada jadwal yang sama menghasilkan hash identik.
-- **Persetujuan:** pemilik menyetujui PR sebelum merge.
-- **Cara membatalkan:** nonaktifkan kamera terjadwal dan blur; komposisi statis tugas sebelumnya tetap berfungsi.
-
-### Tugas 35 — Prototipe satu adegan sawah 2,5D dan titik penilaian
-
-- **Tujuan:** rangkai lantai sawah, air, ikan berulang, kamera bergerak, blur kedalaman, dan tokoh 2D yang sudah ada sebagai kartu menjadi satu prototipe adegan.
-- **Berkas boleh disentuh:** hanya folder baru `newmotion/renderer/gaya_25d/` untuk komposisi adegan, adapter internal, tes, dan bukti prototipe.
-- **Di luar lingkup:** produksi serial/video final, penambahan genre/adegan kedua, perubahan rig/wajah/pose, perubahan aturan adab/dalil, dan pengaktifan otomatis mode 2,5D.
-- **Batas:** pemanggilan tetap opt-in melalui bagian JSON papan Tugas 30 dan penghubung Tugas 30B; jika opt-in tidak ada, renderer lama dipakai. Tokoh 2D dirender sebagai kartu berorientasi kamera tanpa mengubah aset atau rig. Prototipe tidak menjadi jalur produksi dan tidak boleh menggantikan SVG.
-- **Selesai bila:** satu adegan sawah lengkap dapat dirender menjadi MP4 5 detik, 1080×1920, 30 fps; seluruh komponen 2,5D tampak dalam adegan; tokoh 2D lama tampil tanpa perubahan aset; dua render dengan input sama identik byte demi byte; uji tanpa opt-in membuktikan jalur lama dipilih; seluruh tes dan CI lulus.
-- **Persetujuan:** setelah PR dan bukti prototipe tersedia, hentikan rangkaian. Penggabungan PR dan keputusan apakah prototipe layak diteruskan menunggu persetujuan eksplisit pemilik. Tidak ada Tugas 36 dalam rencana ini.
-- **Cara membatalkan:** matikan opt-in dan hapus hanya folder prototipe; jalur SVG, JSON lama, video lama, dan frame acuan lama tetap utuh.
-
-**Keputusan pemilik atas pertanyaan integrasi (1 Desember 2026):** perubahan satu titik penghubung diizinkan dengan syarat dan ruang lingkup Tugas 30B di atas. Pertanyaan tersebut dianggap terjawab; tidak ada pertanyaan terbuka untuk rangkaian ini.
-
-### MR-07E — Lepas seluruh ketergantungan runtime pada `mesin-video`
-
-- **Tujuan:** menjadikan NewMotion mandiri. Seluruh jalur produksi harus dapat menerima spek, memvalidasi adab/dalil, membangun HTML, merender frame, mengolah audio/subtitle, dan menghasilkan MP4 tanpa mengimpor, membaca, memuat, atau menjalankan kode/aset dari direktori `mesin-video/`.
-- **Keputusan pemilik:** shim lintas-repo tidak dipertahankan. Pengguna hanya pemilik repo ini; kompatibilitas untuk pengguna eksternal bukan alasan untuk menyimpan shim. Hapus shim setelah semua pemanggil dipindahkan dan pengganti NewMotion terbukti.
-- **Temuan awal pada merge MR-07D:** `newmotion/pipeline/produksi.py` masih menambahkan `mesin-video/` ke `sys.path` dan mengimpor `papan.audio`, `papan.pembentuk_html`, `papan.jalur`, `papan.lip_sync`, `papan.render`, `papan.subtitle`, serta `papan.validasi`. `newmotion/pipeline/audio/audio.py` masih mengimpor `papan.jalur`, `papan_suara`, dan `papan_musik`. Pembentuk HTML masih membaca `papan.js`, `papan.css`, `cerita.js`, ikon, dan font dari `mesin-video/`. Semua ini harus diputus; jangan menyatakan mandiri sebelum terbukti.
-- **Cakupan wajib:**
-  1. Inventaris semua ketergantungan runtime dari `newmotion/` ke `mesin-video/`: impor langsung/tidak langsung, `sys.path`, path absolut/relatif, pembacaan teks/JSON/JS/CSS/font/ikon/audio, subprocess, CLI, dan pemuatan aset.
-  2. Pindahkan atau implementasikan di paket NewMotion seluruh modul produksi yang masih diperlukan (termasuk pembentuk HTML, validasi/gerbang, pemeriksa video, jalur aset, lip-sync, pemrosesan suara, dan API narasi) tanpa menyalin duplikat yang tidak perlu. Renderer inti `papan.js`, `papan.css`, dan `cerita.js` serta font/ikon/aset produksi yang benar-benar dipakai harus dimiliki/dimuat dari lokasi NewMotion.
-  3. Alihkan seluruh impor dan path runtime ke modul/aset kanonis di `newmotion/`. Urutan skrip, lapisan, nilai bawaan, perilaku renderer, kontrak JSON, CLI, waktu, parameter FFmpeg, audio, dan gerbang adab/dalil harus tetap.
-  4. Pindahkan kebutuhan audio yang masih berada di skrip akar lama (misalnya pembuat efek suara/musik) ke modul NewMotion dan arahkan produksi ke sana. Jangan memanggil layanan LLM/TTS berbayar.
-  5. Perbarui semua pemanggil produksi, adapter, tes, dan workflow yang masih mengasumsikan implementasi berada di `mesin-video/`. Tes boleh menyimpan fixture historis untuk pembandingan, tetapi fixture itu tidak boleh menjadi masukan runtime NewMotion.
-  6. Hapus shim lintas-repo yang meneruskan dari `mesin-video/` ke NewMotion, termasuk shim orkestrasi dan shim pipeline yang dibuat MR-07A–07D. Hapus hanya setelah pencarian membuktikan tidak ada pemanggil aktif yang masih menggunakannya. Jangan mengganti shim dengan shim baru.
-  7. Tambahkan tes batas yang gagal jika modul produksi NewMotion mengimpor paket/skrip lama, menambahkan `mesin-video/` ke `sys.path`, atau membaca aset dari direktori itu. Buktikan jalur produksi berjalan ketika direktori `mesin-video/` tidak tersedia pada lingkungan runtime terisolasi.
-  8. Jalankan satu produksi MP4 ujung-ke-ujung dari spek/fixture Kisah Islami yang telah ada; simpan bukti MP4 dan laporan durasi, resolusi, fps, keberadaan trek audio, sinkronisasi, serta log gerbang adab/dalil.
-- **Berkas yang boleh disentuh:** modul di `newmotion/`; aset/font/ikon/JavaScript/CSS produksi yang dipindahkan ke `newmotion/`; shim lama di `mesin-video/` yang terbukti hanya kompatibilitas; pemanggil produksi dan tes/workflow terkait; `pyproject.toml`; `docs/STATUS_PERAPIAN.md`, `docs/PETA_MIGRASI_RENDERER.md`, `docs/TANGGUNG_JAWAB.md`, dan satu log baru. Daftar akhir file dikunci setelah inventaris awal pada PR.
-- **Di luar lingkup:** perubahan desain visual, geometri, isi naskah/dalil, kebijakan penjaga, kontrak JSON, fitur karakter baru, perubahan genre, dan penghapusan seluruh direktori/alat historis `mesin-video/` yang bukan ketergantungan runtime NewMotion.
-- **Bergantung pada:** MR-07A–07D merged ke `gpt/integrasi`; MR-07D sudah merged pada commit `98289c16ae5f179ea142f9efecbebf6b5fd84418`.
-- **Selesai bila:** (a) tidak ada impor atau referensi runtime NewMotion ke `mesin-video/`; (b) tidak ada shim lintas-repo tersisa; (c) tes isolasi membuktikan produksi berjalan tanpa direktori lama; (d) tes runtime, karakter, dan adab pada HEAD terbaru lulus; (e) frame acuan dan hasil HTML/visual tetap sesuai baseline; (f) satu MP4 nyata berhasil dibuat dan diverifikasi dengan bukti artefak; (g) pencarian akhir seluruh repo mengklasifikasikan setiap sisa teks `mesin-video` sebagai dokumentasi historis/fixture pembanding/alat legacy yang tidak dipanggil runtime. Jika satu syarat gagal, MR-07E belum selesai.
-- **Cara membatalkan:** pulihkan pemindahan modul/aset dan shim yang dihapus dari riwayat Git; jangan mengubah penjaga adab/dalil atau menghapus bukti baseline.
-- **Hasil akhir yang dimaksud:** `newmotion/` adalah satu-satunya pemilik runtime produksi. Direktori `mesin-video/` boleh tetap tersimpan sebagai arsip/alat historis, tetapi NewMotion tidak membutuhkan keberadaannya.
 
 ## Protokol setiap sesi (WAJIB)
 
