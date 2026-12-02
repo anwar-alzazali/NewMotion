@@ -26,8 +26,7 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 | 26C | Rig karakter: ruas, sendi, badan, lengan, lapisan, kaki dan sepatu | SELESAI | #123 (merged); #124 (solver IK, merged) | 30 Nov 2026 | `docs/log_kerja/2026-11-30-1400-tugas-26c.md` |
 | 26D | Anchor universal dan IK | SELESAI | #149 | 2 Des 2026 | `docs/log_kerja/2026-12-02-0915-tugas-26d-penutupan.md` |
 | 26E | Pose dan gerak berbasis rig/anchor | SELESAI | #150 (merged) | 2 Des 2026 | `docs/log_kerja/2026-12-02-1520-tugas-26e-penutupan-bukti.md`; `docs/log_kerja/2026-12-02-1505-tindak-lanjut-26e-setelah-merge.md` |
-| 26F | Ekspresi, keringat, dan lip-sync | DIKERJAKAN | — | 2 Des 2026 | `docs/log_kerja/2026-12-02-1510-tugas-26f.md` |
-| 26G | Integrasi karakter–benda (motor + kursi/sofa) | MACET | — | 2 Des 2026 | `docs/log_kerja/2026-12-02-1730-tugas-26g-macet.md` |
+| 26G | Integrasi karakter–benda (motor: setang dan pijakan) | DIKERJAKAN | — | 3 Des 2026 | `docs/log_kerja/2026-12-03-26g-penutupan.md` |
 | 27 | Paket opt-in wajah dan migrasi renderer objek | SELESAI | #127 (merged) | 1 Des 2026 | `docs/log_kerja/2026-12-01-0100-tugas-27.md` |
 | 28 | Rekonsiliasi dokumen terhadap keadaan repo | SELESAI | #128 | 1 Des 2026 | `docs/log_kerja/2026-12-01-2215-rekonsiliasi-dokumen.md` |
 | MR-02 | Migrasi fisik renderer latar ke `newmotion/renderer/latar/` | SELESAI | #130 | 1 Des 2026 | `docs/log_kerja/2026-12-01-2300-migrasi-renderer-02-latar.md` |
@@ -43,13 +42,17 @@ PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas
 
 **Catatan 26C:** status tugas tetap `SELESAI` sesuai rekonsiliasi PR #123/#124. Bukti visual rig opt-in terbaru (PNG utama dan versi kecil) dari pembukaan terbatas ini **menunggu persetujuan pemilik**; belum ada klaim persetujuan visual.
 
+## Backlog dan status aktif
+
+Pekerjaan yang belum memenuhi kriteria selesai tidak lagi tercantum sebagai tugas aktif. Rinciannya dipelihara hanya di `docs/BACKLOG.md`. 26G dibatasi pada integrasi motor yang sudah terbukti; kursi/sofa dan dorong mobil adalah backlog kemampuan Anchor Universal. 26F dan rencana 2,5D juga ditunda ke backlog.
+
 ## Catatan rekonsiliasi PR (1 Desember 2026)
 
 - PR #127 **merged** ke `gpt/integrasi` pada commit `deea86d4428125c076e41f409a38326a24fe0489`; status Tugas 27 SELESAI.
 - PR #130 **merged** ke `gpt/integrasi` pada commit `0532c1abcff364a068767581b1ef64242b5e62e0`; MR-02 SELESAI. CI runtime pada HEAD `92b2e04` lulus; blob renderer latar identik sebelum/sesudah pemindahan.
 - PR #123 dan #124 **merged** ke `gpt/integrasi`; label DRAF pada deskripsi PR #123 adalah teks deskripsi lama, bukan status PR saat ini.
 - PR #117 adalah pelaksanaan kanonis Tugas 24 dan sudah merged. PR #115 dan #116 ditutup pada 1 Desember 2026 sebagai duplikat.
-- PR #126 masih open sebagai DRAF dan menunggu bukti MP4 pada HEAD terbaru; tidak memerlukan persetujuan visual rutin pemilik.
+- PR #126 ditutup tanpa merge pada 3 Desember 2026 sesuai keputusan pemilik; prototipe neuron tidak termasuk pekerjaan integrasi.
 - PR #131 memenuhi syarat migrasi MR-03: seluruh workflow terkait sukses, Lapis A 0 temuan, dan seluruh lembar render pembanding identik.
 - PR #132 **merged** ke `gpt/integrasi` pada commit `0b51a9fd83af81ebd4fa97c7e7eb62fd713dfd2d`; MR-04 SELESAI setelah seluruh empat workflow pada HEAD `c1e6ecc7dab378be448143141fbf387d2733d5bf` lulus.
 - PR #134 **merged** ke `gpt/integrasi` pada commit `8d906074fea3967cf4fc15384639f167fe1cb325`; MR-05 SELESAI. Tiga workflow pada HEAD `0a8a922ee42e5a074ba76ff48089c37373ff9a50` lulus.
