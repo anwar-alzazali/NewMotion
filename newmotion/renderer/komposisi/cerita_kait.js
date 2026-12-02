@@ -21,6 +21,22 @@
       poros_rotasi: [0, -62],
     };
     const dunia = data.map((anchor) => rig.transformasikanAnchor(anchor, transformasi));
+    const pasanganPeran = {
+      dudukan: "pinggul",
+      pijakan: "telapak",
+      pegangan: "tangan",
+      bidang_dorong: "tangan",
+    };
+    dunia.forEach((anchor) => {
+      const tujuan = pasanganPeran[anchor.peran];
+      if (!tujuan) return;
+      if (!anchor.kompatibel_dengan.includes("tokoh." + tujuan)) {
+        throw new Error("Anchor " + anchor.id + " tidak kompatibel dengan tokoh." + tujuan);
+      }
+      if (!anchor.aturan_koneksi.some((aturan) => aturan.peran_tujuan === tujuan)) {
+        throw new Error("Anchor " + anchor.id + " tidak memiliki aturan koneksi " + tujuan);
+      }
+    });
     const peran = (nama) => dunia.filter((anchor) => anchor.peran === nama);
     const dudukan = peran("dudukan")[0];
     if (!dudukan) throw new Error("Metadata aset berkait wajib menyediakan anchor peran dudukan");
