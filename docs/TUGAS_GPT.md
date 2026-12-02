@@ -16,7 +16,7 @@ pemilik mengikuti `docs/ATURAN_KOMPONEN.md`. Jangan mengarang pekerjaan lain.
 ## Daftar tugas
 
 Setiap nomor adalah satu tugas dan satu PR. Tugas 15 selesai pada PR #103; catatan pelaksanaan dan hasil CI ada di `docs/log_kerja/2026-11-29-2240-tugas-15.md`. Rincian pemilik proses ada di
-`docs/TANGGUNG_JAWAB.md`. Kebutuhan fitur dorong mobil dari riwayat Tugas 11 kini digabung ke kasus integrasi Tugas 26G; bukan lagi tugas atau PR terpisah.
+`docs/TANGGUNG_JAWAB.md`. Kebutuhan fitur dorong mobil dari riwayat Tugas 11 dipindahkan ke backlog Anchor Universal; bukan bagian Tugas 26G.
 
 ### Tugas 10 — Frame acuan menyeluruh sebagai pembanding
 - **Tujuan:** menetapkan baseline visual lama yang disetujui dan mencakup seluruh keluarga kemampuan renderer.
@@ -29,7 +29,7 @@ Setiap nomor adalah satu tugas dan satu PR. Tugas 15 selesai pada PR #103; catat
 
 ### Tugas 11 — Riwayat fitur dorong mobil (digabung ke 26G)
 
-Tugas 11 tidak lagi dikerjakan sebagai tugas/PR terpisah. Fitur dorong mobil menjadi kasus integrasi 26G bersama duduk di jok mobil, duduk di kursi/sofa, dan interaksi setir. Branch/PR historis hanya bahan referensi; tidak membuktikan fitur tersebut telah menjadi kemampuan umum kanonis.
+Tugas 11 tidak lagi dikerjakan sebagai tugas/PR terpisah. Fitur dorong mobil ditunda ke backlog Anchor Universal karena jalur `tanganTarget` saat ini hanya mendukung satu target tangan kanan pada satu waktu. Branch/PR historis hanya bahan referensi; tidak membuktikan fitur tersebut telah menjadi kemampuan umum kanonis.
 ### Tugas 12 — Satu katalog kanonis kemampuan karakter dengan kolom jenis
 - **Tujuan:** satukan daftar pose dan gerak dalam satu katalog kanonis; setiap entri wajib memiliki kolom `jenis` (minimal `pose` atau `gerak`), bukan dua sumber daftar yang berdiri sendiri.
 - **Bentuk kontrak:** satu koleksi entri dengan nama, kolom `jenis`, dukungan renderer, parameter, dan keterangan waktu. Kunci unik adalah pasangan `(nama, jenis)`, sehingga nama yang dipakai dalam lebih dari satu konteks boleh memiliki lebih dari satu baris. Pose statis tidak diperlakukan sebagai aksi berulang. Gerak berdurasi mendukung jadwal beberapa waktu `[[detik, nama], ...]`. Daftar Python lama boleh menjadi tampilan kompatibilitas yang diturunkan dari katalog, bukan sumber kebenaran kedua.
@@ -249,18 +249,21 @@ Tinjau hanya kecocokan baru terhadap inventaris commit `4378c2b`; jangan mengula
 - **Selesai bila:** netral/lelah/marah/sedih/takut dan campurannya terukur berbeda; gender dan arah pandang konsisten/santun; visem sesuai kebutuhan bahasa Indonesia; waktu sinkron; gambar disetujui pemilik.
 - **Cara membatalkan:** fitur baru opt-in; pulihkan jalur wajah lama tanpa mengubah audio.
 
-#### 26G — Integrasi karakter–benda (cakupan dikunci pemilik)
-- **Tujuan:** mengintegrasikan tepat tiga kelompok: (1) karakter duduk di jok **motor** dan memegang **setang motor**; (2) karakter duduk di kursi/sofa; (3) karakter mendorong **mobil dari diam hingga bergerak**. Mobil pada kelompok 3 tidak berisi karakter yang duduk di dalamnya. Istilah "setir" pada instruksi lama untuk kelompok 1 berarti setang motor.
-- **Prinsip integrasi:** gunakan metadata anchor milik benda dan jalur anchor renderer yang sudah ada; benda mendeklarasikan anchor, karakter menautkan anggota tubuh ke anchor. Dilarang menambah percabangan khusus jenis adegan (mis. `if motor` atau `if sofa`). Jangan refaktor jalur anchor universal dalam 26G. Jika jalur yang ada tidak cukup, catat kekurangan secara terukur sebagai pekerjaan anchor universal terpisah dan jangan mengklaim kelompok tersebut lulus.
-- **Berkas boleh disentuh:** fixture/JSON uji, adapter integrasi yang memakai antarmuka tersedia, data anchor motor/kursi/sofa/mobil, tes lintasan, alat bukti render, dokumentasi, dan log. Renderer hanya melalui antarmuka yang sudah disetujui pada 26C–26F.
-- **Di luar lingkup:** kelompok keempat; duduk di jok mobil atau memegang setir mobil; karakter duduk di dalam mobil kelompok 3; cabang khusus adegan; refaktor anchor universal; perubahan geometri rig; katalog pose tambahan di luar kebutuhan tiga kelompok; audio/TTS; perubahan baseline; renderer 2.5D; MR-06; penggantian aset tanpa izin; pelemahan penjaga.
+#### 26G — Integrasi karakter–benda (motor + kursi/sofa)
+
+- **Tujuan:** mengintegrasikan dua kelompok: (1) karakter duduk di jok motor dan memegang setang motor; (2) karakter duduk di kursi/sofa. Dorong mobil bukan bagian tugas ini.
+- **Prinsip integrasi:** gunakan metadata anchor milik benda dan jalur anchor renderer yang sudah ada; benda mendeklarasikan anchor, karakter menautkan anggota tubuh ke anchor. Dilarang menambah percabangan khusus jenis adegan. Jangan refaktor jalur anchor universal dalam 26G. Jika jalur yang ada tidak cukup untuk membuktikan kriteria kontak, catat sebagai blocker dan pindahkan kebutuhan kemampuan baru ke backlog Anchor Universal.
+- **Berkas boleh disentuh:** fixture/JSON uji, adapter integrasi yang memakai antarmuka tersedia, data anchor motor/kursi/sofa, tes lintasan, alat bukti render, dokumentasi, dan log. Renderer hanya melalui antarmuka yang sudah disetujui pada 26C–26F.
+- **Di luar lingkup:** dorong mobil; kelompok keempat; duduk di jok mobil atau memegang setir mobil; cabang khusus adegan; refaktor anchor universal; perubahan geometri rig; katalog pose tambahan di luar kebutuhan dua kelompok; audio/TTS; perubahan baseline; renderer 2.5D; MR-06; penggantian aset tanpa izin; pelemahan penjaga.
 - **Dependensi:** 26B–26F. Gunakan baseline pembanding teknis `b8e8aa5` tanpa mengubah baseline.
-- **Selesai bila:** setiap kelompok memiliki tes integrasi render tersendiri dan gagal bila anchor yang diwajibkan dihapus. Kontak tangan dan kaki diuji pada awal, tengah, akhir (minimal) dengan toleransi maksimum 1 px; duduk mengukur penetrasi paha ke alas duduk sesuai ambang tes dan kestabilan lutut antar-frame; dorong mobil menguji keadaan diam→bergerak, kedua tangan tetap pada anchor dorong, serta tidak ada penetrasi tubuh. Jalur bawaan yang tidak termasuk perubahan tetap identik terhadap `b8e8aa5` pada pembanding 396 frame dan lembar `uji_tokoh` (RGBA termasuk alpha). Pengecualian hanya boleh berupa nama file eksplisit satu per satu beserta alasan; tanpa wildcard atau masker tebakan. Kelulusan tiap tes, hasil render, serta kekurangan anchor yang belum teratasi dicatat apa adanya.
+- **Selesai bila:** setiap kelompok memiliki tes integrasi render tersendiri dan gagal bila anchor wajib dihapus. Motor: kontak kedua tangan pada setang dan kedua kaki pada pijakan diuji pada awal, tengah, akhir (minimal), toleransi maksimum 1 px. Kursi/sofa: kontak pinggul ke anchor dudukan, penetrasi paha ke bidang duduk dengan ambang terukur dari geometri permukaan yang benar-benar tersedia, serta kestabilan lutut antar-frame. Jalur bawaan yang tidak termasuk perubahan tetap identik terhadap `b8e8aa5` pada pembanding 396 frame dan lembar `uji_tokoh` (RGBA termasuk alpha). Pengecualian hanya boleh berupa nama file eksplisit satu per satu beserta alasan; tanpa wildcard atau masker tebakan. Kelulusan tiap tes, hasil render, serta kekurangan anchor yang belum teratasi dicatat apa adanya.
 - **Aturan CI:** jangan push saat CI masih berjalan karena concurrency dapat membatalkan run sebelumnya. Bila CI merah, baca langkah gagal pertama dan pesan `BERBEDA:`/AssertionError pertama sebelum mengubah kode; laporkan diagnosis terlebih dahulu.
+- **Backlog Anchor Universal — dorong mobil:** metadata `bidang_dorong` tersedia, tetapi `RIG.tanganTarget` hanya menyelesaikan satu target tangan kanan pada satu waktu. Kriteria penerimaan: dua tangan masing-masing tetap menempel pada anchor dorong selama mobil bergerak, diuji pada beberapa sampel waktu dengan galat maksimum 1 px, serta tidak ada penetrasi tubuh.
+- **Backlog Anchor Universal — geometri permukaan duduk:** anchor `dudukan` saat ini dipetakan ke peran `pinggul` dan hanya menyediakan titik/orientasi; metadata tersebut tidak mendefinisikan bidang atau poligon permukaan kursi/sofa. Kriteria penerimaan: permukaan kontak dinyatakan eksplisit dalam data/kontrak anchor dan tes penetrasi paha mengukurnya dari geometri itu, bukan dari bidang tebakan.
 - **Cara membatalkan:** nonaktifkan kemampuan baru per kelompok; hapus adapter/data/fixture 26G; jalur lama tetap tersedia.
 
-#### Riwayat Tugas 11 — digabung ke 26G
-Fitur dorong mobil tidak lagi menjadi tugas/PR terpisah. Branch/PR historis hanya bahan audit, bukan bukti implementasi universal kanonis. Kebutuhan dorong mobil diuji ulang sebagai kasus 26G bersama duduk dan setir.
+#### Riwayat Tugas 11 — ditunda ke Anchor Universal
+Fitur dorong mobil bukan bagian Tugas 26G. Branch/PR historis hanya bahan audit, bukan bukti implementasi universal kanonis.
 
 
 ### Tugas 27 — Paket opt-in wajah dan migrasi renderer objek
