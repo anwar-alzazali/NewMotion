@@ -35,7 +35,7 @@ const awal = renderer.poseKini(tokoh, 1.224, false);
 const tengah = renderer.poseKini(tokoh, 1.225, false);
 const akhir = renderer.poseKini(tokoh, 1.226, false);
 process.stdout.write(JSON.stringify({ awal, tengah, akhir }));
-""";
+"""
     hasil = subprocess.run([node, "-e", program, str(POSE)], check=True, capture_output=True, text=True)
     data = json.loads(hasil.stdout)
     assert data["awal"]["hadap"] == "depan"
