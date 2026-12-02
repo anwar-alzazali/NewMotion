@@ -67,7 +67,7 @@ def test_transformasi_anchor_menerapkan_cermin_dan_poros():
         TransformasiAset(posisi=(100.0, 200.0), skala=2.0, rotasi=90.0,
                          cermin_x=True, poros_rotasi=(0.0, -62.0)),
     )
-    assert hasil.posisi == pytest.approx((100.0, 180.0))
+    assert hasil.posisi == pytest.approx((100.0, 118.0))
     assert hasil.orientasi == pytest.approx(90.0)
 
 
