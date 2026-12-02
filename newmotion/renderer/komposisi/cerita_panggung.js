@@ -271,7 +271,7 @@
       const pakaian = rendererWajah.siapkanPakaian({ b, t, d, nafas, ayun, BADAN, KULIT });
       const { P, KLB, BD, WC, bawahP, GM, SH, KB, BLK } = pakaian;
       const RIG = b.pose != null || HD || b.profil ? poseKini(b, HD ? ta : t, HD) : null; // tampak samping selalu bersendi (badan ikut menyamping)
-      if (RIG && b._gabungan) { x += RIG.geser || 0; arah += (RIG.toleh || 0) * 4; tunduk += (RIG.angguk || 0) * 3; }
+      if (RIG && b._gabungan) { x += RIG.geser || 0; arah += (RIG.toleh || 0) * 4 + (RIG.pandang || 0); tunduk += (RIG.angguk || 0) * 3; }
       // AKSI GALI: pose kerja adalah aksi berulang, bukan pose statis.
       // Fase diberi offset per NPC agar pekerja tidak mengayun serempak.
       if (RIG && (RIG._aksi === "gali" || (!b._gabungan && (b.aksi === "gali" || b.pose === "kerja")))) {
@@ -293,6 +293,16 @@
       const { tangan, LBD, LW, lenganKiri } = pakaian;
       const kaitL = b._kaitDunia ? (() => { const cm = b.cermin || b.profil === "kiri" ? -1 : 1, L = (p) => [cm * (p[0] - x) / s, (p[1] - y) / s - tubuh], K = b._kaitDunia;
         return { pijak: K.pijak && K.pijak.map(L), pegang: K.pegang && K.pegang.map(L) }; })() : null;
+      if (RIG && RIG.target_anchor) {
+        const daftar = b._kaitDunia && b._kaitDunia.anchor || [];
+        const target = daftar.find((anchor) => anchor.id === RIG.target_anchor);
+        if (!target || !["pegangan", "bidang_dorong"].includes(target.peran) ||
+            !target.kompatibel_dengan.includes("tokoh.tangan")) {
+          throw new Error("Target IK pose tidak ditemukan atau tidak kompatibel: " + RIG.target_anchor);
+        }
+        RIG.pegang = null;
+        RIG.tanganTarget = targetTanganLokal(target.posisi, x, y, s, b.cermin || b.profil === "kiri", tubuh, RIG);
+      }
       if (RIG && b._serahTarget) {
         RIG.pegang = null;
         RIG.tanganTarget = targetTanganLokal(b._serahTarget, x, y, s, b.cermin || b.profil === "kiri", tubuh, RIG);
