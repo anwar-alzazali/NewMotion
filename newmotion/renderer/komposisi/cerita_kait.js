@@ -50,7 +50,7 @@
       universal: true,
       sudut: Math.abs(orientasi) >= 45 ? "samping" : "depan",
       arah: orientasi < 0 ? -1 : 1,
-      skala: transformasi.skala,
+      skala: v(o.s, tl, d, 1),
       duduk: dudukan.posisi,
       pijak: peran("pijakan").slice(0, 2).map((a) => a.posisi),
       pegang: peran("pegangan").slice(0, 2).map((a) => a.posisi),
