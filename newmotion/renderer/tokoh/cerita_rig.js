@@ -132,7 +132,12 @@
         Array.isArray(anchor.tag) && anchor.tag.length > 0 &&
         anchor.tag.every((x) => typeof x === "string" && x.trim()) &&
         Array.isArray(anchor.kompatibel_dengan) &&
-        Array.isArray(anchor.aturan_koneksi);
+        anchor.kompatibel_dengan.every((x) => typeof x === "string" && x.trim()) &&
+        Array.isArray(anchor.aturan_koneksi) &&
+        anchor.aturan_koneksi.every((a) => a && typeof a.peran_tujuan === "string" && a.peran_tujuan.trim() &&
+          Number.isFinite(a.jarak_maks) && a.jarak_maks >= 0 &&
+          Number.isFinite(a.selisih_orientasi_maks) &&
+          a.selisih_orientasi_maks >= 0 && a.selisih_orientasi_maks <= 180);
       if (!valid) throw new Error("Metadata anchor tidak sah");
       const x = transformasi.x || 0, y = transformasi.y || 0;
       const skala = transformasi.skala == null ? 1 : transformasi.skala;
