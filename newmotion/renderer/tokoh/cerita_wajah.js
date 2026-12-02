@@ -44,14 +44,14 @@
     const mx = 50, my = 43, sen = W.sen || 0;
     if (!b._uc) b._uc = susunUcap(b.ucap);
     let bt = null, amp = 1;
-    for (const seg of b._uc) if (t >= seg[0] && t < seg[1]) { bt = seg[2]; amp = seg[3]; break; }
-    if (!bt && (b.bicara || []).some(([a, z]) => t >= a && t <= z)) {
-      const R = rng(Math.floor(t * 7.5) * 31 + (b.id || 0));
+    for (const seg of b._uc) if (ta >= seg[0] && ta < seg[1]) { bt = seg[2]; amp = seg[3]; break; }
+    if (!bt && (b.bicara || []).some(([a, z]) => ta >= a && ta <= z)) {
+      const R = rng(Math.floor(ta * 7.5) * 31 + (b.id || 0));
       bt = ["a", "e", "o", "m", "a", "i", "u", "e"][Math.floor(R() * 8)];
     }
     if (cewek && !bt && (typeof wajah === "string" ? ["netral", "lega", "senang"].includes(wajah) : false))
       k += `<path d="M ${mx - 9} ${my} Q ${mx} ${my + 5} ${mx + 9} ${my}" fill="none" stroke="#7a3a3a" stroke-width="4.5" stroke-linecap="round"/>`;
-    else k += mulutH(bt || W.mu, mx, my, amp, sen, t);
+    else k += mulutH(bt || W.mu, mx, my, amp, sen, ta);
     return k;
   }
   function mulutH(nm, mx, my, amp, sen, t) {
@@ -246,7 +246,7 @@
         k += `<path d="M -84 14 Q -96 -92 4 -100 Q 70 -98 70 -42 Q 44 -64 10 -60 Q -22 -56 -40 -28 Q -50 -8 -58 16 Q -70 22 -84 14 Z" fill="${b.warna_rambut || INK}" stroke="${INK}" stroke-width="6"/>`;
         k += `<ellipse data-telinga="1" cx="-16" cy="10" rx="15" ry="20" fill="${kp}" stroke="${INK}" stroke-width="6"/><path d="M -12 2 Q -24 8 -14 20" fill="none" stroke="${INK}" stroke-width="4" stroke-linecap="round"/>`;
       }
-      k += mukaSamping(b, wajah, mata, kedip, t, cewek);
+      k += mukaSamping(b, wajah, mata, kedip, ta, cewek);
       if (cewek) k += `<ellipse cx="18" cy="28" rx="13" ry="7" fill="#f2a0a0" opacity=".18"/>`;
       // berkerudung: kepala+kain diperkecil agar sebesar tampak depan (kain depan top -75, bawah 122)
       if (b.rambut === "kerudung") k = k.slice(0, k0) + `<g transform="translate(2 10) scale(0.86)">` + k.slice(k0) + `</g>`;
