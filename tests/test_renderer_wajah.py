@@ -71,7 +71,7 @@ def test_lipsync_samping_memakai_visem_dan_waktu_shot():
     assert 'keringat > 0' in WAJAH
     assert 'Math.min(1, keringat)' in WAJAH
 
-def test_render_26f_ekspresi_keringat_dan_visem_semua_sudut(tmp_path):
+def test_render_26f_ekspresi_keringat_dan_visem_semua_sudut():
     from PIL import Image, ImageChops
     from newmotion.pipeline.html.pembentuk import buat_html
     from playwright.sync_api import sync_playwright
@@ -79,8 +79,8 @@ def test_render_26f_ekspresi_keringat_dan_visem_semua_sudut(tmp_path):
     akar = Path(__file__).resolve().parents[1]
     ekspresi = ("netral", "lelah", "marah", "sedih", "takut",
                 {"marah": 0.6, "takut": 0.4})
-    bukti = tmp_path / "bukti-26f"
-    bukti.mkdir()
+    bukti = akar / "hasil" / "uji_tokoh" / "26f"
+    bukti.mkdir(parents=True, exist_ok=True)
     with sync_playwright() as p:
         browser = p.chromium.launch()
         for gender in ("laki-laki", "perempuan"):
@@ -128,20 +128,33 @@ def test_render_26f_ekspresi_keringat_dan_visem_semua_sudut(tmp_path):
                     assert beda.getbbox(), (
                         f"ekspresi tidak menghasilkan perubahan visual: {gender}/{profil or 'depan'}/{ekspresi[i]}"
                     )
-                # Visem harus berubah mengikuti posisi waktu, bukan sekadar membuka mulut acak.
+                # Keringat harus menghasilkan perubahan piksel pada semua gender/sudut.
                 boneka["wajah"] = "netral"
-                boneka["ucap"] = [[0.1, 0.9, "membaca"]]
+                boneka["keringat"] = 0
                 spec["cerita"]["shot"][0]["boneka"] = [boneka]
                 html.write_text(buat_html(spec, str(akar / "newmotion" / "data" / "kisah")), encoding="utf-8")
                 page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
                 page.goto("file://" + str(html.resolve()))
                 page.evaluate("document.fonts.ready")
+                page.evaluate("window.setT(0.3)")
+                tanpa_keringat = page.screenshot()
+                page.close()
+                import io
+                assert ImageChops.difference(gambar[0], Image.open(io.BytesIO(tanpa_keringat)).convert("RGB")).getbbox()
+
+                # Visem harus berubah mengikuti posisi waktu.
+                boneka["keringat"] = 1.2
+                boneka["ucap"] = [[0.1, 0.9, "membaca"]]
+                html.write_text(buat_html(spec, str(akar / "newmotion" / "data" / "kisah")), encoding="utf-8")
+                page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1)
+                page.goto("file://" + str(html.resolve()))
+                page.evaluate("document.fonts.ready")
                 page.evaluate("window.setT(0.2)")
-                awal = page.screenshot()
+                awal = page.screenshot(path=str(bukti / f"{gender}-{profil or 'depan'}-visem-awal.png"))
                 page.evaluate("window.setT(0.7)")
-                akhir = page.screenshot()
-                assert ImageChops.difference(Image.open(__import__("io").BytesIO(awal)),
-                                             Image.open(__import__("io").BytesIO(akhir))).getbbox()
+                akhir = page.screenshot(path=str(bukti / f"{gender}-{profil or 'depan'}-visem-akhir.png"))
+                assert ImageChops.difference(Image.open(io.BytesIO(awal)),
+                                             Image.open(io.BytesIO(akhir))).getbbox()
                 page.close()
         browser.close()
 
