@@ -101,20 +101,15 @@ def bandingkan(dasar: Path, cabang: Path):
             if a.size != b.size:
                 gagal.append((nama, "ukuran", a.size, b.size))
                 continue
-            # Tugas 26F memang mengubah fitur wajah pada profil samping.
-            # Abaikan hanya area mata/alis/mulut; geometri kepala, rambut,
-            # badan, pakaian, dan seluruh pose tetap dibandingkan piksel demi piksel.
-            if nama.endswith("-samping.png") or nama.endswith("-samping_kiri.png"):
-                # Sel pose berukuran 270x384; kepala berada di sekitar pusat
-                # karakter (x=135), y=182. Fitur wajah samping hasil 26F
-                # menempati area lokal x=105..165, y=165..220. Jangan ikut
-                # menutupi rambut, telinga, leher, atau badan.
-                kotak_wajah = (105, 165, 165, 220)
-                b.paste(a.crop(kotak_wajah), kotak_wajah[:2])
+            # Tahap diagnosis: ukur semua selisih mentah sebelum menentukan
+            # masker. Tidak ada area yang dikecualikan pada tahap ini.
             beda = ImageChops.difference(a, b)
             jumlah = sum(1 for px in beda.getdata() if px != (0, 0, 0, 0))
             if jumlah:
-                gagal.append((nama, "piksel", jumlah, a.size))
+                kotak = beda.getbbox()
+                sudut = next((s for s in ("samping_kiri", "samping", "tiga_perempat", "depan", "belakang")
+                              if nama.endswith(f"-{s}.png")), "bukan_pose_sudut")
+                gagal.append((nama, "piksel", jumlah, a.size, "bbox", kotak, "sudut", sudut))
     print(f"Jumlah kasus: {len(nama_dasar)}; berbeda: {len(gagal)}")
     for item in gagal:
         print("BERBEDA:", item)
