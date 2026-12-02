@@ -106,7 +106,10 @@ def bandingkan(dasar: Path, cabang: Path):
             beda = ImageChops.difference(a, b)
             jumlah = sum(1 for px in beda.getdata() if px != (0, 0, 0, 0))
             if jumlah:
-                kotak = beda.getbbox()
+                # getbbox() pada RGBA dapat kosong bila kanal alpha identik.
+                # Hitung kotak dari RGB agar selisih warna/garis tetap terukur.
+                beda_rgb = ImageChops.difference(a.convert("RGB"), b.convert("RGB"))
+                kotak = beda_rgb.getbbox()
                 sudut = next((s for s in ("samping_kiri", "samping", "tiga_perempat", "depan", "belakang")
                               if nama.endswith(f"-{s}.png")), "bukan_pose_sudut")
                 gagal.append((nama, "piksel", jumlah, a.size, "bbox", kotak, "sudut", sudut))
