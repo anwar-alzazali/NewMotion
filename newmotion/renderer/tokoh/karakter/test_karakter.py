@@ -26,6 +26,16 @@ def test_jadwal_gerak_menolak_waktu_kunci_duplikat():
         jadwal_gerak([[1, "jalan"], [1, "tunjuk"]])
 
 
+def test_jadwal_gerak_menolak_waktu_melebihi_durasi_shot():
+    with pytest.raises(ValueError, match="melampaui durasi"):
+        jadwal_gerak([[0, "jalan"], [2, "tunjuk"]], durasi=1.5)
+
+
+def test_integrasi_tokoh_memvalidasi_batas_durasi_jadwal():
+    with pytest.raises(ValueError, match="melampaui durasi"):
+        integrasikan_tokoh({}, {"gerak": [[0, "jalan"], [2, "tunjuk"]]}, 1.5)
+
+
 def test_jadwal_gerak_menolak_waktu_negatif():
     with pytest.raises(ValueError, match="negatif"):
         jadwal_gerak([[-1, "jalan"]])
