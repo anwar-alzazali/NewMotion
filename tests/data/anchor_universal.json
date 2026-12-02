@@ -1,0 +1,12 @@
+{
+  "versi": 1,
+  "anchor": [
+    {"id":"dudukan","peran":"dudukan","posisi":[0,-130],"orientasi":90,"tag":["aset.dudukan"],"kompatibel_dengan":["tokoh.pinggul"],"aturan_koneksi":[{"peran_tujuan":"pinggul","jarak_maks":8,"selisih_orientasi_maks":30}]},
+    {"id":"tepi-depan","peran":"tepi_depan","posisi":[180,0],"orientasi":0,"tag":["aset.tepi_depan"],"kompatibel_dengan":["tokoh.acuan"],"aturan_koneksi":[]},
+    {"id":"pijakan-kiri","peran":"pijakan","posisi":[-40,0],"orientasi":0,"tag":["aset.pijakan"],"kompatibel_dengan":["tokoh.telapak"],"aturan_koneksi":[{"peran_tujuan":"telapak","jarak_maks":6,"selisih_orientasi_maks":45}]},
+    {"id":"pijakan-kanan","peran":"pijakan","posisi":[40,0],"orientasi":0,"tag":["aset.pijakan"],"kompatibel_dengan":["tokoh.telapak"],"aturan_koneksi":[{"peran_tujuan":"telapak","jarak_maks":6,"selisih_orientasi_maks":45}]},
+    {"id":"pegangan-kiri","peran":"pegangan","posisi":[-30,-90],"orientasi":0,"tag":["aset.pegangan"],"kompatibel_dengan":["tokoh.tangan"],"aturan_koneksi":[{"peran_tujuan":"tangan","jarak_maks":10,"selisih_orientasi_maks":60}]},
+    {"id":"pegangan-kanan","peran":"pegangan","posisi":[30,-90],"orientasi":0,"tag":["aset.pegangan"],"kompatibel_dengan":["tokoh.tangan"],"aturan_koneksi":[{"peran_tujuan":"tangan","jarak_maks":10,"selisih_orientasi_maks":60}]},
+    {"id":"bidang-dorong","peran":"bidang_dorong","posisi":[220,-40],"orientasi":0,"tag":["aset.bidang_dorong"],"kompatibel_dengan":["tokoh.tangan"],"aturan_koneksi":[{"peran_tujuan":"tangan","jarak_maks":12,"selisih_orientasi_maks":60}]}
+  ]
+}
