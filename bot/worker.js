@@ -348,8 +348,8 @@ async function papanManual(env, nama, isi) {
 
 async function renderPapanRepo(env, nama) {
   const n = String(nama || "").trim().replace(/\.json$/i, "");
-  if (!/^[A-Za-z0-9_-]{1,60}$/.test(n)) return kirim(env, "Pakai: /papan <nama> — mis. /papan mahsyar1 (berkas di mesin-video/papan/kisah/). Atau kirim berkas .json langsung.");
-  await dispatch(env, "manual.yml", { spek: `mesin-video/papan/kisah/${n}.json`, kirim: "true" });
+  if (!/^[A-Za-z0-9_-]{1,60}$/.test(n)) return kirim(env, "Pakai: /papan <nama> — mis. /papan mahsyar1 (berkas di newmotion/data/kisah/). Atau kirim berkas .json langsung.");
+  await dispatch(env, "manual.yml", { spek: `newmotion/data/kisah/${n}.json`, kirim: "true" });
   return kirim(env, `🧾 Render papan ${n}.json dimulai tanpa LLM. Video dan hasil periksa dikirim ke sini (±5–10 menit).`);
 }
 
