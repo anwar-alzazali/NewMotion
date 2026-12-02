@@ -21,6 +21,11 @@ def test_jadwal_gerak_menolak_nama_tidak_dikenal():
         jadwal_gerak("terbang")
 
 
+def test_jadwal_gerak_menolak_waktu_kunci_duplikat():
+    with pytest.raises(ValueError, match="duplikat"):
+        jadwal_gerak([[1, "jalan"], [1, "tunjuk"]])
+
+
 def test_jadwal_gerak_menolak_waktu_negatif():
     with pytest.raises(ValueError, match="negatif"):
         jadwal_gerak([[-1, "jalan"]])
