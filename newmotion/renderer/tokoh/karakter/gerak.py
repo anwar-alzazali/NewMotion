@@ -38,7 +38,7 @@ def jadwal_gerak(spec, durasi: float | None = None) -> list[list[float | str | d
         if batas is not None and waktu > batas:
             raise ValueError(f"waktu gerak {waktu:g} melampaui durasi shot {batas:g}")
         if isinstance(entri, dict):
-            if set(entri) - {"aksi", "pandang", "target_anchor"}:
+            if set(entri) - {"aksi", "pandang", "target_aset", "target_anchor"}:
                 raise ValueError("properti langkah gerak tidak dikenal")
             nama = entri.get("aksi")
             if not isinstance(nama, str) or nama not in SEMUA:
@@ -46,9 +46,14 @@ def jadwal_gerak(spec, durasi: float | None = None) -> list[list[float | str | d
             pandang = entri.get("pandang")
             if pandang is not None and (isinstance(pandang, bool) or not isinstance(pandang, (int, float)) or not math.isfinite(pandang) or not -180 <= pandang <= 180):
                 raise ValueError("pandang harus berupa sudut finite antara -180 dan 180 derajat")
+            aset = entri.get("target_aset")
+            if aset is not None and (not isinstance(aset, (str, int)) or isinstance(aset, bool) or not str(aset).strip()):
+                raise ValueError("target_aset harus berupa ID teks atau angka tidak kosong")
             target = entri.get("target_anchor")
             if target is not None and (not isinstance(target, str) or not target.strip()):
                 raise ValueError("target_anchor harus berupa ID teks tidak kosong")
+            if target is not None and aset is None:
+                raise ValueError("target_anchor wajib disertai target_aset")
         else:
             nama = entri
             if nama not in SEMUA:
