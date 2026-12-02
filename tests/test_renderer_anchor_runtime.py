@@ -109,3 +109,37 @@ process.stdout.write(JSON.stringify(hasil));
     assert data["peringatan"]["kode"] == "target_tidak_terjangkau"
     assert data["peringatan"]["jarak"] == 300
     assert data["peringatan"]["ambang"] == pytest.approx([0.5, 199.5])
+
+
+def test_pemeriksa_koneksi_anchor_mengukur_kompatibilitas_jarak_dan_orientasi():
+    data = _node(r"""
+const fs = require("fs");
+global.window = {};
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+eval(fs.readFileSync(process.argv[1], "utf8"));
+const rig = window.buatRendererRig({ clamp });
+const sumber = rig.transformasikanAnchor({
+  id: "dudukan", posisi: [0,0], orientasi: 0, tag: ["aset.dudukan"],
+  kompatibel_dengan: ["tokoh.pinggul"],
+  aturan_koneksi: [{ peran_tujuan: "pinggul", jarak_maks: 8, selisih_orientasi_maks: 30 }],
+  peran: "dudukan"
+});
+const tujuan = rig.transformasikanAnchor({
+  id: "pinggul", posisi: [4,4], orientasi: 10, tag: ["tokoh.pinggul"],
+  kompatibel_dengan: ["aset.dudukan"], aturan_koneksi: [], peran: "pinggul"
+});
+const jauh = rig.transformasikanAnchor({
+  id: "pinggul-jauh", posisi: [30,0], orientasi: 100, tag: ["tokoh.pinggul"],
+  kompatibel_dengan: ["aset.dudukan"], aturan_koneksi: [], peran: "pinggul"
+});
+process.stdout.write(JSON.stringify({
+  cocok: rig.periksaKoneksiAnchor(sumber, tujuan),
+  gagal: rig.periksaKoneksiAnchor(sumber, jauh)
+}));
+""")
+    assert data["cocok"]["cocok"] is True
+    assert data["cocok"]["jarak"] == pytest.approx(5.656854249)
+    assert data["cocok"]["ambang"] == 8
+    assert data["gagal"]["cocok"] is False
+    assert "jarak anchor melampaui ambang" in data["gagal"]["alasan"]
+    assert "orientasi anchor melampaui ambang" in data["gagal"]["alasan"]
