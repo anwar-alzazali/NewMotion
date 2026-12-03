@@ -83,14 +83,14 @@
             "y": 1660,
             "s": 0.76,
             "pose": "berdiri",
-            "wajah": "penasaran",
+            "wajah": "mikir",
             "mata": "kanan"
           }
         ],
         "teks": [
           {
             "at": 0.4,
-            "teks": "AYAH SELALU MENINGGALKAN MAKANAN",
+            "teks": "AYAH SELALU\nMENINGGALKAN MAKANAN",
             "y": 390,
             "ukuran": 66
           }
@@ -149,14 +149,14 @@
             "y": 1700,
             "s": 0.74,
             "pose": "jalan",
-            "wajah": "penasaran",
+            "wajah": "ragu",
             "profil": "kanan"
           }
         ],
         "teks": [
           {
             "at": 0.3,
-            "teks": "MALAM ITU AKU MENGIKUTINYA",
+            "teks": "MALAM ITU AKU\nMENGIKUTINYA",
             "y": 390,
             "ukuran": 68
           }
@@ -208,7 +208,7 @@
             "y": 1650,
             "s": 0.86,
             "pose": "condong",
-            "wajah": "lembut",
+            "wajah": "netral",
             "profil": "kiri"
           },
           {
@@ -225,7 +225,7 @@
         "teks": [
           {
             "at": 0.3,
-            "teks": "SEORANG LELAKI TUA HIDUP SENDIRIAN",
+            "teks": "SEORANG LELAKI TUA\nHIDUP SENDIRIAN",
             "y": 390,
             "ukuran": 62
           }
@@ -260,12 +260,12 @@
             "y": 1500,
             "s": 0.88,
             "isi": [
-              0.2,
-              1
+              1,
+              0.2
             ],
             "hangat": [
-              0.1,
-              0.45
+              0.7,
+              0.1
             ]
           },
           {
@@ -283,14 +283,14 @@
             "y": 1510,
             "s": 0.82,
             "pose": "duduk",
-            "wajah": "haru",
+            "wajah": "lega",
             "mata": "bawah"
           }
         ],
         "teks": [
           {
             "at": 0.4,
-            "teks": "AYAH MEMBERI TANPA INGIN DIKETAHUI",
+            "teks": "AYAH MEMBERI\nTANPA INGIN DIKETAHUI",
             "y": 390,
             "ukuran": 64
           }
@@ -318,7 +318,7 @@
             "y": 1650,
             "s": 1,
             "pose": "jelaskan",
-            "wajah": "lembut",
+            "wajah": "lega",
             "profil": "kiri"
           },
           {
@@ -328,14 +328,14 @@
             "y": 1680,
             "s": 0.78,
             "pose": "tangan_dada",
-            "wajah": "terharu",
+            "wajah": "malu",
             "profil": "kanan"
           }
         ],
         "teks": [
           {
             "at": 0.4,
-            "teks": "KENAPA AYAH TAK PERNAH BILANG?",
+            "teks": "KENAPA AYAH\nTAK PERNAH BILANG?",
             "y": 390,
             "ukuran": 67
           }
@@ -373,7 +373,7 @@
             "y": 1650,
             "s": 0.96,
             "pose": "berdiri",
-            "wajah": "tersenyum"
+            "wajah": "senang"
           },
           {
             "npc": 32,
@@ -382,7 +382,7 @@
             "y": 1660,
             "s": 0.78,
             "pose": "berdiri",
-            "wajah": "tersenyum"
+            "wajah": "lega"
           },
           {
             "npc": 33,
@@ -391,19 +391,19 @@
             "y": 1660,
             "s": 0.82,
             "pose": "berdiri",
-            "wajah": "haru"
+            "wajah": "senang"
           }
         ],
         "teks": [
           {
             "at": 0.4,
-            "teks": "TIDAK SEMUA YANG LAPAR BERANI MEMINTA",
+            "teks": "TIDAK SEMUA YANG LAPAR\nBERANI MEMINTA",
             "y": 390,
             "ukuran": 62
           },
           {
             "at": 3.2,
-            "teks": "KEBAIKAN TAK HARUS TERLIHAT",
+            "teks": "KEBAIKAN TAK HARUS\nTERLIHAT",
             "y": 650,
             "ukuran": 70,
             "warna": "#ffd27a"
