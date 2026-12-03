@@ -1,25 +1,22 @@
 # Tugas komponen mosasaurus
 
-Tanggal: 4 Desember 2026
-Branch: `tugas-komponen-mosasaurus`
-Tujuan PR: `main`
+Tanggal: 4 Desember 2026  
+Branch: `tugas-komponen-mosasaurus`  
+PR: #156 → `main`
 
-## Pemeriksaan awal
+## Pemeriksaan dan temuan
 - Membaca `docs/TUGAS_GPT.md` dan `docs/ATURAN_KOMPONEN.md`.
-- Dokumen lebih baru `TUGAS_GPT.md` (3 Desember 2026) menetapkan `main`; `ATURAN_KOMPONEN.md` masih menyebut `gpt/integrasi`. Mengikuti dokumen lebih baru; perbedaan dicatat di PR.
-- Katalog dan riwayat commit tidak menunjukkan implementasi mosasaurus terdahulu.
-- Antrean kebutuhan telah memuat mosasaurus untuk asteroid90 beat 4, status `dibuat`; tidak ditambahkan entri duplikat.
-- Tidak mengubah JSON/naskah cerita, benda lama, tokoh, rig, atau renderer lain.
+- Dokumen terbaru `TUGAS_GPT.md` (3 Desember 2026) menetapkan `main`; `ATURAN_KOMPONEN.md` masih menyebut `gpt/integrasi`. Tujuan PR `main` diikuti.
+- Sebelum perubahan tambahan sesi ini, branch PR #156 sudah memuat satu implementasi `mosasaurus`, tes kontrak `tests/test_renderer_mosasaurus.py`, pembaruan antrean kebutuhan, ukuran benda, dan bukti/penyesuaian yang dikerjakan pada commit sebelumnya.
+- Riwayat branch menunjukkan tiga putaran penyesuaian visual/gerak sebelum sesi ini. Batas tiga putaran dipertahankan: tidak memulai penyempurnaan visual baru.
+- Antrean kebutuhan sudah mencatat mosasaurus untuk `asteroid90`, beat 4, status `dibuat`; tidak dibuat entri duplikat.
 
-## Implementasi
-- Satu cabang benda `mosasaurus` ditambahkan di `newmotion/renderer/objek/cerita_benda.js`.
-- `terkam` (0–1) dibaca melalui `v(o.terkam, t, d, 0)` untuk keyframe rahang.
-- `arah: -1` menghadap kiri; default menghadap kanan.
-- Bentuk vektor bertinta dengan moncong panjang, rahang bergerak, mata kuning, empat sirip dayung, dan ekor pipih.
-- Gerak memakai fungsi sinus dan transformasi SVG; tanpa gambar raster atau filter berat.
-- Alat bukti visual terpisah dari jalur produksi.
+## Koreksi pada sesi ini
+- Audit mendeteksi cabang mosasaurus kedua yang sempat tersisip sesudah cabang `ikan`. Cabang duplikat tersebut dihapus dengan mengembalikan `cerita_benda.js` ke versi sebelum sisipan duplikat.
+- Implementasi pertama yang sudah memiliki gelombang badan dari kepala ke ekor, empat sirip, rahang keyframe `terkam`, dan arah `arah` dipertahankan.
+- Ditambahkan alat bukti `newmotion/renderer/objek/lembar_mosasaurus.py` untuk mengambil beberapa frame dan membandingkan ukuran besar/seperempat layar dengan acuan tokoh.
+- Tidak mengubah `asteroid90.json`, naskah, benda lama, tokoh, rig, atau renderer lain.
 
-## Pengujian
-- Alat bukti: `python -m newmotion.renderer.objek.lembar_mosasaurus`.
-- CI menjalankan pemeriksaan sintaks JS, lembar visual, dan `tests/test_referensi_kisah.py`.
-- Hasil CI dan catatan keterbatasan diperbarui sebelum penyerahan.
+## Penyerahan
+- PR tetap terbuka untuk review; tidak di-merge sendiri.
+- Status CI dan bukti visual harus diperiksa pada PR #156 sebelum dinyatakan selesai.
