@@ -30,6 +30,8 @@ Komponen baru/diubah: **1** (batas maksimal 5).
 - Mencatat kebutuhan `piring` berstatus `draf` pada antrean kebutuhan renderer.
 - Menambahkan papan tujuh adegan `newmotion/data/kisah/piring_tersisa.json`.
 - Menambahkan workflow pratinjau yang tidak memasukkan `narasi`, `suara`, atau `rekaman`, tidak menyediakan secret ElevenLabs, dan mengirim MP4 senyap ke Telegram setelah render dan pemeriksaan.
+- Memperbaiki jalur manual dengan opsi `--tanpa-suara`; sebelum Telegram, jalur ini memeriksa bahwa MP4 tidak memiliki stream audio dan durasinya cocok dengan `durasi` pada papan.
+- Memperbaiki timeline: renderer membaca `cerita.shot[].at`, bukan `durasi` per shot. Papan sekarang menetapkan `at` 0, 5.5, 11, 17, 23, 29, dan 35 detik serta durasi total 43 detik.
 - Workflow mengunggah artefak pratinjau dan lembar bukti dua keadaan komponen.
 
 ## Independensi NewMotion
@@ -40,9 +42,10 @@ Jalur render memanggil `newmotion.application.jalur_manual`, yang memakai `newmo
 
 Pratinjau dibuat tanpa narasi/TTS dan tanpa berkas suara/rekaman. Produksi suara belum dimulai. Tahap suara hanya dilakukan setelah pemilik menyetujui visual di Telegram.
 
-## Bukti
+## Hasil percobaan dan bukti
 
-- Workflow pratinjau: run #4, sedang berjalan saat log ini ditulis.
-- Workflow runtime: run #1997, sedang berjalan saat log ini ditulis.
-- Belum ada klaim Telegram berhasil terkirim atau render lulus sebelum kedua workflow menyelesaikan pemeriksaan.
-- Persetujuan visual dan merge komponen menunggu pemilik.
+- Percobaan pertama (run #5, 4 detik) berhasil terkirim tetapi ditolak sebagai pratinjau: timeline salah dan MP4 memiliki stream audio otomatis. Tidak digunakan sebagai bahan persetujuan.
+- Percobaan kedua (run #7) berhasil membuat lembar bukti dan memvalidasi papan tujuh shot/43 detik, tetapi berhenti sebelum Telegram karena validasi membaca objek `Path` seolah-olah dictionary. Bug diperbaiki.
+- Percobaan ketiga: workflow pratinjau run #8 (`47038590303`) sedang berjalan pada saat log ini diperbarui. Workflow runtime `47038597713` juga sedang berjalan.
+- PR #155 tetap DRAF dan belum di-merge. Persetujuan visual dan merge komponen menunggu pemilik.
+- Tidak ada klaim pengiriman Telegram berhasil sampai run #8 selesai dengan sukses.
