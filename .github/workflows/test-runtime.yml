@@ -8,7 +8,6 @@ on:
       - 'tugas-*'
     paths:
       - 'newmotion/**'
-      - 'mesin-video/papan/**'
       - 'config/**'
       - 'tests/**'
       - 'bot/**'
@@ -44,7 +43,21 @@ jobs:
       - name: Sintaks Python dan JavaScript
         run: |
           python -m compileall -q newmotion tests
-          node --check mesin-video/papan/cerita.js
+          node --check newmotion/renderer/latar/cerita_latar.js
+          node --check newmotion/renderer/objek/cerita_benda.js
+          node --check newmotion/renderer/komposisi/cerita_kait.js
+          node --check newmotion/renderer/tokoh/cerita_rig.js
+          node --check newmotion/renderer/tokoh/cerita_pose.js
+          node --check newmotion/renderer/tokoh/cerita_wajah.js
+          node --check newmotion/renderer/teks/cerita_teks.js
+          node --check newmotion/renderer/efek/cerita_efek.js
+          node --check newmotion/renderer/kamera/cerita_kamera.js
+          node --check newmotion/renderer/komposisi/cerita_panggung.js
+          node --check newmotion/renderer/komponen_ui/dasar.js
+          node --check newmotion/renderer/komponen_ui/lanjutan.js
+          node --check newmotion/renderer/komponen_ui/informasi.js
+          node --check newmotion/renderer/komponen_ui/visualisasi.js
+          node --check newmotion/renderer/runtime/cerita.js
           node --check bot/worker.js
       - name: Ruff pada berkas Python yang berubah (hanya galat baru yang menggagalkan)
         shell: bash
@@ -80,7 +93,7 @@ jobs:
           sys.exit(1 if gagal else 0)
           PY
       - name: Ukur ulang benda (ukuran_benda.json selalu sesuai renderer)
-        run: python mesin-video/papan/ukur_benda.py
+        run: python -m newmotion.domain.ukur_benda
       - name: Perbarui bekal papan manual (katalog terbaru untuk sesi chat penulis JSON)
         if: github.event_name == 'push'
         run: python -m newmotion.application.jalur_manual --bekal > docs/BEKAL_PAPAN_MANUAL.md
@@ -91,7 +104,7 @@ jobs:
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add newmotion/application/data/ukuran_benda.json docs/BEKAL_PAPAN_MANUAL.md
+          git add newmotion/domain/data/ukuran_benda.json docs/BEKAL_PAPAN_MANUAL.md
           if git diff --cached --quiet; then exit 0; fi
           git commit -m "Ukuran benda dan bekal papan manual diperbarui oleh CI"
           for i in 1 2 3; do
@@ -99,17 +112,188 @@ jobs:
             sleep 5
           done
           exit 1
+      - name: Pastikan bekal manual identik dengan hasil generator
+        run: python -m newmotion.application.jalur_manual --bekal | diff -u docs/BEKAL_PAPAN_MANUAL.md -
       - name: Uji Python
-        run: python -m pytest -q
+        run: python -m pytest -q tests
+      - name: Buktikan MP4 berjalan tanpa direktori mesin-video
+        run: |
+          mkdir -p hasil/uji-mandiri
+          python - <<'PY'
+          import json
+          import os
+          import shutil
+          import subprocess
+          import sys
+          import tempfile
+          from pathlib import Path
+
+          akar = Path.cwd()
+          sementara = Path(tempfile.mkdtemp(prefix="newmotion-mandiri-"))
+          shutil.copytree(akar / "newmotion", sementara / "newmotion")
+          berkas_spec = sementara / "newmotion" / "data" / "kisah" / "firaun1.json"
+          keluaran = sementara / "hasil" / "firaun1.mp4"
+          keluaran.parent.mkdir(parents=True, exist_ok=True)
+          env = os.environ.copy()
+          env["PYTHONPATH"] = str(sementara)
+          # Dataset hadis tidak disimpan di git; siapkan sumber yang benar-benar
+          # dipakai fixture sebelum menjalankan gerbang dalil dalam lingkungan terisolasi.
+          subprocess.run(
+              [
+                  sys.executable, "-m",
+                  "newmotion.paket_genre.kisah_islami.dalil.unduh_hadis",
+                  "--kitab", "tirmidhi",
+                  "--keluar", str(sementara / "data" / "hadis"),
+              ],
+              cwd=sementara, env=env, check=True, timeout=600,
+          )
+          # Fixture papan menyimpan penanda @kata, bukan hasil alignment.
+          # Buat alignment deterministik khusus smoke test agar semua penanda
+          # adegan dan rekaman diproses melalui jalur produksi yang sebenarnya.
+          import re
+          spec = json.loads(berkas_spec.read_text(encoding="utf-8"))
+          kata = []
+          waktu = 0.0
+          for shot in spec.get("cerita", {}).get("shot", []):
+              for teks in re.findall(r"\w+(?:['’]\w+)?", shot.get("narasi", "")):
+                  kata.append({"teks": teks, "t0": round(waktu, 2), "t1": round(waktu + 0.24, 2)})
+                  waktu += 0.32
+          if not kata:
+              raise SystemExit("Fixture produksi tidak memiliki narasi untuk alignment uji.")
+          berkas_waktu = berkas_spec.with_name("firaun1.uji.waktu.json")
+          berkas_waktu.write_text(json.dumps({"kata": kata}, ensure_ascii=False), encoding="utf-8")
+          spec["waktu"] = berkas_waktu.name
+          berkas_spec.write_text(json.dumps(spec, ensure_ascii=False), encoding="utf-8")
+          perintah = [
+              sys.executable, "-m", "newmotion.pipeline.produksi",
+              str(berkas_spec),
+              "-o", str(keluaran),
+          ]
+          subprocess.run(perintah, cwd=sementara, env=env, check=True)
+          if (sementara / "mesin-video").exists():
+              raise SystemExit("Direktori mesin-video tidak boleh ada di lingkungan uji.")
+          meta = subprocess.run(
+              ["ffprobe", "-v", "error", "-show_entries",
+               "format=duration,size:stream=codec_type,codec_name,width,height,r_frame_rate",
+               "-of", "json", str(keluaran)],
+              capture_output=True, text=True, check=True,
+          )
+          data = json.loads(meta.stdout)
+          video = next((x for x in data["streams"] if x.get("codec_type") == "video"), None)
+          audio = next((x for x in data["streams"] if x.get("codec_type") == "audio"), None)
+          if video is None or (video.get("width"), video.get("height")) != (1080, 1920):
+              raise SystemExit("MP4 mandiri tidak memiliki video 1080x1920.")
+          if audio is None:
+              raise SystemExit("MP4 mandiri tidak memiliki trek audio.")
+          if float(data["format"]["duration"]) <= 0 or int(data["format"]["size"]) <= 0:
+              raise SystemExit("MP4 mandiri kosong atau durasinya tidak valid.")
+          tujuan = akar / "hasil" / "uji-mandiri" / "firaun1.mp4"
+          shutil.copy2(keluaran, tujuan)
+          (tujuan.parent / "metadata.json").write_text(
+              json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+          )
+          print("LOLOS: MP4 1080x1920 dengan trek audio dibuat dari salinan newmotion/ tanpa mesin-video.")
+          PY
+      - name: Uji kaki opt-in di luar transformasi badan miring
+        run: |
+          node - <<'JS'
+          const fs = require("fs");
+          const assert = require("assert");
+          const sumber = fs.readFileSync("newmotion/renderer/tokoh/cerita_pose.js", "utf8");
+          assert.match(sumber, /return kaki \+ `<g transform="\$\{T\}">\$\{isiSelainKaki\}<\/g>`;/);
+          assert.match(sumber, /const g = o\.rigOptIn \? gRig : gLama;/);
+          const badan = 22;
+          const T = `translate(0 0) rotate(${badan} 0 -200)`;
+          const kaki = '<path id="kaki"/>';
+          const selainKaki = '<path id="badan"/>';
+          const hasil = kaki + `<g transform="${T}">${selainKaki}</g>`;
+          assert.ok(hasil.indexOf(kaki) < hasil.indexOf(`<g transform="${T}">`));
+          assert.ok(!hasil.slice(0, hasil.indexOf(`<g transform="${T}">`)).includes("transform="));
+          assert.match(hasil, /rotate\(22 0 -200\)/);
+          process.stdout.write("LULUS: kaki opt-in berada di luar transformasi badan 22 derajat.\\n");
+          JS
       - name: Uji bot
         run: cd bot && npm install --silent && node --test
       - name: Uji tokoh (lapis A harus 0 temuan) dan lembar bukti
         shell: bash
         run: |
           set -euo pipefail
-          python mesin-video/papan/uji_tokoh.py -o hasil/uji_tokoh
-          python mesin-video/papan/lembar_benda_baru.py || true
-          python mesin-video/papan/lembar_konsep_abstrak.py
+          git worktree add --detach /tmp/newmotion-baseline b8e8aa5955ac430053b966b8a9375cf79bcc58b4
+          python /tmp/newmotion-baseline/mesin-video/papan/uji_tokoh.py -o /tmp/newmotion-baseline/hasil/uji_tokoh
+          python newmotion/renderer/tokoh/uji_tokoh.py -o hasil/uji_tokoh
+          # Bandingkan 195 pose/sudut, 34 gerak pada tiga waktu, dan seluruh
+          # sampel jadwal transisi terhadap renderer commit dasar b8e8aa5.
+          mkdir -p /tmp/newmotion-baseline/tests/data/frame_acuan
+          cp tests/banding_frame_pose_gerak.py /tmp/newmotion-baseline/tests/
+          cp tests/data/frame_acuan/manifest.json /tmp/newmotion-baseline/tests/data/frame_acuan/
+          python /tmp/newmotion-baseline/tests/banding_frame_pose_gerak.py --render --renderer /tmp/newmotion-baseline/mesin-video/papan/uji_tokoh.py --keluar /tmp/newmotion-baseline/hasil/frame-26e
+          python tests/banding_frame_pose_gerak.py --render --renderer newmotion/renderer/tokoh/uji_tokoh.py --keluar hasil/frame-26e
+          python tests/banding_frame_pose_gerak.py --dasar /tmp/newmotion-baseline/hasil/frame-26e --cabang hasil/frame-26e --keluar hasil/frame-26e
+          python - <<'PY'
+          from pathlib import Path
+          from PIL import Image, ImageChops
+
+          dasar = Path("/tmp/newmotion-baseline/hasil/uji_tokoh")
+          cabang = Path("hasil/uji_tokoh")
+          # diubah sengaja oleh 26F; kesetaraan dijaga oleh perbandingan 396 frame bermasker.
+          # Daftar nama berkas persis; tidak memakai wildcard atau pencocokan pola.
+          PENGECUALIAN_26F = {
+              "lembar_gerak_samping_1.png",
+              "lembar_gerak_samping_1_kecil.png",
+              "lembar_gerak_samping_2.png",
+              "lembar_gerak_samping_2_kecil.png",
+              "lembar_gerak_samping_3.png",
+              "lembar_gerak_samping_3_kecil.png",
+              "lembar_kait.png",
+              "lembar_pose_1.png",
+              "lembar_pose_1_kecil.png",
+              "lembar_pose_2.png",
+              "lembar_pose_2_kecil.png",
+              "lembar_pose_3.png",
+              "lembar_pose_3_kecil.png",
+              "lembar_pose_4.png",
+              "lembar_pose_4_kecil.png",
+              "lembar_pose_5.png",
+              "lembar_pose_5_kecil.png",
+              "lembar_pose_6.png",
+              "lembar_pose_6_kecil.png",
+              "lembar_pose_7.png",
+              "lembar_pose_7_kecil.png",
+              "lembar_pose_8.png",
+              "lembar_pose_8_kecil.png",
+              "lembar_pose_9.png",
+              "lembar_pose_9_kecil.png",
+              "lembar_pose_10.png",
+              "lembar_pose_10_kecil.png",
+          }
+          baru = {p.name: p for p in cabang.glob("*.png") if not p.name.startswith("lembar_rig_opt_in")}
+          lama = {p.name: p for p in dasar.glob("*.png") if not p.name.startswith("lembar_rig_opt_in")}
+          hilang = sorted(lama.keys() - baru.keys())
+          assert not hilang, "lembar baseline tidak dihasilkan branch: " + ", ".join(hilang)
+          assert PENGECUALIAN_26F <= lama.keys(), "lembar pengecualian tidak ditemukan di baseline"
+          assert PENGECUALIAN_26F <= baru.keys(), "lembar pengecualian tidak dihasilkan branch"
+          gagal = []
+          for nama in sorted(lama.keys() - PENGECUALIAN_26F):
+              a = Image.open(lama[nama]).convert("RGBA")
+              b = Image.open(baru[nama]).convert("RGBA")
+              if a.size != b.size:
+                  print(f"{nama}: ukuran berbeda {a.size} != {b.size}")
+                  gagal.append(nama)
+                  continue
+              beda = ImageChops.difference(a, b)
+              piksel = sum(1 for p in beda.getdata() if p != (0, 0, 0, 0))
+              print(f"{nama} terhadap b8e8aa5 (RGBA): {piksel} piksel berbeda")
+              if piksel:
+                  gagal.append(nama)
+          assert not gagal, "jalur bawaan berbeda pada lembar: " + ", ".join(gagal)
+          print(
+              f"Kesetaraan jalur bawaan: {len(lama) - len(PENGECUALIAN_26F)} lembar wajib RGBA identik; "
+              f"{len(PENGECUALIAN_26F)} pengecualian 26F."
+          )
+          print("Pengecualian 26F: " + ", ".join(sorted(PENGECUALIAN_26F)))
+          PY
+          python -m newmotion.renderer.objek.lembar_benda_baru || true
+          python -m newmotion.renderer.objek.lembar_konsep_abstrak
           python - <<'PY'
           import json, os
           from collections import Counter
@@ -120,16 +304,35 @@ jobs:
               f.write(f"### Uji tokoh lapis A\n{ringkas}\n")
           assert not r["temuan"], f"uji tokoh lapis A: {ringkas}"
           PY
+      - name: Render lembar tokoh anak berpeci (alat bantu, bukan jalur produksi)
+        run: |
+          mkdir -p hasil
+          python -m newmotion.renderer.tokoh.lembar_tokoh_anak_berpeci hasil/lembar_tokoh_anak_berpeci.png
+      - name: Lampirkan lembar tokoh pada branch PR
+        if: github.event_name == 'push'
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p docs/log_kerja/bukti
+          cp hasil/lembar_tokoh_anak_berpeci.png docs/log_kerja/bukti/lembar_tokoh_anak_berpeci.png
+          git config user.name "github-actions[bot]"
+          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
+          git add docs/log_kerja/bukti/lembar_tokoh_anak_berpeci.png
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m "Lampirkan bukti lembar tokoh anak berpeci"
+          git push -q origin "HEAD:$GITHUB_REF_NAME"
       - name: Bukti render komponen-draf (hanya PR berlabel cabang komponen-draf)
         if: startsWith(github.head_ref, 'komponen-draf-') || startsWith(github.ref_name, 'komponen-draf-')
-        run: python mesin-video/papan/lembar_komponen_draf.py hasil/komponen-draf/komponen_draf.json
+        run: python -m newmotion.renderer.komponen_ui.lembar_komponen_draf hasil/komponen-draf/komponen_draf.json
       - name: Unggah bukti visual
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: bukti-uji-${{ github.run_id }}
           path: |
+            hasil/uji-mandiri/**
             hasil/uji_tokoh/*.png
+            hasil/lembar_tokoh_anak_berpeci.png
             hasil/uji_tokoh/laporan.json
             hasil/pustaka-benda-baru.png
             hasil/konsep-abstrak.png

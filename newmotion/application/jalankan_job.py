@@ -9,7 +9,7 @@ from newmotion.application.validasi_job import validasi_job
 from newmotion.application.pengarah_inti import arahkan_naskah
 from newmotion.domain.job import Job
 from newmotion.domain.status_job import StatusJob
-from newmotion.infrastructure.render.papan_lama import AdapterPapanLama
+from newmotion.infrastructure.render.pipeline import AdapterPipelineNewMotion
 
 
 class LayananJalankanJob:
@@ -59,7 +59,7 @@ class LayananJalankanJob:
         self.log.info("Job dibuat id=%s sumber=%s", job.id, sumber)
         job.ubah_status(StatusJob.BERJALAN)
         self.log.info("Job berjalan id=%s", job.id)
-        adapter = AdapterPapanLama(
+        adapter = AdapterPipelineNewMotion(
             self.konfigurasi.akar_proyek,
             self.konfigurasi.batas_waktu_subproses,
             self.log,

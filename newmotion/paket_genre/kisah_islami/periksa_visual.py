@@ -10,9 +10,6 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from newmotion.application.lembar_periksa import buat_lembar
-from newmotion.application.pengarah_inti import arahkan_naskah
-
 from .rencana_sutradara import terapkan_rencana
 from .sutradara_llm import _narasi, pesan_sutradara, skill_sutradara, validasi_lengkap
 
@@ -51,10 +48,10 @@ def pesan_periksa(naskah: Mapping, rencana: Mapping) -> str:
     return "\n".join(baris)
 
 
-def periksa(spek: Mapping, naskah: Mapping, rencana: Mapping, folder: str | Path, *, http=None):
+def periksa(spek: Mapping, naskah: Mapping, rencana: Mapping, folder: str | Path, *, buat_lembar_fn, http=None):
     from newmotion.infrastructure import llm
 
-    lembar = buat_lembar(spek, folder)
+    lembar = buat_lembar_fn(spek, folder)
     n = len(_narasi(naskah))
     opsi = {"http": http} if http else {}
     j = llm.panggil("periksa_visual", SKILL.read_text(encoding="utf-8"), pesan_periksa(naskah, rencana),
@@ -72,42 +69,45 @@ def pesan_revisi(naskah: Mapping, rencana: Mapping, temuan: Mapping) -> str:
               "bila tidak merusak bagian lain. Beat tanpa temuan boleh tetap sama.")
 
 
-def revisi(naskah: Mapping, rencana: Mapping, temuan: Mapping, *, http=None):
+def revisi(naskah: Mapping, rencana: Mapping, temuan: Mapping, *, arahkan_naskah_fn=None, http=None):
     from newmotion.infrastructure import llm
 
     opsi = {"http": http} if http else {}
     return llm.panggil("sutradara", skill_sutradara(), pesan_revisi(naskah, rencana, temuan), json=True,
-                       maks_token=12000, validasi=lambda r: validasi_lengkap(r, naskah), **opsi)
+                       maks_token=12000, validasi=lambda r: validasi_lengkap(r, naskah, arahkan_naskah_fn=arahkan_naskah_fn), **opsi)
 
 
-def berputar(naskah: Mapping, rencana: Mapping, folder: str | Path, *, putaran: int = 2, http=None):
+def berputar(naskah: Mapping, rencana: Mapping, folder: str | Path, *, putaran: int = 2, arahkan_naskah_fn=None, buat_lembar_fn, http=None):
     """Periksa -> revisi sampai lulus atau `putaran` revisi habis. Mengembalikan (rencana, spek, log)."""
     from newmotion.infrastructure.llm import GalatLLM
+
+    if arahkan_naskah_fn is None:
+        from .pengarah_naskah import arahkan as arahkan_paket
+
+        def arahkan_naskah_fn(data):
+            spek = arahkan_paket(data)
+            return spek, "kisah_islami", len(spek["cerita"]["shot"])
 
     folder = Path(folder)
     log: list[dict[str, Any]] = []
     for k in range(putaran + 1):
-        spek, _, _ = arahkan_naskah(terapkan_rencana(dict(naskah), rencana))
+        spek, _, _ = arahkan_naskah_fn(terapkan_rencana(dict(naskah), rencana))
         try:
-            j, lembar = periksa(spek, naskah, rencana, folder / f"putaran_{k}", http=http)
+            j, lembar = periksa(spek, naskah, rencana, folder / f"putaran_{k}", buat_lembar_fn=buat_lembar_fn, http=http)
         except GalatLLM as e:
             log.append({"putaran": k, "periksa": "gagal", "galat": str(e)[:300]})
             break
-        from newmotion.application.kebutuhan_renderer import catat, dari_temuan
-
-        if http is None:  # uji vision memakai HTTP palsu dan tidak menyentuh data produksi
-            catat(dari_temuan(j.data), sumber="pemeriksa", kisah=naskah.get("judul", "tanpa judul"))
         entri = {"putaran": k, "model_periksa": j.model, "biaya_usd": j.biaya_usd, "temuan": j.data,
                  "lembar": [str(p) for p in lembar]}
         log.append(entri)
         if not ada_berat(j.data) or k == putaran:
             break
         try:
-            r = revisi(naskah, rencana, j.data, http=http)
+            r = revisi(naskah, rencana, j.data, arahkan_naskah_fn=arahkan_naskah_fn, http=http)
         except GalatLLM as e:
             entri["revisi"] = f"gagal: {str(e)[:300]}"
             break
         entri.update(revisi=r.model, biaya_revisi_usd=r.biaya_usd)
         rencana = r.data
-    spek, _, _ = arahkan_naskah(terapkan_rencana(dict(naskah), rencana))
+    spek, _, _ = arahkan_naskah_fn(terapkan_rencana(dict(naskah), rencana))
     return rencana, spek, log

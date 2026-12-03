@@ -13,8 +13,6 @@ from collections.abc import Mapping
 from pathlib import Path
 from typing import Any
 
-from newmotion.application.pengarah_inti import arahkan_naskah
-
 from .rencana_sutradara import terapkan_rencana
 
 
@@ -39,8 +37,15 @@ def _ada_kunci() -> bool:
 
 
 def arahkan_hibrida(naskah: Mapping, folder: str | Path, *, genre: str = "kisah_islami",
-                    http=None) -> tuple[dict, dict]:
+                    arahkan_naskah_fn=None, buat_lembar_fn=None, http=None) -> tuple[dict, dict]:
     """Kembalikan (spek, info). info: mode, model, biaya_usd, periksa, catatan."""
+    if arahkan_naskah_fn is None:
+        from .pengarah_naskah import arahkan as arahkan_paket
+
+        def arahkan_naskah_fn(data):
+            spek = arahkan_paket(data)
+            return spek, "kisah_islami", len(spek["cerita"]["shot"])
+
     folder = Path(folder)
     k = konfigurasi_produksi()
     info: dict[str, Any] = {"mode": "aturan", "biaya_usd": 0.0}
@@ -53,19 +58,15 @@ def arahkan_hibrida(naskah: Mapping, folder: str | Path, *, genre: str = "kisah_
         try:
             simpanan = rencana_tersimpan(naskah, folder)
             if simpanan is not None:  # ulangi pratinjau tanpa naskah berubah: tanpa biaya LLM lagi
-                spek, _, _ = arahkan_naskah(terapkan_rencana(dict(naskah), simpanan), genre_pilihan=genre)
+                spek, _, _ = arahkan_naskah_fn(terapkan_rencana(dict(naskah), simpanan))
                 info.update(mode="llm", model="rencana tersimpan", biaya_usd=0.0,
                             catatan="memakai rencana sutradara yang sudah ada (naskah tidak berubah)")
                 return spek, info
-            j = buat_rencana(naskah, http=http)
+            j = buat_rencana(naskah, arahkan_naskah_fn=arahkan_naskah_fn, http=http)
             rencana = j.data
-            from newmotion.application.kebutuhan_renderer import catat, dari_rencana
-
-            if http is None:  # pemanggilan HTTP palsu pada uji tidak boleh menulis antrean produksi
-                catat(dari_rencana(rencana), sumber="sutradara", kisah=naskah.get("judul", "tanpa judul"))
             info.update(mode="llm", model=j.model, biaya_usd=j.biaya_usd)
             if int(k["periksa_putaran"]) > 0:
-                rencana, _, log = berputar(naskah, rencana, folder / "periksa", putaran=int(k["periksa_putaran"]), http=http)
+                rencana, _, log = berputar(naskah, rencana, folder / "periksa", putaran=int(k["periksa_putaran"]), arahkan_naskah_fn=arahkan_naskah_fn, buat_lembar_fn=buat_lembar_fn, http=http)
                 info["biaya_usd"] += sum(e.get("biaya_usd", 0) + e.get("biaya_revisi_usd", 0) for e in log)
                 info["periksa"] = [{"putaran": e["putaran"], "lulus": (e.get("temuan") or {}).get("lulus"),
                                     "temuan": len((e.get("temuan") or {}).get("temuan", [])), "revisi": e.get("revisi")}
@@ -74,7 +75,7 @@ def arahkan_hibrida(naskah: Mapping, folder: str | Path, *, genre: str = "kisah_
             folder.mkdir(parents=True, exist_ok=True)
             (folder / "rencana.json").write_text(json.dumps(rencana, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
             (folder / "rencana.kunci").write_text(kunci_naskah(naskah) + "\n", encoding="utf-8")
-            spek, _, _ = arahkan_naskah(terapkan_rencana(dict(naskah), rencana), genre_pilihan=genre)
+            spek, _, _ = arahkan_naskah_fn(terapkan_rencana(dict(naskah), rencana))
             info["biaya_usd"] = round(info["biaya_usd"], 4)
             return spek, info
         except (GalatLLM, ValueError, RuntimeError) as e:
@@ -87,7 +88,7 @@ def arahkan_hibrida(naskah: Mapping, folder: str | Path, *, genre: str = "kisah_
         if not k.get("cadangan_aturan", True) and genre == "kisah_islami":
             raise RuntimeError("kunci LLM tidak tersedia (ANTHROPIC_API_KEY/GEMINI_API_KEY) untuk sutradara")
         info["catatan"] = "kunci LLM tidak tersedia; memakai sutradara aturan"
-    spek, _, _ = arahkan_naskah(naskah, genre_pilihan=genre)
+    spek, _, _ = arahkan_naskah_fn(naskah)
     return spek, info
 
 

@@ -1,48 +1,57 @@
 # Roadmap NewMotion
 
-Prioritas pemilik: **Kisah Islami dulu**. Genre lain (komedi, edukasi/NGOPAI, cerita anak) baru dibuka setelah
-beberapa video Kisah Islami lengkap dibuat lewat jalur ini, lulus `periksa.py`, dan disetujui pemilik secara
-konsisten — satu video yang kebetulan berhasil belum cukup. Diperbarui 27 Nov 2026.
+Prioritas produk: **Kisah Islami**. Genre komedi, edukasi/NGOPAI, dan cerita anak tetap dipisah sebagai paket genre; produksi rutin genre lain menunggu keputusan pemilik.
 
-## Sudah jadi (di main)
+> **Cakupan:** keadaan cabang integrasi per 3 Desember 2026. `main` belum menjadi salinan final sampai PR #153 selesai. Status tugas ada di `docs/STATUS_PERAPIAN.md`; pekerjaan yang ditunda hanya berada di `docs/BACKLOG.md`.
 
-- **Bot Mesin KONTEN** di repo ini: ide/naskah → dalil → tinjauan → pratinjau visual → final → statistik.
-- **Jalur hibrida:** naskah LLM (skill + validator + pemeriksa naskah terhadap dalil), sutradara LLM dengan
-  katalog renderer otomatis, periksa visual (vision) + revisi rencana, narasi ElevenLabs satu permintaan dengan
-  intonasi dan jeda, render final bersuara. Model per tahap dan cadangan di `config/model.toml`.
-- **Jalur manual tanpa LLM:** JSON lengkap (visual + narasi) dari AI sesi chat atau AI berakses GitHub →
-  narasi sekali → render → periksa. Bekal dan prompt siap pakai (`/bekal`, `/prompt`).
-- **Renderer:** ±140 benda vektor, tokoh bersendi lima sudut (Lapis A 0 temuan), wajah perempuan santun,
-  figuran Arab, tampak samping/belakang utuh, kait kendaraan/kursi, interaksi serah-terima benda, tata letak
-  dari ukuran benda, visual konsep abstrak, laut terbelah bergaya ombak Nuh, ciri raja Mesir kuno.
-- **Belajar:** revisi pemilik dan naskah final disimpan sebagai pelajaran; pembuat draf komponen renderer;
-  antrean kebutuhan renderer; statistik tayang + analisis dengan kekuatan bukti.
+## Produk dan alur
 
-## Sekarang
+- Jalur hibrida: ide/naskah → validasi naskah dan dalil → pengarahan genre → pemeriksaan visual → pratinjau → narasi/TTS → produksi final.
+- Jalur manual: JSON lengkap → validasi dan gerbang adab/dalil → narasi bila diperlukan → render final.
+- Bot Telegram Mesin KONTEN menjadi antarmuka operasional.
+- Visual Kisah Islami digambar vektor oleh renderer NewMotion; aturan genre, adab, dan dalil tetap dimiliki paket genre dan menjadi gerbang wajib sebelum render.
 
-1. **Uji video gabungan pertama** lewat bot (naskah Firaun sudah menunggu di tombol Lanjut): nilai pratinjau
-   visual, lalu final bersuara. Ini bukti pertama jalur hibrida dari ujung ke ujung.
-2. **Uji jalur manual dengan narasi sungguhan** (satu JSON pendek) untuk memastikan ElevenLabs + penyelarasan
-   waktu berjalan di Actions.
-3. Perbaiki temuan dari dua uji di atas sebelum menambah fitur.
+## Arsitektur kanonis
 
-## Berikutnya (setelah uji video lolos)
+- `newmotion/application/`: orkestrasi use case, antrean, validasi alur, pratinjau dan produksi.
+- `newmotion/domain/`: kontrak, katalog, data, registri genre, dan algoritme generik.
+- `newmotion/paket_genre/`: kebijakan dan strategi genre; Kisah Islami memiliki sutradara, penjaga adab/dalil, dan narasi.
+- `newmotion/renderer/`: renderer visual vektor dan komponen UI.
+- `newmotion/pipeline/`: pembentukan HTML, render frame, audio, subtitle, dan MP4.
+- `newmotion/infrastructure/`: integrasi LLM, TTS, bot, dan adapter.
+- `mesin-video/`: arsip referensi/fixture historis, bukan sumber runtime NewMotion.
 
-- **Studio Alur** (`docs/TUGAS_ANTARMUKA.md`): halaman web alur produksi node per node, pratinjau, edit
-  tokoh/figuran per beat. UI-3 dst. dibuka dengan berkas izin setelah uji video lolos.
-- Komponen renderer dari naskah nyata berikutnya (`docs/ATURAN_KOMPONEN.md`), termasuk penghalusan
-  dinding air runtuh bila diminta.
-- Verifikasi dalil opsional untuk jalur manual (membaca `sub` di teks layar).
+## Pekerjaan yang sudah ditutup
 
-## Nanti (bersyarat)
+- Tugas 10–25: baseline, katalog, gerbang render, pemisahan modul, arah dependensi, pemecahan renderer, antrean, dan penghapusan shim/legacy yang disetujui.
+- Tugas 26A–26E: pemetaan, frame acuan delta, rig, anchor universal/IK, serta pose dan gerak.
+- Tugas 26G: integrasi motor; kedua tangan mengikuti anchor setang dan kedua kaki mengikuti anchor pijakan pada tiga sampel waktu dengan galat maksimum 1 px. Kursi/sofa dan dorong mobil tidak diklaim selesai.
+- Tugas 27–28: paket opt-in wajah/migrasi objek dan rekonsiliasi dokumen.
+- MR-02–MR-06: seluruh kelompok renderer visual dan komponen UI dipindahkan.
+- MR-07A–MR-07E: pipeline frame, audio, subtitle, orkestrasi, aset dan runtime dipindahkan ke NewMotion. MR-07E membuktikan MP4 mandiri tanpa direktori `mesin-video/`.
+- Rincian dan bukti per tahap ada di `docs/log_kerja/` dan `docs/PETA_MIGRASI_RENDERER.md`.
 
-- **Genre lain** sebagai paket terpisah di `newmotion/paket_genre/` (fondasi pemisahan genre sudah ada),
-  dimulai setelah beberapa video Kisah Islami konsisten.
-- Pengisi statistik otomatis dari API Facebook Page (`statistik_video.ambil_dari_facebook`).
-- Usulan pedoman dari statistik setelah ±20–30 video tercatat (disetujui pemilik, tidak otomatis).
+## Pekerjaan tertunda
+
+Tidak ada tugas implementasi aktif yang boleh diasumsikan dari backlog. Item berikut hanya dikerjakan setelah keputusan eksplisit pemilik:
+
+- 26F: matriks validasi ekspresi, keringat, dan lip-sync belum lengkap.
+- Anchor Universal: geometri permukaan duduk untuk kursi/sofa.
+- Anchor Universal: multi-target tangan untuk mendorong mobil.
+- Gaya visual 2,5D: rencana ditunda; SVG tetap jalur bawaan.
+
+Rincian kriteria dan batas ada di `docs/BACKLOG.md`.
+
+## Konsolidasi repository
+
+- PR #152 menutup lingkup 26G dan sudah merged ke `gpt/integrasi`.
+- PR #153 adalah satu-satunya PR terbuka yang menggabungkan integrasi ke `main`.
+- Pada HEAD PR #153 `39c2d8faa005ddd420ce17e696150b1fabe5c318`, lima workflow sudah sukses dan workflow runtime masih berjalan saat rekonsiliasi ini dibuat. Merge menunggu seluruh pemeriksaan pada HEAD terbaru selesai.
+- Setelah merge dan CI `main` lulus, verifikasi bahwa `main` memuat dokumen dan runtime yang sama; baru setelah itu hapus branch remote lain sesuai keputusan pemilik.
 
 ## Bukan tujuan
 
-- Gambar AI di Kisah Islami (renderer vektor tetap satu-satunya sumber visual).
-- Workflow yang berjalan otomatis pada setiap push (kuota Actions).
-- Proyek paralel baru sebelum ada bukti video yang konsisten.
+- Menghasilkan visual Kisah Islami dengan gambar AI.
+- Menyatukan kebijakan genre ke renderer.
+- Mengaktifkan 2,5D tanpa keputusan eksplisit.
+- Menganggap CI hijau sebagai pengganti pratinjau video produksi.

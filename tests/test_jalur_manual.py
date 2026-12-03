@@ -6,14 +6,14 @@ from newmotion.application import jalur_manual as J
 
 
 def test_jalur_spek_hanya_tempat_papan():
-    assert J.jalur_spek("mesin-video/papan/kisah/mahsyar1.json").is_file()
-    for buruk in ["../etc/passwd.json", "/tmp/x.json", "mesin-video/papan/../../x.json", "bot/worker.json"]:
+    assert J.jalur_spek("newmotion/data/kisah/mahsyar1.json").is_file()
+    for buruk in ["../etc/passwd.json", "/tmp/x.json", "newmotion/data/kisah/../../x.json", "bot/worker.json"]:
         with pytest.raises((ValueError, FileNotFoundError)):
             J.jalur_spek(buruk)
 
 
 def test_mahsyar1_disiapkan_dengan_narasi():
-    p, ada = J.siapkan(J.jalur_spek("mesin-video/papan/kisah/mahsyar1.json"))
+    p, ada = J.siapkan(J.jalur_spek("newmotion/data/kisah/mahsyar1.json"))
     assert ada and p.name == "mahsyar1.json"
 
 
@@ -90,6 +90,13 @@ def test_narasi_arab_dan_shot_diam_tanpa_durasi_ditolak():
         J.susun_teks_narasi({"cerita": {"shot": [{"narasi": "Allah berfirman بِسْمِ"}]}})
     with pytest.raises(ValueError, match="durasi"):
         J.susun_teks_narasi({"cerita": {"shot": [{"narasi": "Satu dua"}, {}]}})
+
+
+def test_bekal_papan_manual_membaca_penutup_kepala_dari_modul_wajah():
+    from newmotion.application.kemampuan_tokoh import kemampuan
+
+    penutup = kemampuan()["penutup_kepala"]
+    assert penutup == ["imamah", "kain", "kopiah", "mahkota", "nemes"]
 
 
 def test_bekal_papan_manual_sesuai_kode():

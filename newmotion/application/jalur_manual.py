@@ -1,11 +1,11 @@
 """Jalur manual: papan JSON tulisan tangan (seperti Mahsyar 1) langsung dirender, tanpa LLM.
 
-    python -m newmotion.application.jalur_manual mesin-video/papan/kisah/mahsyar1.json [-o video.mp4] [--kirim]
+    python -m newmotion.application.jalur_manual newmotion/data/kisah/mahsyar1.json [-o video.mp4] [--kirim]
 
 Tidak ada naskah, sutradara, atau TTS yang dibuat ulang. Yang tetap dijalankan:
-- gerbang adab renderer (`jaga_spek` di papan_buat.py: nabi/malaikat/Allah tidak digambar);
-- render papan_buat.py, memakai suara/waktu yang dirujuk JSON (bila ada);
-- periksa.py (GAGAL teknis menghentikan kiriman; PERIKSA hanya dilaporkan);
+- gerbang adab renderer (`jaga_spek` di pipeline NewMotion: nabi/malaikat/Allah tidak digambar);
+- jalankan pipeline produksi NewMotion, memakai suara/waktu yang dirujuk JSON (bila ada);
+- pemeriksaan teknis (GAGAL teknis menghentikan kiriman; PERIKSA hanya dilaporkan);
 - kirim video + lembar kontak ke Telegram bila diminta.
 
 Jalur relatif di JSON (mis. "../../aset/suara/braam.mp3") dibaca dari folder papan kisah,
@@ -22,10 +22,12 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
+from newmotion.application.gerbang_render import render_papan
+
 AKAR = Path(__file__).resolve().parents[2]
-MV = AKAR / "mesin-video"
-DASAR_KISAH = MV / "papan" / "kisah"
-POLA_SPEK = re.compile(r"(mesin-video/papan/[A-Za-z0-9_/-]+|antrean/[a-z0-9_-]{1,60}/papan_manual)\.json")
+NEW_MOTION = AKAR / "newmotion"
+DASAR_KISAH = NEW_MOTION / "data" / "kisah"
+POLA_SPEK = re.compile(r"(newmotion/data/kisah/[A-Za-z0-9_/-]+|antrean/[a-z0-9_-]{1,60}/papan_manual)\.json")
 
 
 def jalur_spek(teks: str) -> Path:
@@ -53,8 +55,8 @@ def baca_spek(p: Path) -> dict:
 
 def folder_audio(p: Path) -> Path:
     """Tempat narasi buatan jalur manual (di-commit supaya kredit ElevenLabs tidak terpakai dua kali)."""
-    if p.is_relative_to(MV):
-        return MV / "audio_manual" / f"{p.stem}_auto"
+    if p.is_relative_to(NEW_MOTION):
+        return NEW_MOTION / "audio_manual" / f"{p.stem}_auto"
     return p.parent / "audio"
 
 
@@ -64,7 +66,7 @@ def siapkan(p: Path, *, tts_fn=None) -> tuple[Path, bool]:
     Bila shot berisi "narasi" dan papan belum merujuk berkas suara, narasi ElevenLabs dibuat dulu
     dan waktu shot diisi mengikuti rekaman."""
     spek = baca_spek(p)
-    dasar = p.parent if p.is_relative_to(MV) else DASAR_KISAH
+    dasar = p.parent if p.is_relative_to(NEW_MOTION) else DASAR_KISAH
     if butuh_narasi(spek):
         from newmotion.application.validasi_papan_manual import laporan, periksa
 
@@ -163,7 +165,7 @@ def buat_narasi_spek(spek: dict, folder: Path, *, tts_fn=None) -> dict:
             terakhir = akhir[i]
         else:
             mulai, terakhir = terakhir, terakhir + float(sh["durasi"])
-        if not isinstance(sh.get("at"), str):  # "@kata" tetap diselesaikan oleh papan_buat
+        if not isinstance(sh.get("at"), str):  # "@kata" diselesaikan oleh pipeline NewMotion
             sh["at"] = round(mulai, 2)
         if sh.get("narasi"):
             sh["_narasi"] = sh["narasi"]  # penjaga adab membaca narasi shot (mis. figuran berwajah di shot yang menyebut nabi)
@@ -176,7 +178,7 @@ def buat_narasi_spek(spek: dict, folder: Path, *, tts_fn=None) -> dict:
 
 def _env() -> dict:
     env = os.environ.copy()
-    env["PYTHONPATH"] = os.pathsep.join([str(AKAR), str(MV), env.get("PYTHONPATH", "")]).rstrip(os.pathsep)
+    env["PYTHONPATH"] = os.pathsep.join([str(AKAR), str(NEW_MOTION), env.get("PYTHONPATH", "")]).rstrip(os.pathsep)
     return env
 
 
@@ -186,11 +188,10 @@ def jalankan(p: Path, video: Path, *, tts_fn=None) -> dict:
     kerja.mkdir(parents=True, exist_ok=True)
     papan, ada_narasi = siapkan(p, tts_fn=tts_fn)
     html = video.with_suffix(".html")
-    r = subprocess.run([sys.executable, str(MV / "papan_buat.py"), str(papan), "--html", str(html), "-o", str(video)],
-                       cwd=AKAR, env=_env(), capture_output=True, text=True, check=False)
+    r = render_papan(papan, video, html=html, capture_output=True, check=False)
     if r.returncode != 0 or not video.is_file():
         return {"lulus": False, "tahap": "render", "laporan": (r.stderr or r.stdout)[-1500:], "periksa": str(kerja)}
-    perintah = [sys.executable, str(MV / "periksa.py"), str(video), "--html", str(html), "--spek", str(papan), "-o", str(kerja)]
+    perintah = [sys.executable, str(NEW_MOTION / "application" / "periksa.py"), str(video), "--html", str(html), "--spek", str(papan), "-o", str(kerja)]
     if not ada_narasi:
         perintah.append("--tanpa-audio")
     c = subprocess.run(perintah, cwd=AKAR, env=_env(), capture_output=True, text=True, check=False)
@@ -247,12 +248,13 @@ def kirim(nama: str, video: Path, hasil: dict, id_antrean: str | None = None) ->
 
 def bekal() -> str:
     """Dokumen format + katalog renderer, tokoh, dan suara terbaru (selalu sesuai kode saat ini)."""
-    from newmotion.application.katalog_renderer import teks_katalog
+    from newmotion.application.katalog_renderer import teks_katalog, teks_katalog_komponen
     from newmotion.application.katalog_suara import teks_katalog_suara
     from newmotion.application.kemampuan_tokoh import teks_kemampuan_tokoh
 
     return "\n\n".join([(AKAR / "docs" / "FORMAT_PAPAN_MANUAL.md").read_text(encoding="utf-8"),
                         "## Katalog benda (shot.benda[].jenis)\n" + teks_katalog(),
+                        "## Komponen UI papan (tipe di spesifikasi papan; berlaku untuk semua genre)\n" + teks_katalog_komponen(),
                         "## Kemampuan tokoh (shot.boneka[])\n" + teks_kemampuan_tokoh(),
                         "## Katalog efek suara (rekaman[].berkas = ../../aset/suara/<nama>.mp3)\n" + teks_katalog_suara()])
 
@@ -261,7 +263,7 @@ def main() -> None:
     import argparse
 
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
-    ap.add_argument("spek", nargs="?", help="jalur papan di repo, mis. mesin-video/papan/kisah/mahsyar1.json")
+    ap.add_argument("spek", nargs="?", help="jalur papan NewMotion, mis. newmotion/data/kisah/mahsyar1.json")
     ap.add_argument("--bekal", action="store_true", help="cetak format + katalog terbaru untuk sesi chat penulis JSON")
     ap.add_argument("-o", help="berkas MP4 keluaran")
     ap.add_argument("--kirim", action="store_true", help="kirim hasil ke Telegram")

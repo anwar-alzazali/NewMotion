@@ -12,7 +12,7 @@ from PIL import Image, ImageDraw, ImageFont
 AKAR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(AKAR / "mesin-video"))
 sys.path.insert(0, str(AKAR))
-UKURAN = AKAR / "newmotion" / "application" / "data" / "ukuran_benda.json"
+UKURAN = AKAR / "newmotion" / "domain" / "data" / "ukuran_benda.json"
 DURASI = 3.0
 LEBAR, TINGGI = 1080, 1920
 POTONG = (140, 900, 940, 1700)
@@ -135,7 +135,7 @@ def main() -> int:
         "durasi": DURASI * len(shot), "cerita": {"shot": shot},
     }
     html = AKAR / "hasil_lembar_semua_benda.html"
-    html.write_text(buat_html(spek, str(AKAR / "mesin-video" / "papan"), sudah_dijaga=True), encoding="utf-8")
+    html.write_text(buat_html(spek, str(AKAR / "mesin-video" / "papan")), encoding="utf-8")
     ubin = []
     galat_js: list[str] = []
     with sync_playwright() as p:

@@ -3,7 +3,7 @@ rencana mesin kecerdasan video (lihat ARAH BESAR di CLAUDE.md).
 
 Input: naskah JSON hasil penulis/tulis.py ({"judul","adegan":[{nama,teks,kunci}],
 "dalil_dipakai":[{surah,ayat,di_adegan}], ...}).
-Output: spesifikasi "papan" siap dirender lewat papan_buat.py, gaya "langit terbuka"
+Output: spesifikasi "papan" siap dirender lewat pipeline NewMotion, gaya "langit terbuka"
 (seperti seri Mahsyar/Dabbatul-Ard-style -- lihat papan/kisah/mahsyar_uji.json), yaitu
 {"cerita": {"shot": [...]}}.
 
@@ -60,8 +60,8 @@ PENANDA_WUJUD_TAK_DIJELASKAN = re.compile(
 )
 
 # ---------------------------------------------------------------------------
-# Leksikon emosi Bahasa Indonesia -> enum `wajah` cerita.js (17 nilai nyata di kode,
-# lihat papan/cerita.js sekitar baris 1269 -- JANGAN menambah nilai yang tidak ada di sana).
+# Leksikon emosi Bahasa Indonesia -> enum `wajah` cerita_wajah.js (17 nilai nyata di kode;
+# JANGAN menambah nilai yang tidak ada di modul renderer wajah).
 # ---------------------------------------------------------------------------
 LEKSIKON_EMOSI: list[tuple[str, tuple[str, ...]]] = [
     ("takut", ("takut", "ngeri", "mengerikan", "gentar", "cemas", "mengancam", "mencekam", "horor", "seram", "panik")),
@@ -107,7 +107,7 @@ def _ukuran_teks_aman(baris: list[str], maksimum: int = 86, minimum: int = 44) -
     return max(minimum, min(maksimum, muat))
 
 
-# Daftar jenis `benda` yang NYATA ada di papan/cerita.js -- diverifikasi LANGSUNG dari kode
+# Daftar jenis `benda` yang NYATA ada di renderer/runtime/cerita.js -- diverifikasi LANGSUNG dari kode
 # (grep `j === "..."`) 19 Nov 2026, bukan disalin dari dokumen manapun (ditemukan satu
 # cabang lama `feat/short-term-production-intelligence` punya katalog serupa tapi sudah
 # basi & memuat satu entri yang tidak pernah nyata diimplementasikan di cerita.js --
@@ -138,25 +138,33 @@ SUPPORTED_JENIS = frozenset({
     "tanda", "tebing", "telaga", "tiang_listrik", "timbangan", "toko", "tv",
     "uang", "unta", "warung", "zaqqum",
 })
-CERITA_JS = ROOT / "mesin-video" / "papan" / "cerita.js"
+CERITA_JS = ROOT / "newmotion" / "renderer" / "runtime" / "cerita.js"
+CERITA_POSE_JS = ROOT / "newmotion" / "renderer" / "tokoh" / "cerita_pose.js"
+CERITA_BENDA_JS = ROOT / "newmotion" / "renderer" / "objek" / "cerita_benda.js"
+CERITA_LATAR_JS = ROOT / "newmotion" / "renderer" / "latar" / "cerita_latar.js"
 
 
 def _jenis_dari_cerita_js() -> dict[str, frozenset]:
-    """Baca kosakata NYATA dari cerita.js (sumber kebenaran): jenis benda (isi fungsi benda()),
-    jenis ruang (fungsi ruang()), nama POSE, nama PALET. Dipakai validator & tes -- bukan daftar
-    tulisan tangan yang bisa basi."""
+    """Baca kosakata NYATA dari renderer: benda dari cerita_benda.js, pose dari cerita_pose.js, ruang/palet dari cerita_latar.js."""
     src = CERITA_JS.read_text(encoding="utf-8")
+    pose_src = CERITA_POSE_JS.read_text(encoding="utf-8")
+    benda_src = CERITA_BENDA_JS.read_text(encoding="utf-8")
+    latar = CERITA_LATAR_JS.read_text(encoding="utf-8")
 
-    def potong(mulai: str, akhir: str) -> str:
-        a = src.index(mulai)
-        return src[a:src.index(akhir, a)]
+    def potong(sumber: str, mulai: str, akhir: str) -> str:
+        a = sumber.index(mulai)
+        return sumber[a:sumber.index(akhir, a)]
 
     jenis = lambda bag: frozenset(re.findall(r'j === "([a-z_0-9]+)"', bag))
-    pose = potong("const POSE = {", "\n  };")
-    palet = potong("const PALET = {", "\n  };")
+    pose = potong(pose_src, "const POSE = {", "function poseGerak(")
+    if "const PALET = {" in src:
+        palet = potong(src, "const PALET = {", "\n  };")
+    else:
+        awal_palet = latar.index("const PALET = {")
+        palet = latar[awal_palet:latar.index("};", awal_palet) + 2]
     return {
-        "benda": jenis(potong("function benda(o, t, d)", "// ---- RANGKA BERSENDI")),
-        "ruang": jenis(potong("function ruang(R, t)", "function kerumunan(")),
+        "benda": jenis(potong(benda_src, "function benda(o, t, d)", "// ---- TITIK KAIT")),
+        "ruang": jenis(latar[latar.index("function ruang(R, t)"):latar.index("function kerumunan(")]),
         "pose": frozenset(re.findall(r"^\s+([a-z_0-9]+): \{", pose, re.M) + re.findall(r"\b([a-z_0-9]+): \{", pose)),
         "palet": frozenset(re.findall(r"\b([a-z_]+): \{ langit", palet)),
     }
@@ -873,7 +881,7 @@ def arahkan(naskah: dict, waktu_adegan: list[float] | None = None,
                 s["teks"] = [{"at": 0.1 if j == 0 else 0, "teks": "\n".join(baris_teks), "y": 320,
                               "ukuran": _ukuran_teks_aman(baris_teks)}]
             if rb:  # lapisan tata letak: subjek utuh & tidak tertutup, figuran tidak berdempetan
-                from newmotion.application.tata_letak import tata_shot
+                from newmotion.domain.tata_letak import tata_shot
 
                 tl = tata_shot(s, subjek["benda"])
                 if tl:
@@ -890,7 +898,7 @@ def arahkan(naskah: dict, waktu_adegan: list[float] | None = None,
     # Bentuk gunung & tekstur tanah bervariasi per video (benih = judul), tetap sama dalam satu video.
     spek["cerita"]["variasi"] = str(naskah.get("judul") or "kisah")
     if waktu_adegan is None and jadwal:
-        # Tanpa narasi rekaman, papan.js tidak menghitung cerita.shot saat menebak durasi
+        # Tanpa narasi rekaman, renderer/komponen_ui/papan.js tidak menghitung cerita.shot saat menebak durasi
         # (hasilnya hanya ~4 dtk = shot pertama). Durasi perkiraan ditulis eksplisit agar
         # pratinjau tanpa TTS memuat semua shot. Dengan audio, durasi tetap mengikuti suara.
         mulai_akhir, durasi_akhir = jadwal[-1]

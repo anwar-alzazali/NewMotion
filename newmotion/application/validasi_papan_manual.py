@@ -18,11 +18,19 @@ import re
 from functools import lru_cache
 from pathlib import Path
 
-from newmotion.application.katalog_renderer import CERITA_JS, UMUM, katalog
+from newmotion.application.katalog_renderer import (
+    CERITA_EFEK_JS,
+    CERITA_TEKS_JS,
+    CERITA_KAMERA_JS,
+    CERITA_PANGGUNG_JS,
+    CERITA_JS,
+    UMUM,
+    katalog,
+)
 from newmotion.application.kemampuan_tokoh import HADAP, kemampuan
 
 AKAR = Path(__file__).resolve().parents[2]
-DASAR_KISAH = AKAR / "mesin-video" / "papan" / "kisah"
+DASAR_KISAH = AKAR / "newmotion" / "data" / "kisah"
 ARAB = re.compile(r"[\u0600-\u06FF\u0750-\u077F\u08A0-\u08FF\uFB50-\uFDFF\uFE70-\uFEFF]")
 FONT = Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf")
 LEBAR_AMAN = 1060  # px dari 1080 (termasuk garis tepi teks 16 px): sisa ±10 px di tiap sisi
@@ -34,7 +42,15 @@ KHUSUS = {"genangan_tubuh": ("mahsyar", "keringat", "kiamat", "hari pembalasan")
 
 @lru_cache(maxsize=1)
 def _kunci_shot() -> frozenset[str]:
-    s = CERITA_JS.read_text(encoding="utf-8")
+    s = "\n".join(
+        (
+            CERITA_JS.read_text(encoding="utf-8"),
+            CERITA_EFEK_JS.read_text(encoding="utf-8"),
+            CERITA_TEKS_JS.read_text(encoding="utf-8"),
+            CERITA_KAMERA_JS.read_text(encoding="utf-8"),
+            CERITA_PANGGUNG_JS.read_text(encoding="utf-8"),
+        )
+    )
     return frozenset(re.findall(r"\bS\.([a-z_][a-z_0-9]*)", s)) | KUNCI_SHOT_MANUAL
 
 

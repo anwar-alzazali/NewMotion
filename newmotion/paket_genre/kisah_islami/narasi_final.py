@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import Any
 
 AKAR = Path(__file__).resolve().parents[3]
-NARASI_API = AKAR / "mesin-video" / "narasi_api.py"
+NARASI_API = AKAR / "newmotion" / "infrastructure" / "voice" / "narasi_api.py"
 SUARA_NARATOR = "UdQDnhmw5mrED2XYPXhu"  # Ozhy, narator tetap akun Kisah Islami
 INTONASI_TAG = {"tenang": "[calm]", "berat": "[serious]", "tegang": "[tense]", "bisik": "[whispers]",
                 "tegas": "[firm]", "haru": "[touched]", "lega": "[relieved]"}

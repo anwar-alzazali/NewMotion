@@ -2,7 +2,7 @@
 
 Setiap jenis digambar sendirian di (540, 1500) skala 1 dengan kamera netral, pada beberapa
 waktu (animasi bisa membesar), lalu kotak batas layar dicatat relatif terhadap titik jangkar
-(x, y). Hasil: newmotion/application/data/ukuran_benda.json  {jenis: [kiri, atas, kanan, bawah]}.
+(x, y). Hasil: newmotion/domain/data/ukuran_benda.json  {jenis: [kiri, atas, kanan, bawah]}.
 
     python mesin-video/papan/ukur_benda.py
 Jalankan ulang setiap kali bentuk benda di cerita.js berubah (uji memeriksa semua jenis tercatat).
@@ -16,7 +16,7 @@ from pathlib import Path
 AKAR = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(AKAR / "mesin-video"))
 sys.path.insert(0, str(AKAR))
-KELUARAN = AKAR / "newmotion" / "application" / "data" / "ukuran_benda.json"
+KELUARAN = AKAR / "newmotion" / "domain" / "data" / "ukuran_benda.json"
 X0, Y0, DUR = 540, 1500, 3.0
 WAKTU = (0.6, 1.5, 2.8)
 
@@ -39,7 +39,7 @@ def main() -> int:
     spek = {"latar": "gelap", "musik": False, "stempel": False, "dekor": False, "durasi": DUR * len(jenis),
             "cerita": {"shot": shot}}
     html = AKAR / "hasil_ukur_benda.html"
-    html.write_text(buat_html(spek, str(AKAR / "mesin-video" / "papan"), sudah_dijaga=True), encoding="utf-8")
+    html.write_text(buat_html(spek, str(AKAR / "mesin-video" / "papan")), encoding="utf-8")
     hasil = dict(lama)
     with sync_playwright() as p:
         br = p.chromium.launch()

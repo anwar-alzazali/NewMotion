@@ -25,9 +25,7 @@ def test_rencana_lama_tetap_memakai_kisah_islami():
 def test_manifest_kisah_islami_memuat_referensi_kompatibilitas():
     paket = ambil("kisah_islami")
     assert paket.nama == "kisah_islami"
-    assert set(paket.modul_legacy) == {
-        "pengarah", "arah_visual", "penjaga_dalil", "penjaga_tokoh_suci"
-    }
+    assert not paket.modul_legacy
 
 
 def test_paket_genre_tiruan_dapat_didaftarkan_tanpa_mengubah_inti():
@@ -120,10 +118,9 @@ def test_kontrak_menolak_penjaga_dalil_yang_bukan_fungsi():
 
 def test_renderer_menjadi_satu_satunya_gerbang_penjaga_genre():
     akar = Path(__file__).resolve().parents[1]
-    sumber = (akar / "mesin-video" / "papan_buat.py").read_text(encoding="utf-8")
+    sumber = (akar / "newmotion" / "pipeline" / "validasi.py").read_text(encoding="utf-8")
     awal = sumber.index("def jaga_spek(spec):")
-    akhir = sumber.index("\ndef buat_html", awal)
-    gerbang = sumber[awal:akhir]
+    gerbang = sumber[awal:]
     assert "for penjaga in penjaga_tokoh:" in gerbang
     assert "for penjaga in penjaga_dalil:" in gerbang
     assert "dict.fromkeys(" in gerbang
@@ -145,16 +142,12 @@ def test_manifest_mendaftarkan_pengarah_dan_kebijakan_visual_kisah_islami():
     } <= set(paket.komponen_visual)
 
 
-def test_modul_lama_hanya_menjadi_shim_ke_paket_genre():
+def test_shim_lintas_repo_sudah_dihapus():
     akar = Path(__file__).resolve().parents[1]
-    for nama, target in (
-        ("direktur.py", "pengarah_naskah.py"),
-        ("arah_visual.py", "arah_visual.py"),
-    ):
-        sumber = (akar / "mesin-video" / "papan" / nama).read_text(encoding="utf-8")
-        assert "newmotion.paket_genre.kisah_islami" in sumber
-        assert target.removesuffix(".py") in sumber
-
+    for nama in ("direktur.py", "arah_visual.py"):
+        assert not (akar / "mesin-video" / "papan" / nama).exists()
+    paket = ambil("kisah_islami")
+    assert not any("mesin-video" in jalur for jalur in paket.modul_legacy)
 
 def test_workflow_render_mahsyar_tidak_terpicu_perubahan_paket_genre():
     akar = Path(__file__).resolve().parents[1]
@@ -298,7 +291,7 @@ def test_gerbang_renderer_menerapkan_penjaga_islami_pada_genre_lain(monkeypatch)
     from newmotion.domain import genre as modul_genre
 
     akar = Path(__file__).resolve().parents[1]
-    sumber = akar / "mesin-video" / "papan_buat.py"
+    sumber = akar / "newmotion" / "pipeline" / "produksi.py"
     spec_modul = importlib.util.spec_from_file_location("newmotion_uji_papan_buat", sumber)
     modul_render = importlib.util.module_from_spec(spec_modul)
     spec_modul.loader.exec_module(modul_render)
@@ -748,7 +741,7 @@ def test_gerbang_renderer_memblokir_roster_semantik_yang_melanggar_adab(monkeypa
     import importlib.util
 
     akar = Path(__file__).resolve().parents[1]
-    sumber = akar / "mesin-video" / "papan_buat.py"
+    sumber = akar / "newmotion" / "pipeline" / "produksi.py"
     spec_modul = importlib.util.spec_from_file_location("newmotion_uji_papan_buat_roster", sumber)
     modul_render = importlib.util.module_from_spec(spec_modul)
     spec_modul.loader.exec_module(modul_render)

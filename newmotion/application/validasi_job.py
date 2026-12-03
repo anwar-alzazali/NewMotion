@@ -1,7 +1,7 @@
 """Validasi awal job tanpa menjalankan penjaga genre.
 
 Penjaga tokoh dan dalil dijalankan satu kali oleh gerbang renderer
-(mesin-video/papan_buat.py::jaga_spek), yang memiliki spesifikasi lengkap
+(newmotion.pipeline.validasi::jaga_spek), yang memiliki spesifikasi lengkap
 sebelum aset disematkan. Menjalankannya di sini juga akan menggandakan
 pemeriksaan saat job diteruskan ke renderer melalui subprocess.
 """

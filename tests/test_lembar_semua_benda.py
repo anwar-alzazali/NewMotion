@@ -9,7 +9,7 @@ from newmotion.application.katalog_renderer import katalog
 
 
 AKAR = Path(__file__).resolve().parents[1]
-JALUR = AKAR / "mesin-video" / "papan" / "lembar_semua_benda.py"
+JALUR = AKAR / "newmotion" / "renderer" / "objek" / "lembar_semua_benda.py"
 SPESIFIKASI = importlib.util.spec_from_file_location("lembar_semua_benda", JALUR)
 assert SPESIFIKASI and SPESIFIKASI.loader
 LEMBAR = importlib.util.module_from_spec(SPESIFIKASI)
@@ -37,9 +37,27 @@ def test_rentang_konsep_abstrak_mewakili_keadaan_awal_dan_akhir():
 
 
 def test_penempatan_menggunakan_bbox_agar_benda_muat_di_panel():
-    ukuran = json.loads((AKAR / "newmotion" / "application" / "data" / "ukuran_benda.json").read_text(encoding="utf-8"))
+    ukuran = json.loads((AKAR / "newmotion" / "domain" / "data" / "ukuran_benda.json").read_text(encoding="utf-8"))
     for nama, kotak in ukuran.items():
         x, y, skala = LEMBAR.penempatan(kotak)
         assert skala > 0, nama
         assert max(kotak[2] - kotak[0], kotak[3] - kotak[1]) * skala <= 620.01, nama
         assert isinstance(x, float) and isinstance(y, float)
+
+
+
+def test_data_ukuran_dimiliki_domain_dan_semua_pemakai_sejalur():
+    lokasi = "newmotion/domain/data/ukuran_benda.json"
+    data = AKAR / lokasi
+    assert data.is_file()
+    assert LEMBAR.UKURAN == data
+
+    from newmotion.domain import tata_letak
+
+    assert tata_letak.DATA == data
+    pengukur = (AKAR / "newmotion" / "domain" / "ukur_benda.py").read_text(encoding="utf-8")
+    assert 'KELUARAN = AKAR / "newmotion" / "domain" / "data" / "ukuran_benda.json"' in pengukur
+    for nama in ("test-runtime.yml", "uji-renderer.yml"):
+        alur = (AKAR / ".github" / "workflows" / nama).read_text(encoding="utf-8")
+        assert lokasi in alur, nama
+    assert not (AKAR / "newmotion" / "application" / "data" / "ukuran_benda.json").exists()

@@ -31,16 +31,16 @@ jobs:
           python -m playwright install --with-deps chromium
       - name: Pasang pytest
         run: python -m pip install pytest
-      - name: Uji adapter karakter
-        working-directory: mesin-video/papan
-        run: python -m pytest karakter/test_karakter.py -v
+      - name: Uji kontrak rig karakter NewMotion
+        run: python -m pytest tests/test_rig_tokoh.py tests/test_rig_tokoh_integrasi.py -v
       - name: Periksa prasyarat runtime
         run: newmotion doctor
       - name: Uji kontrak runtime dan CLI
         run: python -m pytest tests/test_runtime.py -v
       - name: Render naskah Yajuj2 dengan karakter gabungan
         run: |
-          newmotion render mesin-video/papan/kisah/yajuj2_visual3_gabungan.json -o yajuj2-visual3-gabungan.mp4
+          mkdir -p hasil
+          newmotion render newmotion/data/kisah/yajuj2_visual3_gabungan.json -o hasil/yajuj2-visual3-gabungan.mp4
       - name: Verifikasi video dan audio
         if: success()
         run: |

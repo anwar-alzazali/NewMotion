@@ -1,0 +1,92 @@
+:root{--navy:#14213d;--orange:#ff7a2f;--cyan:#22c3e6;--kertas:#fbf6ec;--tinta:#2b2b2b;--hijau:#2ea36a;--merah:#c8372d;--abu:#7b6a52}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1080px;height:1920px;overflow:hidden}
+body{font-family:"DejaVu Sans",Arial,sans-serif;position:relative;color:var(--tinta);background:#b98a56}
+/* ---------- latar ---------- */
+#latar{position:absolute;inset:0}
+#latar svg{position:absolute;inset:0;width:100%;height:100%;mix-blend-mode:multiply}
+body.gabus #latar{background:radial-gradient(ellipse at 30% 20%,#d3a56d 0,#b98a56 55%,#9c7143 100%)}
+body.gabus #latar svg{opacity:.55}
+body.gelap #latar{background:radial-gradient(ellipse at 50% 25%,#243a63 0,#14213d 60%,#0b1326 100%)}
+body.gelap #latar svg{opacity:.12}
+body.kertas #latar{background:#f4efe3;background-image:linear-gradient(#e6dfcf 1px,transparent 1px),linear-gradient(90deg,#e6dfcf 1px,transparent 1px);background-size:54px 54px}
+body.kertas #latar svg{opacity:.1}
+body.biru #latar{background:linear-gradient(160deg,#1c5d99 0,#0f3a6b 60%,#0a2a50 100%)}
+body.biru #latar svg{opacity:.1}
+#papan{position:absolute;inset:0}
+#atas{position:absolute;left:0;top:0;width:1080px;height:330px}
+#isi{position:absolute;left:60px;top:330px;width:960px;height:1010px}
+#isi-dalam{width:960px;display:flex;flex-direction:column;align-items:center;gap:26px;transform-origin:50% 0}
+#bawah{position:absolute;left:60px;top:1350px;width:960px;display:flex;flex-direction:column;align-items:center;gap:20px}
+.k{will-change:transform,opacity}
+em{font-style:italic;color:var(--orange);font-family:"DejaVu Serif",Georgia,serif}
+/*__KOMPONEN_UI__*/
+/* ---------- warna teks otomatis per tema (gaya bersama) ---------- */
+body{--fg:#2b2b2b}
+body.gelap,body.biru{--fg:#fff}
+.kartu,.jendela,.form,.grafik,.ponsel .layar,.band>div,.tabel,.notif.terang{--fg:#2b2b2b}
+.teks,.titik-t,.baris-c,.angka .lb,.jam .lb,.prog .lb,.ikonbesar .lb,.jam .j,.titik-t b{color:var(--fg)}
+.teks.kecil{color:var(--fg);opacity:.72}
+.angka .lb,.jam .lb{opacity:.85}
+.kartu .baris-c,.kartu .teks,.jendela .baris-c{color:#2b2b2b}
+.ikonbesar .lb{color:var(--fg)}
+em{font-style:italic;color:var(--orange);font-family:"DejaVu Serif",Georgia,serif}
+/* ---------- tata letak: isi dipusatkan vertikal, efek ---------- */
+#isi{display:flex;flex-direction:column;justify-content:center}
+#isi-dalam{transform-origin:50% 50%}
+#kamera{position:absolute;inset:0;transform-origin:50% 45%}
+#dekor{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#dekor i{position:absolute;border-radius:50%;display:block}
+#dekor .serpih{border-radius:6px;box-shadow:0 8px 14px rgba(40,25,10,.28)}
+#fx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:50}
+#fx i{position:absolute;left:0;top:0;display:block;will-change:transform,opacity}
+#kilat{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:60}
+#papan{transform-origin:50% 45%}
+
+/* ---------- adegan, peta, subtitle, tokoh ---------- */
+body.putih #latar{background:#fbfbf8;background-image:linear-gradient(#ececE6 2px,transparent 2px),linear-gradient(90deg,#ececE6 2px,transparent 2px);background-size:60px 60px}
+body.putih #latar svg{opacity:.05}
+.adegan{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;visibility:hidden}
+.adegan-dalam{width:960px;display:flex;flex-direction:column;align-items:center;gap:30px;transform-origin:50% 50%}
+.peta{position:absolute;left:0;right:0;top:215px;display:flex;justify-content:center;gap:18px}
+.peta .tab{display:flex;flex-direction:column;align-items:center;min-width:250px;padding:12px 20px 14px;border:5px solid #1b1b1b;border-radius:18px;background:#fff;color:#1b1b1b;box-shadow:0 6px 0 #1b1b1b;opacity:.0}
+.peta .tab b{font-size:40px;line-height:1}
+.peta .tab span{font-size:30px;font-weight:700;margin-top:4px;white-space:nowrap}
+.peta .tab.on{background:#ffd23f}
+.peta.banyak{gap:10px}.peta.banyak .tab{min-width:0;width:190px;padding:10px 8px 12px}.peta.banyak .tab span{font-size:26px}
+.sub{position:absolute;left:50%;top:1370px;width:940px;transform:translateX(-50%);text-align:center;font-size:60px;font-weight:800;line-height:1.3;transform-origin:50% 50%}
+.sub span{display:inline-block;padding:2px 10px;border-radius:12px;margin:2px 0}
+.sub .lalu{color:#1b1b1b;text-shadow:0 0 8px #fff,0 0 3px #fff}
+.sub .kini{color:#1b1b1b;background:#ffd23f;box-shadow:0 5px 0 rgba(0,0,0,.18)}
+.sub .nanti{color:#9a9a9a;text-shadow:0 0 8px #fff}
+body.gabus .sub .lalu,body.gelap .sub .lalu,body.biru .sub .lalu{color:#fff;text-shadow:0 3px 8px rgba(0,0,0,.7)}
+body.gabus .sub .nanti,body.gelap .sub .nanti,body.biru .sub .nanti{color:rgba(255,255,255,.55);text-shadow:0 3px 8px rgba(0,0,0,.6)}
+.tokoh{position:absolute;left:44px;top:1500px;width:250px;height:250px;border-radius:50%;overflow:hidden;border:7px solid #1b1b1b;box-shadow:0 8px 0 #1b1b1b,0 14px 30px rgba(0,0,0,.25);background:#efe3cc;transform-origin:50% 100%}
+.tokoh img{width:100%;height:100%;object-fit:cover;display:block}
+
+.sub{top:1352px}
+.tokoh{top:1540px;width:230px;height:230px}
+
+
+/* ---------- gambar & latar foto per adegan ---------- */
+#latar-adegan{position:absolute;inset:0;overflow:hidden}
+.bg-adegan{position:absolute;inset:0}
+.bg-adegan img{width:100%;height:100%;object-fit:cover;transform-origin:50% 50%}
+.bg-adegan .redup{position:absolute;inset:0}
+.sub.sub-kotak{background:rgba(11,39,51,.86);border-radius:26px;padding:14px 24px;left:60px;right:60px;width:auto;box-sizing:border-box;transform:none!important}
+.sub.sub-kotak .lalu{color:#fff;text-shadow:none}
+.sub.sub-kotak .nanti{color:rgba(255,255,255,.55);text-shadow:none}
+.sub.sub-kotak .kini{color:#0B2733;background:#FFD23F}
+
+
+.mulut-t{position:absolute;transform:translate(-50%,-50%);aspect-ratio:100/60;pointer-events:none}
+.mulut-t svg{width:100%;height:100%;overflow:visible}
+.mulut-t .tutup-kulit{fill:var(--kulit)}
+.mulut-t .m0{fill:none;stroke:var(--bibir);stroke-width:5;stroke-linecap:round}
+.mulut-t .m1{fill:#3a1414;stroke:var(--bibir);stroke-width:3;display:none}
+.mulut-t .m2{display:none}
+.mulut-t .m2 path{fill:#3a1414;stroke:var(--bibir);stroke-width:3}
+.mulut-t .lidah{fill:#d9646a}
+.mulut-t.s1 .m0,.mulut-t.s2 .m0{display:none}
+.mulut-t.s1 .m1{display:inline}
+.mulut-t.s2 .m2{display:inline}

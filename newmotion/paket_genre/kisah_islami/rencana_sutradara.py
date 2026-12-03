@@ -26,15 +26,15 @@ import unicodedata
 from collections.abc import Mapping
 from typing import Any
 
-from newmotion.application.katalog_renderer import katalog_subjek
-from newmotion.application.katalog_suara import (
+from newmotion.domain.katalog_renderer import katalog_subjek
+from newmotion.domain.katalog_suara import (
     INTONASI,
     KERAS,
     VOL_SUASANA,
     berkas,
     katalog_suara,
 )
-from newmotion.application.kemampuan_tokoh import HADAP, SUKU, gerak_sah, kemampuan
+from newmotion.domain.kemampuan_tokoh import HADAP, SUKU, gerak_sah, kemampuan
 
 from .pengarah_subjek import _properti_benda
 
@@ -70,7 +70,7 @@ def validasi_rencana(rencana: Any, narasi_beat: list[str]) -> list[str]:
         return ["rencana harus objek JSON"]
     g: list[str] = []
     kat = katalog_subjek()
-    from newmotion.application.kebutuhan_renderer import validasi_kebutuhan
+    from newmotion.domain.kebutuhan_renderer import validasi_kebutuhan
 
     g.extend(validasi_kebutuhan(rencana.get("belum_ada"), label="belum_ada"))
     for kebutuhan in rencana.get("belum_ada", []) if isinstance(rencana.get("belum_ada"), list) else []:

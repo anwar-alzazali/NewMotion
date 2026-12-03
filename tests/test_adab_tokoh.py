@@ -96,7 +96,7 @@ def test_genre_lain_tidak_menerapkan_penjaga_tokoh_kisah_islami(tmp_path):
 
 
 def test_penjaga_format_lama_menolak_siluet_sahabat_dan_pilar_malaikat():
-    from newmotion.paket_genre.kisah_islami.penjaga_tokoh_legacy import periksa_tokoh_suci
+    from newmotion.paket_genre.kisah_islami.penjaga_tokoh import periksa_tokoh_suci
 
     sahabat = {"cerita": {"shot": [{"boneka": [{"nama": "Abu Bakar", "gaya": "siluet"}]}]}}
     malaikat = {"isi": [{"jenis": "nur", "nama": "Malaikat Jibril"}]}
@@ -137,7 +137,7 @@ def test_penjaga_adab_format_lama_dipanggil_melalui_kait_paket():
     ],
 )
 def test_kategori_nur_mengenali_nama_tokoh_dengan_batas_kata(nama, kategori):
-    from newmotion.paket_genre.kisah_islami.penjaga_tokoh_legacy import _kategori_nur
+    from newmotion.paket_genre.kisah_islami.penjaga_tokoh import _kategori_nur
 
     assert _kategori_nur(nama) == kategori
 
@@ -300,3 +300,31 @@ def test_kerumunan_tidak_otomatis_dilarang_hanya_karena_nabi_disebut():
         },
     }
     assert periksa_adab_tokoh(papan) == []
+
+
+
+
+def test_penjaga_format_lama_diperiksa_tanpa_mengimpor_shim(monkeypatch):
+    from newmotion.paket_genre.kisah_islami import penjaga_tokoh
+
+    asli = penjaga_tokoh.periksa_tokoh_suci
+    dipanggil = []
+
+    def rekam(rencana):
+        dipanggil.append(rencana)
+        return asli(rencana)
+
+    monkeypatch.setattr(penjaga_tokoh, "periksa_tokoh_suci", rekam)
+    rencana = {
+        "cerita": {
+            "shot": [
+                {"boneka": [{"nama": "Abu Bakar", "gaya": "siluet"}]}
+            ]
+        }
+    }
+
+    temuan = penjaga_tokoh.periksa_adab_tokoh(rencana)
+
+    assert dipanggil == [rencana]
+    assert temuan
+    assert all(item.kode == "TOKOH_SAKRAL_FORMAT_LAMA" for item in temuan)

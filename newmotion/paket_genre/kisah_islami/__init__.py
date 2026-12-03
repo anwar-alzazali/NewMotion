@@ -29,10 +29,4 @@ def buat_paket() -> PaketGenre:
         penjaga_dalil=periksa_dalil,
         panduan_gaya="newmotion.paket_genre.kisah_islami.PANDUAN_GAYA.md",
         modul_dalil="newmotion.paket_genre.kisah_islami.dalil",
-        modul_legacy={
-            "pengarah": "mesin-video/papan/direktur.py",
-            "arah_visual": "mesin-video/papan/arah_visual.py",
-            "penjaga_dalil": "mesin-video/papan/penjaga_dalil.py",
-            "penjaga_tokoh_suci": "mesin-video/papan/penjaga_tokoh_suci.py",
-        },
     )

@@ -156,27 +156,41 @@ def test_kontinuitas_lolos_bila_awal_shot_menyambung_akhir_sebelumnya():
 def test_renderer_mendukung_pengendara_terikat_dan_lepas_saat_jatuh():
     from pathlib import Path
 
-    sumber = (Path(__file__).parents[1] / "mesin-video" / "papan" / "cerita.js").read_text(encoding="utf-8")
-    assert "b.kendaraan_id" in sumber
+    akar = Path(__file__).resolve().parents[1]
+    komposisi = akar / "newmotion" / "renderer" / "komposisi"
+    sumber = (komposisi / "cerita_panggung.js").read_text(encoding="utf-8")
+    kait = (komposisi / "cerita_kait.js").read_text(encoding="utf-8")
+    pose = (Path(__file__).resolve().parents[1] / "newmotion" / "renderer" / "tokoh" / "cerita_pose.js").read_text(encoding="utf-8")
+    # Status lepas dan integrasi kendaraan tetap di renderer; pose berkendara dimiliki modul pose.
+    assert "b.kendaraan_id" in kait
     assert "b.lepas_kendaraan_at" in sumber
-    assert "mengendarai_motor:" in sumber
+    assert "mengendarai_motor:" in pose
+    assert "kaitDunia(S, b, tl, d)" in sumber
 
 
 def test_pengendara_menghadap_samping_dan_memegang_setang():
     akar = Path(__file__).resolve().parents[1]
     cerita = __import__("json").loads((akar / "tests/data/adegan_uji_visual.json").read_text())["cerita"]
-    sumber = (akar / "mesin-video/papan/cerita.js").read_text()
+    sumber = (akar / "newmotion/renderer/komposisi/cerita_panggung.js").read_text()
+    pose = (akar / "newmotion/renderer/tokoh/cerita_pose.js").read_text()
+    wajah = (akar / "newmotion/renderer/tokoh/cerita_wajah.js").read_text()
     for indeks in (0, 1, 2):
         pengendara = next(b for b in cerita["shot"][indeks]["boneka"] if b["id"] == 1)
         assert pengendara["profil"] == "kanan"
     assert 'b.profil === "kanan"' in sumber
     assert "profilMotor: (b.profil ===" in sumber
     # 27 Nov: tangan & kaki pengendara menempel ke titik kait motor (IK), diukur uji_tokoh A6
-    assert 'motor: { sudut: "samping"' in sumber and "ik2(S, q, 85, 80, false)" in sumber
-    assert 'M -30 ${-396 + nafas} Q 22 ${-420 + nafas}' in sumber
-    assert "Kaki tampak samping umum" in sumber  # 27 Nov: kaki samping dipetakan dari pose, bukan titik tetap
-    assert 'M -4 ${-414 + nafas} L 34 ${-414 + nafas}' in sumber
-    assert 'S = o.profilMotor ? [34 + (sg < 0 ? -8 : 8)' in sumber
+    kait = (akar / "newmotion/renderer/komposisi/cerita_kait.js").read_text()
+    # Konfigurasi titik kait dan solver IK berada di modul baru; renderer tetap memakainya.
+    assert 'motor: { sudut: "samping"' in kait
+    rig = (akar / "newmotion/renderer/tokoh/cerita_rig.js").read_text(encoding="utf-8")
+    assert "function ik2(" not in kait
+    assert "function ik2(A, P, l1, l2, atas)" in rig
+    assert "ik2(H, F0, 104, 100, true)" in pose
+    assert 'M -30 ${-396 + nafas} Q 22 ${-420 + nafas}' in pose
+    assert "Kaki tampak samping umum" in pose  # 27 Nov: kaki samping dipetakan dari pose, bukan titik tetap
+    assert 'M -4 ${-414 + nafas} L 34 ${-414 + nafas}' in wajah
+    assert 'S = o.profilMotor ? [34 + (sg < 0 ? -8 : 8)' in pose
 
 
 
@@ -227,7 +241,7 @@ def test_periksa_penataan_panggung_mendeteksi_perubahan_arah_tanpa_putar_balik()
 
 
 def test_papan_buat_mengintegrasikan_penataan_panggung_otomatis():
-    sumber = (Path(__file__).parents[1] / "mesin-video" / "papan_buat.py").read_text(encoding="utf-8")
+    sumber = (Path(__file__).parents[1] / "newmotion" / "pipeline" / "validasi.py").read_text(encoding="utf-8")
     assert "rencanakan_penataan_panggung(cerita)" in sumber
     assert 'if cerita.get("penataan_panggung_otomatis")' in sumber
 

@@ -17,7 +17,7 @@ def buat_parser():
     parser.add_argument("--profil", choices=("development", "test", "production", "worker"))
     perintah = parser.add_subparsers(dest="perintah", required=True)
     perintah.add_parser("doctor", help="Periksa prasyarat runtime")
-    render = perintah.add_parser("render", help="Render spesifikasi melalui mesin-video lama")
+    render = perintah.add_parser("render", help="Render spesifikasi melalui pipeline NewMotion")
     render.add_argument("spesifikasi", help="Berkas spesifikasi JSON")
     render.add_argument("-o", "--keluaran", required=True, help="Lokasi MP4 keluaran")
     render.add_argument("--naskah", action="store_true", help="Arahkan naskah menjadi papan kisah melalui sutradara inti sebelum render")

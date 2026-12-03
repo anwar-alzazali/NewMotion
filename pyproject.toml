@@ -25,7 +25,16 @@ newmotion = "newmotion.cli:main"
 include = ["newmotion*"]
 
 [tool.setuptools.package-data]
-newmotion = ["paket_genre/*/skill/*.md", "application/data/*.json"]
+newmotion = [
+  "paket_genre/*/skill/*.md",
+  "application/data/*.json",
+  "data/kisah/*",
+  "aset/font/*",
+  "aset/suara/*",
+  "audio_manual/**/*",
+  "renderer/*/*.js",
+  "renderer/*/*.css",
+]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

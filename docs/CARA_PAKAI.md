@@ -1,7 +1,6 @@
 # Cara pakai NewMotion
 
-Ada dua jalur membuat video. Keduanya lewat bot Telegram **Mesin KONTEN**, dan keduanya berakhir di
-render yang sama (`mesin-video/papan/cerita.js`), penjaga adab yang sama, dan `periksa.py` yang sama.
+Ada dua jalur membuat video. Keduanya lewat bot Telegram **Mesin KONTEN** dan berakhir pada pipeline produksi NewMotion (`newmotion/pipeline/`), renderer kanonis (`newmotion/renderer/`), penjaga genre yang sama, dan pemeriksaan hasil NewMotion (`newmotion/application/periksa.py`). Runtime NewMotion tidak memerlukan direktori `mesin-video/`.
 
 | | Jalur hibrida (LLM) | Jalur manual (tanpa LLM) |
 |---|---|---|
@@ -38,9 +37,9 @@ tangkapan layar komentar (tanpa keterangan atau `k ...`) = usulan balasan koment
      sesi chat baru, tempel prompt, isi topik/naskah. Simpan jawabannya sebagai `<nama>.json`.
    - **AI yang bisa mengakses GitHub:** pakai prompt B di `docs/PROMPT_JSON_LENGKAP.md`; AI menaruh JSON di
      branch `video/<nama>`, menjalankan render sendiri, dan membuka PR ke main tanpa merge.
-2. Kirim berkas `.json` ke bot (atau, untuk JSON yang sudah ada di `mesin-video/papan/kisah/`, ketik `/papan <nama>`).
+2. Kirim berkas `.json` ke bot (atau, untuk JSON yang sudah ada di `newmotion/data/kisah/`, ketik `/papan <nama>`).
 3. Mesin membuat narasi dari kolom `narasi` tiap shot (satu permintaan ElevenLabs), mengisi waktu shot dari
-   rekaman, merender, menjalankan `periksa.py`, lalu mengirim lembar kontak + video + hasil periksa.
+   rekaman, merender, menjalankan `newmotion/application/periksa.py`, lalu mengirim lembar kontak + video + hasil periksa.
 4. Revisi visual: ubah JSON tanpa mengubah teks narasi lalu kirim ulang → narasi lama dipakai ulang, tanpa biaya.
 
 Format lengkap dan resep tokoh: `docs/FORMAT_PAPAN_MANUAL.md`.

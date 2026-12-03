@@ -4,7 +4,7 @@ on:
   workflow_dispatch:
     inputs:
       spek:
-        description: "Jalur papan di repo, mis. mesin-video/papan/kisah/mahsyar1.json atau antrean/<id>/papan_manual.json"
+        description: "Jalur papan di repo, mis. newmotion/data/kisah/mahsyar1.json atau antrean/<id>/papan_manual.json"
         required: true
         type: string
       kirim:
@@ -65,7 +65,7 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          if [[ "$SPEK" == antrean/* ]]; then a="$(dirname "$SPEK")/audio"; else a="mesin-video/audio_manual/$(basename "$SPEK" .json)_auto"; fi
+          if [[ "$SPEK" == antrean/* ]]; then a="$(dirname "$SPEK")/audio"; else a="newmotion/audio_manual/$(basename "$SPEK" .json)_auto"; fi
           c="$(dirname "$SPEK")/ciri.json"
           [[ -d "$a" || -f "$c" ]] || exit 0
           git config user.name "github-actions[bot]"

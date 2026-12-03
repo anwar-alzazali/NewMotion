@@ -16,9 +16,9 @@ import re
 from collections.abc import Mapping
 from typing import Any
 
-from newmotion.application.katalog_renderer import katalog_subjek
-from newmotion.application.katalog_suara import INTONASI, KERAS, katalog_suara
-from newmotion.application.kemampuan_tokoh import HADAP, SUKU, gerak_sah, kemampuan
+from newmotion.domain.katalog_renderer import katalog_subjek
+from newmotion.domain.katalog_suara import INTONASI, KERAS, katalog_suara
+from newmotion.domain.kemampuan_tokoh import HADAP, SUKU, gerak_sah, kemampuan
 
 from .rencana_sutradara import (
     AKSEN,

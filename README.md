@@ -38,16 +38,31 @@ tampil di layar. Label AI aktif saat unggah; tanpa watermark. Rinciannya di `doc
 
 ## Struktur kode
 
+Renderer dan pipeline produksi kanonis berada di NewMotion. Direktori `mesin-video/` masih tersimpan
+sebagai arsip referensi, fixture, dan bahan historis; **bukan dependensi runtime NewMotion**.
+
 ```
-bot/                     Worker Telegram (deploy otomatis dari main)
-mesin-video/             renderer (papan/cerita.js), papan_buat.py, periksa.py, aset, papan kisah referensi
+bot/                              Worker Telegram
 newmotion/
-  infrastructure/llm.py  pemanggil LLM bersama (model per tahap: config/model.toml)
-  application/           antrean naskah, pratinjau, produksi final, jalur manual, statistik, katalog, tata letak
-  paket_genre/kisah_islami/  skill LLM, sutradara, penjaga adab, verifikasi dalil, narasi
-antrean/<id>/            status, naskah, rencana, papan, audio, statistik tiap video
-.github/workflows/       semua manual atau dipicu bot (naskah, visual, final, manual, uji)
+  application/                    use case dan orkestrasi
+  domain/                         kontrak, katalog, validator, algoritme generik
+  paket_genre/                    kebijakan dan strategi per genre
+    kisah_islami/                 sutradara, penjaga adab/dalil, narasi
+  renderer/                       renderer visual vektor
+    latar/ objek/ tokoh/
+    komposisi/ kamera/ teks/ efek/
+    komponen_ui/
+  pipeline/                       HTML, frame, audio, subtitle, MP4
+  infrastructure/                 LLM, TTS, layanan dan adapter
+  data/kisah/                     papan kisah kanonis
+antrean/<id>/                      status, naskah, rencana, papan, audio, statistik
+.github/workflows/                 CI dan alur manual/bot
+mesin-video/                       arsip referensi/fixture; bukan runtime
 ```
+
+Peta pemindahan fisik dan bukti penutupan seluruh kelompok ada di
+[`docs/PETA_MIGRASI_RENDERER.md`](docs/PETA_MIGRASI_RENDERER.md). Ketergantungan runtime pada
+`mesin-video/` diputus melalui MR-07E (PR #145); bukti MP4 mandiri dan CI tercatat di log penutupan.
 
 ## Menjalankan lokal
 
@@ -58,9 +73,9 @@ python -m pip install -e '.[uji,render]'
 python -m playwright install chromium
 python -m pytest -q                                   # uji (tanpa LLM/TTS sungguhan)
 node --test bot/*.test.mjs                            # uji bot
-python mesin-video/papan_buat.py mesin-video/papan/kisah/mahsyar1.json -o mahsyar1.mp4
-python -m newmotion.application.jalur_manual mesin-video/papan/kisah/mahsyar1.json -o hasil.mp4
-python mesin-video/papan/uji_tokoh.py -o /tmp/uji_tokoh    # uji anatomi tokoh (Lapis A)
+python -m newmotion.pipeline.produksi newmotion/data/kisah/mahsyar1.json -o mahsyar1.mp4
+python -m newmotion.application.jalur_manual newmotion/data/kisah/mahsyar1.json -o hasil.mp4
+python -m newmotion.renderer.tokoh.uji_tokoh -o /tmp/uji_tokoh    # uji anatomi tokoh (Lapis A)
 ```
 
 ## Ketentuan bahasa
