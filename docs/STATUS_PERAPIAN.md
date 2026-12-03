@@ -5,6 +5,7 @@ kriteria selesai, dan pembatalan ada di `docs/TUGAS_GPT.md`.
 PR #96 adalah PR dokumentasi perencanaan historis; bukan bukti pelaksanaan tugas teknis.
 
 | Nomor | Tugas | Status | PR | Tanggal | Log |
+| Komponen | Reptil laut raksasa mosasaurus (berenang dan menerkam) | DIKERJAKAN | menunggu PR | 3 Des 2026 | `docs/log_kerja/2026-12-03-tugas-komponen-mosasaurus.md` |
 |---:|---|---|---|---|---|
 | 10 | Frame acuan menyeluruh semua kategori renderer | SELESAI | #97 | 29 Nov 2026 | `docs/log_kerja/2026-11-30-tugas-10-penutupan-audit.md` |
 | 12 | Satu katalog kanonis kemampuan karakter dengan kolom jenis | SELESAI | #99 | 29 Nov 2026 | `docs/log_kerja/2026-11-29-1340-tugas-12-katalog-kemampuan.md` |

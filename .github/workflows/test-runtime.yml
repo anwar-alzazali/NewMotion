@@ -294,6 +294,7 @@ jobs:
           print("Pengecualian 26F: " + ", ".join(sorted(PENGECUALIAN_26F)))
           PY
           python -m newmotion.renderer.objek.lembar_benda_baru || true
+          python -m newmotion.renderer.objek.lembar_mosasaurus
           python -m newmotion.renderer.objek.lembar_konsep_abstrak
           python - <<'PY'
           import json, os
@@ -336,6 +337,7 @@ jobs:
             hasil/lembar_tokoh_anak_berpeci.png
             hasil/uji_tokoh/laporan.json
             hasil/pustaka-benda-baru.png
+            hasil/mosasaurus/*.png
             hasil/konsep-abstrak.png
             hasil/komponen-draf/*.png
             hasil/komponen-draf/*-laporan.json

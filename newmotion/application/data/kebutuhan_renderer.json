@@ -34,6 +34,23 @@
         "pemeriksa"
       ],
       "status": "menunggu"
+    },
+    "mosasaurus": {
+      "nama": "mosasaurus (reptil laut raksasa)",
+      "jumlah": 1,
+      "contoh": [
+        {
+          "kisah": "asteroid90",
+          "beat": 4,
+          "alasan": "Membutuhkan reptil laut pemburu yang dapat berenang dan menerkam sebagai benda bergerak, bukan hanya lukisan latar.",
+          "bukti": "Di lautan, reptil raksasa bernama mosasaurus memburu mangsanya.",
+          "dicatat": "2026-12-03T12:30:00+00:00"
+        }
+      ],
+      "sumber": [
+        "pembuat_komponen"
+      ],
+      "status": "dibuat"
     }
   }
 }
