@@ -49,3 +49,18 @@ Pratinjau dibuat tanpa narasi/TTS dan tanpa berkas suara/rekaman. Produksi suara
 - Percobaan ketiga: workflow pratinjau run #8 (`47038590303`) sedang berjalan pada saat log ini diperbarui. Workflow runtime `47038597713` juga sedang berjalan.
 - PR #155 tetap DRAF dan belum di-merge. Persetujuan visual dan merge komponen menunggu pemilik.
 - Tidak ada klaim pengiriman Telegram berhasil sampai run #8 selesai dengan sukses.
+
+## Audit setelah pemilik menolak kualitas visual
+
+Run #8 (`47038590303`) **gagal sebelum pengiriman Telegram**. Pemeriksaan visual menemukan hook 32 px, teks di bawah 44 px, dan sejumlah teks melewati batas zona aman. Tidak ada pratinjau yang disetujui.
+
+Uji runtime pada commit sebelumnya juga gagal: 645 lulus, 1 gagal. Kegagalan yang terlihat adalah inventaris benda lama belum menerima entri baru `piring`; langkah pembuktian MP4 tanpa direktori `mesin-video` tidak dijalankan karena tes Python berhenti lebih dahulu.
+
+Revisi storyboard:
+- Mengaktifkan akting hidup (`hidup: true`) agar tokoh memakai kedipan, lirikan, napas, dan reaksi.
+- Membetulkan lintasan adegan berjalan: kedua tokoh menghadap kanan dan koordinat x bertambah, bukan berkurang.
+- Menambahkan jadwal pose, ekspresi, arah mata, dan reaksi bertahap pada adegan ayah, anak, serta lelaki tua.
+- Menambahkan aksi mendekat, mengulurkan tangan, menerima roti, dan perubahan ekspresi.
+- Menghilangkan stempel kecil, menghapus label judul 32 px, dan menjadikan hook pertama tampil sejak detik 0 dengan ukuran 140 px; teks adegan lain dibatasi 56 px.
+
+Ditambahkan `tests/test_piring_tersisa.py` untuk memeriksa arah lintasan, urutan aksi-reaksi, perpindahan roti, dan gerbang senyap. Workflow pratinjau menjalankan tes ini sebelum render. Semua hasil masih menunggu bukti render aktual dan penilaian visual manusia.
