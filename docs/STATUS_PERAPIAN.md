@@ -68,9 +68,10 @@ Pekerjaan yang belum memenuhi kriteria selesai tidak lagi tercantum sebagai tuga
 ## Snapshot konsolidasi repository (3 Desember 2026)
 
 - PR #152 (penutupan 26G) **merged** ke `gpt/integrasi`; hasil 26G hanya mencakup integrasi motor yang terukur. Kursi/sofa dan dorong mobil tetap backlog.
-- PR #153 adalah satu-satunya PR terbuka pada saat snapshot ini dibuat; targetnya menggabungkan `gpt/integrasi` ke `main`.
-- Pada HEAD PR #153 `39c2d8faa005ddd420ce17e696150b1fabe5c318`, lima workflow sukses; workflow runtime masih berjalan. Status akhir PR/CI harus dibaca ulang langsung dari GitHub sebelum merge.
-- Branch selain `main` belum dihapus. Penghapusan hanya dilakukan setelah PR #153 merged dan CI pada `main` lulus.
+- PR #153 **merged** pada 3 Desember 2026 dengan merge commit `512bcb23094be909da834ca7211d319f5c6ae3cc`; metode merge mempertahankan lima commit unik yang sebelumnya hanya ada di `main`.
+- Enam workflow pada HEAD PR `33f02184c5c348d8aac7f7c5a6832eb167c9823a` seluruhnya sukses: runtime, pembuat karakter, kontrak JSON, adab, verifikasi dalil, dan bot Telegram. Workflow bot pascamerge pada commit merge juga sukses (run #312).
+- PR terbuka: **0** (diperiksa setelah merge).
+- Branch historis masih ada. Runtime workflow tidak otomatis berjalan pada push `main` menurut pemicu `test-runtime.yml`; pemeriksaan runtime pascamerge masih perlu dijalankan sebelum menghapus branch.
 
 ## Aturan pembaruan
 
