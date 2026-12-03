@@ -1,0 +1,48 @@
+"""Kontrak gerak dan interaksi papan Piring yang Selalu Tersisa."""
+
+import json
+from pathlib import Path
+
+
+AKAR = Path(__file__).resolve().parents[1]
+PAPAN = AKAR / "newmotion" / "data" / "kisah" / "piring_tersisa.json"
+
+
+def test_perjalanan_tokoh_bergerak_searah_dengan_orientasi_hadap():
+    spek = json.loads(PAPAN.read_text(encoding="utf-8"))
+    jalan = spek["cerita"]["shot"][2]["boneka"]
+    assert spek["hidup"] is True
+    for tokoh in jalan:
+        assert tokoh["profil"] == "kanan"
+        lintasan = tokoh["x"]
+        assert lintasan[0][1] < lintasan[-1][1], (
+            f"{tokoh['npc']} menghadap kanan tetapi lintasannya bergerak ke kiri"
+        )
+        assert tokoh["pose"][0] == [0, "jalan"]
+        assert tokoh["pose"][-1][1] == "berdiri"
+
+
+def test_adegan_mengandung_aksi_reaksi_dan_perpindahan_objek():
+    spek = json.loads(PAPAN.read_text(encoding="utf-8"))
+    shot = spek["cerita"]["shot"]
+    ayah, anak = shot[1]["boneka"]
+    assert len(ayah["pose"]) >= 3
+    assert anak["reaksi"]
+    ayah_tua = shot[3]["boneka"][1]
+    assert [aksi for _, aksi in ayah_tua["pose"] if isinstance(aksi, str)] == [
+        "duduk", "ulurkan", "pegang_roti", "duduk"
+    ]
+    roti = next(b for b in shot[3]["benda"] if b["jenis"] == "roti")
+    assert roti["x"][0][1] > roti["x"][-1][1]
+    assert shot[4]["boneka"][0]["wajah"][0][1] == "lelah"
+    assert shot[4]["boneka"][0]["wajah"][-1][1] == "senang"
+
+
+def test_pratinjau_tetap_senyap_dan_hook_mudah_dibaca():
+    spek = json.loads(PAPAN.read_text(encoding="utf-8"))
+    assert not spek.get("suara") and not spek.get("rekaman")
+    assert spek["musik"] is False and spek["volume_efek"] == 0
+    assert spek["stempel"] is False
+    hook = spek["cerita"]["shot"][0]["teks"][0]
+    assert hook["at"] == 0
+    assert hook["ukuran"] >= 120
