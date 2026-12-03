@@ -182,13 +182,13 @@ def _env() -> dict:
     return env
 
 
-def jalankan(p: Path, video: Path, *, tts_fn=None) -> dict:
+def jalankan(p: Path, video: Path, *, tts_fn=None, tanpa_suara: bool = False) -> dict:
     """Render + periksa. Mengembalikan ringkasan; 'lulus' False bila ada GAGAL teknis/batas wajib."""
     kerja = video.parent / (video.stem + "_periksa")
     kerja.mkdir(parents=True, exist_ok=True)
     papan, ada_narasi = siapkan(p, tts_fn=tts_fn)
     html = video.with_suffix(".html")
-    r = render_papan(papan, video, html=html, capture_output=True, check=False)
+    r = render_papan(papan, video, html=html, tanpa_suara=tanpa_suara, capture_output=True, check=False)
     if r.returncode != 0 or not video.is_file():
         return {"lulus": False, "tahap": "render", "laporan": (r.stderr or r.stdout)[-1500:], "periksa": str(kerja)}
     perintah = [sys.executable, str(NEW_MOTION / "application" / "periksa.py"), str(video), "--html", str(html), "--spek", str(papan), "-o", str(kerja)]
@@ -196,7 +196,7 @@ def jalankan(p: Path, video: Path, *, tts_fn=None) -> dict:
         perintah.append("--tanpa-audio")
     c = subprocess.run(perintah, cwd=AKAR, env=_env(), capture_output=True, text=True, check=False)
     baris = [b for b in c.stdout.splitlines() if b.startswith(("GAGAL", "PERIKSA"))]
-    return {"lulus": c.returncode == 0, "tahap": "periksa", "ada_narasi": ada_narasi,
+    return {"lulus": c.returncode == 0, "tahap": "periksa", "ada_narasi": ada_narasi, "tanpa_suara": tanpa_suara,
             "laporan": "\n".join(baris) or "semua butir LOLOS", "periksa": str(kerja)}
 
 
@@ -267,6 +267,7 @@ def main() -> None:
     ap.add_argument("--bekal", action="store_true", help="cetak format + katalog terbaru untuk sesi chat penulis JSON")
     ap.add_argument("-o", help="berkas MP4 keluaran")
     ap.add_argument("--kirim", action="store_true", help="kirim hasil ke Telegram")
+    ap.add_argument("--tanpa-suara", action="store_true", help="render MP4 tanpa trek audio; cocok untuk pratinjau visual")
     a = ap.parse_args()
     if a.bekal:
         print(bekal())
@@ -277,7 +278,7 @@ def main() -> None:
     try:
         p = jalur_spek(a.spek)
         video = Path(a.o or Path(os.environ.get("RUNNER_TEMP", "/tmp")) / f"manual-{nama}.mp4")
-        hasil = jalankan(p, video)
+        hasil = jalankan(p, video, tanpa_suara=a.tanpa_suara)
     except Exception as e:  # noqa: BLE001 - semua kegagalan dilaporkan ke pemilik lewat Telegram
         if a.kirim:
             kirim_pesan(f"❌ Jalur manual {nama}: {e}")
