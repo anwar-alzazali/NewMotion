@@ -6,6 +6,7 @@ on:
     paths:
       - "newmotion/data/kisah/piring_tersisa.json"
       - "newmotion/renderer/objek/cerita_benda.js"
+      - "newmotion/application/jalur_manual.py"
       - ".github/workflows/pratinjau-piring-tersisa.yml"
   workflow_dispatch:
 
@@ -44,10 +45,13 @@ jobs:
           p = Path("newmotion/data/kisah/piring_tersisa.json")
           s = json.loads(p.read_text(encoding="utf-8"))
           shots = s.get("cerita", {}).get("shot", [])
-          assert shots, "Papan tidak memiliki shot"
+          assert len(shots) == 7, f"Harus ada 7 shot, ditemukan {len(shots)}"
+          assert all(isinstance(x.get("at"), (int, float)) for x in shots), "Setiap shot harus memiliki waktu mulai at"
+          assert [x["at"] for x in shots] == sorted(x["at"] for x in shots), "Waktu mulai shot harus berurutan"
+          assert s.get("durasi", 0) >= shots[-1]["at"] + 7, "Durasi total harus mencakup adegan terakhir"
           assert all(not x.get("narasi") for x in shots), "Pratinjau harus tanpa narasi/TTS"
           assert not s.get("suara") and not s.get("rekaman"), "Pratinjau harus tanpa berkas audio"
-          print(f"{len(shots)} shot; tidak ada narasi, TTS, suara, atau rekaman.")
+          print(f"{len(shots)} shot, durasi {s['durasi']} detik; tidak ada narasi, TTS, suara, atau rekaman.")
           PY
       - name: Render, periksa, dan kirim pratinjau ke Telegram
         env:
@@ -55,7 +59,9 @@ jobs:
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
         run: |
           mkdir -p hasil
-          python -m newmotion.application.jalur_manual newmotion/data/kisah/piring_tersisa.json -o hasil/piring-tersisa-pratinjau.mp4 --kirim
+          python -m newmotion.application.jalur_manual newmotion/data/kisah/piring_tersisa.json -o hasil/piring-tersisa-pratinjau.mp4 --tanpa-suara --kirim
+          rm -f hasil/piring-tersisa-pratinjau.sfx.wav hasil/piring-tersisa-pratinjau.sfx.json
+          ffprobe -v error -show_entries stream=codec_type -of csv=p=0 hasil/piring-tersisa-pratinjau.mp4 | grep -qx video
       - name: Simpan bukti render
         if: always()
         uses: actions/upload-artifact@v4
