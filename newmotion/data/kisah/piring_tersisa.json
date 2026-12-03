@@ -8,7 +8,6 @@
     "label": "PIRING YANG SELALU TERSISA",
     "shot": [
       {
-        "durasi": 5.5,
         "ruang": {
           "jenis": "teras",
           "waktu": "malam"
@@ -39,10 +38,10 @@
             "ukuran": 112,
             "warna": "#ffd27a"
           }
-        ]
+        ],
+        "at": 0
       },
       {
-        "durasi": 5.5,
         "ruang": {
           "jenis": "teras",
           "waktu": "malam"
@@ -94,10 +93,10 @@
             "y": 390,
             "ukuran": 66
           }
-        ]
+        ],
+        "at": 5.5
       },
       {
-        "durasi": 6,
         "ruang": {
           "jenis": "kampung",
           "waktu": "malam"
@@ -160,10 +159,10 @@
             "y": 390,
             "ukuran": 68
           }
-        ]
+        ],
+        "at": 11
       },
       {
-        "durasi": 6,
         "ruang": {
           "jenis": "tamu",
           "waktu": "malam"
@@ -229,10 +228,10 @@
             "y": 390,
             "ukuran": 62
           }
-        ]
+        ],
+        "at": 17
       },
       {
-        "durasi": 6,
         "ruang": {
           "jenis": "tamu",
           "waktu": "malam"
@@ -294,10 +293,10 @@
             "y": 390,
             "ukuran": 64
           }
-        ]
+        ],
+        "at": 23
       },
       {
-        "durasi": 6,
         "ruang": {
           "jenis": "kampung",
           "waktu": "malam"
@@ -339,10 +338,10 @@
             "y": 390,
             "ukuran": 67
           }
-        ]
+        ],
+        "at": 29
       },
       {
-        "durasi": 7,
         "ruang": {
           "jenis": "teras",
           "waktu": "sore"
@@ -408,8 +407,10 @@
             "ukuran": 70,
             "warna": "#ffd27a"
           }
-        ]
+        ],
+        "at": 35
       }
     ]
-  }
+  },
+  "durasi": 43
 }
