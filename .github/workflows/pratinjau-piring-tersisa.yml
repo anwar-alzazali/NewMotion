@@ -1,0 +1,63 @@
+name: Pratinjau Piring yang Selalu Tersisa (tanpa suara)
+
+on:
+  push:
+    branches: [tugas-komponen-piring-tersisa]
+    paths:
+      - "newmotion/data/kisah/piring_tersisa.json"
+      - "newmotion/renderer/objek/cerita_benda.js"
+      - ".github/workflows/pratinjau-piring-tersisa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pratinjau-piring-tersisa
+  cancel-in-progress: true
+
+jobs:
+  pratinjau:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Pasang renderer NewMotion
+        run: |
+          python -m pip install -e '.[render]'
+          python -m playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core
+      - name: Pastikan tidak ada jalur TTS atau audio
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("newmotion/data/kisah/piring_tersisa.json")
+          s = json.loads(p.read_text(encoding="utf-8"))
+          shots = s.get("cerita", {}).get("shot", [])
+          assert shots, "Papan tidak memiliki shot"
+          assert all(not x.get("narasi") for x in shots), "Pratinjau harus tanpa narasi/TTS"
+          assert not s.get("suara") and not s.get("rekaman"), "Pratinjau harus tanpa berkas audio"
+          print(f"{len(shots)} shot; tidak ada narasi, TTS, suara, atau rekaman.")
+          PY
+      - name: Render, periksa, dan kirim pratinjau ke Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          mkdir -p hasil
+          python -m newmotion.application.jalur_manual newmotion/data/kisah/piring_tersisa.json -o hasil/piring-tersisa-pratinjau.mp4 --kirim
+      - name: Simpan bukti render
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: piring-tersisa-pratinjau-senyap
+          path: |
+            hasil/
+            hasil/piring-tersisa-pratinjau_periksa/
+          if-no-files-found: warn
+          retention-days: 7
