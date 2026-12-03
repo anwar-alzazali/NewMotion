@@ -31,6 +31,11 @@ jobs:
           python -m playwright install --with-deps chromium
           sudo apt-get update -qq
           sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core
+      - name: Buat lembar bukti komponen piring (dua keadaan, penuh dan seperempat)
+        run: |
+          mkdir -p hasil/komponen-draf
+          printf '%s\\n' '{"nama":"piring","parameter":"isi"}' > hasil/komponen-draf/piring.json
+          python -m newmotion.renderer.komponen_ui.lembar_komponen_draf hasil/komponen-draf/piring.json
       - name: Pastikan tidak ada jalur TTS atau audio
         run: |
           python - <<'PY'
