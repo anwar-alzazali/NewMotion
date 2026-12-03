@@ -187,7 +187,8 @@ def jalankan(p: Path, video: Path, *, tts_fn=None, tanpa_suara: bool = False) ->
     kerja = video.parent / (video.stem + "_periksa")
     kerja.mkdir(parents=True, exist_ok=True)
     papan, ada_narasi = siapkan(p, tts_fn=tts_fn)
-    if tanpa_suara and (ada_narasi or papan.get("suara") or papan.get("rekaman")):
+    spek = json.loads(papan.read_text(encoding="utf-8"))
+    if tanpa_suara and (ada_narasi or spek.get("suara") or spek.get("rekaman")):
         return {"lulus": False, "tahap": "pratinjau_senyap", "laporan": "Mode tanpa suara menolak narasi, suara, atau rekaman.", "periksa": str(kerja)}
     html = video.with_suffix(".html")
     r = render_papan(papan, video, html=html, tanpa_suara=tanpa_suara, capture_output=True, check=False)
@@ -203,7 +204,7 @@ def jalankan(p: Path, video: Path, *, tts_fn=None, tanpa_suara: bool = False) ->
             media = json.loads(probe.stdout)
             jenis = {s.get("codec_type") for s in media.get("streams", [])}
             durasi_aktual = float(media.get("format", {}).get("duration") or 0)
-            durasi_target = float(papan.get("durasi") or 0)
+            durasi_target = float(spek.get("durasi") or 0)
             if "audio" in jenis:
                 raise ValueError("MP4 pratinjau masih memiliki trek audio.")
             if durasi_target and abs(durasi_aktual - durasi_target) > 0.5:
