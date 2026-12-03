@@ -1,11 +1,10 @@
 {
   "latar": "gelap",
-  "stempel": true,
+  "stempel": false,
   "musik": false,
   "dekor": false,
   "volume_efek": 0,
   "cerita": {
-    "label": "PIRING YANG SELALU TERSISA",
     "shot": [
       {
         "ruang": {
@@ -32,10 +31,10 @@
         ],
         "teks": [
           {
-            "at": 0.2,
+            "at": 0,
             "teks": "30 MALAM",
             "y": 390,
-            "ukuran": 112,
+            "ukuran": 56,
             "warna": "#ffd27a"
           }
         ],
@@ -181,7 +180,7 @@
             "at": 0.4,
             "teks": "AYAH SELALU\nMENINGGALKAN MAKANAN",
             "y": 390,
-            "ukuran": 66
+            "ukuran": 56
           }
         ],
         "at": 5.5
@@ -323,7 +322,7 @@
             "at": 0.3,
             "teks": "MALAM ITU AKU\nMENGIKUTINYA",
             "y": 390,
-            "ukuran": 68
+            "ukuran": 56
           }
         ],
         "at": 11
@@ -499,7 +498,7 @@
             "at": 0.3,
             "teks": "SEORANG LELAKI TUA\nHIDUP SENDIRIAN",
             "y": 390,
-            "ukuran": 62
+            "ukuran": 56
           }
         ],
         "at": 17
@@ -613,7 +612,7 @@
             "at": 0.4,
             "teks": "AYAH MEMBERI\nTANPA INGIN DIKETAHUI",
             "y": 390,
-            "ukuran": 64
+            "ukuran": 56
           }
         ],
         "at": 23
@@ -754,7 +753,7 @@
             "at": 0.4,
             "teks": "KENAPA AYAH\nTAK PERNAH BILANG?",
             "y": 390,
-            "ukuran": 67
+            "ukuran": 56
           }
         ],
         "at": 29
@@ -934,13 +933,13 @@
             "at": 0.4,
             "teks": "TIDAK SEMUA YANG LAPAR\nBERANI MEMINTA",
             "y": 390,
-            "ukuran": 62
+            "ukuran": 56
           },
           {
             "at": 3.2,
             "teks": "KEBAIKAN TAK HARUS\nTERLIHAT",
             "y": 650,
-            "ukuran": 70,
+            "ukuran": 56,
             "warna": "#ffd27a"
           }
         ],
