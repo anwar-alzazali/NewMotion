@@ -19,5 +19,5 @@ def test_mosasaurus_memiliki_empat_sirip_rahang_dan_ekor_bergelombang():
     assert cabang.count("sirip(") >= 5  # satu pembantu + empat sirip
     assert "v(o.terkam" in cabang
     assert "scale('+arah+' 1)" in cabang
-    assert "Math.sin(fase-u*2.55)" in cabang
+    assert "Math.sin(fase-2.55+u*2.55)" in cabang
     assert "filter=" not in cabang
