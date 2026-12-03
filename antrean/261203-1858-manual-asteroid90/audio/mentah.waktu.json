@@ -1,0 +1,1154 @@
+{
+ "model": "eleven_v4",
+ "suara": "UdQDnhmw5mrED2XYPXhu",
+ "huruf": 1323,
+ "kata": [
+  {
+   "teks": "[serious]",
+   "t0": 0.0,
+   "t1": 0.053
+  },
+  {
+   "teks": "Dalam",
+   "t0": 0.067,
+   "t1": 0.32
+  },
+  {
+   "teks": "satu",
+   "t0": 0.36,
+   "t1": 0.56
+  },
+  {
+   "teks": "hari,",
+   "t0": 0.64,
+   "t1": 1.36
+  },
+  {
+   "teks": "nasib",
+   "t0": 1.48,
+   "t1": 1.68
+  },
+  {
+   "teks": "penguasa",
+   "t0": 1.76,
+   "t1": 2.16
+  },
+  {
+   "teks": "Bumi",
+   "t0": 2.24,
+   "t1": 2.48
+  },
+  {
+   "teks": "berubah",
+   "t0": 2.56,
+   "t1": 3.04
+  },
+  {
+   "teks": "selamanya.",
+   "t0": 3.12,
+   "t1": 3.76
+  },
+  {
+   "teks": "[calm]",
+   "t0": 4.16,
+   "t1": 4.224
+  },
+  {
+   "teks": "Enam",
+   "t0": 4.24,
+   "t1": 4.4
+  },
+  {
+   "teks": "puluh",
+   "t0": 4.48,
+   "t1": 4.64
+  },
+  {
+   "teks": "enam",
+   "t0": 4.72,
+   "t1": 4.88
+  },
+  {
+   "teks": "juta",
+   "t0": 4.96,
+   "t1": 5.12
+  },
+  {
+   "teks": "tahun",
+   "t0": 5.2,
+   "t1": 5.36
+  },
+  {
+   "teks": "lalu,",
+   "t0": 5.44,
+   "t1": 6.08
+  },
+  {
+   "teks": "dinosaurus",
+   "t0": 6.12,
+   "t1": 6.64
+  },
+  {
+   "teks": "hidup",
+   "t0": 6.72,
+   "t1": 6.96
+  },
+  {
+   "teks": "di",
+   "t0": 7.04,
+   "t1": 7.12
+  },
+  {
+   "teks": "hampir",
+   "t0": 7.2,
+   "t1": 7.52
+  },
+  {
+   "teks": "seluruh",
+   "t0": 7.6,
+   "t1": 7.92
+  },
+  {
+   "teks": "daratan,",
+   "t0": 8.0,
+   "t1": 8.8
+  },
+  {
+   "teks": "dari",
+   "t0": 8.84,
+   "t1": 8.96
+  },
+  {
+   "teks": "hutan",
+   "t0": 9.04,
+   "t1": 9.28
+  },
+  {
+   "teks": "lebat",
+   "t0": 9.36,
+   "t1": 9.68
+  },
+  {
+   "teks": "sampai",
+   "t0": 9.92,
+   "t1": 10.32
+  },
+  {
+   "teks": "padang",
+   "t0": 10.4,
+   "t1": 10.64
+  },
+  {
+   "teks": "luas.",
+   "t0": 10.72,
+   "t1": 11.28
+  },
+  {
+   "teks": "[calm]",
+   "t0": 11.44,
+   "t1": 11.493
+  },
+  {
+   "teks": "Di",
+   "t0": 11.507,
+   "t1": 11.52
+  },
+  {
+   "teks": "udara,",
+   "t0": 11.64,
+   "t1": 12.24
+  },
+  {
+   "teks": "pterosaurus",
+   "t0": 12.32,
+   "t1": 12.88
+  },
+  {
+   "teks": "melayang",
+   "t0": 12.96,
+   "t1": 13.36
+  },
+  {
+   "teks": "di",
+   "t0": 13.4,
+   "t1": 13.44
+  },
+  {
+   "teks": "antara",
+   "t0": 13.52,
+   "t1": 13.76
+  },
+  {
+   "teks": "tebing,",
+   "t0": 13.84,
+   "t1": 14.4
+  },
+  {
+   "teks": "mengikuti",
+   "t0": 14.453,
+   "t1": 14.96
+  },
+  {
+   "teks": "arus",
+   "t0": 15.08,
+   "t1": 15.2
+  },
+  {
+   "teks": "angin.",
+   "t0": 15.28,
+   "t1": 15.92
+  },
+  {
+   "teks": "[calm]",
+   "t0": 15.931,
+   "t1": 15.977
+  },
+  {
+   "teks": "Di",
+   "t0": 15.989,
+   "t1": 16.0
+  },
+  {
+   "teks": "lautan,",
+   "t0": 16.04,
+   "t1": 16.8
+  },
+  {
+   "teks": "reptil",
+   "t0": 16.88,
+   "t1": 17.12
+  },
+  {
+   "teks": "raksasa",
+   "t0": 17.2,
+   "t1": 17.68
+  },
+  {
+   "teks": "bernama",
+   "t0": 17.76,
+   "t1": 18.08
+  },
+  {
+   "teks": "mosasaurus",
+   "t0": 18.2,
+   "t1": 18.88
+  },
+  {
+   "teks": "memburu",
+   "t0": 18.96,
+   "t1": 19.36
+  },
+  {
+   "teks": "mangsanya.",
+   "t0": 19.44,
+   "t1": 20.32
+  },
+  {
+   "teks": "[tense]",
+   "t0": 20.347,
+   "t1": 20.427
+  },
+  {
+   "teks": "Namun",
+   "t0": 20.453,
+   "t1": 20.56
+  },
+  {
+   "teks": "dari",
+   "t0": 20.6,
+   "t1": 20.72
+  },
+  {
+   "teks": "angkasa,",
+   "t0": 20.8,
+   "t1": 21.6
+  },
+  {
+   "teks": "batu",
+   "t0": 21.72,
+   "t1": 21.92
+  },
+  {
+   "teks": "selebar",
+   "t0": 21.96,
+   "t1": 22.32
+  },
+  {
+   "teks": "kira-kira",
+   "t0": 22.36,
+   "t1": 22.72
+  },
+  {
+   "teks": "sepuluh",
+   "t0": 22.8,
+   "t1": 23.2
+  },
+  {
+   "teks": "kilometer",
+   "t0": 23.28,
+   "t1": 23.76
+  },
+  {
+   "teks": "meluncur",
+   "t0": 23.84,
+   "t1": 24.4
+  },
+  {
+   "teks": "lurus",
+   "t0": 24.48,
+   "t1": 24.8
+  },
+  {
+   "teks": "ke",
+   "t0": 24.88,
+   "t1": 24.92
+  },
+  {
+   "teks": "arah",
+   "t0": 24.96,
+   "t1": 25.12
+  },
+  {
+   "teks": "Bumi.",
+   "t0": 25.2,
+   "t1": 25.76
+  },
+  {
+   "teks": "[tense]",
+   "t0": 25.776,
+   "t1": 25.824
+  },
+  {
+   "teks": "Langit",
+   "t0": 25.84,
+   "t1": 26.16
+  },
+  {
+   "teks": "mendadak",
+   "t0": 26.24,
+   "t1": 26.64
+  },
+  {
+   "teks": "menyala.",
+   "t0": 26.72,
+   "t1": 27.44
+  },
+  {
+   "teks": "Tak",
+   "t0": 27.467,
+   "t1": 27.52
+  },
+  {
+   "teks": "satu",
+   "t0": 27.6,
+   "t1": 27.84
+  },
+  {
+   "teks": "pun",
+   "t0": 27.92,
+   "t1": 28.08
+  },
+  {
+   "teks": "makhluk",
+   "t0": 28.12,
+   "t1": 28.4
+  },
+  {
+   "teks": "tahu",
+   "t0": 28.507,
+   "t1": 28.72
+  },
+  {
+   "teks": "apa",
+   "t0": 28.84,
+   "t1": 28.96
+  },
+  {
+   "teks": "yang",
+   "t0": 29.04,
+   "t1": 29.12
+  },
+  {
+   "teks": "sedang",
+   "t0": 29.2,
+   "t1": 29.36
+  },
+  {
+   "teks": "datang.",
+   "t0": 29.48,
+   "t1": 30.0
+  },
+  {
+   "teks": "[firm]",
+   "t0": 30.016,
+   "t1": 30.064
+  },
+  {
+   "teks": "Batu",
+   "t0": 30.08,
+   "t1": 30.32
+  },
+  {
+   "teks": "itu",
+   "t0": 30.44,
+   "t1": 30.56
+  },
+  {
+   "teks": "menghantam",
+   "t0": 30.6,
+   "t1": 31.12
+  },
+  {
+   "teks": "Semenanjung",
+   "t0": 31.2,
+   "t1": 31.68
+  },
+  {
+   "teks": "Yucatan",
+   "t0": 31.72,
+   "t1": 32.16
+  },
+  {
+   "teks": "di",
+   "t0": 32.2,
+   "t1": 32.24
+  },
+  {
+   "teks": "Meksiko,",
+   "t0": 32.28,
+   "t1": 33.04
+  },
+  {
+   "teks": "menggali",
+   "t0": 33.08,
+   "t1": 33.44
+  },
+  {
+   "teks": "kawah",
+   "t0": 33.52,
+   "t1": 33.76
+  },
+  {
+   "teks": "selebar",
+   "t0": 33.84,
+   "t1": 34.16
+  },
+  {
+   "teks": "seratus",
+   "t0": 34.32,
+   "t1": 34.72
+  },
+  {
+   "teks": "delapan",
+   "t0": 34.8,
+   "t1": 35.04
+  },
+  {
+   "teks": "puluh",
+   "t0": 35.2,
+   "t1": 35.36
+  },
+  {
+   "teks": "kilometer.",
+   "t0": 35.44,
+   "t1": 36.16
+  },
+  {
+   "teks": "[tense]",
+   "t0": 36.176,
+   "t1": 36.224
+  },
+  {
+   "teks": "Laut",
+   "t0": 36.24,
+   "t1": 36.48
+  },
+  {
+   "teks": "terangkat",
+   "t0": 36.6,
+   "t1": 37.04
+  },
+  {
+   "teks": "menjadi",
+   "t0": 37.12,
+   "t1": 37.36
+  },
+  {
+   "teks": "tsunami",
+   "t0": 37.4,
+   "t1": 37.76
+  },
+  {
+   "teks": "raksasa",
+   "t0": 37.8,
+   "t1": 38.32
+  },
+  {
+   "teks": "yang",
+   "t0": 38.4,
+   "t1": 38.48
+  },
+  {
+   "teks": "menerjang",
+   "t0": 38.56,
+   "t1": 39.04
+  },
+  {
+   "teks": "pesisir.",
+   "t0": 39.08,
+   "t1": 39.76
+  },
+  {
+   "teks": "[tense]",
+   "t0": 39.773,
+   "t1": 39.813
+  },
+  {
+   "teks": "Pecahan",
+   "t0": 39.827,
+   "t1": 40.16
+  },
+  {
+   "teks": "panas",
+   "t0": 40.24,
+   "t1": 40.48
+  },
+  {
+   "teks": "yang",
+   "t0": 40.56,
+   "t1": 40.64
+  },
+  {
+   "teks": "terlontar",
+   "t0": 40.72,
+   "t1": 41.12
+  },
+  {
+   "teks": "berjatuhan",
+   "t0": 41.24,
+   "t1": 41.76
+  },
+  {
+   "teks": "lagi,",
+   "t0": 41.84,
+   "t1": 42.4
+  },
+  {
+   "teks": "dan",
+   "t0": 42.48,
+   "t1": 42.56
+  },
+  {
+   "teks": "hutan",
+   "t0": 42.6,
+   "t1": 42.96
+  },
+  {
+   "teks": "pun",
+   "t0": 43.04,
+   "t1": 43.12
+  },
+  {
+   "teks": "terbakar.",
+   "t0": 43.28,
+   "t1": 44.0
+  },
+  {
+   "teks": "[serious]",
+   "t0": 44.16,
+   "t1": 44.208
+  },
+  {
+   "teks": "Lalu",
+   "t0": 44.224,
+   "t1": 44.4
+  },
+  {
+   "teks": "debu",
+   "t0": 44.48,
+   "t1": 44.8
+  },
+  {
+   "teks": "dan",
+   "t0": 44.88,
+   "t1": 44.96
+  },
+  {
+   "teks": "jelaga",
+   "t0": 45.04,
+   "t1": 45.44
+  },
+  {
+   "teks": "menutupi",
+   "t0": 45.52,
+   "t1": 46.0
+  },
+  {
+   "teks": "matahari.",
+   "t0": 46.08,
+   "t1": 46.96
+  },
+  {
+   "teks": "Bumi",
+   "t0": 47.067,
+   "t1": 47.28
+  },
+  {
+   "teks": "menjadi",
+   "t0": 47.36,
+   "t1": 47.6
+  },
+  {
+   "teks": "gelap",
+   "t0": 47.68,
+   "t1": 48.0
+  },
+  {
+   "teks": "dan",
+   "t0": 48.24,
+   "t1": 48.4
+  },
+  {
+   "teks": "dingin.",
+   "t0": 48.52,
+   "t1": 49.04
+  },
+  {
+   "teks": "[touched]",
+   "t0": 49.063,
+   "t1": 49.131
+  },
+  {
+   "teks": "Tumbuhan",
+   "t0": 49.154,
+   "t1": 49.44
+  },
+  {
+   "teks": "sekarat,",
+   "t0": 49.52,
+   "t1": 50.32
+  },
+  {
+   "teks": "rantai",
+   "t0": 50.44,
+   "t1": 50.64
+  },
+  {
+   "teks": "makanan",
+   "t0": 50.68,
+   "t1": 51.12
+  },
+  {
+   "teks": "runtuh.",
+   "t0": 51.16,
+   "t1": 52.0
+  },
+  {
+   "teks": "Tiga",
+   "t0": 52.08,
+   "t1": 52.24
+  },
+  {
+   "teks": "dari",
+   "t0": 52.32,
+   "t1": 52.48
+  },
+  {
+   "teks": "empat",
+   "t0": 52.56,
+   "t1": 52.76
+  },
+  {
+   "teks": "spesies",
+   "t0": 52.8,
+   "t1": 53.36
+  },
+  {
+   "teks": "punah.",
+   "t0": 53.44,
+   "t1": 54.16
+  },
+  {
+   "teks": "[whispers]",
+   "t0": 54.18,
+   "t1": 54.26
+  },
+  {
+   "teks": "Tetapi",
+   "t0": 54.28,
+   "t1": 54.56
+  },
+  {
+   "teks": "tidak",
+   "t0": 54.64,
+   "t1": 54.8
+  },
+  {
+   "teks": "semuanya",
+   "t0": 54.88,
+   "t1": 55.28
+  },
+  {
+   "teks": "hilang.",
+   "t0": 55.4,
+   "t1": 56.08
+  },
+  {
+   "teks": "Di",
+   "t0": 56.12,
+   "t1": 56.16
+  },
+  {
+   "teks": "liang",
+   "t0": 56.24,
+   "t1": 56.4
+  },
+  {
+   "teks": "sempit,",
+   "t0": 56.48,
+   "t1": 57.12
+  },
+  {
+   "teks": "mamalia",
+   "t0": 57.16,
+   "t1": 57.6
+  },
+  {
+   "teks": "kecil",
+   "t0": 57.68,
+   "t1": 57.92
+  },
+  {
+   "teks": "bertahan.",
+   "t0": 58.0,
+   "t1": 58.8
+  },
+  {
+   "teks": "[relieved]",
+   "t0": 58.823,
+   "t1": 58.914
+  },
+  {
+   "teks": "Perlahan",
+   "t0": 58.937,
+   "t1": 59.28
+  },
+  {
+   "teks": "cahaya",
+   "t0": 59.36,
+   "t1": 59.68
+  },
+  {
+   "teks": "kembali,",
+   "t0": 59.76,
+   "t1": 60.56
+  },
+  {
+   "teks": "hutan",
+   "t0": 60.6,
+   "t1": 60.88
+  },
+  {
+   "teks": "tumbuh",
+   "t0": 60.96,
+   "t1": 61.2
+  },
+  {
+   "teks": "lagi,",
+   "t0": 61.32,
+   "t1": 61.84
+  },
+  {
+   "teks": "dan",
+   "t0": 61.88,
+   "t1": 61.92
+  },
+  {
+   "teks": "mamalia",
+   "t0": 62.0,
+   "t1": 62.48
+  },
+  {
+   "teks": "berkembang.",
+   "t0": 62.56,
+   "t1": 63.28
+  },
+  {
+   "teks": "[calm]",
+   "t0": 63.293,
+   "t1": 63.347
+  },
+  {
+   "teks": "Jejaknya",
+   "t0": 63.36,
+   "t1": 63.76
+  },
+  {
+   "teks": "tersimpan",
+   "t0": 63.84,
+   "t1": 64.32
+  },
+  {
+   "teks": "di",
+   "t0": 64.36,
+   "t1": 64.4
+  },
+  {
+   "teks": "batuan,",
+   "t0": 64.52,
+   "t1": 65.2
+  },
+  {
+   "teks": "lapisan",
+   "t0": 65.307,
+   "t1": 65.6
+  },
+  {
+   "teks": "tipis",
+   "t0": 65.68,
+   "t1": 66.0
+  },
+  {
+   "teks": "yang",
+   "t0": 66.08,
+   "t1": 66.24
+  },
+  {
+   "teks": "kaya",
+   "t0": 66.28,
+   "t1": 66.48
+  },
+  {
+   "teks": "iridium,",
+   "t0": 66.56,
+   "t1": 67.36
+  },
+  {
+   "teks": "unsur",
+   "t0": 67.48,
+   "t1": 67.68
+  },
+  {
+   "teks": "yang",
+   "t0": 67.76,
+   "t1": 67.92
+  },
+  {
+   "teks": "banyak",
+   "t0": 68.027,
+   "t1": 68.24
+  },
+  {
+   "teks": "terdapat",
+   "t0": 68.32,
+   "t1": 68.72
+  },
+  {
+   "teks": "pada",
+   "t0": 68.773,
+   "t1": 68.88
+  },
+  {
+   "teks": "asteroid.",
+   "t0": 69.04,
+   "t1": 69.68
+  },
+  {
+   "teks": "[touched]",
+   "t0": 69.707,
+   "t1": 69.787
+  },
+  {
+   "teks": "Dan",
+   "t0": 69.813,
+   "t1": 69.84
+  },
+  {
+   "teks": "burung",
+   "t0": 69.92,
+   "t1": 70.16
+  },
+  {
+   "teks": "yang",
+   "t0": 70.24,
+   "t1": 70.32
+  },
+  {
+   "teks": "kamu",
+   "t0": 70.36,
+   "t1": 70.48
+  },
+  {
+   "teks": "lihat",
+   "t0": 70.56,
+   "t1": 70.8
+  },
+  {
+   "teks": "hari",
+   "t0": 70.88,
+   "t1": 70.96
+  },
+  {
+   "teks": "ini",
+   "t0": 71.04,
+   "t1": 71.28
+  },
+  {
+   "teks": "adalah",
+   "t0": 71.52,
+   "t1": 71.84
+  },
+  {
+   "teks": "keturunan",
+   "t0": 71.92,
+   "t1": 72.4
+  },
+  {
+   "teks": "dinosaurus.",
+   "t0": 72.507,
+   "t1": 73.44
+  },
+  {
+   "teks": "Mereka",
+   "t0": 73.52,
+   "t1": 73.76
+  },
+  {
+   "teks": "belum",
+   "t0": 73.84,
+   "t1": 74.08
+  },
+  {
+   "teks": "benar-benar",
+   "t0": 74.16,
+   "t1": 74.56
+  },
+  {
+   "teks": "pergi.",
+   "t0": 74.64,
+   "t1": 75.28
+  }
+ ],
+ "subtitle": [
+  [
+   0.0,
+   1.36,
+   "[serious] Dalam satu hari,"
+  ],
+  [
+   1.48,
+   3.76,
+   "nasib penguasa Bumi berubah selamanya."
+  ],
+  [
+   4.16,
+   5.36,
+   "[calm] Enam puluh enam juta tahun"
+  ],
+  [
+   5.44,
+   6.08,
+   "lalu,"
+  ],
+  [
+   6.12,
+   8.8,
+   "dinosaurus hidup di hampir seluruh daratan,"
+  ],
+  [
+   8.84,
+   11.28,
+   "dari hutan lebat sampai padang luas."
+  ],
+  [
+   11.44,
+   12.24,
+   "[calm] Di udara,"
+  ],
+  [
+   12.32,
+   14.4,
+   "pterosaurus melayang di antara tebing,"
+  ],
+  [
+   14.45,
+   15.92,
+   "mengikuti arus angin."
+  ],
+  [
+   15.93,
+   16.8,
+   "[calm] Di lautan,"
+  ],
+  [
+   16.88,
+   20.32,
+   "reptil raksasa bernama mosasaurus memburu mangsanya."
+  ],
+  [
+   20.35,
+   21.6,
+   "[tense] Namun dari angkasa,"
+  ],
+  [
+   21.72,
+   24.4,
+   "batu selebar kira-kira sepuluh kilometer meluncur"
+  ],
+  [
+   24.48,
+   25.76,
+   "lurus ke arah Bumi."
+  ],
+  [
+   25.78,
+   27.44,
+   "[tense] Langit mendadak menyala."
+  ],
+  [
+   27.47,
+   28.96,
+   "Tak satu pun makhluk tahu apa"
+  ],
+  [
+   29.04,
+   30.0,
+   "yang sedang datang."
+  ],
+  [
+   30.02,
+   32.16,
+   "[firm] Batu itu menghantam Semenanjung Yucatan"
+  ],
+  [
+   32.2,
+   33.04,
+   "di Meksiko,"
+  ],
+  [
+   33.08,
+   35.36,
+   "menggali kawah selebar seratus delapan puluh"
+  ],
+  [
+   35.44,
+   36.16,
+   "kilometer."
+  ],
+  [
+   36.18,
+   38.32,
+   "[tense] Laut terangkat menjadi tsunami raksasa"
+  ],
+  [
+   38.4,
+   39.76,
+   "yang menerjang pesisir."
+  ],
+  [
+   39.77,
+   41.76,
+   "[tense] Pecahan panas yang terlontar berjatuhan"
+  ],
+  [
+   41.84,
+   42.4,
+   "lagi,"
+  ],
+  [
+   42.48,
+   44.0,
+   "dan hutan pun terbakar."
+  ],
+  [
+   44.16,
+   46.0,
+   "[serious] Lalu debu dan jelaga menutupi"
+  ],
+  [
+   46.08,
+   46.96,
+   "matahari."
+  ],
+  [
+   47.07,
+   49.04,
+   "Bumi menjadi gelap dan dingin."
+  ],
+  [
+   49.06,
+   50.32,
+   "[touched] Tumbuhan sekarat,"
+  ],
+  [
+   50.44,
+   52.0,
+   "rantai makanan runtuh."
+  ],
+  [
+   52.08,
+   54.16,
+   "Tiga dari empat spesies punah."
+  ],
+  [
+   54.18,
+   56.08,
+   "[whispers] Tetapi tidak semuanya hilang."
+  ],
+  [
+   56.12,
+   57.12,
+   "Di liang sempit,"
+  ],
+  [
+   57.16,
+   58.8,
+   "mamalia kecil bertahan."
+  ],
+  [
+   58.82,
+   60.56,
+   "[relieved] Perlahan cahaya kembali,"
+  ],
+  [
+   60.6,
+   61.84,
+   "hutan tumbuh lagi,"
+  ],
+  [
+   61.88,
+   63.28,
+   "dan mamalia berkembang."
+  ],
+  [
+   63.29,
+   65.2,
+   "[calm] Jejaknya tersimpan di batuan,"
+  ],
+  [
+   65.31,
+   67.36,
+   "lapisan tipis yang kaya iridium,"
+  ],
+  [
+   67.48,
+   69.68,
+   "unsur yang banyak terdapat pada asteroid."
+  ],
+  [
+   69.71,
+   70.8,
+   "[touched] Dan burung yang kamu lihat"
+  ],
+  [
+   70.88,
+   73.44,
+   "hari ini adalah keturunan dinosaurus."
+  ],
+  [
+   73.52,
+   75.28,
+   "Mereka belum benar-benar pergi."
+  ]
+ ]
+}
