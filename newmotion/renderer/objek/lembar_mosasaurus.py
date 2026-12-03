@@ -1,124 +1,28 @@
-"""Bukti visual mosasaurus: dua keadaan, dua skala, dan frame berenang/terkam."""
+"""Bukti visual mosasaurus: dua keadaan, skala kecil, tokoh acuan, dan urutan gerak."""
 from __future__ import annotations
-
 import io
 from pathlib import Path
-
 from PIL import Image, ImageDraw, ImageFont
-from playwright.sync_api import sync_playwright
-
-from newmotion.pipeline.html.pembentuk import buat_html
-from newmotion.renderer.tokoh.uji_tokoh import TOKOH
-
-AKAR = Path(__file__).resolve().parents[3]
-KISAH = AKAR / "newmotion" / "data" / "kisah"
-KELUAR = AKAR / "hasil" / "mosasaurus"
-UKURAN = (1080, 1920)
-
-
-def spek_benda(skala: float, terkam, bergerak: bool = False) -> dict:
-    if bergerak:
-        x = [[0, 650], [2.4, 420]]
-        arah = -1
-        terkam = [[0, 0], [1.25, 1], [2.6, 0.15]]
-        skala = min(skala, 0.6)
-    else:
-        x = 581 if skala > 0.5 else 550
-        arah = 1
-    return {
-        "latar": "gelap",
-        "stempel": False,
-        "musik": False,
-        "dekor": False,
-        "durasi": 3.2,
-        "cerita": {
-            "shot": [{
-                "at": 0,
-                "horizon": 1990,
-                "palet": "pagi",
-                "langit": 0,
-                "kamera": {"z": 1, "x": 540, "y": 960},
-                "narasi": "Di lautan, reptil raksasa bernama mosasaurus memburu mangsanya.",
-                "benda": [
-                    {"jenis": "bawah_laut", "x": 540, "y": 960, "s": 1.1, "terang": 1, "seed": 21, "belakang": True},
-                    {"jenis": "mosasaurus", "x": x, "y": 1030, "s": skala, "arah": arah, "terkam": terkam, "depan": True},
-                ],
-            }]
-        },
-    }
-
-
-def spek_tokoh() -> dict:
-    return {
-        "latar": "gelap",
-        "stempel": False,
-        "musik": False,
-        "dekor": False,
-        "durasi": 1.0,
-        "cerita": {
-            "shot": [{
-                "at": 0,
-                "horizon": 1990,
-                "kamera": {"z": 1, "x": 540, "y": 960},
-                "boneka": [{**TOKOH, "x": 540, "y": 1510, "s": 1}],
-            }]
-        },
-    }
-
-
-def ambil(page, spek: dict, waktu: float) -> Image.Image:
-    html = buat_html(spek, str(KISAH))
-    page.set_content(html, wait_until="load")
-    page.evaluate(f"setT({waktu})")
-    page.wait_for_timeout(90)
-    return Image.open(io.BytesIO(page.screenshot())).convert("RGB")
-
-
-def muat(gambar: Image.Image, ukuran: tuple[int, int]) -> Image.Image:
-    hasil = gambar.copy()
-    hasil.thumbnail(ukuran, Image.Resampling.LANCZOS)
-    return hasil
-
-
-def main() -> int:
-    KELUAR.mkdir(parents=True, exist_ok=True)
-    galat: list[str] = []
-    with sync_playwright() as playwright:
-        browser = playwright.chromium.launch()
-        page = browser.new_page(viewport={"width": UKURAN[0], "height": UKURAN[1]}, device_scale_factor=1)
-        page.on("pageerror", lambda error: galat.append(str(error)))
-
-        tokoh = ambil(page, spek_tokoh(), 0.2).crop((340, 600, 740, 1750))
-        panel = Image.new("RGB", (1320, 920), "#f3eee5")
-        gambar = ImageDraw.Draw(panel)
-        font = ImageFont.load_default()
-        keadaan = [
-            ("Penuh — awal", 0.88, 0),
-            ("Penuh — akhir", 0.88, 1),
-            ("Seperempat — awal", 0.22, 0),
-            ("Seperempat — akhir", 0.22, 1),
-        ]
-        for i, (label, skala, terkam) in enumerate(keadaan):
-            hasil = ambil(page, spek_benda(skala, terkam), 0.2).crop((0, 700, 1080, 1350))
-            kolom, baris = i % 2, i // 2
-            x, y = kolom * 660, baris * 460
-            gambar.text((x + 14, y + 10), label + f" (terkam={terkam})", fill="#17130f", font=font)
-            objek = muat(hasil, (490, 340))
-            panel.paste(objek, (x + 12, y + 48))
-            acuan = muat(tokoh, (125, 340))
-            panel.paste(acuan, (x + 520, y + 48))
-            gambar.text((x + 520, y + 395), "tokoh skala 1", fill="#17130f", font=font)
-        panel.save(KELUAR / "lembar-dua-keadaan.png")
-
-        for nomor, waktu in enumerate((0.2, 0.65, 1.05, 1.45, 1.9, 2.35, 2.8)):
-            frame = ambil(page, spek_benda(0.6, 0, bergerak=True), waktu)
-            frame.save(KELUAR / f"frame-{nomor:02d}.png")
-        browser.close()
-    if galat:
-        raise RuntimeError("Galat JavaScript saat membuat bukti mosasaurus: " + "; ".join(galat))
-    print(f"Bukti mosasaurus tersimpan di {KELUAR}")
-    return 0
-
-
-if __name__ == "__main__":
-    raise SystemExit(main())
+AKAR=Path(__file__).resolve().parents[3]
+def main()->int:
+ from newmotion.pipeline.html.pembentuk import buat_html
+ from playwright.sync_api import sync_playwright
+ tokoh={"jenis_kelamin":"pria","pakaian":{"jenis":"kaus","warna":"#b8a58b"},"kulit":"#d9b48c","rambut":"pendek","warna_rambut":"#2a1c18","wajah":"netral","mata":"buka","hidup":False,"bayangan":False}
+ shot=[{"at":0,"horizon":1990,"langit":0,"debu":0,"palet":"pagi","kamera":{"z":1,"x":540,"y":960},"benda":[{"jenis":"mosasaurus","x":280,"y":930,"s":0.88,"terkam":[0,1]},{"jenis":"mosasaurus","x":790,"y":1000,"s":0.23,"terkam":[0,1]}],"boneka":[{**tokoh,"x":540,"y":1470,"s":0.34}]}]
+ spek={"latar":"gelap","musik":False,"stempel":False,"dekor":False,"durasi":4,"cerita":{"shot":shot}}
+ html=AKAR/"hasil_lembar_mosasaurus.html"; html.write_text(buat_html(spek,str(AKAR/"newmotion"/"data"/"kisah")),encoding="utf-8")
+ out=AKAR/"hasil"/"mosasaurus"; out.mkdir(parents=True,exist_ok=True); frames=[]; errors=[]
+ try:
+  with sync_playwright() as p:
+   browser=p.chromium.launch(); page=browser.new_page(viewport={"width":1080,"height":1920},device_scale_factor=1)
+   page.on("pageerror",lambda e:errors.append(str(e))); page.goto("file://"+str(html.resolve())); page.wait_for_timeout(450)
+   for name,t in [("awal",0.2),("berenang-1",0.8),("berenang-2",1.6),("akhir-terkam",3.2)]:
+    page.evaluate(f"setT({t})"); im=Image.open(io.BytesIO(page.screenshot())).convert("RGB"); im.save(out/f"{name}.png"); frames.append(im.crop((20,500,1060,1320)).resize((520,410)))
+   browser.close()
+ finally: html.unlink(missing_ok=True)
+ if errors: raise RuntimeError("; ".join(errors))
+ board=Image.new("RGB",(1080,4*450+20),"#e9e5dc"); draw=ImageDraw.Draw(board); font=ImageFont.load_default()
+ for i,(name,im) in enumerate(zip(["Awal · terkam 0","Berenang · transisi","Berenang · transisi","Akhir · terkam 1"],frames)):
+  y=5+i*450; draw.text((15,y),name+" | besar + seperempat layar | tokoh acuan",fill="#17130f",font=font); board.paste(im,(15,y+22))
+ board.save(out/"lembar-dua-keadaan-dan-urutan.png"); print(out); return 0
+if __name__=="__main__": raise SystemExit(main())
