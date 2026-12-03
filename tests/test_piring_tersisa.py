@@ -32,8 +32,9 @@ def test_adegan_mengandung_aksi_reaksi_dan_perpindahan_objek():
     assert [aksi for _, aksi in ayah_tua["pose"] if isinstance(aksi, str)] == [
         "duduk", "ulurkan", "pegang_roti", "duduk"
     ]
-    roti = next(b for b in shot[3]["benda"] if b["jenis"] == "roti")
-    assert roti["x"][0][1] > roti["x"][-1][1]
+    serah = shot[3]["serah_terima"][0]
+    assert (serah["dari"], serah["ke"], serah["benda"]) == (0, 1, "roti")
+    assert serah["at"] > 0 and serah["durasi"] >= 1
     assert shot[4]["boneka"][0]["wajah"][0][1] == "lelah"
     assert shot[4]["boneka"][0]["wajah"][-1][1] == "senang"
 
