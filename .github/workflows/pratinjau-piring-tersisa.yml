@@ -7,6 +7,7 @@ on:
       - "newmotion/data/kisah/piring_tersisa.json"
       - "newmotion/renderer/objek/cerita_benda.js"
       - "newmotion/application/jalur_manual.py"
+      - "tests/test_piring_tersisa.py"
       - ".github/workflows/pratinjau-piring-tersisa.yml"
   workflow_dispatch:
 
