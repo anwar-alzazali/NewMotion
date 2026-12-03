@@ -187,10 +187,29 @@ def jalankan(p: Path, video: Path, *, tts_fn=None, tanpa_suara: bool = False) ->
     kerja = video.parent / (video.stem + "_periksa")
     kerja.mkdir(parents=True, exist_ok=True)
     papan, ada_narasi = siapkan(p, tts_fn=tts_fn)
+    if tanpa_suara and (ada_narasi or papan.get("suara") or papan.get("rekaman")):
+        return {"lulus": False, "tahap": "pratinjau_senyap", "laporan": "Mode tanpa suara menolak narasi, suara, atau rekaman.", "periksa": str(kerja)}
     html = video.with_suffix(".html")
     r = render_papan(papan, video, html=html, tanpa_suara=tanpa_suara, capture_output=True, check=False)
     if r.returncode != 0 or not video.is_file():
         return {"lulus": False, "tahap": "render", "laporan": (r.stderr or r.stdout)[-1500:], "periksa": str(kerja)}
+    if tanpa_suara:
+        try:
+            probe = subprocess.run(
+                ["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type",
+                 "-of", "json", str(video)],
+                capture_output=True, text=True, check=True,
+            )
+            media = json.loads(probe.stdout)
+            jenis = {s.get("codec_type") for s in media.get("streams", [])}
+            durasi_aktual = float(media.get("format", {}).get("duration") or 0)
+            durasi_target = float(papan.get("durasi") or 0)
+            if "audio" in jenis:
+                raise ValueError("MP4 pratinjau masih memiliki trek audio.")
+            if durasi_target and abs(durasi_aktual - durasi_target) > 0.5:
+                raise ValueError(f"Durasi MP4 {durasi_aktual:.2f} dtk tidak sesuai target {durasi_target:.2f} dtk.")
+        except (OSError, ValueError, subprocess.CalledProcessError, json.JSONDecodeError) as e:
+            return {"lulus": False, "tahap": "validasi_pratinjau_senyap", "laporan": str(e), "periksa": str(kerja)}
     perintah = [sys.executable, str(NEW_MOTION / "application" / "periksa.py"), str(video), "--html", str(html), "--spek", str(papan), "-o", str(kerja)]
     if not ada_narasi:
         perintah.append("--tanpa-audio")
