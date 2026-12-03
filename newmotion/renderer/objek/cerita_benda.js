@@ -361,36 +361,6 @@
             <path d="M 40 60 Q 0 170 -90 190 Q -40 120 -40 70 Z" fill="${w}" stroke="${INK}" stroke-width="7"/>
             <path d="M 300 70 Q 380 60 470 30" stroke="${INK}" stroke-width="7" fill="none"/>
             <circle cx="330" cy="-20" r="16" fill="#e8f2ff"/><circle cx="334" cy="-20" r="8" fill="${INK}"/></g>`;
-        } else if (j === "mosasaurus") { // Reptil laut pemburu; o.terkam 0-1 membuka rahang untuk menerkam dan dapat di-keyframe lewat v().
-          // Siluet wajib mempertahankan moncong panjang, rahang kuat, empat sirip dayung, dan ekor pipih agar terbaca sebagai mosasaurus, bukan paus.
-          // o.arah = -1 menghadap kiri seperti ikan; o.warna boleh mengubah warna tubuh tanpa mengganti jenis benda.
-          const terkam = Math.max(0, Math.min(1, v(o.terkam, t, d, 0)));
-          const ar = o.arah === -1 ? -1 : 1;
-          const warna = o.warna || "#174b50";
-          const ayun = Math.sin(t * 2.0) * 7;
-          const gelombang = Math.sin(t * 2.0 - 0.9) * 13;
-          const siripA = Math.sin(t * 3.1) * 11;
-          const siripB = Math.sin(t * 3.1 + Math.PI) * 11;
-          const buka = 48 * terkam;
-          const badan = `<path d="M -430 0 Q -500 -42 -590 -118 Q -565 -25 -630 0 Q -565 25 -590 118 Q -500 42 -430 0 Z" fill="${warna}" stroke="${INK}" stroke-width="13" stroke-linejoin="round"/>
-            <path d="M -430 0 Q -340 -142 -170 -145 Q 20 -172 190 -122 Q 330 -90 430 -28 L 472 -8 L 438 18 Q 330 122 170 139 Q -40 170 -220 124 Q -365 90 -430 0 Z" fill="${warna}" stroke="${INK}" stroke-width="13" stroke-linejoin="round"/>
-            <path d="M -290 -92 Q -110 -154 70 -116 Q 230 -92 350 -40" fill="none" stroke="#79aaa0" stroke-width="13" opacity=".48" stroke-linecap="round"/>
-            <path d="M -260 80 Q -80 142 120 116 Q 260 100 350 42" fill="none" stroke="#9bc5b5" stroke-width="8" opacity=".3" stroke-linecap="round"/>
-            <path d="M -360 -42 Q -420 -118 -490 -150 Q -445 -52 -365 -5 Z" fill="${warna}" stroke="${INK}" stroke-width="10"/>
-            <path d="M -355 42 Q -425 118 -490 150 Q -440 54 -360 5 Z" fill="${warna}" stroke="${INK}" stroke-width="10"/>
-            <path d="M -120 -104 Q -185 -202 -270 -218 Q -238 -135 -158 -76 Z" fill="#23656a" stroke="${INK}" stroke-width="10" transform="rotate(${siripA} -160 -95)"/>
-            <path d="M 35 106 Q -10 198 -105 220 Q -78 134 4 82 Z" fill="#23656a" stroke="${INK}" stroke-width="10" transform="rotate(${siripB} -30 120)"/>
-            <path d="M 300 -66 Q 365 -145 430 -148 Q 405 -74 338 -30 Z" fill="#23656a" stroke="${INK}" stroke-width="9"/>
-            <path d="M 300 66 Q 365 145 430 148 Q 405 74 338 30 Z" fill="#23656a" stroke="${INK}" stroke-width="9"/>
-            <path d="M 365 -42 Q 430 -54 492 -30 L 530 -4 Q 475 4 430 12" fill="${warna}" stroke="${INK}" stroke-width="12" stroke-linejoin="round"/>
-            <path d="M 360 34 Q 430 52 490 30 L 530 4 Q 470 0 425 -10" fill="#d1a58a" stroke="${INK}" stroke-width="11" stroke-linejoin="round" transform="translate(0 ${buka})"/>
-            <path d="M 390 -2 Q 450 0 510 0" stroke="#d9d1b5" stroke-width="8" stroke-linecap="round"/>
-            <path d="M 390 10 L 402 34 M 430 7 L 442 31 M 470 3 L 480 24" stroke="#f0e4c8" stroke-width="7" stroke-linecap="round" opacity="${0.25 + terkam * .75}"/>
-            <circle cx="300" cy="-48" r="25" fill="#f4d54e" stroke="${INK}" stroke-width="8"/>
-            <circle cx="307" cy="-48" r="10" fill="#171b18"/>
-            <circle cx="312" cy="-57" r="5" fill="#fff5c5"/>
-            <path d="M 250 -86 Q 290 -106 326 -88" fill="none" stroke="${INK}" stroke-width="10" stroke-linecap="round"/>`;
-          g = `<g transform="scale(${ar} 1)"><g transform="translate(0 ${ayun})">${badan}</g><g transform="translate(-260 0) rotate(${gelombang} -260 0)"><path d="M -170 -70 Q -230 0 -170 70" fill="none" stroke="#8bb9ad" stroke-width="7" opacity=".35"/></g></g>`;
         } else if (j === "gelap") { // kegelapan menutup layar, menyisakan lingkaran cahaya kecil di (x,y) berjari-jari o.r
           const id = "gl" + Math.round(x * 7 + y), r = v(o.r, t, d, 160);
           g = `<defs><radialGradient id="${id}" cx="0" cy="0" r="${r}" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset=".55" stop-color="#000" stop-opacity=".35"/><stop offset="1" stop-color="#000" stop-opacity="${o.pekat != null ? o.pekat : 0.97}"/></radialGradient></defs><rect x="-3000" y="-3000" width="6000" height="6000" fill="url(#${id})"/>`;
