@@ -47,3 +47,32 @@ def test_pratinjau_tetap_senyap_dan_hook_mudah_dibaca():
     hook = spek["cerita"]["shot"][0]["teks"][0]
     assert hook["at"] == 0
     assert hook["ukuran"] >= 120
+
+
+def test_serah_terima_menggerakkan_roti_dan_mencapai_tangan_kedua_tokoh(tmp_path):
+    from newmotion.pipeline.html.pembentuk import buat_html
+    from playwright.sync_api import sync_playwright
+
+    spek = json.loads(PAPAN.read_text(encoding="utf-8"))
+    html = tmp_path / "piring-tersisa-serah-terima.html"
+    html.write_text(buat_html(spek, str(PAPAN.parent)), encoding="utf-8")
+    with sync_playwright() as p:
+        browser = p.chromium.launch()
+        page = browser.new_page(viewport={"width": 1080, "height": 1920})
+        galat = []
+        page.on("pageerror", lambda error: galat.append(str(error)))
+        page.goto("file://" + str(html.resolve()))
+        page.wait_for_timeout(250)
+        page.evaluate("window.__catatSerahTerima = []; setT(19.3)")
+        sedang = page.evaluate("window.__catatSerahTerima.at(-1)")
+        page.evaluate("window.__catatSerahTerima = []; setT(20.7)")
+        selesai = page.evaluate("window.__catatSerahTerima.at(-1)")
+        browser.close()
+
+    assert not galat, "; ".join(galat)
+    assert sedang["status"] == "berlangsung"
+    assert sedang["grafis"] is True
+    assert len(sedang["tangan_pemberi"]) == 2
+    assert len(sedang["tangan_penerima"]) == 2
+    assert selesai["status"] == "selesai"
+    assert selesai["pemilik"] == "penerima"
