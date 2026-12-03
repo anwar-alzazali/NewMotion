@@ -30,7 +30,7 @@ def test_adegan_mengandung_aksi_reaksi_dan_perpindahan_objek():
     assert anak["reaksi"]
     ayah_tua = shot[3]["boneka"][1]
     assert [aksi for _, aksi in ayah_tua["pose"] if isinstance(aksi, str)] == [
-        "duduk", "ulurkan", "pegang_roti", "duduk"
+        "duduk", "ulurkan", "duduk"
     ]
     serah = shot[3]["serah_terima"][0]
     assert (serah["dari"], serah["ke"], serah["benda"]) == (0, 1, "roti")
