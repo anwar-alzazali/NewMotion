@@ -71,9 +71,54 @@
             "x": 760,
             "y": 1660,
             "s": 1.02,
-            "pose": "condong",
-            "wajah": "netral",
-            "mata": "bawah"
+            "pose": [
+              [
+                0,
+                "condong"
+              ],
+              [
+                0.9,
+                "berdiri"
+              ],
+              [
+                2,
+                "jalan"
+              ],
+              [
+                4.5,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "netral"
+              ],
+              [
+                2,
+                "senang"
+              ]
+            ],
+            "mata": [
+              [
+                0,
+                "bawah"
+              ],
+              [
+                1.2,
+                "kanan"
+              ]
+            ],
+            "reaksi": [
+              [
+                0.9,
+                "angguk"
+              ],
+              [
+                2,
+                "maju"
+              ]
+            ]
           },
           {
             "npc": 32,
@@ -81,9 +126,54 @@
             "x": 130,
             "y": 1660,
             "s": 0.76,
-            "pose": "berdiri",
-            "wajah": "mikir",
-            "mata": "kanan"
+            "pose": [
+              [
+                0,
+                "berdiri"
+              ],
+              [
+                1.8,
+                "tunjuk"
+              ],
+              [
+                3.1,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "mikir"
+              ],
+              [
+                2.1,
+                "bingung"
+              ],
+              [
+                4,
+                "lega"
+              ]
+            ],
+            "mata": [
+              [
+                0,
+                "kanan"
+              ],
+              [
+                2,
+                "bawah"
+              ]
+            ],
+            "reaksi": [
+              [
+                1.8,
+                "kaget"
+              ],
+              [
+                3,
+                "angguk"
+              ]
+            ]
           }
         ],
         "teks": [
@@ -119,18 +209,52 @@
             "x": [
               [
                 0,
-                700
+                250
               ],
               [
                 5.5,
-                260
+                720
               ]
             ],
             "y": 1650,
             "s": 0.96,
-            "pose": "jalan",
-            "wajah": "netral",
-            "profil": "kanan"
+            "pose": [
+              [
+                0,
+                "jalan"
+              ],
+              [
+                4.7,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "netral"
+              ],
+              [
+                4.7,
+                "lega"
+              ]
+            ],
+            "profil": "kanan",
+            "mata": [
+              [
+                0,
+                "kanan"
+              ],
+              [
+                4.7,
+                "depan"
+              ]
+            ],
+            "reaksi": [
+              [
+                4.6,
+                "hentak"
+              ]
+            ]
           },
           {
             "npc": 32,
@@ -138,18 +262,60 @@
             "x": [
               [
                 0,
-                360
+                40
               ],
               [
                 5.5,
-                -40
+                510
               ]
             ],
             "y": 1700,
             "s": 0.74,
-            "pose": "jalan",
-            "wajah": "ragu",
-            "profil": "kanan"
+            "pose": [
+              [
+                0,
+                "jalan"
+              ],
+              [
+                4.7,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "ragu"
+              ],
+              [
+                3,
+                "mikir"
+              ],
+              [
+                4.7,
+                "lega"
+              ]
+            ],
+            "profil": "kanan",
+            "mata": [
+              [
+                0,
+                "kanan"
+              ],
+              [
+                4.7,
+                "depan"
+              ]
+            ],
+            "reaksi": [
+              [
+                3,
+                "angguk"
+              ],
+              [
+                4.7,
+                "angguk"
+              ]
+            ]
           }
         ],
         "teks": [
@@ -197,6 +363,26 @@
             "x": 260,
             "y": 1640,
             "s": 0.9
+          },
+          {
+            "jenis": "roti",
+            "x": [
+              [
+                0,
+                720
+              ],
+              [
+                2.1,
+                520
+              ],
+              [
+                3.1,
+                370
+              ]
+            ],
+            "y": 1400,
+            "s": 0.72,
+            "at": 2
           }
         ],
         "boneka": [
@@ -206,9 +392,51 @@
             "x": 770,
             "y": 1650,
             "s": 0.86,
-            "pose": "condong",
-            "wajah": "netral",
-            "profil": "kiri"
+            "pose": [
+              [
+                0,
+                "jalan"
+              ],
+              [
+                1.1,
+                "condong"
+              ],
+              [
+                2.2,
+                "ulurkan"
+              ],
+              [
+                4,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "netral"
+              ],
+              [
+                1.2,
+                "senang"
+              ]
+            ],
+            "profil": "kiri",
+            "mata": [
+              [
+                0,
+                "kiri"
+              ],
+              [
+                2.2,
+                "bawah"
+              ]
+            ],
+            "reaksi": [
+              [
+                2.1,
+                "maju"
+              ]
+            ]
           },
           {
             "npc": 33,
@@ -216,9 +444,54 @@
             "x": 250,
             "y": 1510,
             "s": 0.82,
-            "pose": "duduk",
-            "wajah": "lelah",
-            "mata": "bawah"
+            "pose": [
+              [
+                0,
+                "duduk"
+              ],
+              [
+                1.8,
+                "ulurkan"
+              ],
+              [
+                3.1,
+                "pegang_roti"
+              ],
+              [
+                4.5,
+                "duduk"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "lelah"
+              ],
+              [
+                2.8,
+                "lega"
+              ]
+            ],
+            "mata": [
+              [
+                0,
+                "bawah"
+              ],
+              [
+                2.7,
+                "kanan"
+              ]
+            ],
+            "reaksi": [
+              [
+                2.8,
+                "kaget"
+              ],
+              [
+                3.3,
+                "angguk"
+              ]
+            ]
           }
         ],
         "teks": [
@@ -281,9 +554,58 @@
             "x": 250,
             "y": 1510,
             "s": 0.82,
-            "pose": "duduk",
-            "wajah": "lega",
-            "mata": "bawah"
+            "pose": [
+              [
+                0,
+                "duduk"
+              ],
+              [
+                0.8,
+                "pegang_roti"
+              ],
+              [
+                2.4,
+                "duduk"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "lelah"
+              ],
+              [
+                1.5,
+                "lega"
+              ],
+              [
+                4.2,
+                "senang"
+              ]
+            ],
+            "mata": [
+              [
+                0,
+                "bawah"
+              ],
+              [
+                2,
+                "kanan"
+              ]
+            ],
+            "reaksi": [
+              [
+                1.4,
+                "kaget"
+              ],
+              [
+                2,
+                "angguk"
+              ],
+              [
+                3.5,
+                "angguk"
+              ]
+            ]
           }
         ],
         "teks": [
@@ -316,9 +638,51 @@
             "x": 700,
             "y": 1650,
             "s": 1,
-            "pose": "jelaskan",
-            "wajah": "lega",
-            "profil": "kiri"
+            "pose": [
+              [
+                0,
+                "jelaskan"
+              ],
+              [
+                2,
+                "tangan_dada"
+              ],
+              [
+                4.2,
+                "jelaskan"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "lega"
+              ],
+              [
+                2,
+                "senang"
+              ]
+            ],
+            "profil": "kiri",
+            "mata": [
+              [
+                0,
+                "kiri"
+              ],
+              [
+                2,
+                "depan"
+              ]
+            ],
+            "reaksi": [
+              [
+                1.9,
+                "angguk"
+              ],
+              [
+                4,
+                "angguk"
+              ]
+            ]
           },
           {
             "npc": 32,
@@ -326,9 +690,63 @@
             "x": 350,
             "y": 1680,
             "s": 0.78,
-            "pose": "tangan_dada",
-            "wajah": "malu",
-            "profil": "kanan"
+            "pose": [
+              [
+                0,
+                "tangan_dada"
+              ],
+              [
+                1.4,
+                "tunjuk"
+              ],
+              [
+                2.8,
+                "tangan_dada"
+              ],
+              [
+                4.4,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "malu"
+              ],
+              [
+                1.4,
+                "bingung"
+              ],
+              [
+                3.2,
+                "lega"
+              ]
+            ],
+            "profil": "kanan",
+            "mata": [
+              [
+                0,
+                "kanan"
+              ],
+              [
+                1.4,
+                "kiri"
+              ],
+              [
+                3.2,
+                "depan"
+              ]
+            ],
+            "reaksi": [
+              [
+                1.4,
+                "kaget"
+              ],
+              [
+                3,
+                "angguk"
+              ]
+            ]
           }
         ],
         "teks": [
@@ -371,8 +789,46 @@
             "x": 740,
             "y": 1650,
             "s": 0.96,
-            "pose": "berdiri",
-            "wajah": "senang"
+            "pose": [
+              [
+                0,
+                "berdiri"
+              ],
+              [
+                1.2,
+                "lambai"
+              ],
+              [
+                3,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "senang"
+              ],
+              [
+                2.8,
+                "lega"
+              ]
+            ],
+            "mata": [
+              [
+                0,
+                "kiri"
+              ],
+              [
+                2.8,
+                "depan"
+              ]
+            ],
+            "reaksi": [
+              [
+                1.2,
+                "angguk"
+              ]
+            ]
           },
           {
             "npc": 32,
@@ -380,8 +836,50 @@
             "x": 420,
             "y": 1660,
             "s": 0.78,
-            "pose": "berdiri",
-            "wajah": "lega"
+            "pose": [
+              [
+                0,
+                "berdiri"
+              ],
+              [
+                1.5,
+                "tangan_dada"
+              ],
+              [
+                3.2,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "lega"
+              ],
+              [
+                3,
+                "senang"
+              ]
+            ],
+            "mata": [
+              [
+                0,
+                "kanan"
+              ],
+              [
+                3,
+                "depan"
+              ]
+            ],
+            "reaksi": [
+              [
+                1.5,
+                "angguk"
+              ],
+              [
+                3,
+                "angguk"
+              ]
+            ]
           },
           {
             "npc": 33,
@@ -389,8 +887,46 @@
             "x": 140,
             "y": 1660,
             "s": 0.82,
-            "pose": "berdiri",
-            "wajah": "senang"
+            "pose": [
+              [
+                0,
+                "berdiri"
+              ],
+              [
+                1.7,
+                "lambai"
+              ],
+              [
+                3.4,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "senang"
+              ],
+              [
+                3.2,
+                "lega"
+              ]
+            ],
+            "mata": [
+              [
+                0,
+                "kiri"
+              ],
+              [
+                3.2,
+                "depan"
+              ]
+            ],
+            "reaksi": [
+              [
+                1.7,
+                "angguk"
+              ]
+            ]
           }
         ],
         "teks": [
@@ -412,5 +948,7 @@
       }
     ]
   },
-  "durasi": 43
+  "durasi": 43,
+  "hidup": true,
+  "dua": true
 }
