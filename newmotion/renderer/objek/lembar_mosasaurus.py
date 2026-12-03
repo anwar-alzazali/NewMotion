@@ -18,11 +18,12 @@ UKURAN = (1080, 1920)
 
 def spek_benda(skala: float, terkam, bergerak: bool = False) -> dict:
     if bergerak:
-        x = [[0, 760], [2.4, 420]]
+        x = [[0, 650], [2.4, 420]]
         arah = -1
         terkam = [[0, 0], [1.25, 1], [2.6, 0.15]]
+        skala = min(skala, 0.6)
     else:
-        x = 540
+        x = 581 if skala > 0.5 else 550
         arah = 1
     return {
         "latar": "gelap",
@@ -92,10 +93,10 @@ def main() -> int:
         gambar = ImageDraw.Draw(panel)
         font = ImageFont.load_default()
         keadaan = [
-            ("Penuh — awal", 1.0, 0),
-            ("Penuh — akhir", 1.0, 1),
-            ("Seperempat — awal", 0.25, 0),
-            ("Seperempat — akhir", 0.25, 1),
+            ("Penuh — awal", 0.88, 0),
+            ("Penuh — akhir", 0.88, 1),
+            ("Seperempat — awal", 0.22, 0),
+            ("Seperempat — akhir", 0.22, 1),
         ]
         for i, (label, skala, terkam) in enumerate(keadaan):
             hasil = ambil(page, spek_benda(skala, terkam), 0.2).crop((0, 700, 1080, 1350))
@@ -110,7 +111,7 @@ def main() -> int:
         panel.save(KELUAR / "lembar-dua-keadaan.png")
 
         for nomor, waktu in enumerate((0.2, 0.65, 1.05, 1.45, 1.9, 2.35, 2.8)):
-            frame = ambil(page, spek_benda(0.72, 0, bergerak=True), waktu)
+            frame = ambil(page, spek_benda(0.6, 0, bergerak=True), waktu)
             frame.save(KELUAR / f"frame-{nomor:02d}.png")
         browser.close()
     if galat:
