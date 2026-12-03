@@ -34,6 +34,23 @@
         "pemeriksa"
       ],
       "status": "menunggu"
+    },
+    "piring": {
+      "nama": "piring",
+      "jumlah": 1,
+      "contoh": [
+        {
+          "kisah": "Piring yang Selalu Tersisa",
+          "beat": "hook dan pengungkapan",
+          "alasan": "Piring makanan dengan isi nasi dan uap hangat belum tersedia pada katalog benda; diperlukan sebagai petunjuk visual utama yang terbaca tanpa narasi.",
+          "bukti": "newmotion/data/kisah/piring_tersisa.json",
+          "dicatat": "2026-12-03T00:00:00Z"
+        }
+      ],
+      "sumber": [
+        "pembuat_komponen"
+      ],
+      "status": "draf"
     }
   }
 }

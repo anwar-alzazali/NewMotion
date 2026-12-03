@@ -1,0 +1,955 @@
+{
+  "latar": "gelap",
+  "stempel": false,
+  "musik": false,
+  "dekor": false,
+  "volume_efek": 0,
+  "cerita": {
+    "shot": [
+      {
+        "ruang": {
+          "jenis": "teras",
+          "waktu": "malam"
+        },
+        "kamera": {
+          "z": [
+            1.18,
+            1.32
+          ],
+          "x": 540,
+          "y": 1420
+        },
+        "benda": [
+          {
+            "jenis": "piring",
+            "x": 540,
+            "y": 1580,
+            "s": 1.42,
+            "isi": 1,
+            "hangat": 0.95
+          }
+        ],
+        "teks": [
+          {
+            "at": 0,
+            "teks": "30 MALAM",
+            "y": 390,
+            "ukuran": 140,
+            "warna": "#ffd27a"
+          }
+        ],
+        "at": 0
+      },
+      {
+        "ruang": {
+          "jenis": "teras",
+          "waktu": "malam"
+        },
+        "kamera": {
+          "z": [
+            1.02,
+            1.12
+          ],
+          "x": 540,
+          "y": 1240
+        },
+        "benda": [
+          {
+            "jenis": "piring",
+            "x": 390,
+            "y": 1640,
+            "s": 0.92,
+            "isi": 1,
+            "hangat": 0.8
+          }
+        ],
+        "boneka": [
+          {
+            "npc": 31,
+            "jenis_kelamin": "pria",
+            "x": [
+              [
+                0,
+                760
+              ],
+              [
+                4.5,
+                990
+              ]
+            ],
+            "y": 1660,
+            "s": 1.02,
+            "pose": [
+              [
+                0,
+                "condong"
+              ],
+              [
+                0.9,
+                "berdiri"
+              ],
+              [
+                2,
+                "jalan"
+              ],
+              [
+                4.5,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "netral"
+              ],
+              [
+                2,
+                "senang"
+              ]
+            ],
+            "mata": [
+              [
+                0,
+                "bawah"
+              ],
+              [
+                1.2,
+                "kanan"
+              ]
+            ],
+            "reaksi": [
+              [
+                0.9,
+                "angguk"
+              ],
+              [
+                2,
+                "maju"
+              ]
+            ],
+            "profil": "kanan"
+          },
+          {
+            "npc": 32,
+            "jenis_kelamin": "pria",
+            "x": 130,
+            "y": 1660,
+            "s": 0.76,
+            "pose": [
+              [
+                0,
+                "berdiri"
+              ],
+              [
+                1.8,
+                "tunjuk"
+              ],
+              [
+                3.1,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "mikir"
+              ],
+              [
+                2.1,
+                "bingung"
+              ],
+              [
+                4,
+                "lega"
+              ]
+            ],
+            "mata": [
+              [
+                0,
+                "kanan"
+              ],
+              [
+                2,
+                "bawah"
+              ]
+            ],
+            "reaksi": [
+              [
+                1.8,
+                "kaget"
+              ],
+              [
+                3,
+                "angguk"
+              ]
+            ]
+          }
+        ],
+        "teks": [
+          {
+            "at": 0.4,
+            "teks": "AYAH SELALU\nMENINGGALKAN MAKANAN",
+            "y": 390,
+            "ukuran": 56
+          }
+        ],
+        "at": 5.5
+      },
+      {
+        "ruang": {
+          "jenis": "kampung",
+          "waktu": "malam"
+        },
+        "kamera": {
+          "z": [
+            1,
+            1.08
+          ],
+          "x": [
+            500,
+            560
+          ],
+          "y": 1260
+        },
+        "boneka": [
+          {
+            "npc": 31,
+            "jenis_kelamin": "pria",
+            "x": [
+              [
+                0,
+                250
+              ],
+              [
+                5.5,
+                720
+              ]
+            ],
+            "y": 1650,
+            "s": 0.96,
+            "pose": [
+              [
+                0,
+                "jalan"
+              ],
+              [
+                4.7,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "netral"
+              ],
+              [
+                4.7,
+                "lega"
+              ]
+            ],
+            "profil": "kanan",
+            "mata": [
+              [
+                0,
+                "kanan"
+              ],
+              [
+                4.7,
+                "depan"
+              ]
+            ],
+            "reaksi": [
+              [
+                4.6,
+                "hentak"
+              ]
+            ]
+          },
+          {
+            "npc": 32,
+            "jenis_kelamin": "pria",
+            "x": [
+              [
+                0,
+                40
+              ],
+              [
+                5.5,
+                510
+              ]
+            ],
+            "y": 1700,
+            "s": 0.74,
+            "pose": [
+              [
+                0,
+                "jalan"
+              ],
+              [
+                4.7,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "ragu"
+              ],
+              [
+                3,
+                "mikir"
+              ],
+              [
+                4.7,
+                "lega"
+              ]
+            ],
+            "profil": "kanan",
+            "mata": [
+              [
+                0,
+                "kanan"
+              ],
+              [
+                4.7,
+                "depan"
+              ]
+            ],
+            "reaksi": [
+              [
+                3,
+                "angguk"
+              ],
+              [
+                4.7,
+                "angguk"
+              ]
+            ]
+          }
+        ],
+        "teks": [
+          {
+            "at": 0.3,
+            "teks": "MALAM ITU AKU\nMENGIKUTINYA",
+            "y": 390,
+            "ukuran": 56
+          }
+        ],
+        "at": 11
+      },
+      {
+        "ruang": {
+          "jenis": "tamu",
+          "waktu": "malam"
+        },
+        "kamera": {
+          "z": [
+            1.04,
+            1.16
+          ],
+          "x": 540,
+          "y": 1270
+        },
+        "benda": [
+          {
+            "jenis": "meja",
+            "x": 700,
+            "y": 1550,
+            "s": 0.72,
+            "w": 520,
+            "depan": true
+          },
+          {
+            "jenis": "piring",
+            "x": 700,
+            "y": 1500,
+            "s": 0.76,
+            "isi": 1,
+            "hangat": 0.55
+          },
+          {
+            "jenis": "kursi",
+            "x": 260,
+            "y": 1640,
+            "s": 0.9
+          }
+        ],
+        "boneka": [
+          {
+            "npc": 31,
+            "jenis_kelamin": "pria",
+            "x": [
+              [
+                0,
+                980
+              ],
+              [
+                1.1,
+                770
+              ]
+            ],
+            "y": 1650,
+            "s": 0.86,
+            "pose": [
+              [
+                0,
+                "jalan"
+              ],
+              [
+                1.1,
+                "ulurkan"
+              ],
+              [
+                3.8,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "netral"
+              ],
+              [
+                1.2,
+                "senang"
+              ]
+            ],
+            "profil": "kiri",
+            "mata": [
+              [
+                0,
+                "kiri"
+              ],
+              [
+                2.2,
+                "bawah"
+              ]
+            ],
+            "reaksi": [
+              [
+                2.1,
+                "maju"
+              ]
+            ]
+          },
+          {
+            "npc": 33,
+            "jenis_kelamin": "pria",
+            "x": 250,
+            "y": 1510,
+            "s": 0.82,
+            "pose": [
+              [
+                0,
+                "duduk"
+              ],
+              [
+                1.8,
+                "ulurkan"
+              ],
+              [
+                3.8,
+                "duduk"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "lelah"
+              ],
+              [
+                2.8,
+                "lega"
+              ]
+            ],
+            "mata": [
+              [
+                0,
+                "bawah"
+              ],
+              [
+                2.7,
+                "kanan"
+              ]
+            ],
+            "reaksi": [
+              [
+                2.8,
+                "kaget"
+              ],
+              [
+                3.3,
+                "angguk"
+              ]
+            ],
+            "profil": "kanan"
+          }
+        ],
+        "teks": [
+          {
+            "at": 0.3,
+            "teks": "SEORANG LELAKI TUA\nHIDUP SENDIRIAN",
+            "y": 390,
+            "ukuran": 56
+          }
+        ],
+        "at": 17,
+        "serah_terima": [
+          {
+            "dari": 0,
+            "ke": 1,
+            "benda": "roti",
+            "at": 2.2,
+            "durasi": 1.4,
+            "skala": 0.62
+          }
+        ]
+      },
+      {
+        "ruang": {
+          "jenis": "tamu",
+          "waktu": "malam"
+        },
+        "kamera": {
+          "z": [
+            1.22,
+            1.32
+          ],
+          "x": 540,
+          "y": 1390
+        },
+        "benda": [
+          {
+            "jenis": "meja",
+            "x": 700,
+            "y": 1550,
+            "s": 0.72,
+            "w": 520,
+            "depan": true
+          },
+          {
+            "jenis": "piring",
+            "x": 700,
+            "y": 1500,
+            "s": 0.88,
+            "isi": [
+              1,
+              0.2
+            ],
+            "hangat": [
+              0.7,
+              0.1
+            ]
+          },
+          {
+            "jenis": "kursi",
+            "x": 260,
+            "y": 1640,
+            "s": 0.9
+          }
+        ],
+        "boneka": [
+          {
+            "npc": 33,
+            "jenis_kelamin": "pria",
+            "x": 250,
+            "y": 1510,
+            "s": 0.82,
+            "pose": [
+              [
+                0,
+                "duduk"
+              ],
+              [
+                0.8,
+                "pegang_roti"
+              ],
+              [
+                2.4,
+                "duduk"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "lelah"
+              ],
+              [
+                1.5,
+                "lega"
+              ],
+              [
+                4.2,
+                "senang"
+              ]
+            ],
+            "mata": [
+              [
+                0,
+                "bawah"
+              ],
+              [
+                2,
+                "kanan"
+              ]
+            ],
+            "reaksi": [
+              [
+                1.4,
+                "kaget"
+              ],
+              [
+                2,
+                "angguk"
+              ],
+              [
+                3.5,
+                "angguk"
+              ]
+            ]
+          }
+        ],
+        "teks": [
+          {
+            "at": 0.4,
+            "teks": "AYAH MEMBERI\nTANPA INGIN DIKETAHUI",
+            "y": 390,
+            "ukuran": 56
+          }
+        ],
+        "at": 23
+      },
+      {
+        "ruang": {
+          "jenis": "kampung",
+          "waktu": "malam"
+        },
+        "kamera": {
+          "z": [
+            1,
+            1.12
+          ],
+          "x": 540,
+          "y": 1270
+        },
+        "boneka": [
+          {
+            "npc": 31,
+            "jenis_kelamin": "pria",
+            "x": 700,
+            "y": 1650,
+            "s": 1,
+            "pose": [
+              [
+                0,
+                "jelaskan"
+              ],
+              [
+                2,
+                "tangan_dada"
+              ],
+              [
+                4.2,
+                "jelaskan"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "lega"
+              ],
+              [
+                2,
+                "senang"
+              ]
+            ],
+            "profil": "kiri",
+            "mata": [
+              [
+                0,
+                "kiri"
+              ],
+              [
+                2,
+                "depan"
+              ]
+            ],
+            "reaksi": [
+              [
+                1.9,
+                "angguk"
+              ],
+              [
+                4,
+                "angguk"
+              ]
+            ]
+          },
+          {
+            "npc": 32,
+            "jenis_kelamin": "pria",
+            "x": 350,
+            "y": 1680,
+            "s": 0.78,
+            "pose": [
+              [
+                0,
+                "tangan_dada"
+              ],
+              [
+                1.4,
+                "tunjuk"
+              ],
+              [
+                2.8,
+                "tangan_dada"
+              ],
+              [
+                4.4,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "malu"
+              ],
+              [
+                1.4,
+                "bingung"
+              ],
+              [
+                3.2,
+                "lega"
+              ]
+            ],
+            "profil": "kanan",
+            "mata": [
+              [
+                0,
+                "kanan"
+              ],
+              [
+                1.4,
+                "kiri"
+              ],
+              [
+                3.2,
+                "depan"
+              ]
+            ],
+            "reaksi": [
+              [
+                1.4,
+                "kaget"
+              ],
+              [
+                3,
+                "angguk"
+              ]
+            ]
+          }
+        ],
+        "teks": [
+          {
+            "at": 0.4,
+            "teks": "KENAPA AYAH\nTAK PERNAH BILANG?",
+            "y": 390,
+            "ukuran": 56
+          }
+        ],
+        "at": 29
+      },
+      {
+        "ruang": {
+          "jenis": "teras",
+          "waktu": "sore"
+        },
+        "kamera": {
+          "z": [
+            1,
+            1.08
+          ],
+          "x": 540,
+          "y": 1280
+        },
+        "benda": [
+          {
+            "jenis": "piring",
+            "x": 540,
+            "y": 1620,
+            "s": 0.82,
+            "isi": 0,
+            "hangat": 0
+          }
+        ],
+        "boneka": [
+          {
+            "npc": 31,
+            "jenis_kelamin": "pria",
+            "x": 740,
+            "y": 1650,
+            "s": 0.96,
+            "pose": [
+              [
+                0,
+                "berdiri"
+              ],
+              [
+                1.2,
+                "lambai"
+              ],
+              [
+                3,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "senang"
+              ],
+              [
+                2.8,
+                "lega"
+              ]
+            ],
+            "mata": [
+              [
+                0,
+                "kiri"
+              ],
+              [
+                2.8,
+                "depan"
+              ]
+            ],
+            "reaksi": [
+              [
+                1.2,
+                "angguk"
+              ]
+            ]
+          },
+          {
+            "npc": 32,
+            "jenis_kelamin": "pria",
+            "x": 420,
+            "y": 1660,
+            "s": 0.78,
+            "pose": [
+              [
+                0,
+                "berdiri"
+              ],
+              [
+                1.5,
+                "tangan_dada"
+              ],
+              [
+                3.2,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "lega"
+              ],
+              [
+                3,
+                "senang"
+              ]
+            ],
+            "mata": [
+              [
+                0,
+                "kanan"
+              ],
+              [
+                3,
+                "depan"
+              ]
+            ],
+            "reaksi": [
+              [
+                1.5,
+                "angguk"
+              ],
+              [
+                3,
+                "angguk"
+              ]
+            ]
+          },
+          {
+            "npc": 33,
+            "jenis_kelamin": "pria",
+            "x": 140,
+            "y": 1660,
+            "s": 0.82,
+            "pose": [
+              [
+                0,
+                "berdiri"
+              ],
+              [
+                1.7,
+                "lambai"
+              ],
+              [
+                3.4,
+                "berdiri"
+              ]
+            ],
+            "wajah": [
+              [
+                0,
+                "senang"
+              ],
+              [
+                3.2,
+                "lega"
+              ]
+            ],
+            "mata": [
+              [
+                0,
+                "kiri"
+              ],
+              [
+                3.2,
+                "depan"
+              ]
+            ],
+            "reaksi": [
+              [
+                1.7,
+                "angguk"
+              ]
+            ]
+          }
+        ],
+        "teks": [
+          {
+            "at": 0.4,
+            "teks": "TIDAK SEMUA YANG LAPAR\nBERANI MEMINTA",
+            "y": 390,
+            "ukuran": 56
+          },
+          {
+            "at": 3.2,
+            "teks": "KEBAIKAN TAK HARUS\nTERLIHAT",
+            "y": 650,
+            "ukuran": 56,
+            "warna": "#ffd27a"
+          }
+        ],
+        "at": 35
+      }
+    ]
+  },
+  "durasi": 43,
+  "hidup": true,
+  "dua": true
+}

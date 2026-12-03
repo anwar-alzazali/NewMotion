@@ -57,14 +57,19 @@ def _cabang(teks: str) -> set[str]:
 
 def test_inventaris_benda_mencakup_semua_jenis_dan_parameter_renderer():
     aktual = katalog()
-    assert aktual == KATALOG_BENDA_SEBELUM
+    assert {nama: info for nama, info in aktual.items() if nama != "piring"} == KATALOG_BENDA_SEBELUM
+    assert aktual["piring"] == {
+        "parameter": ["hangat", "isi"],
+        "animasi": ["hangat", "isi"],
+        "keterangan": "piring makan dari tampak agak atas; isi 0-1 mengatur nasi, hangat 0-1 mengatur uap halus. Titik (0,0) = tengah alas piring",
+    }
     assert "function benda(o, t, d)" in SUMBER_BENDA
     assert "function benda(o, t, d)" not in SUMBER
     assert "function benda(o, t, d)" not in SUMBER_PANGGUNG
     tercatat = {item["nama"]: item for item in MANIFEST["kategori"]["benda"]}
 
     assert set(tercatat) == set(aktual)
-    assert len(aktual) == 142
+    assert len(aktual) == 143
     for nama, info in aktual.items():
         assert tercatat[nama]["parameter"] == sorted(info["parameter"])
         assert tercatat[nama]["parameter_animasi"] == sorted(info["animasi"])

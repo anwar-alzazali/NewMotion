@@ -1,0 +1,78 @@
+name: Pratinjau Piring yang Selalu Tersisa (tanpa suara)
+
+on:
+  push:
+    branches: [tugas-komponen-piring-tersisa]
+    paths:
+      - "newmotion/data/kisah/piring_tersisa.json"
+      - "newmotion/renderer/objek/cerita_benda.js"
+      - "newmotion/application/jalur_manual.py"
+      - "tests/test_piring_tersisa.py"
+      - ".github/workflows/pratinjau-piring-tersisa.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pratinjau-piring-tersisa
+  cancel-in-progress: true
+
+jobs:
+  pratinjau:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Pasang renderer NewMotion
+        run: |
+          python -m pip install -e '.[render]'
+          python -m pip install pytest
+          python -m playwright install --with-deps chromium
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-core fonts-dejavu-core
+      - name: Buat lembar bukti komponen piring (dua keadaan, penuh dan seperempat)
+        run: |
+          mkdir -p hasil/komponen-draf
+          printf '%s\n' '{"nama":"piring","parameter":"isi"}' > hasil/komponen-draf/piring.json
+          python -m newmotion.renderer.komponen_ui.lembar_komponen_draf hasil/komponen-draf/piring.json
+      - name: Pastikan tidak ada jalur TTS atau audio
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          p = Path("newmotion/data/kisah/piring_tersisa.json")
+          s = json.loads(p.read_text(encoding="utf-8"))
+          shots = s.get("cerita", {}).get("shot", [])
+          assert len(shots) == 7, f"Harus ada 7 shot, ditemukan {len(shots)}"
+          assert all(isinstance(x.get("at"), (int, float)) for x in shots), "Setiap shot harus memiliki waktu mulai at"
+          assert [x["at"] for x in shots] == sorted(x["at"] for x in shots), "Waktu mulai shot harus berurutan"
+          assert s.get("durasi", 0) >= shots[-1]["at"] + 7, "Durasi total harus mencakup adegan terakhir"
+          assert all(not x.get("narasi") for x in shots), "Pratinjau harus tanpa narasi/TTS"
+          assert not s.get("suara") and not s.get("rekaman"), "Pratinjau harus tanpa berkas audio"
+          print(f"{len(shots)} shot, durasi {s['durasi']} detik; tidak ada narasi, TTS, suara, atau rekaman.")
+          PY
+      - name: Uji lintasan, akting, dan interaksi papan
+        run: python -m pytest -q tests/test_piring_tersisa.py
+      - name: Render, periksa, dan kirim pratinjau ke Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          mkdir -p hasil
+          python -m newmotion.application.jalur_manual newmotion/data/kisah/piring_tersisa.json -o hasil/piring-tersisa-pratinjau.mp4 --tanpa-suara --kirim
+          rm -f hasil/piring-tersisa-pratinjau.sfx.wav hasil/piring-tersisa-pratinjau.sfx.json
+          ffprobe -v error -show_entries stream=codec_type -of csv=p=0 hasil/piring-tersisa-pratinjau.mp4 | grep -qx video
+      - name: Simpan bukti render
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: piring-tersisa-pratinjau-senyap
+          path: |
+            hasil/
+            hasil/piring-tersisa-pratinjau_periksa/
+          if-no-files-found: warn
+          retention-days: 7

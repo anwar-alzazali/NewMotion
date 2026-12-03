@@ -182,21 +182,41 @@ def _env() -> dict:
     return env
 
 
-def jalankan(p: Path, video: Path, *, tts_fn=None) -> dict:
+def jalankan(p: Path, video: Path, *, tts_fn=None, tanpa_suara: bool = False) -> dict:
     """Render + periksa. Mengembalikan ringkasan; 'lulus' False bila ada GAGAL teknis/batas wajib."""
     kerja = video.parent / (video.stem + "_periksa")
     kerja.mkdir(parents=True, exist_ok=True)
     papan, ada_narasi = siapkan(p, tts_fn=tts_fn)
+    spek = json.loads(papan.read_text(encoding="utf-8"))
+    if tanpa_suara and (ada_narasi or spek.get("suara") or spek.get("rekaman")):
+        return {"lulus": False, "tahap": "pratinjau_senyap", "laporan": "Mode tanpa suara menolak narasi, suara, atau rekaman.", "periksa": str(kerja)}
     html = video.with_suffix(".html")
-    r = render_papan(papan, video, html=html, capture_output=True, check=False)
+    r = render_papan(papan, video, html=html, tanpa_suara=tanpa_suara, capture_output=True, check=False)
     if r.returncode != 0 or not video.is_file():
         return {"lulus": False, "tahap": "render", "laporan": (r.stderr or r.stdout)[-1500:], "periksa": str(kerja)}
+    if tanpa_suara:
+        try:
+            probe = subprocess.run(
+                ["ffprobe", "-v", "error", "-show_entries", "format=duration:stream=codec_type",
+                 "-of", "json", str(video)],
+                capture_output=True, text=True, check=True,
+            )
+            media = json.loads(probe.stdout)
+            jenis = {s.get("codec_type") for s in media.get("streams", [])}
+            durasi_aktual = float(media.get("format", {}).get("duration") or 0)
+            durasi_target = float(spek.get("durasi") or 0)
+            if "audio" in jenis:
+                raise ValueError("MP4 pratinjau masih memiliki trek audio.")
+            if durasi_target and abs(durasi_aktual - durasi_target) > 0.5:
+                raise ValueError(f"Durasi MP4 {durasi_aktual:.2f} dtk tidak sesuai target {durasi_target:.2f} dtk.")
+        except (OSError, ValueError, subprocess.CalledProcessError, json.JSONDecodeError) as e:
+            return {"lulus": False, "tahap": "validasi_pratinjau_senyap", "laporan": str(e), "periksa": str(kerja)}
     perintah = [sys.executable, str(NEW_MOTION / "application" / "periksa.py"), str(video), "--html", str(html), "--spek", str(papan), "-o", str(kerja)]
     if not ada_narasi:
         perintah.append("--tanpa-audio")
     c = subprocess.run(perintah, cwd=AKAR, env=_env(), capture_output=True, text=True, check=False)
     baris = [b for b in c.stdout.splitlines() if b.startswith(("GAGAL", "PERIKSA"))]
-    return {"lulus": c.returncode == 0, "tahap": "periksa", "ada_narasi": ada_narasi,
+    return {"lulus": c.returncode == 0, "tahap": "periksa", "ada_narasi": ada_narasi, "tanpa_suara": tanpa_suara,
             "laporan": "\n".join(baris) or "semua butir LOLOS", "periksa": str(kerja)}
 
 
@@ -267,6 +287,7 @@ def main() -> None:
     ap.add_argument("--bekal", action="store_true", help="cetak format + katalog terbaru untuk sesi chat penulis JSON")
     ap.add_argument("-o", help="berkas MP4 keluaran")
     ap.add_argument("--kirim", action="store_true", help="kirim hasil ke Telegram")
+    ap.add_argument("--tanpa-suara", action="store_true", help="render MP4 tanpa trek audio; cocok untuk pratinjau visual")
     a = ap.parse_args()
     if a.bekal:
         print(bekal())
@@ -277,7 +298,7 @@ def main() -> None:
     try:
         p = jalur_spek(a.spek)
         video = Path(a.o or Path(os.environ.get("RUNNER_TEMP", "/tmp")) / f"manual-{nama}.mp4")
-        hasil = jalankan(p, video)
+        hasil = jalankan(p, video, tanpa_suara=a.tanpa_suara)
     except Exception as e:  # noqa: BLE001 - semua kegagalan dilaporkan ke pemilik lewat Telegram
         if a.kirim:
             kirim_pesan(f"❌ Jalur manual {nama}: {e}")
