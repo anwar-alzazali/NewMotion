@@ -34,7 +34,7 @@ jobs:
       - name: Buat lembar bukti komponen piring (dua keadaan, penuh dan seperempat)
         run: |
           mkdir -p hasil/komponen-draf
-          printf '%s\\n' '{"nama":"piring","parameter":"isi"}' > hasil/komponen-draf/piring.json
+          printf '%s\n' '{"nama":"piring","parameter":"isi"}' > hasil/komponen-draf/piring.json
           python -m newmotion.renderer.komponen_ui.lembar_komponen_draf hasil/komponen-draf/piring.json
       - name: Pastikan tidak ada jalur TTS atau audio
         run: |
