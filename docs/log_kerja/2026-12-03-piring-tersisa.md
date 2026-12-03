@@ -66,3 +66,5 @@ Revisi storyboard:
 Ditambahkan `tests/test_piring_tersisa.py` untuk memeriksa arah lintasan, urutan aksi-reaksi, perpindahan roti, dan gerbang senyap. Workflow pratinjau menjalankan tes ini sebelum render. Semua hasil masih menunggu bukti render aktual dan penilaian visual manusia.
 
 - Run #8 revisi animasi berhenti pada langkah uji khusus karena lingkungan pratinjau belum memasang `pytest`; ini kegagalan konfigurasi workflow, bukan hasil tes papan. Workflow diperbaiki untuk memasang pytest sebelum menjalankan tes. Pengiriman Telegram tetap belum dilakukan.
+
+- Adegan pemberian roti kini memakai mekanisme renderer `serah_terima` yang mengarahkan tangan pemberi dan penerima dengan IK, lalu menetapkan benda pada tangan penerima setelah perpindahan selesai. Objek roti yang sekadar meluncur bebas di layar dihapus.
