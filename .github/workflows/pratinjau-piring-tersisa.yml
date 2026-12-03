@@ -53,6 +53,8 @@ jobs:
           assert not s.get("suara") and not s.get("rekaman"), "Pratinjau harus tanpa berkas audio"
           print(f"{len(shots)} shot, durasi {s['durasi']} detik; tidak ada narasi, TTS, suara, atau rekaman.")
           PY
+      - name: Uji lintasan, akting, dan interaksi papan
+        run: python -m pytest -q tests/test_piring_tersisa.py
       - name: Render, periksa, dan kirim pratinjau ke Telegram
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
