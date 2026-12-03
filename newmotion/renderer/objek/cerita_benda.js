@@ -325,7 +325,7 @@
           const punggung=[], perut=[];
           for(let i=0;i<=14;i++){
             const u=i/14, xx=-350+u*650;
-            const gelombang=Math.sin(fase-u*2.55)*34*u;
+            const gelombang=Math.sin(fase-2.55+u*2.55)*34*(1-u);
             const tebal=10+78*Math.pow(Math.sin(Math.PI*u),0.82);
             punggung.push(xx.toFixed(1)+" "+(-tebal+gelombang).toFixed(1));
             perut.push(xx.toFixed(1)+" "+(tebal+gelombang).toFixed(1));
