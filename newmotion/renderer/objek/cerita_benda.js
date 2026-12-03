@@ -749,6 +749,16 @@
           g = `<ellipse cx="0" cy="4" rx="60" ry="12" fill="#000" opacity=".3"/><rect x="-46" y="-14" width="92" height="18" rx="8" fill="#2a2f38" stroke="${INK}" stroke-width="5"/>` +
             `<path d="M 0 -10 L ${-a * 30} ${-T * 0.55} L ${a * 40} ${-T * 0.8}" stroke="#3a404a" stroke-width="12" fill="none" stroke-linejoin="round"/><circle cx="${-a * 30}" cy="${-T * 0.55}" r="10" fill="#565e6c" stroke="${INK}" stroke-width="3"/>` +
             `<g transform="translate(${a * 40} ${-T * 0.8}) rotate(${a * 60})"><rect x="-26" y="-80" width="52" height="96" rx="24" fill="#1e2228" stroke="${INK}" stroke-width="5"/><rect x="-30" y="-92" width="60" height="70" rx="28" fill="#3a3f48" stroke="${INK}" stroke-width="5"/>` + [0, 1, 2].map((k) => `<line x1="-22" y1="${-78 + k * 18}" x2="22" y2="${-78 + k * 18}" stroke="#565e6c" stroke-width="3"/>`).join("") + `<circle cx="0" cy="0" r="5" fill="${Math.sin(t * 4) > 0 ? "#ff4f4f" : "#7a2a2a"}"/></g>`;
+        } else if (j === "piring") { // piring makan dari tampak agak atas; isi 0-1 mengatur nasi, hangat 0-1 mengatur uap halus. Titik (0,0) = tengah alas piring
+          const isi = clamp(v(o.isi, t, d, 1)), hangat = clamp(v(o.hangat, t, d, 0.7));
+          g = `<ellipse cx="0" cy="8" rx="154" ry="48" fill="#17131a" opacity=".24"/><ellipse cx="0" cy="0" rx="150" ry="48" fill="#e8e5dc" stroke="${INK}" stroke-width="8"/><ellipse cx="0" cy="-2" rx="126" ry="34" fill="#fffdf4" stroke="#9da3a6" stroke-width="5"/><ellipse cx="0" cy="-5" rx="96" ry="23" fill="#f2eee2" opacity=".9"/>`;
+          if (isi > 0.01) {
+            g += `<path d="M -78 -8 Q -72 -35 -42 -29 Q -25 -50 0 -30 Q 27 -48 44 -26 Q 76 -25 78 -5 Q 48 15 0 14 Q -48 15 -78 -8 Z" fill="#fffdf2" stroke="#d9d2c1" stroke-width="4" opacity="${isi}"/><path d="M -52 -12 Q -36 -23 -20 -12 M -8 -18 Q 8 -29 24 -15 M 32 -10 Q 48 -22 58 -8" fill="none" stroke="#d5c9ad" stroke-width="4" stroke-linecap="round" opacity="${0.7 * isi}"/>`;
+          }
+          if (hangat > 0.02 && isi > 0.02) for (let i = 0; i < 3; i++) {
+            const xx = (i - 1) * 42, ay = Math.sin(t * 2.2 + i * 1.7) * 7, opUap = hangat * (0.22 + 0.12 * Math.sin(t * 2 + i));
+            g += `<path d="M ${xx} -38 q -18 -22 0 -42 q 18 -20 0 -40" fill="none" stroke="#fff4d8" stroke-width="7" stroke-linecap="round" opacity="${Math.max(0, opUap)}" transform="translate(0 ${ay})"/>`;
+          }
         } else if (j === "meja") { // meja di depan (pakai depan:true); o.w lebar
           const W = o.w || 640; g = `<rect x="${-W / 2}" y="-30" width="${W}" height="40" rx="8" fill="#b07c52" stroke="${INK}" stroke-width="7"/><rect x="${-W / 2 + 30}" y="10" width="${W - 60}" height="300" fill="#9c6a42" stroke="${INK}" stroke-width="7"/>` + garis2(-W / 2 + 30, 160, W / 2 - 30, 160);
         } else if (j === "rincian") { // kartu rincian gaji terpotong (gaya Papan): {judul, gaji, baris:[[detik,"label",nominal]], akhir:"teks", ukuran}
