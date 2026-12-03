@@ -173,6 +173,7 @@ Lembar kontak + video + hasil `periksa.py`. GAGAL = kerusakan teknis atau batas 
 - perahu_kecil: perahu kecil kayu; goyang 0-1 mengatur olengan [keadaan: goyang*, muatan*]
 - petir: kilat bercabang + kilasan langit; saat = [detik relatif shot, ...]; (0,0) = pangkal di atas [keadaan: saat]
 - pintu_kota_kuno: pintu gerbang kota kuno; buka 0-1 membuka daun pintu [keadaan: buka*, tinggi]
+- piring: piring makan dari tampak agak atas; isi 0-1 mengatur nasi, hangat 0-1 mengatur uap halus. Titik (0,0) = tengah alas piring [keadaan: hangat*, isi*]
 - pisang: pohon pisang [keadaan: buah]
 - pohon: -
 - ponsel: HP besar (bidikan dekat) dengan notifikasi: {judul, teks, jam, getar 0-1, notif_at (detik relatif shot), merah} [keadaan: aplikasi, getar*, jam, judul, merah, notif, notif_at, tanggal]
