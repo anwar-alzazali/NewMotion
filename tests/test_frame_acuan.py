@@ -57,15 +57,20 @@ def _cabang(teks: str) -> set[str]:
 
 def test_inventaris_benda_mencakup_semua_jenis_dan_parameter_renderer():
     aktual = katalog()
-    assert aktual == KATALOG_BENDA_SEBELUM
+    # Snapshot ini adalah baseline historis sebelum Tugas 17; jangan
+    # memperluas atau menimpanya ketika komponen baru ditambahkan.
+    assert {nama: aktual[nama] for nama in KATALOG_BENDA_SEBELUM} == KATALOG_BENDA_SEBELUM
+    assert set(aktual) - set(KATALOG_BENDA_SEBELUM) == {"mosasaurus"}
     assert "function benda(o, t, d)" in SUMBER_BENDA
     assert "function benda(o, t, d)" not in SUMBER
     assert "function benda(o, t, d)" not in SUMBER_PANGGUNG
     tercatat = {item["nama"]: item for item in MANIFEST["kategori"]["benda"]}
 
-    assert set(tercatat) == set(aktual)
-    assert len(aktual) == 142
-    for nama, info in aktual.items():
+    # Manifest frame acuan tetap merekam baseline historis; komponen baru
+    # memiliki kontrak terpisah di tests/test_renderer_mosasaurus.py.
+    assert set(tercatat) == set(KATALOG_BENDA_SEBELUM)
+    assert len(KATALOG_BENDA_SEBELUM) == 142
+    for nama, info in KATALOG_BENDA_SEBELUM.items():
         assert tercatat[nama]["parameter"] == sorted(info["parameter"])
         assert tercatat[nama]["parameter_animasi"] == sorted(info["animasi"])
         assert set(tercatat[nama]["parameter_animasi"]) <= set(tercatat[nama]["parameter"])
