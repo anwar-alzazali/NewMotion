@@ -319,6 +319,40 @@
           for (let i = 0; i < 5; i++) { const bx = -400 + i * 200 + 60 * Math.sin(t * 0.4 + i), w = 50 + 30 * Math.sin(t * 0.7 + i * 2); g += `<path d="M ${bx - w} -1100 L ${bx + w} -1100 L ${bx + w * 3 + 120} 300 L ${bx - w * 3 + 120} 300 Z" fill="#9fd0ff" opacity="${0.06 * terang}"/>`; }
           for (let i = 0; i < 26; i++) { const bx = (R() - 0.5) * 1000, sp = 40 + R() * 70, hh = ((R() * 1800 + t * sp) % 1800), r = 3 + R() * 8; g += `<circle cx="${bx + 10 * Math.sin(t * 2 + i)}" cy="${700 - hh}" r="${r}" fill="none" stroke="#cfe8ff" stroke-width="2" opacity="${0.45 * terang}"/>`; }
           for (let i = 0; i < 40; i++) { const bx = (R() - 0.5) * 1080, by = (R() - 0.5) * 2000; g += `<circle cx="${bx + 6 * Math.sin(t * 0.5 + i)}" cy="${by + 6 * Math.cos(t * 0.4 + i)}" r="${1.5 + R() * 2.5}" fill="#d8ecff" opacity="${(0.15 + 0.25 * Math.abs(Math.sin(t + i))) * terang}"/>`; }
+        } else if (j === "mosasaurus") { // reptil laut pemburu; terkam 0-1 membuka rahang, arah -1 menghadap kiri; badan melenggok dan empat sirip mengayuh
+          const terkam=clamp(v(o.terkam,t,d,0)), arah=o.arah === -1 ? -1 : 1;
+          const warna=o.warna || "#143e43", fase=t*2.15, ekor=Math.sin(fase-2.2)*62;
+          const punggung=[], perut=[];
+          for(let i=0;i<=14;i++){
+            const u=i/14, xx=-350+u*650;
+            const gelombang=Math.sin(fase-2.55+u*2.55)*34*(1-u);
+            const tebal=10+78*Math.pow(Math.sin(Math.PI*u),0.82);
+            punggung.push(xx.toFixed(1)+" "+(-tebal+gelombang).toFixed(1));
+            perut.push(xx.toFixed(1)+" "+(tebal+gelombang).toFixed(1));
+          }
+          const badan="M "+punggung.join(" L ")+" L "+perut.reverse().join(" L ")+" Z";
+          const kayuhDepan=Math.sin(fase+0.3)*8, kayuhBelakang=Math.sin(fase+1.4)*8;
+          const sirip=(x0,y0,sudut,isi)=>'<g transform="translate('+x0+' '+y0+') rotate('+sudut+')"><path d="M 0 0 Q 72 8 126 92 Q 86 126 18 65 Q -8 34 0 0 Z" fill="'+isi+'" stroke="'+INK+'" stroke-width="9" stroke-linejoin="round"/></g>';
+          g='<g transform="scale('+arah+' 1)">';
+          // Sirip sisi jauh berada di belakang badan; pasangan depan dan belakang tetap terbaca sebagai empat dayung.
+          g+=sirip(92,-42,-kayuhDepan-5,"#0b3035")+sirip(-190,-26,-kayuhBelakang-4,"#0b3035");
+          g+='<path d="M -330 0 Q -410 '+(ekor*0.45)+' -520 '+ekor+'" fill="none" stroke="'+warna+'" stroke-width="54" stroke-linecap="round"/>';
+          g+='<path d="M -520 '+ekor+' Q -625 '+(ekor-150)+' -660 '+(ekor-112)+' Q -632 '+(ekor-38)+' -620 '+ekor+' Q -632 '+(ekor+38)+' -660 '+(ekor+112)+' Q -625 '+(ekor+150)+' -520 '+ekor+' Z" fill="'+warna+'" stroke="'+INK+'" stroke-width="10" stroke-linejoin="round"/>';
+          g+='<path d="'+badan+'" fill="'+warna+'" stroke="'+INK+'" stroke-width="10" stroke-linejoin="round"/>';
+          // Satu bidang bawah gelap dan satu garis kilau lembut menjaga gaya datar tanpa filter per frame.
+          g+='<path d="M -235 40 Q 10 120 285 35 Q 170 118 -80 105 Z" fill="#061f25" opacity=".32"/>';
+          g+='<path d="M -210 -48 Q 25 -112 245 -78" fill="none" stroke="#79aaa1" stroke-width="11" stroke-linecap="round" opacity=".42"/>';
+          // Sirip sisi dekat mengayuh perlahan, tidak berkedip.
+          g+=sirip(82,28,kayuhDepan,"#20575a")+sirip(-198,22,kayuhBelakang,"#20575a");
+          // Kepala ber-moncong panjang; rahang bawah berputar pada engsel ketika parameter terkam naik.
+          g+='<path d="M 190 -74 Q 238 -137 332 -108 L 540 -82 Q 565 -78 566 -61 L 340 -43 Q 252 -31 194 -4 Z" fill="'+warna+'" stroke="'+INK+'" stroke-width="10" stroke-linejoin="round"/>';
+          g+='<path d="M 330 -45 L 542 -59 Q 553 -54 540 -43 Q 438 -25 344 -23 Z" fill="#06191e" opacity=".9"/>';
+          g+='<g transform="rotate('+(22*terkam)+' 286 -31)"><path d="M 278 -34 Q 392 -20 548 -48 Q 559 -43 545 -20 Q 425 45 300 5 Q 278 -4 278 -34 Z" fill="'+warna+'" stroke="'+INK+'" stroke-width="10" stroke-linejoin="round"/>';
+          for(let i=0;i<5;i++){const xx=365+i*34;g+='<path d="M '+xx+' -27 l 10 20 l 10 -21 Z" fill="#e6d8b5" stroke="'+INK+'" stroke-width="3"/>';}
+          for(let i=0;i<4;i++){const xx=382+i*34;g+='<path d="M '+xx+' 3 l 9 -17 l 10 13 Z" fill="#e6d8b5" stroke="'+INK+'" stroke-width="3"/>';}
+          g+='</g>';
+          g+='<circle cx="380" cy="-91" r="27" fill="#e9bd38" opacity=".28"/><circle cx="380" cy="-91" r="16" fill="#f5d34d" stroke="'+INK+'" stroke-width="7"/><circle cx="384" cy="-91" r="7" fill="#172126"/>';
+          g+='</g>';
         } else if (j === "ikan") { // ikan besar (paus) siluet berenang pelan; o.arah -1 = menghadap kiri
           const w = o.warna || "#1f3a5c", ek = Math.sin(t * 1.6) * 10, bob = Math.sin(t * 0.8) * 12, ar = o.arah || 1;
           g = `<g transform="translate(0 ${bob}) scale(${ar} 1)"><g transform="rotate(${ek} -440 0)"><path d="M -430 0 L -640 -150 Q -600 0 -640 150 Z" fill="${w}" stroke="${INK}" stroke-width="8" stroke-linejoin="round"/></g>

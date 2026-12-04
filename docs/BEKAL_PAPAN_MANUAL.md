@@ -158,6 +158,7 @@ Lembar kontak + video + hasil `periksa.py`. GAGAL = kerusakan teknis atau batas 
 - mik: mikrofon podcast di meja (7 Nov): {arah ±1 = arah mulut, tinggi}; pangkal di (0,0) = permukaan meja [keadaan: arah, tinggi]
 - mobil_luar: mobil taksi online tampak samping + stiker pintu (7 Nov): {warna, aksen, stiker, sub, arah ±1, jalan px/dtk roda berputar} [keadaan: aksen, aksen2, arah, jalan*, stiker, sub]
 - monitor: layar besar di dinding (7 Nov): {w, h, judul (layar diam), nama, teks, komentar (detik relatif benda), suka}; komentar muncul membesar + teks diketik [keadaan: h, judul, komentar, nama, suka, teks, ukuran, w]
+- mosasaurus: reptil laut pemburu; terkam 0-1 membuka rahang, arah -1 menghadap kiri; badan melenggok dan empat sirip mengayuh [keadaan: arah, terkam*]
 - motor: motor matic tampak samping; {warna, arah -1}. Titik kait: KAIT.motor (jok, setang, dek kaki) [keadaan: arah]
 - naungan_kelompok: awan peneduh + bayangan nyata untuk kelompok; luas 0-1, kuat 0-1 [keadaan: kuat*, luas*]
 - ngarai: dinding besi-tembaga Zulkarnain di celah dua gunung (QS 18:93-97). x,y = kaki dinding; lubang 0-1 (galian, inti terang = hampir tembus), jebol 0-1, kilap = detik dinding "utuh kembali" [keadaan: gaya, jebol*, kilap, lubang*, lx, ly]
